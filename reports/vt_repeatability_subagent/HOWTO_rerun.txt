@@ -1,0 +1,172 @@
+HOW TO RERUN THE V/T REPEATABILITY CHECK (data, prompt, output)
+=================================================================
+
+Everything below reproduces what was done on 2026-12-06. Paths are relative
+to the specmine-official repository root unless stated.
+
+
+1. THE 40 DOCUMENTS (which ones)
+--------------------------------
+File: reports/vt_repeatability_sample40.json   (do not regenerate)
+
+  { "seed": 42, "population": {...}, "quotas": {...},
+    "documents": [ { "id", "repo", "path", "tool", "group",
+                     "sha256", "original": {V1, V2, T1, T2} }, ... ] }
+
+"id" is either  main:<file_url_sha16>  or  openspec_artifacts:<numeric id>.
+"sha256" is the SHA-256 of the document's UTF-8 text (from the manifest).
+"original" is the existing score; never show it to the rater.
+
+
+2. THE DATA (where the document text comes from)
+------------------------------------------------
+Dataset: full SpecMine v1.0 from Zenodo, https://doi.org/10.5281/zenodo.22102779
+(the 500-repo sample inside this repository does NOT contain these documents).
+Local copy used: ~/Downloads/specmine-zenodo/
+
+  main:...                 -> specs.jsonl.gz
+      one JSON object per line; match  "main:" + str(row["file_url_sha16"])
+      text is row["content"]; also check row["repo_name"] and row["file_path"]
+  openspec_artifacts:...   -> data_csv/openspec_artifact_files.csv.gz
+      CSV; match  "openspec_artifacts:" + row["id"]
+      text is row["content"]; require row["fetch_status"] in {ok, done}
+      (raise csv.field_size_limit; strip NUL bytes before csv parsing on
+       Python < 3.11)
+
+For every document:
+  - repo_name and file_path must equal the sample's repo and path;
+  - SHA-256 of text.encode("utf-8") must equal the sample's "sha256".
+All 40 passed both checks.
+
+Number the lines from 1:   "1: <first line>"  "2: <second line>" ...
+(text.splitlines(), joined with "\n").
+
+
+3. THE PROMPT (how it is assembled)
+-----------------------------------
+Sort the 40 documents by (repo, id). Split into batches: start a new batch
+when adding the next document would push the batch's total text past
+150,000 characters (gives 18 + 22 documents). The prompt for a batch is these
+pieces concatenated exactly (verified byte for byte against prompt_batch0.txt):
+
+  1. contents of prompt_instructions.txt   (ends with one blank line)
+  2. the line  RUBRIC:  + newline
+  3. one blank line
+  4. full text of rubric_v0.3.md
+  5. one blank line, then one more blank line  (i.e. "\n\n")
+  6. the line  DOCUMENTS:  + newline
+  7. one blank line
+  8. one JSON line per document, joined by newlines:
+     {"id": "...", "repo": "...", "path": "...", "numbered_text": "1: ...\n2: ..."}
+
+The assembled prompts are already saved:
+  reports/vt_repeatability_subagent/prompt_batch0.txt
+  reports/vt_repeatability_subagent/prompt_batch1.txt
+Use them as they are for a new model. To rebuild them from the dataset
+without calling any model:
+
+  python3 scripts/vt_repeatability.py run \
+    --rubric reports/vt_repeatability_subagent/rubric_v0.3.md \
+    --output reports/vt_repeatability_<new-model-name> --dry-run
+
+(The rebuilt prompts should have the same SHA-256 as the saved ones:
+ batch0 0d83e391f6dcbba896a16ac9755eb1661bc4d955f4bfb4543e4e7767d4128ca3
+ batch1 426d7732c31253e69a3ece9f8e15700dde5cf9b3928fbab3d1c8a20a1119bd38 )
+
+
+4. THE OUTPUT FORMAT (what the rater must return)
+-------------------------------------------------
+One JSON object per batch:
+
+  {"documents": {
+     "<document id>": {
+        "V1": {"score": "0|1|2|U|NA", "reason": "...", "evidence": ["L12: ..."]},
+        "V2": {...}, "T1": {...}, "T2": {...} },
+     ... }}
+
+Every document id in the batch, each with exactly V1, V2, T1, T2.
+With Codex the script passes this as --output-schema; with a chat model add
+this paragraph after the prompt:
+
+  Keep each reason to 1-2 sentences and each evidence list to at most 3 short
+  entries with line numbers. Return valid JSON only (escape quotes).
+
+Save as  reports/vt_repeatability_<new-model-name>/run<r>_batch<b>.json
+
+
+5. TWO RUNS, MERGE, COMPARE
+---------------------------
+Do two independent runs (r = 0 and 1), each in a fresh context that has
+seen no other scores. Merge the batch files of each run into
+run0.json / run1.json:  {"documents": { all 40 ids }}.
+Then:
+
+  python3 scripts/vt_repeatability.py compare \
+    --output reports/vt_repeatability_<new-model-name>
+
+This writes score_comparison.csv and agreement_summary.json in that folder
+(original vs run0, original vs run1, run0 vs run1).
+
+Or run everything with Codex in one command:
+
+  python3 scripts/vt_repeatability.py run \
+    --rubric reports/vt_repeatability_subagent/rubric_v0.3.md \
+    --output reports/vt_repeatability_<new-model-name> \
+    --model <model> --reasoning high
+  python3 scripts/vt_repeatability.py compare \
+    --output reports/vt_repeatability_<new-model-name>
+
+
+6. WHERE EVERYTHING IS SAVED (this run, committed as adaaf50 + later files)
+----------------------------------------------------------------------------
+Folder: reports/vt_repeatability_subagent/
+  prompt_batch0.txt, prompt_batch1.txt   exact prompts that were sent
+  run0_batch0/1.json, run1_batch0/1.json raw answers of the 4 raters
+  run0.json, run1.json                   merged answers (40 documents each)
+  score_comparison.csv                   one row per document x item:
+                                         original, run0, run1
+  agreement_summary.json                 exact agreement and weighted kappa
+  experiment.json                        batch composition, rubric/prompt hashes
+  rubric_v0.3.md                         rubric used
+Also: reports/vt_repeatability_sample40.json (the 40 documents) and the
+write-up reports/vt_repeatability_report.md. A new model's results should go
+in their own folder reports/vt_repeatability_<new-model-name>/ with the same
+file names.
+
+
+7. HOW TO TELL THAT A RERUN USED THE SAME SETUP
+-----------------------------------------------
+The model's answers cannot be identical (sampling is not deterministic, and a
+different model will differ anyway). What CAN and SHOULD be identical is the
+input. Check these four things; if all match, the rerun differs only in the
+model/randomness.
+
+  (a) Same documents:
+      shasum -a 256 reports/vt_repeatability_sample40.json
+      (compare with the committed file: git diff --stat shows no change)
+  (b) Same rubric:
+      shasum -a 256 reports/vt_repeatability_subagent/rubric_v0.3.md
+      must be 70d6b546839fb75995f0d6097a71244cda8e41e780d970594b997e64f7178718
+  (c) Same instructions:
+      shasum -a 256 reports/vt_repeatability_subagent/prompt_instructions.txt
+      must be 5b22a01e5077c65970288bfe3f905bd6649d66c73388b0d508c7820edbc2902b
+  (d) Same prompts:
+      shasum -a 256 <new-folder>/prompt_batch0.txt <new-folder>/prompt_batch1.txt
+      must be
+        0d83e391f6dcbba896a16ac9755eb1661bc4d955f4bfb4543e4e7767d4128ca3
+        426d7732c31253e69a3ece9f8e15700dde5cf9b3928fbab3d1c8a20a1119bd38
+      (if you copy the saved prompt files, this holds trivially; if you
+       rebuild with --dry-run, it also proves the dataset text is identical)
+
+Then check the answers are complete and well formed:
+  - run0.json and run1.json each contain 40 document ids;
+  - every document has exactly V1, V2, T1, T2 with score in {0,1,2,U,NA}.
+
+How to read the result (not "identical", but "comparable"):
+  - Run vs run of the new model: compare with this run's 0.78 weighted kappa
+    (95% CI 0.66-0.86, 40 documents). A value inside that range is consistent
+    with the same repeatability; it is not proof.
+  - New model vs this run's run0/run1: that is cross-model agreement, a
+    different quantity from repeatability.
+  - Differences smaller than the bootstrap intervals in the report should not
+    be called differences with only 40 documents.
