@@ -1,0 +1,223 @@
+{
+  "summaries": [
+    {
+      "comparison": "original vs run0",
+      "by_item": {
+        "V1": {
+          "pairs": 40,
+          "exact": 0.55,
+          "numeric_pairs": 26,
+          "within_1": 1.0,
+          "weighted_kappa": 0.45378151260504207,
+          "non_numeric_disagree": 13
+        },
+        "V2": {
+          "pairs": 40,
+          "exact": 0.25,
+          "numeric_pairs": 25,
+          "within_1": 1.0,
+          "weighted_kappa": 0.15254237288135586,
+          "non_numeric_disagree": 14
+        },
+        "T1": {
+          "pairs": 40,
+          "exact": 0.575,
+          "numeric_pairs": 39,
+          "within_1": 1.0,
+          "weighted_kappa": 0.19999999999999996,
+          "non_numeric_disagree": 1
+        },
+        "T2": {
+          "pairs": 40,
+          "exact": 0.55,
+          "numeric_pairs": 33,
+          "within_1": 0.9696969696969697,
+          "weighted_kappa": 0.2666666666666667,
+          "non_numeric_disagree": 7
+        },
+        "ALL": {
+          "pairs": 160,
+          "exact": 0.48125,
+          "numeric_pairs": 123,
+          "within_1": 0.991869918699187,
+          "weighted_kappa": 0.23252260282694515,
+          "non_numeric_disagree": 35
+        }
+      }
+    },
+    {
+      "comparison": "original vs run1",
+      "by_item": {
+        "V1": {
+          "pairs": 40,
+          "exact": 0.525,
+          "numeric_pairs": 25,
+          "within_1": 1.0,
+          "weighted_kappa": 0.36548223350253806,
+          "non_numeric_disagree": 14
+        },
+        "V2": {
+          "pairs": 40,
+          "exact": 0.175,
+          "numeric_pairs": 24,
+          "within_1": 1.0,
+          "weighted_kappa": 0.06493506493506485,
+          "non_numeric_disagree": 15
+        },
+        "T1": {
+          "pairs": 40,
+          "exact": 0.65,
+          "numeric_pairs": 39,
+          "within_1": 1.0,
+          "weighted_kappa": 0.34749034749034735,
+          "non_numeric_disagree": 1
+        },
+        "T2": {
+          "pairs": 40,
+          "exact": 0.65,
+          "numeric_pairs": 38,
+          "within_1": 0.9736842105263158,
+          "weighted_kappa": 0.46536796536796543,
+          "non_numeric_disagree": 2
+        },
+        "ALL": {
+          "pairs": 160,
+          "exact": 0.5,
+          "numeric_pairs": 126,
+          "within_1": 0.9920634920634921,
+          "weighted_kappa": 0.30000000000000016,
+          "non_numeric_disagree": 32
+        }
+      }
+    },
+    {
+      "comparison": "run0 vs run1",
+      "by_item": {
+        "V1": {
+          "pairs": 40,
+          "exact": 0.85,
+          "numeric_pairs": 38,
+          "within_1": 1.0,
+          "weighted_kappa": 0.7710843373493976,
+          "non_numeric_disagree": 1
+        },
+        "V2": {
+          "pairs": 40,
+          "exact": 0.8,
+          "numeric_pairs": 37,
+          "within_1": 1.0,
+          "weighted_kappa": 0.521256931608133,
+          "non_numeric_disagree": 1
+        },
+        "T1": {
+          "pairs": 40,
+          "exact": 0.925,
+          "numeric_pairs": 39,
+          "within_1": 1.0,
+          "weighted_kappa": 0.8416779431664412,
+          "non_numeric_disagree": 0
+        },
+        "T2": {
+          "pairs": 40,
+          "exact": 0.775,
+          "numeric_pairs": 33,
+          "within_1": 1.0,
+          "weighted_kappa": 0.7608695652173914,
+          "non_numeric_disagree": 5
+        },
+        "ALL": {
+          "pairs": 160,
+          "exact": 0.8375,
+          "numeric_pairs": 147,
+          "within_1": 1.0,
+          "weighted_kappa": 0.775716694772344,
+          "non_numeric_disagree": 7
+        }
+      }
+    }
+  ],
+  "by_group": {
+    "original vs run0 | A_all_2": {
+      "pairs": 48,
+      "exact": 0.7291666666666666,
+      "numeric_pairs": 47,
+      "within_1": 1.0,
+      "weighted_kappa": 0.0,
+      "non_numeric_disagree": 1
+    },
+    "original vs run0 | B_has_0_or_1": {
+      "pairs": 56,
+      "exact": 0.48214285714285715,
+      "numeric_pairs": 52,
+      "within_1": 1.0,
+      "weighted_kappa": 0.18546365914786989,
+      "non_numeric_disagree": 4
+    },
+    "original vs run0 | C_has_NA": {
+      "pairs": 56,
+      "exact": 0.26785714285714285,
+      "numeric_pairs": 24,
+      "within_1": 0.9583333333333334,
+      "weighted_kappa": 0.1910112359550562,
+      "non_numeric_disagree": 30
+    },
+    "original vs run1 | A_all_2": {
+      "pairs": 48,
+      "exact": 0.7083333333333334,
+      "numeric_pairs": 47,
+      "within_1": 1.0,
+      "weighted_kappa": 0.0,
+      "non_numeric_disagree": 1
+    },
+    "original vs run1 | B_has_0_or_1": {
+      "pairs": 56,
+      "exact": 0.5,
+      "numeric_pairs": 52,
+      "within_1": 1.0,
+      "weighted_kappa": 0.23902439024390254,
+      "non_numeric_disagree": 4
+    },
+    "original vs run1 | C_has_NA": {
+      "pairs": 56,
+      "exact": 0.32142857142857145,
+      "numeric_pairs": 27,
+      "within_1": 0.9629629629629629,
+      "weighted_kappa": 0.3647058823529411,
+      "non_numeric_disagree": 27
+    },
+    "run0 vs run1 | A_all_2": {
+      "pairs": 48,
+      "exact": 0.8958333333333334,
+      "numeric_pairs": 47,
+      "within_1": 1.0,
+      "weighted_kappa": 0.727694090382387,
+      "non_numeric_disagree": 0
+    },
+    "run0 vs run1 | B_has_0_or_1": {
+      "pairs": 56,
+      "exact": 0.8035714285714286,
+      "numeric_pairs": 50,
+      "within_1": 1.0,
+      "weighted_kappa": 0.7291021671826625,
+      "non_numeric_disagree": 4
+    },
+    "run0 vs run1 | C_has_NA": {
+      "pairs": 56,
+      "exact": 0.8214285714285714,
+      "numeric_pairs": 50,
+      "within_1": 1.0,
+      "weighted_kappa": 0.796037296037296,
+      "non_numeric_disagree": 3
+    }
+  },
+  "population": {
+    "A_all_2": 113,
+    "B_has_0_or_1": 39,
+    "C_has_NA": 48
+  },
+  "quotas": {
+    "A_all_2": 12,
+    "B_has_0_or_1": 14,
+    "C_has_NA": 14
+  }
+}

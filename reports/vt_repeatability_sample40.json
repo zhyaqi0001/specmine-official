@@ -1,0 +1,575 @@
+{
+  "seed": 42,
+  "population": {
+    "A_all_2": 113,
+    "B_has_0_or_1": 39,
+    "C_has_NA": 48
+  },
+  "quotas": {
+    "A_all_2": 12,
+    "B_has_0_or_1": 14,
+    "C_has_NA": 14
+  },
+  "documents": [
+    {
+      "id": "main:b2f312558612c55b",
+      "repo": "123456789shao/AIAgent-Learning",
+      "path": "langchain.js-Demo/openspec/changes/langchain-js-agent-runtime-mvp/specs/langchain-js-agent-runtime-mvp/spec.md",
+      "tool": "specs_generic",
+      "group": "B_has_0_or_1",
+      "sha256": "63daf9efaa02b658459c193b780ae8ab087dc8f3b7e5352411b1eb2007aeba86",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "0"
+      }
+    },
+    {
+      "id": "main:e492619f39855ca9",
+      "repo": "123456789shao/AIAgent-Learning",
+      "path": "OpenSpec/openspec/changes/insufficient-evidence-safe-response/specs/answer-safety/spec.md",
+      "tool": "openspec",
+      "group": "B_has_0_or_1",
+      "sha256": "6ff3cfc5f84abdef089d70191f224cf3acb06e65412460acc816025744abbfd1",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "0"
+      }
+    },
+    {
+      "id": "main:cf1f538df1bc2651",
+      "repo": "AudergonV/TSM_PicoW_CI_CD",
+      "path": "McuLib/littleFS/SPEC.md",
+      "tool": "adhoc_other",
+      "group": "A_all_2",
+      "sha256": "6dd74dfc58ac93589f8e002bb73c0830a59206912cfe8c951c07eb2bd5fccad0",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:64ad36946bdf4f1c",
+      "repo": "DANIELKILONZI/Human-Readable-Binary-Protocol",
+      "path": "SPEC.md",
+      "tool": "root_bare",
+      "group": "B_has_0_or_1",
+      "sha256": "02a161b0ceb4eec1583fa4bbb6f3e8d1d6549249a2beeb3a213c52d34108d8a9",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "openspec_artifacts:144807",
+      "repo": "LK4D4/suwayomi.koplugin",
+      "path": "openspec/changes/archive/2026-05-30-webui-parity-matrix/proposal.md",
+      "tool": "openspec",
+      "group": "C_has_NA",
+      "sha256": "918b995bfa2d35e74238118e1e860a18e9b94497da51be8cf00bbdd6a89fd196",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:78cf66582b025403",
+      "repo": "Lazarus-931/SuperKittens",
+      "path": "SuperKittens/models/deepseek/SPEC.md",
+      "tool": "adhoc_other",
+      "group": "A_all_2",
+      "sha256": "21d19258181cc8ea26f4f80640d76f8219183eec2f35b8e29485921dc863f256",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:499f85987803ceeb",
+      "repo": "Marcus-Mok-GH/Chess.com-app",
+      "path": ".migration-backup/.claude/agents/phase/spec.md",
+      "tool": "claude_code",
+      "group": "A_all_2",
+      "sha256": "db84fd20500e5f556d6797f5c51ec19b131609f5f0754f010b402133e214ecf3",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:0cf2415886b1e19e",
+      "repo": "Thaumonaut/Cosplans",
+      "path": "specs/007-component-consolidation/spec.md",
+      "tool": "speckit",
+      "group": "B_has_0_or_1",
+      "sha256": "33b311d6ef5f270769c125cec1e22793711970440d858285ed4c68642d1a22b7",
+      "original": {
+        "V1": "2",
+        "V2": "1",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:b2030767ca427351",
+      "repo": "Thaumonaut/Cosplans",
+      "path": "specs/005-undocumented-features/spec.md",
+      "tool": "speckit",
+      "group": "A_all_2",
+      "sha256": "d5d750da80178805bb2c5d64f396dd76473f0d49cd1575a73206087c49ed5788",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "openspec_artifacts:246612",
+      "repo": "WaterBabyThe6th/openargos",
+      "path": "openspec/changes/archive/2026-03-15-add-investigation-skill/proposal.md",
+      "tool": "openspec",
+      "group": "C_has_NA",
+      "sha256": "dca4b299fb97dad0ab5e82d4145dbaa5a6f568c6f75bfedc304db4cf6db5c24d",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "openspec_artifacts:246617",
+      "repo": "WaterBabyThe6th/openargos",
+      "path": "openspec/changes/archive/2026-03-16-enforce-arc-notes-and-report-format/proposal.md",
+      "tool": "openspec",
+      "group": "C_has_NA",
+      "sha256": "23705558c1883a11553e5a9ade7c0c39ef10d22c6f288b1d482f4e20e425d40b",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:4534816b4c4039d0",
+      "repo": "ambientlabscomputing/mycelium_spine",
+      "path": "guiding_docs/SPEC.md",
+      "tool": "adhoc_other",
+      "group": "B_has_0_or_1",
+      "sha256": "f8857abf480156fcfe56da5313e2db9a3c452221b1a74deebdf407e1b353b770",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:d4f49290edbb6723",
+      "repo": "anfra/heizkosten-rechner",
+      "path": "specs/002-faktorBerechnung/spec.md",
+      "tool": "speckit",
+      "group": "C_has_NA",
+      "sha256": "baf2b1fdc3c0f47c7610b2539db0932d0e262b4d87bf7c49d29619c52fa8ca8c",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:010bcf460b0eb3b4",
+      "repo": "caffeinepub/fungus-infection-cream",
+      "path": "spec.md",
+      "tool": "caffeine",
+      "group": "C_has_NA",
+      "sha256": "b8c667b8585b2f9ce0524e906930a2dde939a2f74bdbd406c2f4ced7b5733ba2",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:8c7faa1c9fb6b27c",
+      "repo": "caffeinepub/mininghub",
+      "path": "spec.md",
+      "tool": "caffeine",
+      "group": "B_has_0_or_1",
+      "sha256": "819c77c6c98463672a58e669b579fd860cbecdc79911ff707f3658d4bb5d3a62",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:865c25d02d283aad",
+      "repo": "caffeinepub/office-attendance-website",
+      "path": "src/spec.md",
+      "tool": "caffeine",
+      "group": "C_has_NA",
+      "sha256": "15b8333474f42120117208554ca42cf261ed991261b057397d6e0c4b950fa6a6",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:8483a70a4a480ad5",
+      "repo": "caffeinepub/single-page-love-website-for-afsheen",
+      "path": "spec.md",
+      "tool": "caffeine",
+      "group": "C_has_NA",
+      "sha256": "21a3e07dc6132245739ac348d6d90c0155e55d4fb0f962b4db792355833de32f",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "1"
+      }
+    },
+    {
+      "id": "main:bcccb9cf2b3d5123",
+      "repo": "caffeinepub/xinpay-financial-management-pwa",
+      "path": "spec.md",
+      "tool": "caffeine",
+      "group": "B_has_0_or_1",
+      "sha256": "18b74e719104add46e37036e9489f1763ea969bdca4ba6075185d5a237065595",
+      "original": {
+        "V1": "2",
+        "V2": "1",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:17ab9a0096c9379d",
+      "repo": "chrishadley1983/hadley-bricks-inventory-management",
+      "path": "docs/agents/fix-agent/spec.md",
+      "tool": "docs_embedded",
+      "group": "A_all_2",
+      "sha256": "60c51797ed6fe8807d0dd7892ec1b1082ec357639c3106b2e0a3a42e8933b7a3",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:fb8445c192e913b7",
+      "repo": "chrishadley1983/hadley-bricks-inventory-management",
+      "path": "docs/agents/define-done/spec.md",
+      "tool": "docs_embedded",
+      "group": "A_all_2",
+      "sha256": "66647a7563b0dbbeb9c476364d0906d133d81d27f56c249c1fd27ae40ff7cab6",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:bb2b5d9d1ceb8334",
+      "repo": "dbbitz/wumpus-world",
+      "path": "specs/001-episode-history-view/spec.md",
+      "tool": "speckit",
+      "group": "C_has_NA",
+      "sha256": "a1a941eb6dd8654e76d37fe5e9f3cd6cf0ddb090ff00060062740228a2c559a1",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "2",
+        "T2": "1"
+      }
+    },
+    {
+      "id": "main:0507f09623fd1d99",
+      "repo": "dmasubuchi/kurume-it-ai-game-2026-papukaija",
+      "path": "02_tutorial/openspec/specs/core/io-layer/spec.md",
+      "tool": "specs_generic",
+      "group": "C_has_NA",
+      "sha256": "b82d971dc56e13503750aec79e092e88241bf6001f16eba2510fc05cd2c6b7c9",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:0742253e7a476f0e",
+      "repo": "dmasubuchi/kurume-it-ai-game-2026-papukaija",
+      "path": "02_tutorial/openspec/specs/dsl/parser/spec.md",
+      "tool": "specs_generic",
+      "group": "C_has_NA",
+      "sha256": "8af7d4a4f308b70128a02f00294685cec5397d309efd0419477523180dd04d62",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "2",
+        "T2": "0"
+      }
+    },
+    {
+      "id": "main:d2230a60e833fbea",
+      "repo": "echecsjs/direct-encounter",
+      "path": "SPEC.md",
+      "tool": "root_bare",
+      "group": "B_has_0_or_1",
+      "sha256": "60bcc59e33f8c91bf85f815bdc068f6837a3ee86288022338d9240d54a01e949",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:bcc66e9e541a184e",
+      "repo": "fmzu/todo-app",
+      "path": "docs/spec.md",
+      "tool": "docs_embedded",
+      "group": "B_has_0_or_1",
+      "sha256": "fffa0b253dcc59f6a661301ebf21acc0e5c019226d610985c7f31a6abdf90493",
+      "original": {
+        "V1": "1",
+        "V2": "0",
+        "T1": "1",
+        "T2": "1"
+      }
+    },
+    {
+      "id": "main:6be27a7dbcd55154",
+      "repo": "issdandavis/SCBE-AETHERMOORE",
+      "path": "docs/SPEC.md",
+      "tool": "docs_embedded",
+      "group": "B_has_0_or_1",
+      "sha256": "3d3d968bc1f6676f24a88f444bd8d9308b71b3786f28b0966a149d0646eb8ed0",
+      "original": {
+        "V1": "1",
+        "V2": "0",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:fa49a64f1508c74c",
+      "repo": "jacob-meacham/roku-deeplink-spec",
+      "path": "SPEC.md",
+      "tool": "root_bare",
+      "group": "A_all_2",
+      "sha256": "5e72201ec177edd7963518a9dba424bf4c27e1070d488a4c2ff236b07e6c9461",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:371d63c9c687f2eb",
+      "repo": "jmpz63/APM",
+      "path": "PROJECTS/Active/WallPanelization/Components/RoboticArmOnRails/spec.md",
+      "tool": "adhoc_other",
+      "group": "C_has_NA",
+      "sha256": "baa096bb40951a53b9d431b881ea25ec7d895ea3ceb4c31156b55b28eff65611",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "0"
+      }
+    },
+    {
+      "id": "main:8609197ba69bc1f4",
+      "repo": "jmpz63/APM",
+      "path": "PROJECTS/Active/WallPanelization/Software/Bridges/VisionToROS2/spec.md",
+      "tool": "adhoc_other",
+      "group": "C_has_NA",
+      "sha256": "379982490ac49ff8ddc107b213cb3fb2747a63f41dbf5db4c870669435c669da",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "1"
+      }
+    },
+    {
+      "id": "main:ec6cc969c72108f3",
+      "repo": "jmpz63/APM",
+      "path": "PROJECTS/Active/WallPanelization/Software/Bridges/ROS2ToPLC/spec.md",
+      "tool": "adhoc_other",
+      "group": "B_has_0_or_1",
+      "sha256": "13295d6a751584af65bca95456d95d310ce550a29b3295ebc508da9b3018ce7d",
+      "original": {
+        "V1": "1",
+        "V2": "0",
+        "T1": "1",
+        "T2": "1"
+      }
+    },
+    {
+      "id": "main:20342a5b18794b28",
+      "repo": "oharlem/flow",
+      "path": "examples/hello-world-run/flow/runs/20260610-roadmap-hello-cli-product-notes/changes/M-1-cli-prints-the-default-greeting/spec.md",
+      "tool": "adhoc_other",
+      "group": "C_has_NA",
+      "sha256": "654ff9776f12b9f42fba56aff2fb080c6d99f2509254644531ae7834a20b82f2",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:5d35bb079cac8561",
+      "repo": "paladini/OpenFold",
+      "path": ".specs/features/desktop-shell/spec.md",
+      "tool": "dot_specs",
+      "group": "A_all_2",
+      "sha256": "da6f3b77cd5ae2469790f8cbfc063b9d253150c1fa2cefbb4e458cef0af5e60a",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:a7ff441f6ea436b8",
+      "repo": "paladini/OpenFold",
+      "path": ".specs/features/rendering-3d/spec.md",
+      "tool": "dot_specs",
+      "group": "A_all_2",
+      "sha256": "8c7d34e01e7a6ecd7e4fff6ad01a0eb1c0f07cbbc742f7c62c74e4950c2bbe67",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:6b8ad7e0fb66e956",
+      "repo": "pika/pika",
+      "path": "docs/modules/spec.md",
+      "tool": "docs_embedded",
+      "group": "C_has_NA",
+      "sha256": "0cc7eb9356c7d9e4f7801cd375557599bbbbc41780f0eed8c09cdbf92f241464",
+      "original": {
+        "V1": "NA",
+        "V2": "NA",
+        "T1": "1",
+        "T2": "0"
+      }
+    },
+    {
+      "id": "openspec_artifacts:186390",
+      "repo": "pproenca/node-webcodecs",
+      "path": "openspec/changes/add-ci-test-reporting/tasks.md",
+      "tool": "openspec",
+      "group": "B_has_0_or_1",
+      "sha256": "04cd2ad0f0a8ae1ed22b8d2e3ddc6c82883af73da0f8e64de63da5dc92c2dc0a",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "1",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "openspec_artifacts:186413",
+      "repo": "pproenca/node-webcodecs",
+      "path": "openspec/changes/introduce-ci-workflow/design.md",
+      "tool": "openspec",
+      "group": "A_all_2",
+      "sha256": "11033bd601cecb2c3c7c87248c4a8d6e6cbbfa8f73cfee9fca288eb1bf86943a",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:7d3c68ddc540213e",
+      "repo": "r3b1s/arch-dev-cloud",
+      "path": "openspec/changes/archive/2026-02-09-arch-dev-image-builder/specs/image-build/spec.md",
+      "tool": "openspec",
+      "group": "A_all_2",
+      "sha256": "9b3421fc3621a74d74d826818b42f38fd00861e6636efa794301e7eac77c1592",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:8b0d0e852084a9fb",
+      "repo": "sueboy19/free2free",
+      "path": "specs/001-fb-login-test-suite/spec.md",
+      "tool": "speckit",
+      "group": "B_has_0_or_1",
+      "sha256": "1c94a9b8c5c06867a487adc3d63f8da1ac94209b2477194eddb000d32371a00a",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "1"
+      }
+    },
+    {
+      "id": "main:80b6b83e22a2a2bb",
+      "repo": "xingtianchunyan/diyouzuqiu",
+      "path": ".trae/specs/implement-diyou-pwa-portal/spec.md",
+      "tool": "trae",
+      "group": "A_all_2",
+      "sha256": "fbfbfff25dfa527d60dec3b7a5abb9dea37a44ae182c17c27874eee88ce2c9e2",
+      "original": {
+        "V1": "2",
+        "V2": "2",
+        "T1": "2",
+        "T2": "2"
+      }
+    },
+    {
+      "id": "main:abee7620412f2717",
+      "repo": "xingtianchunyan/diyouzuqiu",
+      "path": ".trae/specs/fix-frontend-ide-diagnostics/spec.md",
+      "tool": "trae",
+      "group": "B_has_0_or_1",
+      "sha256": "ff5c125cc45f72fd664b2d97478ac56b24cf36e67863bb433300075b911cc562",
+      "original": {
+        "V1": "2",
+        "V2": "1",
+        "T1": "2",
+        "T2": "2"
+      }
+    }
+  ]
+}

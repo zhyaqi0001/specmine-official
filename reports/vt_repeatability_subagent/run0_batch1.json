@@ -1,0 +1,134 @@
+{"documents": {
+"main:17ab9a0096c9379d": {
+"V1": {"score": "2", "reason": "Behavioral spec for the /fix agent; core obligations (approval gate, worktree check, verification commands, scope guardrails) have observable pass/fail outcomes.", "evidence": ["L341: STOP and wait. Do not proceed until user explicitly approves.", "L547: Must pass with no errors.", "L663: > 5 files warning; > 10 files block"]},
+"V2": {"score": "2", "reason": "Approval phrases, file/line thresholds, commands and a fallback for undetectable affected tests are defined; config schema carries the same thresholds.", "evidence": ["L343: list of what counts / does not count as approval", "L661: File count thresholds 5 and 10; L670: > 100 lines", "L826: fallback runs smoke tests and reports"]},
+"T1": {"score": "2", "reason": "Phases cross-reference each other and the guardrail, detection and report sections explicitly; config fields map to thresholds.", "evidence": ["L290: apply guardrails (see Section 12)", "L557: see Section 14 for detection", "L607: see Section 13.2"]},
+"T2": {"score": "2", "reason": "Explicit links to config.json, CLAUDE.md, /code-review, /define-done and Merge Feature Agent track rules; targets not inspected, so only textual traceability is established.", "evidence": ["L222: cat docs/agents/fix-agent/config.json", "L848: Merge Feature Agent detects fix/*, hotfix/*, bugfix/*", "L794: Next step: /code-review branch"]}
+},
+"main:fb8445c192e913b7": {
+"V1": {"score": "2", "reason": "Agent spec (document is cut off in Section 14 example); outputs such as done-criteria.md format, validation report, tags and minimum criteria checklist are observable.", "evidence": ["L342: validation report table with Binary/Atomic/Evidence columns", "L600: minimum criteria checklist", "L389: Tag: AUTO_VERIFY etc. per criterion"]},
+"V2": {"score": "2", "reason": "Verifiability test, tag taxonomy, validation questions and concrete vague-to-specific thresholds define how criteria are judged; the truncated example section is not material.", "evidence": ["L332: Is it binary? Is it atomic? Is it evidence-based?", "L490: Response time < 500ms at p95", "L581: default to HUMAN_VERIFY when undeterminable"]},
+"T1": {"score": "2", "reason": "Phases, tags, criterion template, handoff and state sections are linked by explicit flow; criteria carry ID, evidence and test fields.", "evidence": ["L592: criterion template with Tag/Evidence/Test", "L647: criterion IDs mapped to test types", "L322: tag to Verify Done handling"]},
+"T2": {"score": "2", "reason": "Interactions with Build Feature, Verify Done, Test Plan agents and file paths are explicit; targets not inspected.", "evidence": ["L79: interactions table", "L622: Criteria file path docs/features/<name>/done-criteria.md", "L652: Add to docs/testing/analysis/coverage-analysis.md"]}
+},
+"main:bb2b5d9d1ceb8334": {
+"V1": {"score": "2", "reason": "Feature spec with Given/When/Then scenarios and independent tests; outcomes such as exact N records and result labels are observable.", "evidence": ["L52: exactly N step records with listed fields", "L24: summary displays VITORIA, positive score, steps", "L135: 100% of steps recorded"]},
+"V2": {"score": "2", "reason": "Quantitative limits (1 s, 200 steps, 50 episodes in 2 s) and reproducibility check by seed are stated; hardware is unspecified but the thresholds are modest and checkable.", "evidence": ["L129: summary displayed in under 1 second", "L133: up to 50 episodes in under 2 seconds", "L137: repeating with the seed yields the same result"]},
+"T1": {"score": "1", "reason": "Stories link to priorities and independent tests, but FR and SC items are not explicitly mapped to stories; connections must be inferred from content.", "evidence": ["L16: Why this priority per story", "L99: FR-001..FR-007 without story references", "L129: SC-001..SC-005 without references"]},
+"T2": {"score": "NA", "reason": "Single feature spec with no referenced companion artifacts in scope; the only external reference is a generic existing CLI entry point.", "evidence": ["L144: feature accessed via CLI, consistent with existing entry point"]}
+},
+"main:0507f09623fd1d99": {
+"V1": {"score": "1", "reason": "Behavioral spec for the I/O layer; scenarios exist but mock input injection is unspecified and 'terminal is cleared' has no observable criterion; one requirement has no scenario.", "evidence": ["L26: mock input queue, no mechanism to supply it", "L52: Then the terminal is cleared", "L55: Input with Prompt has code only, no scenario"]},
+"V2": {"score": "1", "reason": "Environment for testing clear_screen and how mock queues/stdout are captured is not defined, and behavior of get_input on exhausted queue or EOF is not stated.", "evidence": ["L26: Given a mock input queue", "L40: printed to stdout", "L61: strip applied only in prompt variant"]},
+"T1": {"score": "2", "reason": "Each requirement carries nested scenarios and the overview ties the I/O isolation purpose to the requirements; short document.", "evidence": ["L5: side effects concentrated here", "L11: Requirement: Input Abstraction with scenarios at L15, L23"]},
+"T2": {"score": "1", "reason": "Refers to render and update modules but without paths or links, so connections are implicit.", "evidence": ["L7: other modules (render, update) remain pure functions"]}
+},
+"main:0742253e7a476f0e": {
+"V1": {"score": "1", "reason": "Move and multi-command parsing have concrete expected AST outputs, but If/Set/Spawn/Destroy have no scenarios, Expression is undefined, and error logging has no observable target.", "evidence": ["L68: MoveCommand(target=player, x=5, y=3) returned", "L90: an error is logged (where unspecified)", "L49: condition: Expression, never defined"]},
+"V2": {"score": "1", "reason": "Token type and syntax of statements are not defined here, so test inputs for several node types cannot be constructed; log mechanism undefined.", "evidence": ["L59: parse(tokens: list[Token])", "L74: tokens for move/spawn source text", "L81: parse as many commands as possible, no recovery rule"]},
+"T1": {"score": "2", "reason": "Overview example links tokens to AST; requirements pair types, function and scenarios.", "evidence": ["L8: Tokens to AST example", "L63: scenario mirrors overview example"]},
+"T2": {"score": "1", "reason": "Depends on a lexer/token step and the interpreter but names no companion spec; the relationship is implicit.", "evidence": ["L5: second step of the interpreter", "L95: expression evaluation is the interpreter's responsibility"]}
+},
+"main:d2230a60e833fbea": {
+"V1": {"score": "2", "reason": "Regulation text: ranking via sum of encounter scores, reapplication rules and Swiss clinching rule are checkable by computation; no examples given.", "evidence": ["L6: sum of scores from these encounters produces separate standings", "L18: average score if met more than once", "L29: alone at top whatever the outcome of missing games"]},
+"V2": {"score": "2", "reason": "Conditions (Swiss, all vs not all met, forfeit exclusion, repeated games) are explicit; score values and Articles 4.4 and 15.2 are external but not essential to the stated procedure.", "evidence": ["L14: forfeit exclusion unless regulations state otherwise", "L22: all tied participants have met each other", "L33: reapply Article 6 to remaining participants"]},
+"T1": {"score": "2", "reason": "Subclauses reference each other (6.1 feeds 6.2 and 6.3, reapplication of Article 6).", "evidence": ["L11: for use in 6.2 and 6.3", "L24: Article 6 reapplied"]},
+"T2": {"score": "2", "reason": "Source URL and Article 4.4 and 15.2 references are explicit; targets not inspected.", "evidence": ["L3: Source URL", "L14: Article 15.2", "L18: Article 4.4"]}
+},
+"main:bcc66e9e541a184e": {
+"V1": {"score": "1", "reason": "Product spec in Japanese; permissions, character limits and join-code rules are checkable, but no acceptance scenarios exist, join-code failure behavior is missing, and several items are subjective.", "evidence": ["L28: title max 80, note max 500 characters", "L15: only own column editable", "L24: border subdued, smooth display for dozens of users and tasks"]},
+"V2": {"score": "1", "reason": "Performance and visibility requirements lack thresholds or procedures; mobile behavior is left as 'consider swipe'.", "evidence": ["L27: smooth display for dozens x dozens of tasks", "L23: swipe under consideration", "L43: open decisions"]},
+"T1": {"score": "1", "reason": "Features, data model and flows overlap but connections are implicit; no IDs or acceptance mapping.", "evidence": ["L31: data model proposal", "L37: operation flow examples"]},
+"T2": {"score": "NA", "reason": "No companion artifacts are referenced and none are established as relevant.", "evidence": []}
+},
+"main:6be27a7dbcd55154": {
+"V1": {"score": "1", "reason": "Canonical spec entrypoint; the only in-document checkable obligations are authority and versioning, while central SCBE behaviors are not stated here and are delegated to references.", "evidence": ["L6: defines deterministic transcript handling, governance-gated execution", "L14: only linked materials are authoritative", "L18: updates need a version tag and changelog entry"]},
+"V2": {"score": "1", "reason": "Version tag format, changelog location, and what 'explicitly linked' means for authority are not defined.", "evidence": ["L18: version tag and changelog entry", "L14: explicitly linked from this file"]},
+"T1": {"score": "2", "reason": "Scope, normative references, authority rule and theorem surface list are consistently connected; references say what each supplies.", "evidence": ["L9: CONCEPTS.md for term definitions", "L10: theorem doc for bootstrap authorization", "L22: canonical theorem surface"]},
+"T2": {"score": "1", "reason": "Explicit paths for two documents, but code and tests are cited only generically as release-tagged; targets not inspected.", "evidence": ["L9: CONCEPTS.md", "L11: release-tagged code and tests (unidentified)"]}
+},
+"main:fa49a64f1508c74c": {
+"V1": {"score": "2", "reason": "Behavioral spec with exact input/output contracts, algorithm and six worked examples including a null case; satisfaction is checkable.", "evidence": ["L233: Example 1 Netflix movie with full output", "L364: Example 6 no match returns null", "L431: actions always launch, wait 2000ms, keypress"]},
+"V2": {"score": "2", "reason": "Regexes, search semantics, 2000 ms wait, field types and fixture counts are defined; catalog and detail regexes differ for some channels, but that is a consistency issue rather than a missing evaluation condition.", "evidence": ["L196: use search not match semantics", "L107: params exact format", "L438: test_fixtures.json with 12 valid, 11 invalid, 4 playback cases"]},
+"T1": {"score": "2", "reason": "Catalog, algorithm, contract and examples map explicitly to each other (channel-by-channel details with example URLs).", "evidence": ["L185: determine_media_type per channel", "L134: example URL to content_id/media_type", "L239: examples cite the regex"]},
+"T2": {"score": "2", "reason": "Test fixtures file explicitly referenced and ECP endpoints identified; targets not inspected.", "evidence": ["L438: see test_fixtures.json", "L396: query /query/apps endpoint"]}
+},
+"main:371d63c9c687f2eb": {
+"V1": {"score": "0", "reason": "Component spec template with all fields blank; no obligation or observable outcome exists.", "evidence": ["L3: Payload / Reach: (blank)", "L9: Safety category: (blank)"]},
+"V2": {"score": "0", "reason": "No inputs, thresholds or procedures are given; every parameter is an unfilled placeholder.", "evidence": ["L4: Rail length / speed / accuracy: (blank)"]},
+"T1": {"score": "0", "reason": "No connections among the blank headings are recoverable.", "evidence": ["L3-L9: bare field labels"]},
+"T2": {"score": "NA", "reason": "No relationship to companion artifacts is stated, and relevance cannot be established from an empty template.", "evidence": []}
+},
+"main:8609197ba69bc1f4": {
+"V1": {"score": "0", "reason": "Planned bridge stub: purpose, inputs and outputs are generic with no topic names, message types, rates or accuracy, so no usable check exists.", "evidence": ["L3: provide pose and inspection data", "L9: ROS 2 topics for poses/defects"]},
+"V2": {"score": "0", "reason": "No thresholds, environments or procedures; 'QA rules' are undefined.", "evidence": ["L12: camera driver, calibration pipeline, tf frames; QA rules"]},
+"T1": {"score": "1", "reason": "Purpose, inputs, outputs and implementation are listed but connections are only implicit.", "evidence": ["L3-L12: sections without cross-links"]},
+"T2": {"score": "1", "reason": "Implicitly relates to ROS 2 and vision pipeline but names no companion specs or links.", "evidence": ["L3: for verification and alignment (no link)"]}
+},
+"main:ec6cc969c72108f3": {
+"V1": {"score": "1", "reason": "Planned bridge stub with one measurable item (interlock latency) but the rest is generic and 'where required' leaves the scope of the latency check open.", "evidence": ["L12: Interlock latencies < 50 ms where required", "L9: IO mapping, safety signals"]},
+"V2": {"score": "1", "reason": "Latency measurement point, load and which interlocks apply are not defined; tag map and states left to define.", "evidence": ["L12: where required", "L15: define tag map and states"]},
+"T1": {"score": "1", "reason": "Sections are listed but their connections are implicit.", "evidence": ["L3-L15: Purpose/Inputs/Outputs/SLA/Implementation"]},
+"T2": {"score": "1", "reason": "Refers to ROS 2 job state, PLC and safety signals without naming or linking companion artifacts.", "evidence": ["L6: ROS 2 job state / interlocks"]}
+},
+"main:20342a5b18794b28": {
+"V1": {"score": "2", "reason": "Single milestone spec; exact stdout is stated and an automated test is required.", "evidence": ["L26: prints exactly Hello, world! followed by a newline", "L32: automated test asserts default output"]},
+"V2": {"score": "2", "reason": "Command, language and standard-library-only constraint are specified; the evaluation is a trivial deterministic assertion.", "evidence": ["L12: python3 hello.py", "L18: standard library only", "L19: unit test pins the greeting"]},
+"T1": {"score": "2", "reason": "Rationale, FR-001 and SC-001 plainly refer to the same behavior and the out-of-scope list points to M-2.", "evidence": ["L26: FR-001", "L32: SC-001 asserts the same output", "L36: deferred to M-2"]},
+"T2": {"score": "1", "reason": "References the roadmap constraints, M-2 and flow test without links or paths.", "evidence": ["L16: Per the roadmap's constraints", "L20: flow test"]}
+},
+"main:5d35bb079cac8561": {
+"V1": {"score": "2", "reason": "Feature spec with WHEN/THEN acceptance criteria, independent tests and edge cases that distinguish pass and fail.", "evidence": ["L37: native window hosting the webview", "L70: first-time window 1280x800, minimum 960x640", "L88: unknown method returns typed error, never hangs"]},
+"V2": {"score": "1", "reason": "Budgets are numeric but reference hardware, definition of idle and cold start, and measurement method are not given here and are delegated to design.md, which was not reviewed.", "evidence": ["L10: binary < 10 MB, idle RAM < 50 MB, cold start < 2 s", "L133: measurement method documented in design"]},
+"T1": {"score": "2", "reason": "Requirement IDs map to stories, stories to ACs and independent tests, with decision and deferral IDs cited.", "evidence": ["L118: DESK-01..05 traceability table", "L19: Decision D-02", "L21: DEF-01"]},
+"T2": {"score": "2", "reason": "Explicit references to design.md, tasks.md and PROJECT.md; targets not inspected.", "evidence": ["L5: analysis in design.md", "L126: see tasks.md", "L10: PROJECT.md budgets"]}
+},
+"main:a7ff441f6ea436b8": {
+"V1": {"score": "2", "reason": "Acceptance criteria specify observable outcomes (pose equals CubeState, renderer.info zero leaks, callback fires once) with tests described.", "evidence": ["L37: world normal and orientation equal CubeState entry", "L39: zero leaked objects via renderer.info", "L57: completion callback fires exactly once"]},
+"V2": {"score": "2", "reason": "Procedures are defined: 100 seeded problems, scene-graph math without GPU, at most 6 steps, heap profile and 1-frame lag; the 60 fps check names its hardware class and is manual.", "evidence": ["L134: 100 seeded problems pose equivalence", "L135: 60 fps on Intel integrated graphics, manual", "L92: <= 1 frame lag"]},
+"T1": {"score": "2", "reason": "Requirement IDs map to stories; criteria link to tests and success criteria.", "evidence": ["L120: REND-01..05 table", "L41: Independent Test per story"]},
+"T2": {"score": "2", "reason": "Explicit references to packages/core structures, game-rounds, guided-training and tasks.md; targets not inspected.", "evidence": ["L7: DecoratedNet, FoldPlan, CubeState", "L18: game-rounds", "L128: see tasks.md"]}
+},
+"main:6b8ad7e0fb66e956": {
+"V1": {"score": "NA", "reason": "Auto-generated API documentation stub (mkdocstrings directive) containing no behavioral obligations.", "evidence": ["L3: ::: pika.spec"]},
+"V2": {"score": "NA", "reason": "No obligations, so no evaluation conditions apply.", "evidence": []},
+"T1": {"score": "NA", "reason": "A single directive; no internal obligations to connect.", "evidence": []},
+"T2": {"score": "2", "reason": "The directive explicitly points to the pika.spec module as the documented code target; the target was not inspected.", "evidence": ["L3: ::: pika.spec"]}
+},
+"openspec_artifacts:186390": {
+"V1": {"score": "2", "reason": "Task list with a verification phase whose items name observable outcomes (annotations, PR comment, job summary, failing-test annotation).", "evidence": ["L23: verify annotations appear on a test PR", "L24: PR comment shows test summary", "L26: failing tests produce visible annotations"]},
+"V2": {"score": "2", "reason": "Commands, environment variable and tools are specified (GITHUB_ACTIONS=true, test:ci, JUnit output, specific action version); verifications are observable in GitHub UI.", "evidence": ["L7: GITHUB_ACTIONS=true", "L11: test:native:ci with JUnit output", "L19: EnricoMi/publish-unit-test-result-action@v2"]},
+"T1": {"score": "1", "reason": "Phases are ordered and verification tasks implicitly check earlier tasks, but no explicit mapping from verification items to implementation tasks or requirements.", "evidence": ["L21: Phase 4 verification items", "L17: npm run test:ci in workflow"]},
+"T2": {"score": "1", "reason": "Relevant proposal or spec for this change is not referenced, so links to requirements are absent; only tool and script names appear.", "evidence": ["L1: Tasks: Add CI Test Reporting (no spec reference)"]}
+},
+"openspec_artifacts:186413": {
+"V1": {"score": "2", "reason": "Design doc: decisions yield observable outcomes (job structure, resolution order, test commands, matrix versions, containers).", "evidence": ["L15: resolution order after this change", "L97: test on Node 20 and 22", "L122: run test:fast and test:guardrails, not test:stress"]},
+"V2": {"score": "1", "reason": "Environment conditions are partly open: FFmpeg versions are only pinned 'where possible', how Node is provided in containers is unstated, and open questions on caching and coverage remain.", "evidence": ["L152: pin FFmpeg version where possible", "L164: open questions", "L144: npm ci --omit=optional"]},
+"T1": {"score": "2", "reason": "Each decision has rationale and alternatives, and risks and implementation steps connect back to decisions.", "evidence": ["L59: Decision 1 with rationale and alternatives", "L138: implementation steps for decision 7", "L150: risks"]},
+"T2": {"score": "2", "reason": "Explicit references to gyp/ffmpeg-paths-lib.ts, package.json, engines field and the webcodecs-ffmpeg repo; targets not inspected.", "evidence": ["L10: gyp/ffmpeg-paths-lib.ts", "L21: pproenca/webcodecs-ffmpeg", "L97: engines field"]}
+},
+"main:7d3c68ddc540213e": {
+"V1": {"score": "2", "reason": "Requirements have WHEN/THEN scenarios with observable outputs such as output/arch-dev.qcow2 and build container behavior.", "evidence": ["L41: image at output/arch-dev.qcow2", "L8: make build builds the builder image", "L22: cloud-init creates temp build user with SSH"]},
+"V2": {"score": "1", "reason": "Timing claims ('approximately 5-10 minutes', 'significantly longer') have no reference hardware, and cache cleanup or 'latest' image lack a defined check.", "evidence": ["L30: approximately 5-10 minutes", "L34: significantly longer", "L45: caches are cleared (no verification)"]},
+"T1": {"score": "2", "reason": "Each requirement is paired with scenarios and the Makefile scenario restates earlier requirements (KVM, volume mounts, output).", "evidence": ["L47: Makefile requirement", "L52: runs container with KVM passthrough, Packer, outputs QCOW2"]},
+"T2": {"score": "2", "reason": "Names the Dockerfile, arch-dev.pkr.hcl, Makefile and arch-boxes explicitly; targets not inspected.", "evidence": ["L15: arch-dev.pkr.hcl", "L4: Dockerfile", "L48: Makefile build target"]}
+},
+"main:8b0d0e852084a9fb": {
+"V1": {"score": "1", "reason": "Test-suite spec (Chinese) with scenarios and percentages, but 'all API endpoints' are not enumerated and 'functions normally' is undefined; Facebook OAuth in local environment has no defined test account.", "evidence": ["L35: all protected endpoints return success and function normally", "L82: 100% success of Facebook login", "L83: 95% of API endpoints work"]},
+"V2": {"score": "1", "reason": "Missing endpoint inventory, definition of normal operation, Facebook test credentials, local setup and the machine for the 5 minute and 30 second limits.", "evidence": ["L84: 5 minutes in clean environment", "L85: end-to-end under 30 seconds", "L59: missing env variables, behavior unspecified"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs overlap but are not explicitly mapped to each other.", "evidence": ["L65: FR-001..FR-006", "L82: SC-001..SC-004"]},
+"T2": {"score": "NA", "reason": "No referenced companion artifacts; environment variable names are the only external mention.", "evidence": []}
+},
+"main:80b6b83e22a2a2bb": {
+"V1": {"score": "1", "reason": "Implementation change spec: some checkable outcomes (200 OK member list, file saved with metadata), but 'rendered correctly' and 'structured plan' are not defined and the detailed contracts sit in other docs.", "evidence": ["L25: 200 OK and list of members", "L32: timeline rendered correctly", "L46: structured plan with citations"]},
+"V2": {"score": "U", "reason": "Evaluation conditions (API contracts, design system, storage and planner behavior) are delegated to docs/*.md files that were not reviewed.", "evidence": ["L21: APIs defined in docs/api.md", "L35: as specified in docs/storage.md"]},
+"T1": {"score": "1", "reason": "What Changes items loosely correspond to ADDED requirements, but auth/user management and PWA offline items have no matching requirement or scenario.", "evidence": ["L8: authentication and user management", "L13: PWA offline capabilities", "L19: ADDED requirements list four items"]},
+"T2": {"score": "2", "reason": "Explicit paths to docs/api.md, database.md, design-system.md, storage.md, skill-annual-planner.md and code directories; targets not inspected.", "evidence": ["L16: affected specs list", "L17: /workspace/backend/*, /workspace/frontend/*"]}
+},
+"main:abee7620412f2717": {
+"V1": {"score": "2", "reason": "Narrow config fix with a stated observable outcome: opening the two files shows 0 diagnostic errors and components resolve.", "evidence": ["L19: opens YearPage.vue or ChroniclesList.vue", "L20: IDE resolves WorksGridModule.vue and WorkReader.vue, 0 diagnostic errors"]},
+"V2": {"score": "1", "reason": "IDE, Volar/TS Server versions, and cache state (restart or reload) are not specified though the problem is described as cache and path related.", "evidence": ["L4: Volar TS Server cache and path matching", "L20: shows 0 diagnostic errors"]},
+"T1": {"score": "2", "reason": "Why, change to include pattern, impact and requirement are explicitly connected.", "evidence": ["L8: change src/**/*.vue to ./src/**/*.vue", "L16: requirement on tsconfig.app.json resolving nested .vue files"]},
+"T2": {"score": "2", "reason": "Names the target config file and specific components; targets not inspected.", "evidence": ["L12: frontend/tsconfig.app.json", "L19: YearPage.vue, ChroniclesList.vue"]}
+}
+}}

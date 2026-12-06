@@ -1,0 +1,110 @@
+{"documents": {
+"main:b2f312558612c55b": {
+"V1": {"score": "1", "reason": "Behavioral delta spec with WHEN/THEN scenarios; several are observable (reject unregistered tool, isolate sessions), but the loop completion condition and failure threshold that decide stop vs continue are not defined.", "evidence": ["L63: 满足条件的结果 (completion condition undefined)", "L73: 连续出现无法恢复的执行失败 (count and 'unrecoverable' undefined)", "L44: 返回明确的失败信息或错误结果 (no concrete form)"]},
+"V2": {"score": "1", "reason": "No evaluation conditions: max step count, consecutive-failure threshold, 'recent context' window and how a test would judge a 'clear' boundary are not specified.", "evidence": ["L68: 达到最大执行步数 (no value or configuration source)", "L21: 最近上下文 (size undefined)", "L78: 职责清晰 (no judgment procedure)"]},
+"T1": {"score": "1", "reason": "Each requirement is paired with scenarios, but connections rely on headings and shared vocabulary only; there is no rationale or explicit mapping between scope-exclusion scenarios and the capabilities they bound.", "evidence": ["L3: Requirement/Scenario structure only", "L90-L104: exclusions not tied explicitly to specific requirements"]},
+"T2": {"score": "U", "reason": "This is an OpenSpec delta spec (ADDED Requirements) whose companion proposal/design/tasks were not supplied, and the document states no links; cross-artifact relationships cannot be assessed.", "evidence": ["L1: ## ADDED Requirements"]}
+},
+"main:e492619f39855ca9": {
+"V1": {"score": "2", "reason": "Behavioral spec with concrete observable outcomes: supportStrength none forbids decision pass, no-retrieval forces insufficient-evidence, fabricated citations prohibited, and acceptance criteria list checkable outputs.", "evidence": ["L53-L54: supportStrength none -> decision must be revise/insufficient_evidence/conflict, not pass", "L65-L67: no retrieval -> insufficient evidence", "L111-L116: acceptance criteria"]},
+"V2": {"score": "1", "reason": "Judgment conditions are partly undefined: criteria for weak/indirect support, high-risk question, and 'obvious' conflicts are not given, and eval cases have no pass thresholds or dataset definition.", "evidence": ["L40: 弱相关或间接支持 (no criterion)", "L9: 高风险事实判断问题 (no definition)", "L91: eval coverage categories without size/threshold"]},
+"T1": {"score": "2", "reason": "Acceptance criteria and constraints explicitly mirror the requirement terms (evidence policy, core claims, supportStrength, decision, five eval categories), allowing navigation between obligations and acceptance.", "evidence": ["L111-L116: acceptance criteria restate requirements", "L103: constraints name planner/executor/validator/safe-response/eval"]},
+"T2": {"score": "1", "reason": "Refers to the existing Day7 structure and CLI/Web Demo/eval flows but does not point to identifiable companion artifacts or code.", "evidence": ["L104: 现有 Day7 结构 (no pointer)", "L106: CLI、Web Demo 和 eval 流程 (unlinked)"]}
+},
+"main:cf1f538df1bc2651": {
+"V1": {"score": "2", "reason": "Technical on-disk format spec (role: behavioral/format specification for tooling); field widths, tag values, layouts and invalid values are explicit so conformant vs non-conformant byte layouts can be distinguished.", "evidence": ["L245-L254: tag bit layout", "L444-L447: superblock must be first entry, magic at offset 8", "L776-L777: move type must be 0x000 or 0x4ff"]},
+"V2": {"score": "1", "reason": "CRC polynomial and init are given, but reflection, final XOR, and the 'sequence comparison' for revision counts are not defined, which affects byte-exact checking; the file type list promised at L322-L323 is not given there.", "evidence": ["L98-L100: CRC-32 poly 0x04c11db7 init 0xffffffff only", "L93-L96: sequence comparison unspecified", "L322-L323: 'one of the following' with no list"]},
+"T1": {"score": "2", "reason": "Metadata types are cross-referenced consistently (tail sync flag to move state, struct tags to name tags, CRC/FCRC to commit layout) with explicit forward references.", "evidence": ["L648-L649: sync flag described below", "L361: struct tag described below", "L751: cases described in tail tag"]},
+"T2": {"score": "2", "reason": "Explicit links to DESIGN.md (including the ctz-skip-lists anchor) identify the companion target; the target was not inspected, so only textual traceability is established.", "evidence": ["L7: [DESIGN.md](DESIGN.md)", "L537: DESIGN.md#ctz-skip-lists"]}
+},
+"main:64ad36946bdf4f1c": {
+"V1": {"score": "2", "reason": "Wire-format spec (behavioral/interface) with byte-exact encodings, MUST rules for invalid tags and key types, and a conformance list make satisfaction and violation distinguishable.", "evidence": ["L49: unknown tag MUST cause decode error", "L150: keys MUST be STRING", "L246-L252: conformance list"]},
+"V2": {"score": "1", "reason": "Test conditions are partly underspecified: the only worked example states a total of 36 bytes but its listed fields sum to 37, and conformance does not define invalid UTF-8, NaN/int-valued float handling, length limits or trailing-byte behavior.", "evidence": ["L240: Total 36 bytes (fields at L221-L237 sum to 37)", "L153: decoders MAY accept or reject duplicate keys", "L116: UTF-8 validity handling unspecified"]},
+"T1": {"score": "2", "reason": "Conformance items refer back to the type, version and framing sections, and the worked example annotates each byte group with the encoding it exercises.", "evidence": ["L248: encodes as specified above", "L221-L237: annotated example"]},
+"T2": {"score": "NA", "reason": "Self-contained protocol specification declared as the complete implementation contract; no companion artifact relationship is stated or required.", "evidence": ["L17: this document is the complete implementation contract"]}
+},
+"openspec_artifacts:144807": {
+"V1": {"score": "1", "reason": "Proposal role: the deliverable (a matrix document with named fields) is checkable by existence, but which 'high-value rows' are seeded and what counts as 'maintained' are unspecified.", "evidence": ["L7: Add a maintained WebUI parity matrix document", "L8: Seed the matrix with the roadmap's high-value rows", "L9: where available"]},
+"V2": {"score": "1", "reason": "No criteria for how priority, KOReader value, device risk or evidence are judged or what completeness of the matrix means.", "evidence": ["L17: plugin support, KOReader value, API feasibility, device risk, priority, evidence", "L10: deprioritized with no rule"]},
+"T1": {"score": "2", "reason": "Why, What Changes, Capabilities and Impact are mutually consistent, with the new capability and the documentation outputs named in each section.", "evidence": ["L3: rationale", "L17: webui-parity-matrix capability", "L25-L26: impact on docs"]},
+"T2": {"score": "2", "reason": "Explicitly links to the roadmap document path as context and names docs/ outputs; the target was not inspected.", "evidence": ["L27: docs/superpowers/specs/2026-05-22-plugin-roadmap.md", "L26: development documentation under docs/"]}
+},
+"main:78cf66582b025403": {
+"V1": {"score": "1", "reason": "Design/port-status document: per-feature status is observable, but 'verify' and 'needs-fix' items are unresolved, the tally (14/4/11) does not match the table, and no pass criterion is given for the validation harness.", "evidence": ["L170: Tally 14 keep, 4 needs-fix, 11 missing", "L139-L168: table rows (about 18 keep, 3 needs-fix, 11 missing)", "L174-L176: validation harness with no pass criterion"]},
+"V2": {"score": "1", "reason": "The validation target (V2-Lite dump) is named but tolerances, comparison points and inputs are not defined.", "evidence": ["L174: run validation harness against V2-Lite", "L88: only the plausibility range for related config is absent; no numeric tolerance anywhere"]},
+"T1": {"score": "2", "reason": "Architecture items, status table rows and the porting order are linked by named features and cross-references to source lines.", "evidence": ["L145: RoPE interleave row cites HF lines", "L172-L184: porting order maps to table rows"]},
+"T2": {"score": "2", "reason": "Extensive explicit references to HF files with line numbers, ds4.c lines and deepseek_model.h lines make targets identifiable; none were inspected.", "evidence": ["L3-L5: HF transformers sources and ds4.c", "L133: deepseek_model.h and weights.c++", "L137: line-level citations"]}
+},
+"main:499f85987803ceeb": {
+"V1": {"score": "2", "reason": "Agent workflow specification with concrete observable outcomes: artifact existence checks, story/clarification counts, JSON summary fields and next_phase routing rules.", "evidence": ["L236-L250: success criteria", "L216-L220: conditional routing logic", "L125-L139: validation commands"]},
+"V2": {"score": "1", "reason": "Existence and count checks are defined, but the 'quality' and 'completeness' judgment of the spec and 'no critical errors' are undefined, and the empty-spec case returns completed although criteria require STORY_COUNT > 0.", "evidence": ["L26: validate completeness and quality before completion", "L242: STORY_COUNT > 0 required", "L345-L349: empty spec returns status completed"]},
+"T1": {"score": "2", "reason": "Workflow steps, output format, validation criteria and error handling are explicitly cross-referenced and illustrated by examples.", "evidence": ["L141: see success_criteria section", "L152: see output_format section"]},
+"T2": {"score": "2", "reason": "Names identifiable external targets (/specify command, orchestrator, specs/NNN-slug/ artifacts); none inspected.", "evidence": ["L23: /specify slash command", "L83-L88: artifact paths"]}
+},
+"main:0cf2415886b1e19e": {
+"V1": {"score": "1", "reason": "Plan checklist and API are concrete, but the ImageUploadZone features have no acceptance outcomes and the Card padding 'completed' claim has no stated check.", "evidence": ["L59-L68: feature list without criteria", "L93-L103: checklist items", "L105-L110: test types only"]},
+"V2": {"score": "1", "reason": "Testing section names test kinds but not baselines, supported browsers, thresholds or how success of the consolidation is judged.", "evidence": ["L105-L110: Testing", "L68: file type validation without rules"]},
+"T1": {"score": "2", "reason": "Problems, solutions, the duplicate-site list and the implementation checklist map one-to-one (each listed component has a replacement task).", "evidence": ["L14: 7+ components", "L49-L55: duplicate sites", "L95-L101: per-component replace tasks"]},
+"T2": {"score": "2", "reason": "Concrete source file paths for each affected component and the proposed new component are listed; not inspected.", "evidence": ["L49-L55: file paths", "L57: src/lib/components/base/ImageUploadZone.svelte"]}
+},
+"main:b2030767ca427351": {
+"V1": {"score": "2", "reason": "Behavioral spec with Given/When/Then scenarios, FRs, edge cases and measurable success criteria that allow satisfaction and violation to be distinguished.", "evidence": ["L31-L35: theme scenarios", "L110: zero-budget display without division errors", "L176-L180: SC-004, SC-006, SC-008"]},
+"V2": {"score": "1", "reason": "Performance criteria lack environment and measurement conditions, and the Timeline no-date edge case allows either hiding or unspecified defaults.", "evidence": ["L173: preview under 100ms (no device/measure)", "L177: 2 seconds with 50 events (no environment)", "L111: hide them or use reasonable defaults"]},
+"T1": {"score": "1", "reason": "FR groups align by topic with the user stories and clarifications map to out-of-scope items, but there are no explicit FR/SC to scenario links and FR-025 has no scenario.", "evidence": ["L150-L153: FR-025 expanding projects", "L10-L17: clarifications", "L198-L204: out of scope"]},
+"T2": {"score": "1", "reason": "Dependencies name services, stores and components without paths or links, and the referenced constitution is not identified.", "evidence": ["L194-L196: dependencies by name", "L8: Constitution Alignment"]}
+},
+"openspec_artifacts:246612": {
+"V1": {"score": "1", "reason": "Proposal role: file-level deliverables are checkable, but the motivating outcome (better agent behavior) and what the skill must contain in the workflow are not observable criteria.", "evidence": ["L3: agent behaves poorly without skill", "L7: complete investigation workflow", "L25: need to confirm packaging config"]},
+"V2": {"score": "1", "reason": "No evaluation procedure for whether the skill achieves the goal and the packaging confirmation is unresolved.", "evidence": ["L25: 需要确认 pyproject.toml packaging", "L9: search guide scope without acceptance"]},
+"T1": {"score": "2", "reason": "Problems in Why correspond to specific changes (workflow, multilingual search guide, scaffold copy) and to named capabilities and impacted files.", "evidence": ["L3: failure modes", "L7-L9: changes", "L22-L24: impact files"]},
+"T2": {"score": "2", "reason": "Impact section lists concrete file paths for the SKILL.md, references/search-guide.md and scaffold.py; not inspected.", "evidence": ["L22-L24: file paths"]}
+},
+"openspec_artifacts:246617": {
+"V1": {"score": "2", "reason": "Proposal with a concrete observable outcome: openargos arc add must error and refuse to create an edge without non-empty --notes, plus a planned test; skill obligations are named.", "evidence": ["L13: arc add requires non-empty --notes else error", "L31: tests for missing notes failure", "L11: Unchanged marker"]},
+"V2": {"score": "1", "reason": "Judgment conditions are thin: what counts as empty (whitespace), the error format/exit code, and when 'Unchanged' (no substantive information change) applies are not defined.", "evidence": ["L13: 非空 --notes", "L11: 没有实质性信息变化"]},
+"T1": {"score": "2", "reason": "Why issues map to What Changes items, to modified capabilities and to impacted files and tests.", "evidence": ["L3: two problems", "L9-L13: changes", "L23-L24: modified capabilities"]},
+"T2": {"score": "2", "reason": "Concrete source paths and the named modified capabilities are identified; none inspected.", "evidence": ["L28-L31: impact paths", "L23-L24: capability names"]}
+},
+"main:4534816b4c4039d0": {
+"V1": {"score": "2", "reason": "Protocol spec with observable invariants: monotonic seq per mailbox, cumulative ACK, replay from last_acked_seq+1, telemetry dropped before commands, ordering guarantees.", "evidence": ["L161: sacrifice TELEMETRY before COMMAND", "L257-L259: replay from last_acked_seq + 1", "L299-L302: ordering guarantees"]},
+"V2": {"score": "1", "reason": "Several evaluation conditions are undefined: limit values, heartbeat/missed-heartbeat threshold, dedupe LRU bound, SLO measurement conditions, and the competing-session outcome (kick old vs reject new) is left open.", "evidence": ["L73: kick old vs reject new", "L311: time-bounded LRU with no bound", "L349-L351: SLOs without measurement conditions"]},
+"T1": {"score": "2", "reason": "Sections cross-reference each other (cluster roles, subscription to mailboxes, replay and resume rely on acks) and invariants tie back to defined terms.", "evidence": ["L73: see section 11 clusters", "L255-L259: replay from acks", "L289-L291: leader routing"]},
+"T2": {"score": "1", "reason": "Mentions Event Bus v4, UA heartbeats, UCRS and Server API as related components without identifying or linking them.", "evidence": ["L5: replaces Event Bus v4 semantics", "L104: Server API, UCRS", "L291: leader mapping from UA heartbeats"]}
+},
+"main:d4f49290edbb6723": {
+"V1": {"score": "2", "reason": "Workflow/behavior spec with an explicit formula, reference table, plausibility checks, device-count check and a worked numeric example (215.0 x 1.167 = 250.91) that make outcomes observable.", "evidence": ["L20: HKE_korrigiert = Rohablesewert_Ende x Kd-Faktor", "L107-L108: row and factor checks", "L223: 250.91"]},
+"V2": {"score": "1", "reason": "Rounding rules, an expected total device count, and consistent handling of missing factors (log warning vs no message) are not defined; plausibility check relies on a manual AI-assisted step.", "evidence": ["L124: warning in log for missing factor", "L206: no error message", "L88: plausibility bounds 0.3 to 3.0"]},
+"T1": {"score": "2", "reason": "Steps, reference sections, output sections and the final checklist reference one another explicitly (Abschnitt 4, Schritt 2, config key).", "evidence": ["L87: compare with reference table in section 4", "L244-L253: checklist mirrors steps", "L119: csv_datei config"]},
+"T2": {"score": "2", "reason": "Names identifiable artifacts (heizkosten_config.yaml, heizkosten_calc.py, exports paths, output YAML/PDF); not inspected.", "evidence": ["L115: heizkosten_rechner/output/heizkosten_config.yaml", "L122: heizkosten_calc.py", "L212: heizkosten_ergebnis.yaml"]}
+},
+"main:010bcf460b0eb3b4": {
+"V1": {"score": "1", "reason": "Some outcomes are checkable (refetchInterval of 5000, manifest and service worker files), but 'new orders' for the badge and PWA installability are not defined.", "evidence": ["L11: poll every 5 seconds", "L12: badge showing new orders count", "L10: installable PWA"]},
+"V2": {"score": "1", "reason": "Splash duration is inconsistent and approximate (~2 seconds vs 2-3 second display) and no device, browser or installability criteria are given.", "evidence": ["L17: ~2 seconds", "L23: 2-3 second display"]},
+"T1": {"score": "1", "reason": "Add items map largely to the implementation plan, but the notification badge has no plan step.", "evidence": ["L12: badge in Add", "L23-L28: plan steps without badge"]},
+"T2": {"score": "2", "reason": "Names concrete targets (useGetAllOrders, index.html, App.tsx, public/manifest.json, public/sw.js); not inspected.", "evidence": ["L15-L17: modified files", "L25-L26: new public files"]}
+},
+"main:8c7faa1c9fb6b27c": {
+"V1": {"score": "2", "reason": "Concrete observable behavior: API returns NEW for unseen hash and USED otherwise, UI shows green NEW or red USED badges, and a history list with status.", "evidence": ["L18: NEW if never submitted, USED otherwise", "L22: green NEW / red USED badge", "L23: history list"]},
+"V2": {"score": "1", "reason": "Input handling is undefined (hash format validation, case/whitespace normalization), as is the status stored in history after repeated checks and the getCheckedHashes return shape.", "evidence": ["L18: hash: Text with no format rules", "L27: getCheckedHashes unspecified shape", "L23: status of repeated hash unclear"]},
+"T1": {"score": "2", "reason": "Backend API, route, navigation and UI changes are consistently tied to the one feature across Add and Modify.", "evidence": ["L18-L23: add items", "L27-L29: modify items"]},
+"T2": {"score": "2", "reason": "Identifies concrete targets (main.mo, App.tsx route /tx-checker, Navigation); not inspected.", "evidence": ["L27: main.mo", "L28: /tx-checker in App.tsx"]}
+},
+"main:865c25d02d283aad": {
+"V1": {"score": "1", "reason": "Only the touch-target minimum is measurable; app-like, mobile-friendly, and card/tab layouts are qualitative without criteria.", "evidence": ["L14: minimum 44x44px targets", "L4: app-like experience", "L7: full-screen or bottom-sheet dialogs"]},
+"V2": {"score": "1", "reason": "No breakpoints, viewport widths, devices or judgment procedure are given for 'works on phone screens'.", "evidence": ["L11: mobile-specific breakpoints with no values", "L4: seamlessly on phone screens"]},
+"T1": {"score": "1", "reason": "Goal, changes and outcome are loosely connected; the mapping from each change to the outcome is implicit.", "evidence": ["L4: goal", "L6-L14: changes", "L16: outcome"]},
+"T2": {"score": "1", "reason": "Components are named (Layout, AdminDashboard, UserPanel, LoginPage, Tailwind config) without paths or links.", "evidence": ["L7-L12: component names"]}
+},
+"main:8483a70a4a480ad5": {
+"V1": {"score": "1", "reason": "Page list, navigation and transitions are checkable, but tone, visual style and 'beautiful imagery' have no criteria.", "evidence": ["L10: 6 pages listed", "L13: smooth page transitions", "L15: beautiful imagery"]},
+"V2": {"score": "1", "reason": "No criteria or procedure for judging tone, style or transitions, and no page content requirements.", "evidence": ["L11: mixed tone", "L12: mixed dark romantic + soft pastel"]},
+"T1": {"score": "1", "reason": "Implementation plan steps implicitly correspond to requested changes, but pages are not linked to specific content or plan items.", "evidence": ["L8-L15: requested changes", "L24-L27: plan"]},
+"T2": {"score": "NA", "reason": "New project with no existing artifacts; no companion or code relationship is stated.", "evidence": ["L4: New project, no existing application files"]}
+},
+"main:bcccb9cf2b3d5123": {
+"V1": {"score": "2", "reason": "Concrete observable outcomes: no unauthorized error, masked account number showing last 4 digits, colored status dots by state, new account appears with yellow status without refresh, exact empty-state message.", "evidence": ["L8: ****1234 masking", "L9-L10: status dot colors and immediate appearance", "L11: empty-state text"]},
+"V2": {"score": "1", "reason": "No definition of what triggers Green or Red status, what immediately means, or masking for numbers shorter than four digits.", "evidence": ["L9: Green for Live Active, Red for Error/Rejected", "L10: immediately appears"]},
+"T1": {"score": "2", "reason": "Goal, each planned change and the user-visible outcome are connected explicitly.", "evidence": ["L4: goal", "L6-L11: changes", "L13: outcome"]},
+"T2": {"score": "1", "reason": "Names the Active Accounts page, BankDetailsForm, Home and Deposit pages without paths.", "evidence": ["L10: BankDetailsForm, Home or Deposit page"]}
+}
+}}
