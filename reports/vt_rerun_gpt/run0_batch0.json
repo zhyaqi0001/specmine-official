@@ -1,0 +1,629 @@
+{
+  "documents": {
+    "main:b2f312558612c55b": {
+      "V1": {
+        "score": "1",
+        "reason": "In this agent-runtime behavioral specification, session isolation and tool rejection are observable, but using recent context does not define an observable effect that distinguishes use from merely retrieving it. The entire supplied document was reviewed; implementation was not inspected.",
+        "evidence": [
+          "L23-L30: read and use recent session context; isolate sessions",
+          "L41-L44: reject an unregistered tool"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The bounded-loop specification does not define how many consecutive unrecoverable failures trigger termination or how the maximum is selected, preventing a repeatable boundary check. No external definition was supplied or inspected.",
+        "evidence": [
+          "L67-L75: maximum steps and repeated failures"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "Each runtime requirement is connected to concrete scenarios, including session isolation and bounded termination; this is substantive internal traceability across the supplied document.",
+        "evidence": [
+          "L20-L30: memory requirement and scenarios",
+          "L59-L75: bounded loop and stop scenarios"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "The runtime change references an existing baseline and service boundary but identifies no navigable companion specification, code, or test target for them. No external artifact was inspected.",
+        "evidence": [
+          "L12-L18: existing basic chain baseline",
+          "L77-L88: module and service boundaries"
+        ]
+      }
+    },
+    "main:e492619f39855ca9": {
+      "V1": {
+        "score": "1",
+        "reason": "The answer-safety behavioral specification provides observable no-evidence and conflict outcomes, but whether a claim is sufficiently supported or a response has excessive certainty lacks a consistently usable judgment rule. The complete supplied text was reviewed, not the implementation.",
+        "evidence": [
+          "L29-L45: sufficiency checks and conflicting evidence",
+          "L84-L86: unsupported confident conclusions prohibited"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The specification names weak, none, and sufficient support but does not define the evaluation criteria that distinguish them, which can change the validator decision for the same evidence. The referenced Day7 architecture was not supplied or inspected.",
+        "evidence": [
+          "L32-L41: checks and weak or none classifications",
+          "L103-L105: existing Day7 architecture and rules-first approach"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "Requirements link claim validation and downgrade scenarios to explicit acceptance criteria and evaluation categories throughout the supplied specification.",
+        "evidence": [
+          "L47-L58: downgrade scenarios",
+          "L109-L116: corresponding acceptance criteria"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "The specification identifies Day7 and planner, executor, validator, and eval targets, but provides no navigable artifact paths or test cases for the affected relationships. Those targets were not inspected.",
+        "evidence": [
+          "L103-L106: affected components and Day7 structure",
+          "L88-L99: required evaluation scenarios"
+        ]
+      }
+    },
+    "main:cf1f538df1bc2651": {
+      "V1": {
+        "score": "1",
+        "reason": "This on-disk format specification provides observable tag layouts and recovery rules, but conflicting declared 2.1 and 2.0 scope prevents an unambiguous version-conformance judgment. The full supplied specification was reviewed; its design dependency was not.",
+        "evidence": [
+          "L3-L7: on-disk version lfs2.1 and design reference",
+          "L427-L431: specification describes version 2.0",
+          "L830-L835: FCRC added in lfs2.1"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "CRC parameters and coverage are stated, but version applicability is materially unresolved between the 2.1 scope and the 2.0 superblock description, affecting which disk images and FCRC rules are evaluated. The design reference was not inspected.",
+        "evidence": [
+          "L3-L7: lfs2.1 scope",
+          "L427-L431: version 2.0",
+          "L787-L793: CRC coverage"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The complete on-disk specification connects encoded structures to their interpretation and recovery rules, including directory tail references and move-state handling.",
+        "evidence": [
+          "L479-L483: directory pointer and tail reference",
+          "L741-L751: move and sync recovery"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The specification explicitly links its design dependency and the CTZ skip-list explanation to identifiable companion sections; the target was not supplied or inspected, so its support is unverified.",
+        "evidence": [
+          "L3-L7: DESIGN.md reference",
+          "L531-L537: DESIGN.md CTZ skip-list link"
+        ]
+      }
+    },
+    "main:64ad36946bdf4f1c": {
+      "V1": {
+        "score": "2",
+        "reason": "The wire-format behavioral specification makes central byte encodings, error cases, and frame handling observable, with a stated conformance checklist. The complete supplied document was reviewed; implementation was not inspected.",
+        "evidence": [
+          "L34-L49: tags and invalid-tag errors",
+          "L176-L186: stream framing",
+          "L244-L252: conformance"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The RPC envelope requires uint32 IDs while the value format has only signed int32 and FLOAT for larger numbers, without defining how to judge exact uint32 envelope encoding or rollover. Other byte-order and framing conditions are specified; no external material was inspected.",
+        "evidence": [
+          "L85-L105: integer and float encodings",
+          "L190-L214: uint32 RPC ID and monotonicity"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The wire-format document connects type definitions and encodings to a worked byte example and a conformance checklist.",
+        "evidence": [
+          "L142-L153: object encoding",
+          "L218-L240: worked example",
+          "L244-L252: conformance checklist"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "The document calls itself a complete implementation contract, but supplies no identifiable external implementation or test artifact to navigate from the conformance obligations. No external targets were inspected.",
+        "evidence": [
+          "L17: complete implementation contract",
+          "L244-L252: conformance requirements"
+        ]
+      }
+    },
+    "openspec_artifacts:144807": {
+      "V1": {
+        "score": "2",
+        "reason": "For this documentation-only proposal, creation of a parity matrix with the listed decision fields and no runtime change is observably checkable. The supplied proposal was fully reviewed; no implementation was inspected.",
+        "evidence": [
+          "L7-L11: matrix and no runtime change",
+          "L17: matrix decision fields"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The proposal calls for seeding the roadmap's high-value rows but does not identify those rows here, and the roadmap is unavailable; the set to check cannot be determined from this proposal alone. The roadmap target was not inspected.",
+        "evidence": [
+          "L8-L9: high-value rows and references",
+          "L27: roadmap path"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The proposal links the prioritization rationale to the matrix's evidence, feasibility, device-risk and priority fields, and separates runtime changes from documentation work.",
+        "evidence": [
+          "L3: prioritization rationale",
+          "L7-L11: proposed change and boundary",
+          "L17: matrix fields"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The proposal identifies the existing roadmap as input to the matrix and a documentation destination; these textual links are navigable, but the roadmap was not inspected or verified.",
+        "evidence": [
+          "L25-L27: OpenSpec documentation, docs destination, roadmap"
+        ]
+      }
+    },
+    "main:78cf66582b025403": {
+      "V1": {
+        "score": "1",
+        "reason": "This architecture and porting specification gives checkable V3 math and concrete fix targets, but does not define a numerical acceptance tolerance for the central V2-Lite validation. The full supplied document was reviewed; cited source code and harness were not inspected.",
+        "evidence": [
+          "L65-L89: attention architecture",
+          "L172-L176: validate numerics against V2-Lite"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The validation order names a model and harness but omits input cases, numeric tolerances and comparison procedure, so reviewers cannot consistently decide whether the port matches. Referenced implementations and harness were not inspected.",
+        "evidence": [
+          "L47-L58: V2-Lite target configuration",
+          "L172-L176: validation harness and numerical goal"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The architecture, port status table and recommended order explicitly connect model requirements to missing or incorrect port features and remediation.",
+        "evidence": [
+          "L80-L86: interleaved RoPE and scale",
+          "L144-L147: port deficiencies",
+          "L172-L183: corresponding fixes"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The document identifies source files and line locations for upstream model behavior and local port targets, plus a validation harness path; none of those targets was inspected or independently verified.",
+        "evidence": [
+          "L3-L5: upstream model and reference sources",
+          "L131-L145: local port file and line references",
+          "L174-L176: validation harness"
+        ]
+      }
+    },
+    "main:499f85987803ceeb": {
+      "V1": {
+        "score": "1",
+        "reason": "This agent-workflow specification has observable JSON and artifact checks, but simultaneously requires a positive story count for completion and gives a completed result for zero stories, leaving that core outcome unjudgeable consistently. The complete supplied text was reviewed; the command and generated artifacts were not inspected.",
+        "evidence": [
+          "L236-L249: completion criteria",
+          "L326-L350: zero-story completed result"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The workflow counts Given markers as user stories and routes based on extracted counts, yet the zero-story completion exception conflicts with its success condition, so the same input admits different completion judgments. The delegated command was not inspected.",
+        "evidence": [
+          "L99-L103: extraction patterns",
+          "L236-L245: success criteria",
+          "L339-L356: zero-story exception"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "Workflow steps connect inputs to extraction, validation, structured outputs, error handling and worked examples across the supplied agent specification.",
+        "evidence": [
+          "L91-L119: metadata and routing",
+          "L149-L158: next phase",
+          "L574-L611: zero-story example"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The workflow identifies the delegated /specify command and dynamically named spec, notes, visuals and state artifacts, and states their relationships to extraction and validation. Those targets were not supplied or inspected.",
+        "evidence": [
+          "L66-L88: command and generated artifacts",
+          "L91-L109: artifact extraction"
+        ]
+      }
+    },
+    "main:0cf2415886b1e19e": {
+      "V1": {
+        "score": "1",
+        "reason": "The consolidation design provides a checkable Card padding API and an upload component interface, but the promised backward compatibility is not defined in terms of behavior to preserve. The entire supplied document was reviewed; existing components were not inspected.",
+        "evidence": [
+          "L24-L27: Card padding and noPadding",
+          "L59-L80: upload features and API",
+          "L112-L116: backward compatibility"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The upload feature list calls for size and type validation but supplies no required defaults or rejection outcomes, so a consistent validation check cannot be derived from its illustrative API alone. Existing component behavior and tests were not inspected.",
+        "evidence": [
+          "L59-L68: upload validation features",
+          "L70-L80: illustrative upload API"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The specification connects duplication problems to a shared component, identifies each replacement, and relates the migration to planned tests.",
+        "evidence": [
+          "L13-L16: duplication problem",
+          "L42-L57: shared component and sites",
+          "L91-L110: migration and tests"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The proposal identifies seven existing component paths and a target shared-component path, linking them to replacement work; their contents and test targets were not inspected.",
+        "evidence": [
+          "L46-L57: existing and proposed paths",
+          "L94-L102: replacement and test tasks"
+        ]
+      }
+    },
+    "main:b2030767ca427351": {
+      "V1": {
+        "score": "1",
+        "reason": "The five-feature behavioral specification contains many checkable scenarios, but automatic hover and active color generation has no defined expected result, so arbitrary variations cannot be distinguished from compliant ones. The full supplied text was reviewed; existing services were not inspected.",
+        "evidence": [
+          "L29-L35: theme scenarios",
+          "L120-L129: theme requirements including color generation",
+          "L173-L181: measurable outcomes"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The 100 ms preview and two-second load thresholds lack relevant evaluation conditions such as test environment and measurement procedure, and budget spending derivation is not defined. Existing services and data model were not inspected.",
+        "evidence": [
+          "L139-L145: budget totals",
+          "L173-L178: timing and budget criteria",
+          "L192-L196: dependencies"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The supplied specification links user stories to scenarios, functional requirements, success measures, and explicit scope clarifications across the five feature groups.",
+        "evidence": [
+          "L21-L35: theme story and scenarios",
+          "L118-L129: theme requirements",
+          "L173-L176: theme success criteria"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "It names the services, stores and UI components on which the features depend, but does not give navigable paths or map individual requirements to code or tests. Those dependencies were not inspected.",
+        "evidence": [
+          "L184-L196: assumptions and named dependencies"
+        ]
+      }
+    },
+    "openspec_artifacts:246612": {
+      "V1": {
+        "score": "2",
+        "reason": "For this proposal, the workflow, search guide, and reference-copying changes have observable deliverables and an identifiable workspace destination. The complete proposal was reviewed; target files were not inspected.",
+        "evidence": [
+          "L7-L9: proposed deliverables",
+          "L14-L18: workflow and workspace copying"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The proposal calls for a complete investigation workflow and practical search guidance without defining the required content or procedure for judging completeness, so scope-dependent acceptance can vary. The referenced target files were not inspected.",
+        "evidence": [
+          "L3: investigation failures motivating the change",
+          "L7-L8: workflow and search guide contents",
+          "L14-L15: workflow scope"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The proposal connects concrete investigation failures to the workflow and search guide, and maps the requested reference copying to the workspace-init capability.",
+        "evidence": [
+          "L3: motivating failures",
+          "L7-L9: changes",
+          "L14-L18: affected capabilities"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The proposal names the skill, guide, scaffold and packaging artifacts and assigns their roles in the change. These identifiable targets were not inspected, so their contents and packaging relationship remain unverified.",
+        "evidence": [
+          "L22-L25: target paths and packaging check"
+        ]
+      }
+    },
+    "openspec_artifacts:246617": {
+      "V1": {
+        "score": "2",
+        "reason": "The proposal defines observable arc rejection for missing or empty notes and specifies the two report areas and Unchanged marker. The complete supplied proposal was reviewed; implementation was not inspected.",
+        "evidence": [
+          "L9-L13: report, notes and CLI behavior"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The CLI condition requires nonempty notes but does not define how whitespace-only input is classified, which affects the rejection boundary. The referenced command and tests were not inspected.",
+        "evidence": [
+          "L13: nonempty notes and error",
+          "L29-L31: CLI target and missing-notes test"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The identified missing content-delta and reporting constraints lead directly to skill and CLI changes, with a named failure-test objective.",
+        "evidence": [
+          "L3-L5: problems and rationale",
+          "L9-L13: proposed changes",
+          "L31: failure test"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The proposal maps workflow changes to a skill path, CLI enforcement to an implementation file, and the missing-notes check to tests. These targets were not inspected or verified.",
+        "evidence": [
+          "L28-L31: affected skill, CLI, core and tests"
+        ]
+      }
+    },
+    "main:4534816b4c4039d0": {
+      "V1": {
+        "score": "1",
+        "reason": "The control-fabric design defines observable QoS, ack and replay behavior, but leaves session competition as kick-old versus reject-new without choosing the deterministic outcome, so a key session case cannot be judged consistently. The entire supplied document was reviewed; implementation was not inspected.",
+        "evidence": [
+          "L72-L75: competing sessions",
+          "L138-L161: QoS",
+          "L239-L259: resume and replay"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "Reconnect is triggered by missed heartbeats but the number or deadline of missed heartbeats is unspecified, and the idempotency LRU has no time bound, affecting repeatable delivery checks. No external policy definitions were supplied or inspected.",
+        "evidence": [
+          "L229-L234: heartbeat and reconnect",
+          "L306-L313: time-bounded idempotency LRU"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The protocol connects transport, mailbox routing, QoS, ack, flow control and replay requirements into linked end-to-end message behavior.",
+        "evidence": [
+          "L102-L112: publish resolution",
+          "L138-L161: QoS policies",
+          "L181-L192: ack and delivery semantics"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "The specification names protobuf/gRPC boundaries and related systems such as UA heartbeats but gives no identifiable schema, code or test paths to navigate those relationships. No targets were inspected.",
+        "evidence": [
+          "L104-L106: publishers",
+          "L236-L237: protobuf boundary",
+          "L289-L291: UA heartbeat dependency"
+        ]
+      }
+    },
+    "main:d4f49290edbb6723": {
+      "V1": {
+        "score": "1",
+        "reason": "This German calculation and workflow specification provides concrete sample factors and output fields, but alternates between end-reading times factor and raw-consumption times factor, so a nonzero starting reading makes the correct result uncertain. The complete supplied document was reviewed; implementation and portal were not inspected.",
+        "evidence": [
+          "L17-L21: end reading times factor",
+          "L199-L203: raw consumption times factor",
+          "L231-L240: PDF formula"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The calculation check lacks a resolved rule for nonzero initial readings, and the supplied example uses zero, so it cannot disambiguate the competing formulas. Referenced code and input files were not inspected.",
+        "evidence": [
+          "L17-L21: formula",
+          "L199-L203: implementation pseudocode",
+          "L217-L223: zero-start example"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The workflow links factor extraction and CSV enrichment to the reference table, calculation, YAML/PDF output and annual checklist.",
+        "evidence": [
+          "L74-L88: extraction and reference check",
+          "L101-L124: enrichment and calculation",
+          "L244-L253: annual checklist"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The document identifies CSV/configuration paths and calculation and PDF scripts and describes their roles in the workflow; these targets and the external portal were not inspected.",
+        "evidence": [
+          "L101-L124: CSV, configuration and calculation script",
+          "L244-L252: output and PDF script"
+        ]
+      }
+    },
+    "main:010bcf460b0eb3b4": {
+      "V1": {
+        "score": "1",
+        "reason": "The change proposal makes polling and splash observable, but does not define what qualifies as a new order for the admin badge, so the badge count cannot be checked consistently. The complete supplied proposal was reviewed; code was not inspected.",
+        "evidence": [
+          "L9-L12: splash, polling and new-order count",
+          "L15-L17: implementation changes"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The polling interval is specified, but the badge has no baseline or reset condition and the splash is described as approximately two seconds versus two to three seconds, leaving material evaluation boundaries unclear. Referenced files were not inspected.",
+        "evidence": [
+          "L11-L12: polling and badge",
+          "L17: approximately two seconds",
+          "L23: two to three seconds"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The proposal maps its splash, polling and PWA requirements to implementation steps and named modification targets.",
+        "evidence": [
+          "L9-L17: requested changes",
+          "L22-L28: implementation plan"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The proposal identifies the order hook, app shell, HTML and planned manifest and service-worker files as targets for specific changes. None was inspected, so the stated relationships are unverified.",
+        "evidence": [
+          "L15-L17: existing targets",
+          "L23-L28: planned files and integration"
+        ]
+      }
+    },
+    "main:8c7faa1c9fb6b27c": {
+      "V1": {
+        "score": "1",
+        "reason": "The checker proposal gives an observable first-check NEW and later-check USED contract, but does not specify which status the history must show for a hash checked more than once. The complete supplied text was reviewed; backend and frontend were not inspected.",
+        "evidence": [
+          "L18: first and repeated submission status",
+          "L22-L23: result badge and history"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The specification does not define hash comparison or normalization rules, so whitespace or casing variations can change whether a submission is considered previously seen. The backend target was not inspected.",
+        "evidence": [
+          "L18: previously seen hashes",
+          "L20-L21: pasted input and submission"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The proposal connects the backend status contract to the UI badge, history, route and navigation integration.",
+        "evidence": [
+          "L17-L23: backend and UI behavior",
+          "L26-L29: target changes"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "The proposal identifies backend and frontend files and named methods for the checker, establishing textual implementation-target links; those targets were not inspected.",
+        "evidence": [
+          "L26-L29: main.mo, methods, App.tsx and navigation"
+        ]
+      }
+    },
+    "main:865c25d02d283aad": {
+      "V1": {
+        "score": "1",
+        "reason": "The mobile redesign proposal provides observable navigation, table and touch-target changes, but app-like comfort and smooth navigation have no observable acceptance criteria. The complete supplied proposal was reviewed; components were not inspected.",
+        "evidence": [
+          "L7-L14: concrete redesign targets",
+          "L16: comfort and smooth navigation outcome"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The proposal specifies a 44-by-44 touch target but does not define target phone viewport sizes or mobile breakpoints for judging layout and table behavior. Named components and configuration were not inspected.",
+        "evidence": [
+          "L10-L14: responsive breakpoints, tables and target size"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The mobile-first goal is connected to specific component changes and a user-visible outcome, including how tables and dialogs should adapt.",
+        "evidence": [
+          "L4: mobile-first goal",
+          "L7-L14: component changes",
+          "L16: user-visible outcome"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "The proposal names affected components and Tailwind configuration but does not provide navigable file paths or associated test targets. Those components were not inspected.",
+        "evidence": [
+          "L7-L12: Layout, AdminDashboard, UserPanel, Tailwind and LoginPage"
+        ]
+      }
+    },
+    "main:8483a70a4a480ad5": {
+      "V1": {
+        "score": "1",
+        "reason": "This new-site proposal makes the six pages and navigation observable, but does not define a usable judgment for smooth transitions or page-theme imagery quality. The complete supplied proposal was reviewed; no implementation was inspected.",
+        "evidence": [
+          "L9-L15: page set, transitions, navigation and imagery"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The proposal gives no procedure or criteria for assessing whether transitions are smooth or imagery fits each page theme, so different reviewers can reach materially different conclusions. No external design reference was supplied or inspected.",
+        "evidence": [
+          "L12-L15: visual style, transitions and imagery"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The new-site scope connects the six named pages and visual direction to the frontend implementation plan and explicitly excludes persistence.",
+        "evidence": [
+          "L9-L15: site scope",
+          "L23-L26: implementation plan"
+        ]
+      },
+      "T2": {
+        "score": "NA",
+        "reason": "This is a new project with no existing application files, and the proposal does not identify an applicable existing companion or implementation artifact to trace. Proposed future implementation technology is not an inspected artifact.",
+        "evidence": [
+          "L3-L4: no existing application files",
+          "L23-L26: proposed implementation"
+        ]
+      }
+    },
+    "main:bcccb9cf2b3d5123": {
+      "V1": {
+        "score": "2",
+        "reason": "The Active Accounts change specifies observable unauthenticated access, masked numbers, status colors, immediate updates and empty-state text. The complete supplied proposal was reviewed; implementation was not inspected.",
+        "evidence": [
+          "L7-L11: access, cards, status, updates and empty state"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "The requirement that new accounts appear immediately has no timing or synchronization criterion, so an update after a delay may be judged differently by different reviewers. The named form and endpoint were not inspected.",
+        "evidence": [
+          "L10: immediate appearance without refresh",
+          "L13: instantly with Pending status"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "The proposal maps its Active Accounts goal to specific card fields, status behavior, submission flow and an empty state, then summarizes the outcome.",
+        "evidence": [
+          "L4: goal",
+          "L7-L13: changes and outcome"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "The proposal identifies BankDetailsForm, Home and Deposit pages, and the Active Accounts backend endpoint, but gives no navigable implementation or test paths. These targets were not inspected.",
+        "evidence": [
+          "L7: backend endpoint",
+          "L10: BankDetailsForm and source pages"
+        ]
+      }
+    }
+  }
+}

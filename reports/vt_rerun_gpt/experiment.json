@@ -1,0 +1,61 @@
+{
+  "model": "gpt-6.1-terra",
+  "model_identification": "Inherited current model, identified by agent tool's reasoning-effort validation; user confirmed GPT-6.1",
+  "reasoning": "inherited; exact setting not verified (high override unsupported)",
+  "execution_method": "Four independent fresh subagents; each read one saved prompt and wrote its batch JSON. The output structure and length limits were specified in the task wrapper, not enforced via --output-schema. The wrapper and agent system context differ from the original Codex invocation.",
+  "reading_provenance": "All four agents reported that initial or grouped reads were truncated, that affected portions were reread in smaller chunks, and that no prompt text was knowingly omitted.",
+  "output_normalization": "The four agent output files initially contained the document map without a documents wrapper. After validating the document sets and item shapes, the map in each file was rewritten under documents and the two runs were merged; the original byte-for-byte agent outputs were not retained.",
+  "prior_failed_attempt": "The *.events.jsonl and *.stderr.log files are from an earlier unsuccessful gpt-6.1-sol CLI attempt and are not the logs for these results.",
+  "rubric_sha256": "70d6b546839fb75995f0d6097a71244cda8e41e780d970594b997e64f7178718",
+  "prompt_sha256": [
+    "0d83e391f6dcbba896a16ac9755eb1661bc4d955f4bfb4543e4e7767d4128ca3",
+    "426d7732c31253e69a3ece9f8e15700dde5cf9b3928fbab3d1c8a20a1119bd38"
+  ],
+  "runs": 2,
+  "batches": [
+    [
+      "main:b2f312558612c55b",
+      "main:e492619f39855ca9",
+      "main:cf1f538df1bc2651",
+      "main:64ad36946bdf4f1c",
+      "openspec_artifacts:144807",
+      "main:78cf66582b025403",
+      "main:499f85987803ceeb",
+      "main:0cf2415886b1e19e",
+      "main:b2030767ca427351",
+      "openspec_artifacts:246612",
+      "openspec_artifacts:246617",
+      "main:4534816b4c4039d0",
+      "main:d4f49290edbb6723",
+      "main:010bcf460b0eb3b4",
+      "main:8c7faa1c9fb6b27c",
+      "main:865c25d02d283aad",
+      "main:8483a70a4a480ad5",
+      "main:bcccb9cf2b3d5123"
+    ],
+    [
+      "main:17ab9a0096c9379d",
+      "main:fb8445c192e913b7",
+      "main:bb2b5d9d1ceb8334",
+      "main:0507f09623fd1d99",
+      "main:0742253e7a476f0e",
+      "main:d2230a60e833fbea",
+      "main:bcc66e9e541a184e",
+      "main:6be27a7dbcd55154",
+      "main:fa49a64f1508c74c",
+      "main:371d63c9c687f2eb",
+      "main:8609197ba69bc1f4",
+      "main:ec6cc969c72108f3",
+      "main:20342a5b18794b28",
+      "main:5d35bb079cac8561",
+      "main:a7ff441f6ea436b8",
+      "main:6b8ad7e0fb66e956",
+      "openspec_artifacts:186390",
+      "openspec_artifacts:186413",
+      "main:7d3c68ddc540213e",
+      "main:8b0d0e852084a9fb",
+      "main:80b6b83e22a2a2bb",
+      "main:abee7620412f2717"
+    ]
+  ]
+}
