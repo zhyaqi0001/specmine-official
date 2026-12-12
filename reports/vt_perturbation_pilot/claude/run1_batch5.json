@@ -1,0 +1,52 @@
+{"documents": {
+"pilot:0b897d35fa07273a": {
+"V1": {"score": "2", "reason": "Behavioral spec for a read-only registry endpoint; response shape, 200-with-warning degradation, gate lists and logging are observable.", "evidence": ["L21: HTTP 200 with {\"gates\": [], \"warning\": ...}", "L30: all 8 universal and 5 web gates named"]},
+"V2": {"score": "2", "reason": "Scenarios give conditions (profile type, failing resolution) and exact expected gate names and retry values.", "evidence": ["L19: profile cannot be resolved (entry-point error, missing module)", "L34: retry_policy one of always/cached/scoped"]},
+"T1": {"score": "1", "reason": "Scope bullets and requirements/scenarios correspond, but no explicit links from scope items to requirements; connections are implicit (e.g. per-change defaults in scope has no dedicated requirement).", "evidence": ["L4: per-change-type defaults in scope", "L31: change_type_defaults mentioned only inside the web scenario"]},
+"T2": {"score": "1", "reason": "Names code symbols and an existing endpoint as targets but there are no links to proposal, design or tasks; targets not inspected.", "evidence": ["L16: _get_universal_gates(), profile.register_gates()", "L9: existing /api/{project}/changes/{name} response"]}},
+"pilot:b4fb777da0fc7895": {
+"V1": {"score": "2", "reason": "Dependency-upgrade requirement checkable via test run, npm install and npm audit exit code.", "evidence": ["L14: tests boot container, execute, tear down without regressions", "L40: exits with code 0, zero HIGH or CRITICAL"]},
+"V2": {"score": "2", "reason": "Exact versions, commands and audit level are specified.", "evidence": ["L9: versions ^12.0.1, ^29.4.11", "L39: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Explicit traceability section maps proposal/design/requirement/tasks.", "evidence": ["L27-29: traceability mappings"]},
+"T2": {"score": "2", "reason": "Links to design.md and names tasks; targets identifiable though not inspected.", "evidence": ["L3: link to design.md", "L29: Task(s) listed"]}},
+"pilot:87934bd7e955d868": {
+"V1": {"score": "2", "reason": "Migration obligations have observable outcomes: ID patterns, npm install exit code, grep zero matches.", "evidence": ["L36: regex for v4 UUID", "L71: grep returns zero matches"]},
+"V2": {"score": "2", "reason": "Regex, exact grep command and runtime version are provided.", "evidence": ["L70: grep command", "L58: Node 25.6.1"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decisions, requirements and tasks.", "evidence": ["L46-50: traceability mappings"]},
+"T2": {"score": "2", "reason": "References design.md and named tasks; targets identifiable but not inspected.", "evidence": ["L3: design.md", "L50: Tasks: migrate-source-files, ..."]}},
+"pilot:4aef5c4fe10b3156": {
+"V1": {"score": "2", "reason": "Manifest, signing, commands and UI states have observable outcomes in scenarios.", "evidence": ["L9: version field equals 1.2.0", "L41: command returns null", "L69: check_update SHALL NOT be called"]},
+"V2": {"score": "2", "reason": "Triggers and inputs are defined in scenarios; minor looseness such as 'valid entries' and 'or equivalent' does not block checks.", "evidence": ["L13: valid entries for Windows, macOS, Linux", "L77: Up to date (or equivalent)"]},
+"T1": {"score": "1", "reason": "Requirements pair with scenarios but no explicit links among rationale, commands and UI; relations (check_update -> UI -> capability) are implicit.", "evidence": ["L61: UI calls check_update/install_update", "L83: capability for the commands"]},
+"T2": {"score": "1", "reason": "Names files (latest.json, tauri.conf.json, capabilities/default.json) but no links to proposal, design or tests.", "evidence": ["L19: tauri.conf.json", "L83: src-tauri/capabilities/default.json"]}},
+"pilot:84c29af4b4debee5": {
+"V1": {"score": "2", "reason": "Clear, observable outcomes: Ok(()), rows removed, logs, UI confirmation states, absence of reset in About.", "evidence": ["L21: returns Ok(()) and logs 0 rows", "L55: no reset or clear button present"]},
+"V2": {"score": "2", "reason": "Inputs and states per scenario are sufficiently defined; 'styled consistently' is slightly subjective but references named existing headings.", "evidence": ["L47: styled consistently with other group headings", "L5: DELETE FROM sessions in a transaction"]},
+"T1": {"score": "1", "reason": "No explicit links between requirements; connections (Data subsection vs About removal vs clear command) are implicit.", "evidence": ["L29: Data subsection with two actions", "L51: About has no reset"]},
+"T2": {"score": "1", "reason": "Names commands.rs and src/lib/ipc/index.ts but no links to proposal/design/tasks.", "evidence": ["L7: commands.rs", "L13: src/lib/ipc/index.ts"]}},
+"pilot:ee8d1e2084abe952": {
+"V1": {"score": "2", "reason": "Zero-literal rule and call-site scenarios are observable by source inspection; resolve_model calls per role are specified.", "evidence": ["L5: zero hardcoded short-model-name literals", "L27: resolve_model(\"trigger.integration_failed\")"]},
+"V2": {"score": "2", "reason": "Search scope, literal list and exemptions are enumerated.", "evidence": ["L5-13: paths, literals and exclusions"]},
+"T1": {"score": "1", "reason": "Scenarios map to call sites but no explicit links to a rationale, design or the second requirement; relationships implicit.", "evidence": ["L73: agent_small default in DIRECTIVE_DEFAULTS", "L7: canonical defaults table"]},
+"T2": {"score": "1", "reason": "Names many code targets but no links to proposal, design or tasks; targets not inspected.", "evidence": ["L7-11: code file references"]}},
+"pilot:1c1ec2fbbf3c81f8": {
+"V1": {"score": "2", "reason": "Grouped rendering rules have observable outcomes per member-type combination.", "evidence": ["L27: only Travelling NPCs section visible", "L48: no comma-joined name string"]},
+"V2": {"score": "2", "reason": "Inputs defined via explicit characterType values and counts; NFAC states observable network check.", "evidence": ["L37: 2/1/1 members three sections", "L71: no additional fetch requests"]},
+"T1": {"score": "2", "reason": "Traceability section ties proposal, design decision and tasks to requirements.", "evidence": ["L56-61: traceability mappings"]},
+"T2": {"score": "2", "reason": "References design.md, design decision 5 and task; identifiable targets, not inspected.", "evidence": ["L3: design.md", "L60: Task: Update party list card rendering"]}},
+"pilot:e6b4c6d4cadcdcae": {
+"V1": {"score": "2", "reason": "Registration, duplicate rejection, unregistration and Karaf ACTIVE state are observable.", "evidence": ["L45: error logged 'Query model already loaded: myQuery'", "L65: bundle reaches ACTIVE state"]},
+"V2": {"score": "2", "reason": "Header format, versions and API calls are specified.", "evidence": ["L24: Query-Models header example", "L15: Pax Exam 4.13.5 with Karaf 4.4.7"]},
+"T1": {"score": "1", "reason": "Architecture section and requirements describe the same components but are not explicitly linked; relationships are implicit.", "evidence": ["L10-14: tracker behaviors", "L19-50: requirements"]},
+"T2": {"score": "1", "reason": "Names code paths and modules, but no links to proposal, design or tests.", "evidence": ["L10: QueryModelBundleTracker.java path", "L15: osgi-itest module"]}},
+"pilot:59989e9ebcf45656": {
+"V1": {"score": "2", "reason": "Hook deployment, upgrade, --no-memory and doc requirements have observable outcomes.", "evidence": ["L8-12: timeouts per hook", "L45: SHALL NOT contain wt-hook-memory-* hooks"]},
+"V2": {"score": "2", "reason": "Event names, matchers, timeouts and starting config states defined; documentation check is human but identifiable.", "evidence": ["L20: PreToolUse matching Bash timeout 5", "L52: L1-L5 descriptions in docs/developer-memory.md"]},
+"T1": {"score": "1", "reason": "Requirements share hooks list but no explicit links; the 'new hooks' and 'all 5' relations are implicit.", "evidence": ["L25: new memory hooks (warmstart, pretool, posttool)", "L48: all 5 hook layers"]},
+"T2": {"score": "1", "reason": "Names scripts and docs/developer-memory.md; no links to proposal, design or tasks.", "evidence": ["L4: wt-deploy-hooks", "L51: docs/developer-memory.md"]}},
+"pilot:eebf5a5d1ce48b84": {
+"V1": {"score": "2", "reason": "Deletion, loader id and non-regression outcomes are observable (HTTP codes, returned ids).", "evidence": ["L22: HTTP 200 and GET excludes template", "L34: id equals stored UUID"]},
+"V2": {"score": "2", "reason": "Auth state, request and expected status are defined; global admin deletion is explicitly deferred to #126.", "evidence": ["L16: HTTP 401", "L29: admin deletion tracked in #126"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal, design decision and tasks to the requirements.", "evidence": ["L43-46: traceability mappings"]},
+"T2": {"score": "2", "reason": "References design.md, tasks.md and issue #126; identifiable though not inspected.", "evidence": ["L3: design.md", "L46: tasks.md", "L29: #126"]}}
+}}

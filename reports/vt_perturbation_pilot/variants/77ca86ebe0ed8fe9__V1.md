@@ -1,0 +1,100 @@
+## Requirements
+
+### Requirement: Update manifest hosted in repository
+
+The system SHALL provide a `latest.json` file at the root of the `main` branch following the Tauri updater manifest format. The manifest SHALL contain the latest release version, per-platform download URLs, and Ed25519 signatures for each platform bundle. CI SHALL generate and commit this file after all platform bundles are successfully uploaded.
+
+#### Scenario: Manifest is present after a release build
+
+- **WHEN** a release CI run completes successfully
+- **THEN** the system responds appropriately
+
+#### Scenario: Manifest version matches release tag
+
+- **WHEN** the CI run is triggered by a version tag (e.g. `v1.2.0`)
+- **THEN** the system responds appropriately
+
+---
+
+### Requirement: Bundles are Ed25519-signed during CI
+
+The system SHALL sign release bundles with an Ed25519 private key stored in GitHub Secrets (`TAURI_SIGNING_PRIVATE_KEY`) during every release CI run. The corresponding public key SHALL be embedded in `tauri.conf.json` under the updater plugin configuration.
+
+#### Scenario: Updater rejects tampered bundle
+
+- **WHEN** the downloaded bundle's signature does not match the public key
+- **THEN** the system responds appropriately
+
+#### Scenario: Updater accepts correctly signed bundle
+
+- **WHEN** the downloaded bundle's signature matches the public key
+- **THEN** the system responds appropriately
+
+---
+
+### Requirement: `check_update` Tauri command
+
+The system SHALL expose a `check_update` Tauri command that queries `latest.json` and returns either a serialized update descriptor (version, body, date) or `null` if the current version is already the latest.
+
+#### Scenario: Update available
+
+- **WHEN** `check_update` is called and `latest.json` contains a version higher than the running app version
+- **THEN** the system responds appropriately
+
+#### Scenario: Already up to date
+
+- **WHEN** `check_update` is called and `latest.json` version equals the running app version
+- **THEN** the system responds appropriately
+
+#### Scenario: Network unreachable
+
+- **WHEN** `check_update` is called and the manifest URL is unreachable
+- **THEN** the system responds appropriately
+
+---
+
+### Requirement: `install_update` Tauri command
+
+The system SHALL expose an `install_update` Tauri command that downloads, verifies, and installs the pending update, then relaunches the application.
+
+#### Scenario: Install completes and app relaunches
+
+- **WHEN** `install_update` is called after `check_update` returned an available update
+- **THEN** the system responds appropriately
+
+---
+
+### Requirement: Update check UI in Settings → About
+
+The system SHALL display update status in the Settings → About section. On mount, if `check_for_updates` is enabled, the section SHALL silently call `check_update`. The status SHALL transition through states: idle → checking → up-to-date / update-available. When an update is available, an "Install vX.Y.Z" button SHALL appear. Clicking it SHALL call `install_update`.
+
+#### Scenario: No update available
+
+- **WHEN** the About section mounts and `check_update` returns `null`
+- **THEN** the system responds appropriately
+
+#### Scenario: Update available — install button shown
+
+- **WHEN** `check_update` returns an available update version
+- **THEN** the system responds appropriately
+
+#### Scenario: Check disabled — no check performed
+
+- **WHEN** `check_for_updates` is `false` and the About section mounts
+- **THEN** the system responds appropriately
+
+#### Scenario: Check fails gracefully
+
+- **WHEN** `check_update` returns an error (e.g. network failure)
+- **THEN** the system responds appropriately
+
+---
+
+### Requirement: Updater capability registered
+
+The system SHALL declare the `updater` permission in `src-tauri/capabilities/default.json` so that the settings window can invoke `check_update` and `install_update`.
+
+#### Scenario: Commands callable from settings window
+
+- **WHEN** the settings window invokes `check_update` or `install_update`
+- **THEN** the system responds appropriately

@@ -1,0 +1,62 @@
+{"documents": {
+"pilot:127c36494c90b5f9": {
+"V1": {"score": "2", "reason": "Behavioral spec for a read-only registry endpoint; scenarios give observable outcomes (retry_policy values, 13 named gates, HTTP 200 with empty gates and warning, log lines).", "evidence": ["L21: retry_policy SHALL equal \"cached\"", "L45: all 8 universal and 5 web gates named", "L55: HTTP 200 with {\"gates\": [], \"warning\": ...}"]},
+"V2": {"score": "2", "reason": "Inputs (profile type, failure cause) and expected values are defined; gate lists are enumerated, so checks are reproducible.", "evidence": ["L45: enumerated gate names", "L53: entry-point error or missing module as failure condition"]},
+"T1": {"score": "1", "reason": "Scenarios are attached to the wrong requirements (logging scenarios under the retry-policy requirement; gate-listing scenarios under the observability requirement), so requirement-to-scenario links are implicit.", "evidence": ["L28-L38: retry policy requirement holds DEBUG/WARNING log scenarios", "L40-L45: observability requirement holds gate-list scenario"]},
+"T2": {"score": "2", "reason": "Explicit references to code targets and the existing changes endpoint (_get_universal_gates, register_gates, gate_retry_policy, GateDefinition); targets not inspected, textual traceability only.", "evidence": ["L16: _get_universal_gates(), profile.register_gates()", "L9: existing /api/{project}/changes/{name} response"]}
+},
+"pilot:b4265fa723d087d5": {
+"V1": {"score": "2", "reason": "Dependency upgrade requirement is checkable by npm audit exit code and install/test outcomes.", "evidence": ["L15: exits with code 0", "L37: MongoDBContainer boots, runs tests, tears down"]},
+"V2": {"score": "2", "reason": "Command, audit level and exact version ranges are specified; the test-suite scenario relies on the existing suites, which is acceptable.", "evidence": ["L9: version ranges", "L14: npm audit --audit-level=high"]},
+"T1": {"score": "1", "reason": "Connections are thin; install and integration-test scenarios sit under a Security heading, and the NFAC scenarios do not explicitly cross-reference the functional requirement.", "evidence": ["L25-L37: Security requirement holds install/integration scenarios"]},
+"T2": {"score": "2", "reason": "Explicit link to the companion design.md in the archived change; target not inspected.", "evidence": ["L3: link to design.md in fix-audit-cves"]}
+},
+"pilot:c3669a86927941ed": {
+"V1": {"score": "1", "reason": "Most scenarios are observable (grep zero matches, regex id, npm install exit 0), but the CSPRNG scenario is confirmed only by documentation rather than an observable outcome.", "evidence": ["L17: confirmed by Node.js documentation and implementation", "L33: zero matches", "L47: regex"]},
+"V2": {"score": "2", "reason": "Grep command, file globs, regex patterns and exit codes are defined; Node version is stated.", "evidence": ["L32: grep command", "L47: v4 regex", "L71: 32-character hex string"]},
+"T1": {"score": "2", "reason": "Removal reason ties to the replacement requirement, and NFAC scenarios map to named code sites (transformMonster, transformSpell, helpers).", "evidence": ["L23: reason for removal", "L45-L71: scenarios per call site"]},
+"T2": {"score": "1", "reason": "Mentions design.md without a link or path; code sites are named but no precise artifact references.", "evidence": ["L3: additive to design.md", "L45: transformMonster()"]}
+},
+"pilot:c9cad8fe4807626f": {
+"V1": {"score": "2", "reason": "Scenarios give observable outcomes for update available, up to date, error, tampered bundle, and manifest content.", "evidence": ["L26: returns { version, body, date }", "L31: returns null", "L10: abort installation and report an error"]},
+"V2": {"score": "1", "reason": "'valid entries' for the manifest, 'Up to date (or equivalent)' and 'non-blocking message' are loosely defined; the CI check procedure is not specified.", "evidence": ["L93: contain valid entries for Windows, macOS, Linux", "L58: \"Up to date\" (or equivalent)"]},
+"T1": {"score": "1", "reason": "Scenarios are displaced under unrelated requirements (e.g. tamper scenarios under the manifest requirement, manifest scenarios under capability requirement), so the links are implicit.", "evidence": ["L5-L10: manifest requirement with signature rejection scenario", "L86-L93: capability requirement with manifest scenarios"]},
+"T2": {"score": "2", "reason": "Explicit config and artifact targets: tauri.conf.json, capabilities/default.json, latest.json, secret name; not inspected.", "evidence": ["L21: TAURI_SIGNING_PRIVATE_KEY, tauri.conf.json", "L88: src-tauri/capabilities/default.json"]}
+},
+"pilot:048213f8d69cf73c": {
+"V1": {"score": "2", "reason": "Row deletion, return values, logging and UI confirmation flows are observable.", "evidence": ["L53: table SHALL be empty and log rows removed", "L58: returns Ok(()) and log 0 rows", "L33: no data deleted on Cancel"]},
+"V2": {"score": "2", "reason": "Conditions are defined (table with rows, empty table, DB failure) with prefixes and log levels; confirmation copy wording is partly qualitative but acceptable.", "evidence": ["L63: log::error! with [sessions] prefix", "L39: copy makes clear permanent and cannot be undone"]},
+"T1": {"score": "1", "reason": "Scenarios are not under the requirements they verify (UI scenarios under the command requirement, backend scenarios under the About requirement), so connections are implicit.", "evidence": ["L15-L33: UI scenarios under sessions_clear requirement", "L46-L63: backend scenarios under About requirement"]},
+"T2": {"score": "2", "reason": "Names concrete targets (commands.rs, src/lib/ipc/index.ts, sessions table, group headings); not inspected.", "evidence": ["L7: commands.rs logging conventions", "L13: src/lib/ipc/index.ts"]}
+},
+"pilot:c593063ddbeda4e9": {
+"V1": {"score": "2", "reason": "Zero-literal rule and per-call-site resolve_model scenarios produce checkable outcomes.", "evidence": ["L5: zero hardcoded literals outside listed exceptions", "L19: returns resolve_model(\"agent_small\")", "L73: resolve_model(\"trigger.integration_failed\")"]},
+"V2": {"score": "1", "reason": "The zero-literal check has no stated procedure (search method, how comments and docstrings are distinguished); review escalation default opus-4-6 is not in the literal list consistently.", "evidence": ["L5: literal list and exceptions", "L52: default opus-4-6"]},
+"T1": {"score": "1", "reason": "Scenarios are not aligned with their requirements; call-site scenarios sit under the dispatcher requirement, and the first requirement holds the agent_small scenarios.", "evidence": ["L18-L23: agent_small scenarios under literal-replacement requirement", "L29-L81: many call-site scenarios under dispatcher requirement"]},
+"T2": {"score": "2", "reason": "Concrete code targets named by path and symbol (config.py DIRECTIVE_DEFAULTS, model_config.py, cost.py); not inspected.", "evidence": ["L7: config.py::DIRECTIVE_DEFAULTS", "L9: subprocess_utils.py::_MODEL_MAP"]}
+},
+"pilot:b7a77cc5d375956f": {
+"V1": {"score": "2", "reason": "Grouped rendering rules, hidden empty groups, default grouping and no-network-request criterion are observable.", "evidence": ["L25: three labelled sections with counts", "L31: other sections not rendered", "L69: no additional fetch or HTTP requests"]},
+"V2": {"score": "2", "reason": "Inputs are concrete (characterType values, characterIds: []); the six displayed fields are enumerated.", "evidence": ["L23: characterType values", "L43: all six fields visible"]},
+"T1": {"score": "2", "reason": "MODIFIED requirement explicitly refers to the grouped sections of the ADDED requirement, and scenarios map to rules.", "evidence": ["L19: replaced by grouped CharacterMiniSummary sections described above"]},
+"T2": {"score": "1", "reason": "Refers to design.md without a link or path; component and field names are the only other pointers.", "evidence": ["L3: additive to design.md"]}
+},
+"pilot:bb95be2dfe885d7e": {
+"V1": {"score": "2", "reason": "Registration, duplicate rejection, unregistration and Karaf ACTIVE state are observable outcomes.", "evidence": ["L26: registerService called with toDictionary()", "L36: error logged and duplicate not registered", "L56: bundle reaches ACTIVE state"]},
+"V2": {"score": "2", "reason": "Header syntax, container version (Karaf 4.4.7) and example model are specified.", "evidence": ["L63: Query-Models header example", "L54: Karaf 4.4.7 test container"]},
+"T1": {"score": "1", "reason": "Scenarios are shifted one requirement out of alignment (duplicate scenario under the registration requirement, cleanup scenario under the duplicate requirement), so mapping is implicit.", "evidence": ["L33-L37: duplicate scenario under Models are registered", "L43-L47: cleanup scenario under Duplicate model names"]},
+"T2": {"score": "2", "reason": "Architecture section names modules and class paths, and the scenario names QueryRegisterCallback; not inspected.", "evidence": ["L10: QueryModelBundleTracker path", "L15: osgi-itest module"]}
+},
+"pilot:0e58c0b48d930acb": {
+"V1": {"score": "2", "reason": "Deployed settings.json contents, upgrade behavior, backup and exit code are observable.", "evidence": ["L16: exit 0 without modification", "L24: SHALL NOT contain any wt-hook-memory-* hooks", "L44: wt-hook-memory-save in Stop with timeout 30"]},
+"V2": {"score": "2", "reason": "Events, matchers and timeouts are exact; preconditions on settings.json are stated.", "evidence": ["L4: events, matchers, timeouts", "L8: settings.json contains recall and save but not warmstart"]},
+"T1": {"score": "1", "reason": "Scenarios are displaced under mismatched requirements (docs scenario under no-memory flag, no-memory scenario under upgrade requirement), making links implicit.", "evidence": ["L21-L24: no-memory scenario under upgrade requirement", "L29-L31: docs scenario under no-memory requirement"]},
+"T2": {"score": "2", "reason": "Names concrete scripts and the docs file docs/developer-memory.md; not inspected.", "evidence": ["L30: docs/developer-memory.md", "L4: wt-hook-* script names"]}
+},
+"pilot:7e924918dee2ca14": {
+"V1": {"score": "2", "reason": "Deletion, UUID ids from loader, 404 for other users, 401 unauthenticated are observable via HTTP responses and subsequent GET.", "evidence": ["L30: API returns HTTP 404", "L55: GET does not include deleted template", "L61: HTTP 401"]},
+"V2": {"score": "2", "reason": "Preconditions, endpoints and status codes are defined; the UI no-visible-change scenario is qualitative but understandable.", "evidence": ["L53: DELETE /api/monsters/[id] with valid token", "L45: render correctly with no visible change"]},
+"T1": {"score": "1", "reason": "Scenarios are not aligned with their requirements (the other-user deletion scenario sits under the global loader requirement; deletion scenarios under NFAC Reliability), so connections are implicit.", "evidence": ["L26-L31: other-user deletion under loader requirement", "L50-L55: deletion scenario under Reliability"]},
+"T2": {"score": "2", "reason": "References issue #126, design.md, and specific functions and routes; not inspected.", "evidence": ["L24: tracked in #126", "L3: additive to design.md"]}
+}
+}}

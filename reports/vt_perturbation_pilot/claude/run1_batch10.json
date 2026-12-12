@@ -1,0 +1,62 @@
+{"documents": {
+"pilot:999f29efbd360b6e": {
+"V1": {"score": "2", "reason": "Behavioral spec for a read-only registry endpoint; scenarios give observable outcomes (gate lists, retry_policy values, HTTP 200 with empty gates plus warning, log lines).", "evidence": ["L45: all 8 universal gates AND all 5 web gates", "L55: HTTP 200 with {gates: [], warning}", "L33: retry_policy SHALL equal cached"]},
+"V2": {"score": "2", "reason": "Inputs (profile type, failure type) and exact gate names, field names and defaults are defined well enough to evaluate.", "evidence": ["L45: gate names enumerated", "L53: entry-point error, missing module", "L38: default always"]},
+"T1": {"score": "1", "reason": "In-scope bullets map to requirements only implicitly; no explicit links between scope items, requirements and scenarios.", "evidence": ["L2-L5: in-scope list", "L41: endpoint requirement"]},
+"T2": {"score": "2", "reason": "Names identifiable artifacts (_get_universal_gates, profile.register_gates, gate_retry_policy, existing /api/{project}/changes/{name}); targets not inspected.", "evidence": ["L41: _get_universal_gates(), profile.register_gates()", "L9: existing /api/{project}/changes/{name} response"]}
+},
+"pilot:9427e63e0b8a4ec5": {
+"V1": {"score": "2", "reason": "Dependency upgrade requirement has observable checks: clean npm install, container-based tests pass, npm audit exits 0.", "evidence": ["L15: install cleanly without peer conflicts", "L21: MongoDBContainer boots and tears down", "L43: exits with code 0"]},
+"V2": {"score": "2", "reason": "Versions pinned, command and audit level specified, exit code defined.", "evidence": ["L9: ^12.0.1, ^29.4.11", "L43: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section links proposal, design decision, requirement and tasks.", "evidence": ["L29-L31: Traceability links"]},
+"T2": {"score": "2", "reason": "Links to design.md by path and names tasks; targets not inspected.", "evidence": ["L3: link to design.md", "L31: tasks named"]}
+},
+"pilot:282604f0812db8eb": {
+"V1": {"score": "2", "reason": "UUID migration has observable checks: regex match for v4 UUIDs, 32-char hex token, grep returns zero matches, npm install exit 0.", "evidence": ["L17: v4 regex", "L41: 32-character lowercase hex", "L65: zero matches"]},
+"V2": {"score": "2", "reason": "Exact regexes, grep command with scope and exclusions, runtime version and exit-code conditions are given; CSPRNG scenario relies on documentation but is minor.", "evidence": ["L64: grep command", "L71: exit code 0, no uuid entries"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decisions, requirements, scenarios and tasks.", "evidence": ["L51-L55: traceability mappings"]},
+"T2": {"score": "2", "reason": "References design decisions, named tasks and concrete files (spell-helpers.ts, actions.ts, isolation.ts); not inspected.", "evidence": ["L55: Tasks migrate-source-files etc.", "L27: spell-helpers.ts"]}
+},
+"pilot:82d012a784da2ed7": {
+"V1": {"score": "2", "reason": "Behavioral spec with observable outcomes for capability registration, UI states, command returns, signature rejection and manifest contents.", "evidence": ["L52: returns { version, body, date }", "L57: returns null", "L85: latest.json entries for Windows, macOS, Linux"]},
+"V2": {"score": "2", "reason": "Conditions (check_for_updates flag, manifest version vs running version, tag v1.2.0 -> 1.2.0) are defined; 'or equivalent' wording is minor.", "evidence": ["L28: check_for_updates false", "L90: version equals 1.2.0"]},
+"T1": {"score": "1", "reason": "Requirements form a coherent flow but connections (UI -> commands -> signing -> manifest) are implicit; no rationale or traceability section.", "evidence": ["L14: UI calls check_update/install_update", "L66: signing key"]},
+"T2": {"score": "2", "reason": "Names concrete artifacts (capabilities/default.json, tauri.conf.json, latest.json, TAURI_SIGNING_PRIVATE_KEY); targets not inspected, no links to proposal/tests.", "evidence": ["L5: src-tauri/capabilities/default.json", "L66: tauri.conf.json"]}
+},
+"pilot:10b7c445526597e4": {
+"V1": {"score": "2", "reason": "UI and command behaviors have observable outcomes: no reset button, confirmation flow, rows deleted, Ok(()) and log messages.", "evidence": ["L10: no reset or clear button present", "L53: table empty and info log with rows removed", "L58: Ok(()) and 0 rows logged"]},
+"V2": {"score": "2", "reason": "Conditions (empty vs non-empty table, DB failure) and log levels/prefix are defined sufficiently.", "evidence": ["L44-L46: log::info!/log::error! rules", "L63: [sessions] prefix"]},
+"T1": {"score": "1", "reason": "Requirements relate (About vs System, confirmation pattern) but links are implicit; no traceability section.", "evidence": ["L5", "L14"]},
+"T2": {"score": "2", "reason": "Names concrete artifacts (commands.rs, src/lib/ipc/index.ts, sessions_clear, existing group-heading subsections); not inspected.", "evidence": ["L42: commands.rs", "L48: src/lib/ipc/index.ts"]}
+},
+"pilot:11440d5f73602b3f": {
+"V1": {"score": "2", "reason": "Zero-literal rule is checkable by search with enumerated exceptions, and per-call-site scenarios state which resolve_model role is consulted.", "evidence": ["L17: zero hardcoded literals outside", "L9: returns resolve_model(\"agent_small\")", "L73: resolve_model(\"trigger.integration_failed\")"]},
+"V2": {"score": "2", "reason": "Literal list, scanned directories and exception files are explicit; role names and defaults given.", "evidence": ["L17-L25: scope and exceptions", "L52: default opus-4-6"]},
+"T1": {"score": "1", "reason": "Scenarios map to the rule implicitly; no explicit links to rationale, decisions or tasks within the document.", "evidence": ["L27: every other call site", "L29-L81: scenarios"]},
+"T2": {"score": "2", "reason": "Concrete code targets named (config.py DIRECTIVE_DEFAULTS, model_config.py, dispatcher, planner, verifier); not inspected, no links to companion docs.", "evidence": ["L19: DIRECTIVE_DEFAULTS[\"models\"]", "L21: subprocess_utils.py::_MODEL_MAP"]}
+},
+"pilot:bdc8e9319209d203": {
+"V1": {"score": "2", "reason": "Rendering behavior has observable outcomes: sections shown/hidden by characterType, six fields visible, no comma string, no extra requests.", "evidence": ["L13: three labelled sections with counts", "L19: other sections not rendered", "L78: no additional fetch requests"]},
+"V2": {"score": "2", "reason": "Given states (characterType values, undefined, empty characterIds) fully specify inputs; outcomes are visible UI states.", "evidence": ["L43: undefined -> Player Characters", "L35: characterIds: []"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements, design decision 5, requirements and tasks.", "evidence": ["L63-L68: traceability"]},
+"T2": {"score": "2", "reason": "Refers to design.md, proposal elements, a named task, CharacterMiniSummary and getCharacterNames(); not inspected.", "evidence": ["L3: design.md", "L67: Task: Update party list card rendering"]}
+},
+"pilot:82a758434fa24932": {
+"V1": {"score": "2", "reason": "Behavioral spec with checkable outcomes: bundle ACTIVE, unregister called, error log text, registerService call, service discoverable.", "evidence": ["L26: bundle reaches ACTIVE", "L45: error logged message", "L55: registerService call"]},
+"V2": {"score": "2", "reason": "Environment pinned (Karaf 4.4.7, Pax Exam 4.13.5), manifest header format and exact log text defined.", "evidence": ["L24: Karaf 4.4.7", "L63: Query-Models header example"]},
+"T1": {"score": "2", "reason": "Architecture section names the tracker behaviors that requirements then specify one-to-one, with consistent terminology.", "evidence": ["L10-L14: tracker behaviors", "L30: unregister requirement", "L60: tracker discovery"]},
+"T2": {"score": "2", "reason": "Names concrete code artifacts with paths and modules (QueryModelBundleTracker.java, osgi, osgi-itest, BundleTrackerManager); not inspected.", "evidence": ["L10: QueryModelBundleTracker.java path", "L15: osgi-itest module"]}
+},
+"pilot:0c964ba1af40cb6e": {
+"V1": {"score": "2", "reason": "Deployment script behavior is observable via resulting settings.json contents, exit code and backup creation.", "evidence": ["L16: SHALL NOT contain wt-hook-memory-* hooks", "L26: create a backup", "L31: exit 0 without modification"]},
+"V2": {"score": "2", "reason": "Exact hook names, events, matchers and timeouts are given; starting config states are defined.", "evidence": ["L34: events, matchers, timeouts", "L48-L52: timeout values"]},
+"T1": {"score": "1", "reason": "Requirements are related by shared hook set but connections are implicit; no traceability or rationale.", "evidence": ["L8: 5 layers L1-L5", "L34: five hooks"]},
+"T2": {"score": "2", "reason": "References concrete artifacts (wt-deploy-hooks, docs/developer-memory.md, settings.json hooks); not inspected.", "evidence": ["L8: docs/developer-memory.md", "L11: wt-deploy-hooks"]}
+},
+"pilot:1c7448e6c88e5650": {
+"V1": {"score": "2", "reason": "Loader and delete behaviors have observable outcomes: id equals stored UUID, HTTP 200/401/404, record absent in subsequent GET, no deletion.", "evidence": ["L17: id equal to stored UUID", "L30-L31: HTTP 200, GET excludes template", "L68: HTTP 404"]},
+"V2": {"score": "2", "reason": "Preconditions (authenticated user, other user's template, no auth token) and endpoints defined; the separate #126 bug is explicitly out of scope.", "evidence": ["L11: #126 scope note", "L29: DELETE /api/monsters/[id]"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decision and tasks to the MODIFIED requirements; causal rationale given.", "evidence": ["L46-L49: traceability", "L24: previous failure explanation"]},
+"T2": {"score": "2", "reason": "Links to tasks.md item, lib/storage.ts, issue #126 and design decision; not inspected.", "evidence": ["L49: tasks.md Fix loadMonsterTemplates...", "L11: #126"]}
+}
+}}

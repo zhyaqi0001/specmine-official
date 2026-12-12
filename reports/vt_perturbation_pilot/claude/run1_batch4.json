@@ -1,0 +1,62 @@
+{"documents": {
+"pilot:26c8fe854f4f9f31": {
+"V1": {"score": "2", "reason": "Behavioral spec with concrete observable outcomes: response shape, gate lists, retry_policy values, HTTP 200 with empty gates and warning on failure.", "evidence": ["L20: all 8 universal gates AND all 5 web gates", "L30: HTTP 200 with {\"gates\": [], \"warning\": ...}", "L44: retry_policy SHALL equal \"always\""]},
+"V2": {"score": "2", "reason": "Inputs (profile types, failure conditions, log content) and expected gate names are defined well enough to check; warning text is loosely specified but not material.", "evidence": ["L20: gate names enumerated", "L28: entry-point error, missing module", "L47: DEBUG log naming project, profile class, count"]},
+"T1": {"score": "2", "reason": "Scope bullets map to requirements and scenarios; retry policy and change_type_defaults are tied back to the entry shape and GateDefinition.", "evidence": ["L4: change-type defaults on GateDefinition", "L16: entry fields include change_type_defaults and retry_policy", "L34: retry_policy declared by the profile"]},
+"T2": {"score": "1", "reason": "Names GateDefinition, gate_retry_policy(), WebProjectType and other /api endpoints but gives no explicit links to companion specs or code; targets not inspected.", "evidence": ["L37: gate_retry_policy()[\"e2e\"]", "L11: other /api/{project}/... endpoints"]}
+},
+"pilot:60c6f52202bdddfc": {
+"V1": {"score": "2", "reason": "Install, integration test and npm audit outcomes are observable, with exit code 0 criteria.", "evidence": ["L15: install cleanly without peer dependency conflicts", "L37: exits with code 0"]},
+"V2": {"score": "2", "reason": "Exact versions, commands and audit level are given; the existing suites are the referenced test set.", "evidence": ["L9: ^12.0.1 ... ^29.4.11", "L35: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "CVE-resolution rationale in the requirement connects to the audit scenario and install/test scenarios.", "evidence": ["L9: resolve known HIGH/CRITICAL CVEs", "L37: zero HIGH or CRITICAL vulnerabilities"]},
+"T2": {"score": "1", "reason": "Refers to package.json and existing test suites by name but with no explicit links or specific CVE identifiers; targets not inspected.", "evidence": ["L14: npm install ... package.json updates", "L19: existing integration and e2e test suites"]}
+},
+"pilot:42f92a19f65b314c": {
+"V1": {"score": "2", "reason": "UUID format regex, grep for zero uuid references, and install exit code give observable checks.", "evidence": ["L17: regex for v4 UUID", "L65: zero matches", "L71: package-lock.json contains no uuid entries"]},
+"V2": {"score": "2", "reason": "Commands, file globs, exclusions, runtime version and regex are specified.", "evidence": ["L64: grep command with include globs excluding node_modules", "L55: Node 25.6.1"]},
+"T1": {"score": "2", "reason": "Removal reason ties to the modified requirement and the operability scenarios verify the removal.", "evidence": ["L47: drop-in replacement for uuid.v4()", "L69: uuid and @types/uuid removed"]},
+"T2": {"score": "1", "reason": "Names functions (transformMonster, transformSpell) but gives no links to code, tests or companion specs; not inspected.", "evidence": ["L15: transformMonster()", "L21: transformSpell()"]}
+},
+"pilot:6647c457a6dcc5f9": {
+"V1": {"score": "2", "reason": "Return values, state transitions, error handling and button display are observable.", "evidence": ["L47: command SHALL return null", "L79: Install vX.Y.Z button", "L26: updater SHALL abort installation"]},
+"V2": {"score": "1", "reason": "Some conditions are underspecified: what counts as 'valid entries' in latest.json, and UI text 'or equivalent'; version comparison and tamper test setup not defined.", "evidence": ["L10: contain valid entries for Windows, macOS, Linux", "L74: \"Up to date\" (or equivalent)", "L41: version higher than the running app version"]},
+"T1": {"score": "2", "reason": "Requirements reference each other explicitly (check_update, install_update, UI, capability).", "evidence": ["L62: after check_update returned an available update", "L95: so settings window can invoke check_update and install_update"]},
+"T2": {"score": "1", "reason": "Mentions latest.json, CI, TAURI_SIGNING_PRIVATE_KEY and application config as artifacts without explicit links; not inspected.", "evidence": ["L21: TAURI_SIGNING_PRIVATE_KEY", "L5: CI SHALL generate and commit this file"]}
+},
+"pilot:e3d422bf3c363a62": {
+"V1": {"score": "2", "reason": "Row deletion, Ok(()) return, log messages and UI state changes are observable.", "evidence": ["L18: table SHALL be empty ... log::info!", "L44: Cancel and Confirm controls", "L63: no reset or clear button SHALL be present"]},
+"V2": {"score": "1", "reason": "Mostly defined, but 'styled consistently' and 'make clear permanent' copy have no criteria, and the unnamed wrapper is not identified for tests.", "evidence": ["L39: styled consistently with the other group headings", "L34: copy SHALL make clear ... cannot be undone", "L13: a wrapper that invokes the command"]},
+"T1": {"score": "2", "reason": "Command, wrapper, UI confirmation and About-section removal are linked via shared actions.", "evidence": ["L49: wrapper SHALL be invoked", "L58: SHALL NOT contain Reset All Settings"]},
+"T2": {"score": "1", "reason": "References existing subsections and commands without explicit links to companion specs or code; not inspected.", "evidence": ["L32: consistent with the existing Integrations, Language, Logging, System Tray", "L5: sessions_clear Tauri command"]}
+},
+"pilot:3246d33dc755cbe4": {
+"V1": {"score": "1", "reason": "Per-call-site scenarios are checkable, but the zero-literal obligation has vague exclusions ('a few translation, cost and validation tables') so violation cannot be cleanly distinguished.", "evidence": ["L5: zero hardcoded short-model-name string literals", "L6: the defaults table, the resolver and a few translation, cost and validation tables"]},
+"V2": {"score": "1", "reason": "The set of allowed exception tables is not enumerated and no search procedure is defined, so the zero-literal evaluation depends on reviewer judgment.", "evidence": ["L6: a few translation, cost and validation tables", "L5: orchestrator, web module and entry points"]},
+"T1": {"score": "2", "reason": "Each call site scenario names its role and the roles and defaults are connected to the agent_small requirement.", "evidence": ["L36: resolve_model(\"review_escalation\") (default opus-4-6)", "L69: agent_small default in DIRECTIVE_DEFAULTS"]},
+"T2": {"score": "1", "reason": "Names many code symbols (dispatcher, digest, planner, canary) without explicit links; defaults table and resolver are not linked; not inspected.", "evidence": ["L14: dispatcher.resolve_change_model", "L69: DIRECTIVE_DEFAULTS"]}
+},
+"pilot:af22bdacdc2679ce": {
+"V1": {"score": "2", "reason": "Grouping, hiding of empty sections, default type and six visible fields are observable.", "evidence": ["L13: three labelled sections ... counts", "L43: appears in Player Characters section", "L55: no comma-joined name string appears"]},
+"V2": {"score": "2", "reason": "Concrete fixtures with characterType values and a network-request criterion define the checks.", "evidence": ["L11: 2 characters, 1 npc, 1 companion", "L69: no additional fetch or HTTP requests"]},
+"T1": {"score": "2", "reason": "The MODIFIED requirement explicitly points to the grouped sections defined in the ADDED requirement.", "evidence": ["L49: grouped CharacterMiniSummary sections described above"]},
+"T2": {"score": "1", "reason": "References CharacterMiniSummary, parties page and existing behavior without explicit links; not inspected.", "evidence": ["L7: CharacterMiniSummary", "L37: existing empty-member behavior preserved"]}
+},
+"pilot:c8409b61ebb3c015": {
+"V1": {"score": "2", "reason": "Service registration, duplicate error message, unregister calls and ACTIVE state are observable.", "evidence": ["L45: error logged \"Query model already loaded: myQuery\"", "L55: modelServiceRegistration.unregister() is called", "L65: bundle reaches ACTIVE state"]},
+"V2": {"score": "2", "reason": "Manifest header format, Karaf 4.4.7 and Pax Exam environment are specified.", "evidence": ["L24: Query-Models: name=myQuery;file=model/query.model", "L63: Karaf 4.4.7 test container"]},
+"T1": {"score": "2", "reason": "Architecture section and requirements map to the same components and callbacks.", "evidence": ["L10: QueryModelBundleTracker", "L26: QueryRegisterCallback loads the model"]},
+"T2": {"score": "1", "reason": "Mentions toDictionary(), QueryModel and integration tests by name but with no explicit links to code or test files; not inspected.", "evidence": ["L30: queryModel.toDictionary()", "L15: integration tests"]}
+},
+"pilot:f7ec73717db9d37a": {
+"V1": {"score": "2", "reason": "Hook presence, events, matchers, timeouts, backup and exit status are observable in settings.json.", "evidence": ["L9: settings.json SHALL contain all 5 memory hooks", "L37: exit 0 without modification", "L45: SHALL NOT contain any wt-hook-memory-* hooks"]},
+"V2": {"score": "2", "reason": "Exact timeout values, events, matchers and starting config states are defined.", "evidence": ["L12: PreToolUse matching \"Bash\" with timeout 5", "L28: invoked with no existing hooks scenario conditions"]},
+"T1": {"score": "2", "reason": "Layers L1-L5 in docs map to the named hooks and upgrade/deploy requirements reference the same hook set.", "evidence": ["L52: L1 (warmstart) ... L5 (save)", "L25: new memory hooks (warmstart, pretool, posttool)"]},
+"T2": {"score": "1", "reason": "Names scripts and hooks but gives no explicit links to companion specs or implementation files; documentation location unspecified; not inspected.", "evidence": ["L4: wt-hook-memory-recall ...", "L48: The documentation SHALL include a section"]}
+},
+"pilot:f255677cdf4c0602": {
+"V1": {"score": "2", "reason": "HTTP codes, post-delete GET results and loader id values are observable.", "evidence": ["L17: API returns HTTP 200", "L24: HTTP 401 and no document deleted", "L52: HTTP 404"]},
+"V2": {"score": "2", "reason": "Preconditions, endpoints and users are defined; UI 'no visible change' check is mildly informal but acceptable.", "evidence": ["L16: DELETE /api/monsters/[id] with valid auth token", "L51: User A deletes User B's template ID"]},
+"T1": {"score": "2", "reason": "The bug rationale links the deletion requirement to the loader id fix and the global loader requirement.", "evidence": ["L11: loadMonsterTemplates returned ObjectId string instead of UUID", "L29: consistent with the fix applied to all other loaders"]},
+"T2": {"score": "1", "reason": "References loaders and endpoints, but there are no explicit links to the companion spec or code for 'all other loaders'; not inspected.", "evidence": ["L29: all other loaders", "L36: storage.loadGlobalMonsterTemplates()"]}
+}
+}}

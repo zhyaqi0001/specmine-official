@@ -1,0 +1,62 @@
+{"documents": {
+"pilot:658bc57c4e77197f": {
+"V1": {"score": "1", "reason": "Behavioral spec for a read-only gate registry endpoint. Several core outcomes (web lists 13 gates, profile failure returns empty+warning, default retry) are not stated observably in scenarios, though the scope section and other scenarios give checkable outcomes.", "evidence": ["L20: THEN the system responds appropriately", "L29: THEN the system responds appropriately", "L37: retry_policy SHALL equal \"cached\""]},
+"V2": {"score": "1", "reason": "The expected 13 gates are never enumerated, so the web-profile check cannot be evaluated; the failure condition list is only examples.", "evidence": ["L18: Web project lists all 13 gates", "L28: entry-point error, missing module"]},
+"T1": {"score": "1", "reason": "Requirements and scenarios are grouped, but there is no explicit linkage to rationale or tasks; connections are structural only.", "evidence": ["L16: requirement with fields", "L32: retry_policy requirement"]},
+"T2": {"score": "2", "reason": "Names concrete targets (_get_universal_gates, profile.register_gates, gate_retry_policy, existing changes endpoint); targets were not inspected, so textual traceability only.", "evidence": ["L16: _get_universal_gates()", "L9: /api/{project}/changes/{name}", "L32: profile.gate_retry_policy()"]}
+},
+"pilot:3d9e0dfeb718ed4a": {
+"V1": {"score": "1", "reason": "Dependency upgrade requirement: the integration test scenario is observable, but the install and audit scenarios have vacuous outcomes, so the CVE-resolution obligation has no stated pass condition.", "evidence": ["L15: THEN the system responds appropriately", "L21: successfully boot the container", "L43: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "Versions are pinned and commands are specified (npm install, npm audit --audit-level=high), which gives sufficient evaluation conditions for this scope.", "evidence": ["L9: ^12.0.1 ... ^29.4.11", "L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Explicit traceability section maps proposal, design and requirement to tasks.", "evidence": ["L29: Proposal element -> Requirement", "L31: Requirement -> Task(s)"]},
+"T2": {"score": "2", "reason": "Links to design.md and names tasks; the targets were not inspected.", "evidence": ["L3: design.md link", "L31: Task(s): Update package.json..."]}
+},
+"pilot:0ee42e04fc0ce9bd": {
+"V1": {"score": "1", "reason": "Some scenarios give a checkable outcome (RFC 4122 v4 pattern, exit code 0) but several central ones, such as monster import, spell helper, hyphen strip and no uuid references, are vacuous.", "evidence": ["L17: THEN the system responds appropriately", "L23: matching the RFC 4122 v4 pattern", "L73: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "Grep command, Node version and npm install check are defined, giving sufficient conditions.", "evidence": ["L72: grep -r ...", "L79: exits with code 0 and package-lock.json contains no uuid entries"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decisions and scenarios to requirements.", "evidence": ["L51: Proposal element -> Requirement", "L54: Design decision 2 -> Scenario"]},
+"T2": {"score": "2", "reason": "References design.md and named tasks; not inspected.", "evidence": ["L3: design.md", "L55: Tasks: migrate-source-files, ..."]}
+},
+"pilot:eb284aeb00a03e63": {
+"V1": {"score": "1", "reason": "Autoupdate spec has several concrete outcomes (version equals tag, null when up to date, button text) but key outcomes (manifest present, rejection of tampered bundle, update available, network unreachable) are vacuous.", "evidence": ["L10: THEN the system responds appropriately", "L26: THEN the system responds appropriately", "L52: THEN the system responds appropriately"]},
+"V2": {"score": "1", "reason": "Network failure and unreachable conditions have no timeout or definition, and tampering inputs are not defined.", "evidence": ["L51: manifest URL is unreachable", "L25: signature does not match"]},
+"T1": {"score": "1", "reason": "No explicit links; connections between requirements (check_update to install_update, UI) are implicit.", "evidence": ["L62: after check_update returned", "L69: call install_update"]},
+"T2": {"score": "2", "reason": "Names concrete artifacts (latest.json, tauri.conf.json, capabilities/default.json, TAURI_SIGNING_PRIVATE_KEY); not inspected.", "evidence": ["L21: tauri.conf.json", "L95: src-tauri/capabilities/default.json"]}
+},
+"pilot:e827f3e4c9a7929a": {
+"V1": {"score": "1", "reason": "Some outcomes are observable (Ok(()), logging 0 rows, About has no reset), but the core clear-removes-rows, failure logging and confirmation scenarios have vacuous outcomes.", "evidence": ["L19: THEN the system responds appropriately", "L28: THEN the system responds appropriately", "L44: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "The SQL, command names, log levels and UI elements are specific enough to set up checks.", "evidence": ["L5: DELETE FROM sessions within a transaction", "L9: log::info! before the delete"]},
+"T1": {"score": "1", "reason": "No traceability links; requirements relate implicitly.", "evidence": ["L32: Data subsection with two actions", "L58: About section no longer contains"]},
+"T2": {"score": "2", "reason": "Names commands.rs, src/lib/ipc/index.ts, and existing logging conventions; not inspected.", "evidence": ["L7: commands.rs", "L13: src/lib/ipc/index.ts"]}
+},
+"pilot:51678f86a04310b6": {
+"V1": {"score": "1", "reason": "Zero-literal rule is observable, but many touch-point scenarios give no outcome.", "evidence": ["L19: THEN the system responds appropriately", "L44: THEN the system responds appropriately", "L80: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "Exact literal list and allowed-exception files are enumerated, so a search-based check is well defined.", "evidence": ["L5: list of model literals", "L7: DIRECTIVE_DEFAULTS exceptions"]},
+"T1": {"score": "1", "reason": "Second requirement ties to the first via agent_small default, but no explicit links; the role names used are not mapped to a table.", "evidence": ["L72: agent_small default sonnet", "L40: review_escalation"]},
+"T2": {"score": "2", "reason": "Names concrete files and functions (config.py, model_config.py, cost.py); not inspected.", "evidence": ["L7: lib/set_orch/config.py", "L9: subprocess_utils.py::_MODEL_MAP"]}
+},
+"pilot:2d0c145b9b27b194": {
+"V1": {"score": "1", "reason": "Grouping, hiding and default scenarios are observable in places, but the three-section, NPC-only, zero-member and comma-list scenarios have vacuous outcomes.", "evidence": ["L13: THEN the system responds appropriately", "L25: THEN the system responds appropriately", "L55: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "Inputs (characterType values, characterIds: []) and checked fields are concrete.", "evidence": ["L11: characterType values", "L31: all six fields visible"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal, design decision 5 and tasks to requirements.", "evidence": ["L63: Proposal element -> Requirement", "L67: Requirement -> Task"]},
+"T2": {"score": "2", "reason": "References design.md, a task and components (CharacterMiniSummary); not inspected.", "evidence": ["L3: design.md", "L67: Task: Update party list card rendering"]}
+},
+"pilot:f23f2cfb68fcd761": {
+"V1": {"score": "1", "reason": "Service registration and unregister have observable calls, but bundle discovery, duplicate rejection and Karaf load scenarios are vacuous.", "evidence": ["L26: THEN the system responds appropriately", "L45: THEN the system responds appropriately", "L64: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "Manifest header format, Karaf and Pax Exam versions and API calls are specified.", "evidence": ["L24: Query-Models: name=myQuery;file=model/query.model", "L62: Karaf 4.4.7"]},
+"T1": {"score": "1", "reason": "Architecture section describes components and requirements refer to them, but links are implicit.", "evidence": ["L10: QueryModelBundleTracker", "L21: SHALL track bundles"]},
+"T2": {"score": "2", "reason": "Names modules and file paths (osgi, osgi-itest, QueryModelBundleTracker.java); not inspected.", "evidence": ["L10: osgi/src/main/java/.../QueryModelBundleTracker.java", "L15: osgi-itest module"]}
+},
+"pilot:114c49f45ac41bc2": {
+"V1": {"score": "1", "reason": "Timeouts and no-modification outcomes are observable, but fresh deploy, upgrade and --no-memory outcomes are vacuous.", "evidence": ["L9: THEN the system responds appropriately", "L26: THEN the system responds appropriately", "L38: THEN the system responds appropriately"]},
+"V2": {"score": "2", "reason": "Hook names, events, matchers and timeouts are enumerated, giving definite inputs and expected values.", "evidence": ["L4: hook list with timeouts", "L13: timeout 10"]},
+"T1": {"score": "1", "reason": "No explicit links among requirements; relation between hooks and L1-L5 doc layers is implied.", "evidence": ["L45: L1..L5 layers", "L20: new memory hooks"]},
+"T2": {"score": "2", "reason": "Names wt-deploy-hooks, settings.json and docs/developer-memory.md; not inspected.", "evidence": ["L4: wt-deploy-hooks", "L44: docs/developer-memory.md"]}
+},
+"pilot:6efb1f62f3332da7": {
+"V1": {"score": "1", "reason": "Unauthenticated 401 and cross-user 404 outcomes are observable, but the central deletion and loader-UUID scenarios are vacuous.", "evidence": ["L17: THEN the system responds appropriately", "L36: THEN the system responds appropriately", "L23: API returns HTTP 401"]},
+"V2": {"score": "2", "reason": "Endpoint, auth conditions and deleteOne filter are concrete enough to set up checks.", "evidence": ["L16: DELETE /api/monsters/[id]", "L11: deleteOne({ id, userId })"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal and design decision to requirements and tasks.", "evidence": ["L44: Proposal element -> Requirement", "L46: Design decision 1"]},
+"T2": {"score": "2", "reason": "Links to tasks.md, design and issue #126; not inspected.", "evidence": ["L30: tracked in #126", "L47: tasks.md"]}
+}
+}}
