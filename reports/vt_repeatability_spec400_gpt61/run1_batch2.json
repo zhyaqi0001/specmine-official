@@ -1,0 +1,64 @@
+{
+  "documents": {
+    "main:2d62c0683c26b88c": {
+      "V1": {"score": "1", "reason": "这份归档的日志行为规格对轮转和具名故障提供可观察结果，但前端哪些成功操作属于必须记录的重大操作未界定，无法判断日志覆盖是否合格。仅评审所给文本，未执行实现。", "evidence": ["L26: The system SHALL rotate log files using a 5 MB per-file size limit", "L142: info on successful major operations.", "L151: WHEN** a Svelte window completes its startup sequence"]},
+      "V2": {"score": "1", "reason": "平台、大小阈值及部分故障条件明确，但其他 Rust 错误的 appropriate level 与前端 major operations 缺少判定规则，不能一致评定日志级别和覆盖。未检查代码或运行测试。", "evidence": ["L26: 5 MB per-file size limit", "L85: at the appropriate level", "L142: info on successful major operations."]},
+      "T1": {"score": "2", "reason": "日志规格通过逐项需求及其场景把轮转阈值、触发条件和归档结果直接关联，也关联前端失败与日志结果。评审覆盖完整所给文本。", "evidence": ["L26: The system SHALL rotate log files", "L30: WHEN** the active log file reaches 5 MB", "L147: THEN** an error-level entry is written to the log file from the frontend context"]},
+      "T2": {"score": "2", "reason": "规格明确将前端日志转发连接到可识别的 @tauri-apps/plugin-log 包及 Rust log 宏，足以导航至相关实现目标。包与代码未检查，文本链接不证明实现。", "evidence": ["L85: replace all existing `eprintln!` calls with `log::` macro calls", "L142: use `@tauri-apps/plugin-log` in both Svelte windows"]}
+    },
+    "main:4bf94c6bb795adf3": {
+      "V1": {"score": "2", "reason": "无障碍权限行为规格给出权限查询布尔值、提示显示及焦点恢复后消失等可观察结果。评审覆盖完整文本，未运行实现。", "evidence": ["L8: THEN** `accessibility_trusted` SHALL return `false`", "L28: THEN** a notice SHALL be displayed above the shortcut inputs", "L53: THEN** the notice SHALL disappear without requiring a restart or manual refresh"]},
+      "V2": {"score": "2", "reason": "可检查条件明确区分 macOS 授权与未授权、其他平台以及切回设置窗口，目标系统设置面板也有指定。未运行测试。", "evidence": ["L7: WHEN** the app has not been granted Accessibility access", "L17: WHEN** `accessibility_trusted` is called on Windows or Linux", "L33: opens System Settings → Privacy & Security → Accessibility"]},
+      "T1": {"score": "2", "reason": "各行为需求直接连接到对应授权状态、提示动作和焦点恢复场景，足以从行为导航到验收结果。评审覆盖完整所给文本。", "evidence": ["L3: IPC command `accessibility_trusted`", "L8: THEN** `accessibility_trusted` SHALL return `false`", "L47: re-check trust status each time the settings window regains focus"]},
+      "T2": {"score": "0", "reason": "权限查询和设置提示需要实现，但规格没有将它们连接到可识别的项目代码、测试或配套规格；命令名本身没有定位跨文档目标。未检查任何外部目标。", "evidence": ["L3: IPC command `accessibility_trusted`", "L22: display a notice at the top of the Shortcuts settings section"]}
+    },
+    "main:77ca86ebe0ed8fe9": {
+      "V1": {"score": "2", "reason": "自动更新行为及发布配置规格为清单、签名、更新命令和设置界面提供可观察通过或失败结果。评审覆盖完整文本，未验证实际发布。", "evidence": ["L10: `latest.json` SHALL exist at the repo root", "L26: `tauri-plugin-updater` SHALL abort the installation and report an error", "L79: SHALL show an \"Install vX.Y.Z\" button"]},
+      "V2": {"score": "2", "reason": "规格给出发布标签、平台包、签名匹配与否、版本比较以及网络不可达等可执行检查条件。未执行 CI 或检查部署环境。", "evidence": ["L14: WHEN** the CI run is triggered by a version tag", "L25: WHEN** the downloaded bundle's signature does not match the public key", "L51: WHEN** `check_update` is called and the manifest URL is unreachable"]},
+      "T1": {"score": "2", "reason": "清单生成、签名、版本查询和界面行为分别与场景结果直接相连；设置按钮也明确调用安装命令。评审覆盖完整所给文本。", "evidence": ["L5: CI SHALL generate and commit this file", "L15: the `version` field in `latest.json` SHALL equal `1.2.0`", "L69: Clicking it SHALL call `install_update`."]},
+      "T2": {"score": "2", "reason": "规格将清单、签名公钥和能力声明关联到具名仓库文件与更新插件，跨制品目标可识别。未检查这些目标或验证其内容。", "evidence": ["L5: a `latest.json` file at the root of the `main` branch", "L21: embedded in `tauri.conf.json`", "L95: `src-tauri/capabilities/default.json`"]}
+    },
+    "main:794e91a0af74d733": {
+      "V1": {"score": "2", "reason": "秒级计时设置迁移规格给出旧值转换、新安装默认值、重启持久化和旧键删除等可观察结果。仅评审文本，未执行迁移。", "evidence": ["L10: MIGRATION_2 SHALL insert `time_work_secs = \"1800\"` and delete `time_work_mins`", "L20: `time_work_secs` SHALL equal `\"339\"` in the database", "L30: SHALL return zero rows"]},
+      "V2": {"score": "2", "reason": "旧值、目标秒数、初装键值以及迁移后查询均明确，足以设置和判定主要检查。未检查数据库或运行测试。", "evidence": ["L9: `time_work_mins = \"30\"`", "L15: `time_work_secs = \"1500\"`", "L30: `SELECT key FROM settings WHERE key LIKE '%_mins'`"]},
+      "T1": {"score": "2", "reason": "迁移、读取和默认值需求被具体升级、新装、重启与重置场景连接到预期键值。评审覆盖完整所给文本。", "evidence": ["L5: MIGRATION_2 SHALL convert existing minute values to seconds", "L10: `time_work_secs = \"1800\"`", "L20: the Settings struct SHALL expose `time_work_secs = 339`"]},
+      "T2": {"score": "2", "reason": "规格将迁移及读取行为明确连接到具名 MIGRATION_2、load() 和 settings 数据库键，目标可识别。未检查目标实现或数据库。", "evidence": ["L5: MIGRATION_2 SHALL convert existing minute values to seconds", "L5: The `load()` function SHALL read from the new keys", "L15: the settings table SHALL contain"]}
+    },
+    "main:7dfdf5851beafb1a": {
+      "V1": {"score": "2", "reason": "主题选择行为规格区分当前及非当前选择器的保存与即时视觉结果，并要求两者均可访问。评审覆盖完整文本，未运行界面。", "evidence": ["L10: `theme_light` is saved and the selected theme is applied immediately", "L20: the selection is saved but the visible theme does not change", "L30: both the light and dark pickers are reachable"]},
+      "V2": {"score": "2", "reason": "明暗模式、自动模式下的系统暗色状态、操作对象和默认值均有具体设定，可构造主要检查。未验证主题资源或实现。", "evidence": ["L5: Defaults SHALL be `\"Pomotroid\"` for both.", "L14: mode is `\"dark\"`", "L24: mode is `\"auto\"`, the OS is dark"]},
+      "T1": {"score": "2", "reason": "两个独立选择器的需求与明暗、非活动和自动模式场景直接对应，连接保存动作及界面结果。评审覆盖完整所给文本。", "evidence": ["L5: two independent theme selections: `theme_light` and `theme_dark`", "L15: `theme_dark` is saved and the selected theme is applied immediately", "L25: `theme_light` is saved but the active theme remains the dark theme"]},
+      "T2": {"score": "0", "reason": "这是修改主题行为的规格，但没有指向可识别的配套规格、源码文件或测试；状态键名不足以定位跨制品目标。相关目标未检查。", "evidence": ["L1: ## MODIFIED Requirements", "L5: `theme_light` and `theme_dark`"]}
+    },
+    "main:8561811b569933e2": {
+      "V1": {"score": "2", "reason": "会话历史及数据管理行为规格明确删除结果、错误日志、确认与取消的可观察结果。评审覆盖完整文本，未执行操作。", "evidence": ["L18: all rows SHALL be deleted", "L28: a `log::error!` message SHALL be emitted", "L54: no data SHALL be deleted and the row SHALL return to its initial button state"]},
+      "V2": {"score": "2", "reason": "规格区分非空、空表及数据库失败，并给出按钮、确认操作和日志前缀，使关键检查条件可设置。未检查数据库与界面实现。", "evidence": ["L17: `sessions` table contains one or more rows", "L22: `sessions` table is already empty", "L27: the database operation fails"]},
+      "T1": {"score": "2", "reason": "删除命令、日志与 UI 确认模式直接连接到成功、失败和取消场景及预期结果。评审覆盖完整所给文本。", "evidence": ["L5: `sessions_clear` Tauri command", "L13: `clearSessionHistory()` wrapper", "L49: `clearSessionHistory()` SHALL be invoked"]},
+      "T2": {"score": "2", "reason": "规格将命令、日志约定和包装函数连接到可识别的 commands.rs 和 IPC 源文件。目标未检查，不能据此认定实现存在或正确。", "evidence": ["L7: existing logging conventions in `commands.rs`", "L13: `src/lib/ipc/index.ts`"]}
+    },
+    "main:bdd2627a7036ee8b": {
+      "V1": {"score": "2", "reason": "字体行为规格给出离线字体渲染、文本继承、光学尺寸和快捷键字体的可观察目标。评审覆盖完整文本，未检查实际字体或渲染。", "evidence": ["L10: all UI text SHALL render in Mona Sans", "L24: the font SHALL use high optical-size letterforms", "L38: the key combination text SHALL render in Mona Sans Mono"]},
+      "V2": {"score": "1", "reason": "尽管指定 auto 和字号示例，高低光学尺寸字形仅以更紧、更高对比或更开放描述，未定义比较基准或判定程序，字形结果不能稳定验收。未检查字体文件。", "evidence": ["L19: `font-optical-sizing: auto`", "L23: timer display renders at ~2.8rem", "L29: low optical-size letterforms (more open, better legibility)"]},
+      "T1": {"score": "2", "reason": "字体嵌入、光学尺寸和快捷键字体分别与对应离线、字号及组件渲染场景直接相连。评审覆盖完整所给文本。", "evidence": ["L5: embed Mona Sans as a variable font", "L10: all UI text SHALL render in Mona Sans", "L33: keyboard shortcut input component SHALL use Mona Sans Mono"]},
+      "T2": {"score": "1", "reason": "规格给出了需嵌入的 Mona Sans 和 Mona Sans Mono 字体资产名称，但未定位具体字体文件、来源或验证制品，跨制品连接不完整。字体资产未检查。", "evidence": ["L5: embed Mona Sans as a variable font", "L33: use Mona Sans Mono as its font family"]}
+    },
+    "main:dac0fdaddaadb933": {
+      "V1": {"score": "1", "reason": "这份日志行为规格对轮转和具名故障提供可观察结果，但前端哪些成功操作属于必须记录的重大操作未界定，无法判断日志覆盖是否合格。仅评审所给文本，未执行实现。", "evidence": ["L26: The system SHALL rotate log files using a 5 MB per-file size limit", "L142: info on successful major operations.", "L151: WHEN** a Svelte window completes its startup sequence"]},
+      "V2": {"score": "1", "reason": "平台、大小阈值及部分故障条件明确，但其他 Rust 错误的 appropriate level 与前端 major operations 缺少判定规则，不能一致评定日志级别和覆盖。未检查代码或运行测试。", "evidence": ["L26: 5 MB per-file size limit", "L85: at the appropriate level", "L142: info on successful major operations."]},
+      "T1": {"score": "2", "reason": "日志规格通过逐项需求及其场景把轮转阈值、触发条件和归档结果直接关联，也关联前端失败与日志结果。评审覆盖完整所给文本。", "evidence": ["L26: The system SHALL rotate log files", "L30: WHEN** the active log file reaches 5 MB", "L147: THEN** an error-level entry is written to the log file from the frontend context"]},
+      "T2": {"score": "2", "reason": "规格明确将前端日志转发连接到可识别的 @tauri-apps/plugin-log 包及 Rust log 宏，足以导航至相关实现目标。包与代码未检查，文本链接不证明实现。", "evidence": ["L85: replace all existing `eprintln!` calls with `log::` macro calls", "L142: use `@tauri-apps/plugin-log` in both Svelte windows"]}
+    },
+    "main:0cf2415886b1e19e": {
+      "V1": {"score": "1", "reason": "这份组件整合提案兼设计和任务计划，明确卡片 padding 与上传功能，但仅列出错误处理和文件校验，未规定失败时可观察的处理结果。全面阅读了所给文本，未检查代码。", "evidence": ["L25: Handle all padding (both x and y) consistently with `p-6` default", "L64: Error handling", "L67: Max file size validation"]},
+      "V2": {"score": "1", "reason": "提案示例给出一次配置，但没有为上传错误、大小或类型校验定义适用输入及判断规则，无法一致验收共享组件。全面阅读所给文本，未检查实现。", "evidence": ["L64: Error handling", "L67: Max file size validation", "L76: maxSize={5 * 1024 * 1024}"]},
+      "T1": {"score": "2", "reason": "提案把重复上传问题直接连接到共享组件、使用示例和逐处替换计划，也列出相应测试类型。评审覆盖完整所给文本。", "evidence": ["L14: `InlineImageUpload` is implemented separately in 7+ components", "L46: Create a single, reusable `ImageUploadZone` component", "L102: Add comprehensive tests for ImageUploadZone"]},
+      "T2": {"score": "2", "reason": "提案列明多个现有重复实现的路径、拟创建的组件路径及替换计划，跨代码制品导航明确。所列文件和测试均未检查。", "evidence": ["L49: `src/lib/components/ideas/IdeaDetail.svelte`", "L57: `src/lib/components/base/ImageUploadZone.svelte`", "L95: Replace InlineImageUpload in IdeaDetail"]}
+    },
+    "main:1f9dbdc2e6b27418": {
+      "V1": {"score": "1", "reason": "任务界面行为规格给出多组具体场景，但核心下一步推荐和拆解改进仍要求 appropriate、logical 或 improve 而无足以判别正确性的结果规则。完整评审所给文本，未检查现有功能或实现。", "evidence": ["L232: verify algorithm suggests appropriate task", "L270: suggests 3-7 logical subtasks", "L642: system MUST learn patterns and improve future suggestions"]},
+      "V2": {"score": "1", "reason": "规格虽给出多项时间阈值，但任务推荐只列因素而未定义权重或排序规则，性能验收也未定义设备等环境，导致同一输入无法一致判断结果。未运行性能或可用性测试。", "evidence": ["L607: suggests 1-3 tasks based on priority algorithm", "L608: Task suggestion algorithm MUST consider", "L795: within 2 seconds on standard broadband connection"]},
+      "T1": {"score": "2", "reason": "规格把用户故事、独立测试和具名功能需求连接到任务视图与字段等行为，能导航至具体验收场景；明确延后的功能不作为当前验收。评审覆盖完整所给文本。", "evidence": ["L82: Independent Test", "L86: default list view showing all tasks", "L438: FR-001**: System MUST provide five primary task view modes"]},
+      "T2": {"score": "2", "reason": "规格明确连接已有 task_stages 数据结构与新任务视图，并将拆解匹配指向具名 task_breakdown_patterns 表；这提供可识别的跨制品目标。现有系统和数据库均未检查，因此不确认实际关系。", "evidence": ["L14: existing task_stages and team_id architecture", "L566: Tasks MUST continue using existing task_stages system", "L636: query `task_breakdown_patterns` table"]}
+    }
+  }
+}

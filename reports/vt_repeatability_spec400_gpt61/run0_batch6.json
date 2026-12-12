@@ -1,0 +1,1427 @@
+{
+  "documents": {
+    "main:8cfd4cbdf6307889": {
+      "V1": {
+        "score": "1",
+        "reason": "个人笔记行为规范的接口和保存可观察，但标签只说取开头有意义的文本，具体输出无法稳定判定。",
+        "evidence": [
+          "L118: #### Scenario: Saved HTML has meaningful leading text",
+          "L120: - **THEN** the note list MUST use that text as the display label"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "保存依赖可见文本归一化，但未定义规则，图片等内容是否可保存无法稳定判定。",
+        "evidence": [
+          "L72: #### Scenario: Save button is enabled only for meaningful dirty content",
+          "L73: - **WHEN** the editor content is empty after visible-text normalization or has no changes from the last saved server value"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "保存要求与服务端返回后重置编辑器的场景明确相连。",
+        "evidence": [
+          "L69: ### Requirement: Saving MUST be explicit and rehydrate from sanitized HTML",
+          "L83: - **THEN** the frontend MUST replace the editor draft with the returned `contentHtml`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指明笔记 API 和路由，但未定位对应契约、实现或测试；目标未检查。",
+        "evidence": [
+          "L8: - **THEN** the frontend MUST call `GET /me/notes` through `fetchAuthenticated()`",
+          "L92: The system SHALL provide a protected `/notes` workspace for larger personal-note editing, viewing, and screen-share preparation."
+        ]
+      }
+    },
+    "main:8ea75eb833be3af6": {
+      "V1": {
+        "score": "1",
+        "reason": "凭据行文案和布局可检查，但宽度变化是否令人不适没有可判别的标准。",
+        "evidence": [
+          "L34: - **THEN** the row-level model action shows pending feedback with the label `Đang kiểm tra...`",
+          "L35: - **AND** the pending state does not change the row layout width in a jarring way"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "未定义桌面视口范围或布局切换条件，边界宽度的验收输入不稳定。",
+        "evidence": [
+          "L40: #### Scenario: Desktop row aligns API key and model",
+          "L41: - **WHEN** a user views an editable credential row on a desktop-width viewport",
+          "L42: - **THEN** the API key input and model summary are presented on the same row"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模型动作要求连接到已选模型及验证结果场景。",
+        "evidence": [
+          "L19: ### Requirement: Row-level model action",
+          "L29: - **THEN** the row-level model action is labeled `Đổi model`",
+          "L30: - **AND** activating it still validates the row API key through the model catalog before model selection"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "模型目录和 Input 被提及，但未定位接口契约或实现工件；目标未检查。",
+        "evidence": [
+          "L30: - **AND** activating it still validates the row API key through the model catalog before model selection",
+          "L43: - **AND** the model summary height aligns with the default shadcn `Input` height"
+        ]
+      }
+    },
+    "main:9174c2f5a39a9815": {
+      "V1": {
+        "score": "2",
+        "reason": "预设一致性规范提供 CLI 差异、样式覆盖和组件组合等可观察检查。",
+        "evidence": [
+          "L24: - **WHEN** `pnpm dlx shadcn@latest add <component> --dry-run` reports an installed wrapper as `overwrite`",
+          "L25: - **THEN** the wrapper is reviewed with `--diff`",
+          "L74: - **THEN** the controls SHALL use `ButtonGroup` from `@/components/ui/button-group`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "wrapper 对齐依赖运行时 registry 输出和 latest 预设基线；必要外部材料未检查。",
+        "evidence": [
+          "L21: The system SHALL keep installed files in `components/ui/*` aligned with the `radix-nova` shadcn registry output.",
+          "L24: - **WHEN** `pnpm dlx shadcn@latest add <component> --dry-run` reports an installed wrapper as `overwrite`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "预设例外和 Graph View 组合要求分别连接具体审查场景。",
+        "evidence": [
+          "L33: #### Scenario: Local wrapper exception is requested",
+          "L35: - **THEN** the deviation is explicitly documented in the implementing change",
+          "L74: - **THEN** the controls SHALL use `ButtonGroup` from `@/components/ui/button-group`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确连接 AGENTS.md 和具体组件文件；目标未检查，不推断实际符合。",
+        "evidence": [
+          "L57: The system SHALL document shadcn preset conformance in `AGENTS.md` so future implementation and review work preserve the `radix-nova` baseline.",
+          "L74: - **THEN** the controls SHALL use `ButtonGroup` from `@/components/ui/button-group`"
+        ]
+      }
+    },
+    "main:93602270d51bb7b0": {
+      "V1": {
+        "score": "2",
+        "reason": "周流增量给出时间过滤、导航和当前时间线的可观察结果。",
+        "evidence": [
+          "L16: - **THEN** the backend request includes a filter equivalent to `scheduledAt ge '2026-06-01T00:00:00+07:00' and scheduledAt lt '2026-06-08T00:00:00+07:00'`",
+          "L64: - **THEN** the event stream does not display the current-time line"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "单次周请求只规定大的固定 size，未定义大小或超出大小时的评估条件，完整周流无法稳定验收。",
+        "evidence": [
+          "L19: The economic calendar list page SHALL use a single large backend week-window request instead of visible pagination controls.",
+          "L23: - **THEN** it uses backend `page=0`, a large fixed `size`, and `sort=scheduledAt_asc` unless the user has selected another supported sort"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "时间窗口要求与具体 UTC+7 请求示例相连。",
+        "evidence": [
+          "L3: ### Requirement: UTC+7 week-window loading",
+          "L16: - **THEN** the backend request includes a filter equivalent to `scheduledAt ge '2026-06-01T00:00:00+07:00' and scheduledAt lt '2026-06-08T00:00:00+07:00'`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有搜索、同步及权限行为，但未定位其定义或实现；依赖未检查。",
+        "evidence": [
+          "L77: ### Requirement: Existing calendar list behavior is preserved",
+          "L82: - **THEN** search and sync controls remain available with localized labels and existing permission behavior"
+        ]
+      }
+    },
+    "main:95f0dc677a0e8e22": {
+      "V1": {
+        "score": "2",
+        "reason": "图表增量可通过工具栏位置、标记配置及高低值访问进行检查。",
+        "evidence": [
+          "L8: - **THEN** the system displays freshness metadata in the trailing toolbar near the refresh action",
+          "L40: - **THEN** `candle.priceMark.high.show` is set to `false`",
+          "L45: - **THEN** users can still inspect exact values through the chart axis, crosshair, or candle tooltip behavior"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "有效响应时间、图表渲染及样式创建条件足以组织相应检查。",
+        "evidence": [
+          "L7: - **WHEN** the market chart has successfully loaded candle data with a valid response `to` time",
+          "L38: #### Scenario: Chart styles are created"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "隐藏高低标记的要求与配置和仍可访问数值的场景相连。",
+        "evidence": [
+          "L35: ### Requirement: High and low price mark visibility",
+          "L40: - **THEN** `candle.priceMark.high.show` is set to `false`",
+          "L45: - **THEN** users can still inspect exact values through the chart axis, crosshair, or candle tooltip behavior"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出图表样式 helper 和配置键，但未定位实现文件或其他契约；目标未检查。",
+        "evidence": [
+          "L29: - **THEN** `candle.priceMark.last.text.family` uses the app font family resolved from the chart style helper",
+          "L40: - **THEN** `candle.priceMark.high.show` is set to `false`"
+        ]
+      }
+    },
+    "main:989a0c5c596166c2": {
+      "V1": {
+        "score": "2",
+        "reason": "本地化规范给出 cookie、字典键、语言元数据及请求头等可观察结果。",
+        "evidence": [
+          "L15: - **THEN** the system MUST fall back to Vietnamese (`vi`)",
+          "L47: - **THEN** the `<html>` element MUST use `lang=\"vi\"` for Vietnamese and `lang=\"en\"` for English",
+          "L109: - **THEN** the request MUST include `Accept-Language` set to the active app locale"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "有效及无效 cookie、切换语言和请求体类型等评估条件明确。",
+        "evidence": [
+          "L14: - **WHEN** the `signapse_locale` cookie is absent, empty, or contains an unsupported value",
+          "L20: - **WHEN** a user selects a supported language",
+          "L123: #### Scenario: FormData request body is sent"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "语言来源与字典、元数据和后端语言传播场景明确相连。",
+        "evidence": [
+          "L5: The system SHALL use a cookie-based app locale preference as the source of truth for frontend product language.",
+          "L10: - **THEN** the system MUST use that locale for frontend copy, document language metadata, formatting, and backend API language propagation"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "要求 API mapping 文档记录语言契约，但未给出具体文档位置；目标未检查。",
+        "evidence": [
+          "L138: #### Scenario: API mapping documentation is reviewed",
+          "L141: - **THEN** it MUST describe that frontend backend calls use `Accept-Language` from the active app locale"
+        ]
+      }
+    },
+    "main:996248d4c58c0d5e": {
+      "V1": {
+        "score": "2",
+        "reason": "台账规范规定可对照的端点、模式、权限和集成状态。",
+        "evidence": [
+          "L7: The system SHALL keep `docs/APIMAPPING.md` aligned with `docs/api_mapping.json` for documented endpoint semantics, including paths, operation IDs, request and response schema names, enum values, and `x-signapse-auth` permission metadata.",
+          "L45: - **AND** it MUST NOT document `includeAnnotations` as a candle request field"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "全面判断快照一致性及真实集成状态需要指定 JSON 和前端代码；本次未检查。",
+        "evidence": [
+          "L7: The system SHALL keep `docs/APIMAPPING.md` aligned with `docs/api_mapping.json` for documented endpoint semantics, including paths, operation IDs, request and response schema names, enum values, and `x-signapse-auth` permission metadata.",
+          "L53: - **WHEN** frontend code is updated to call the annotation endpoint"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "台账权限要求与从认证元数据提取权限的场景相连。",
+        "evidence": [
+          "L28: ### Requirement: API mapping ledger documents Telegram permissions from auth metadata",
+          "L32: - **WHEN** a Telegram endpoint has an `x-signapse-auth.permissions` manage permission in `docs/api_mapping.json`",
+          "L33: - **THEN** the corresponding `docs/APIMAPPING.md` note includes that permission"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将台账与后端快照文件相连；目标未检查，不推断实际相符。",
+        "evidence": [
+          "L7: The system SHALL keep `docs/APIMAPPING.md` aligned with `docs/api_mapping.json` for documented endpoint semantics, including paths, operation IDs, request and response schema names, enum values, and `x-signapse-auth` permission metadata.",
+          "L40: The system SHALL document the split market chart candle and annotation endpoints from `docs/api_mapping.json` in `docs/APIMAPPING.md`."
+        ]
+      }
+    },
+    "main:9c6393fb325c14db": {
+      "V1": {
+        "score": "2",
+        "reason": "双层骨架规范区分页级和图表级加载，并规定可见工具栏、图表及注释轨。",
+        "evidence": [
+          "L11: - **THEN** the page-level skeleton displays a cardless toolbar-shaped placeholder",
+          "L31: - **AND** only the chart/data region is replaced by the chart-level skeleton"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "评估骨架与最终图表及事件轨的尺寸一致性需要最终界面基准；本次未检查。",
+        "evidence": [
+          "L23: - **THEN** the placeholder uses the same top spacing and rounded chart surface rhythm as the final market chart surface",
+          "L41: - **AND** the rail skeleton mirrors the final event rail height and spacing"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图表加载要求与注释层开关场景直接相连。",
+        "evidence": [
+          "L25: ### Requirement: Chart-level candle loading skeleton",
+          "L38: #### Scenario: Annotation rail skeleton follows annotation mode",
+          "L43: #### Scenario: Annotation rail skeleton is omitted when disabled"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "最终图表及事件轨是比较基准，但未定位其规范或实现；目标未检查。",
+        "evidence": [
+          "L23: - **THEN** the placeholder uses the same top spacing and rounded chart surface rhythm as the final market chart surface",
+          "L41: - **AND** the rail skeleton mirrors the final event rail height and spacing"
+        ]
+      }
+    },
+    "main:9dea84f7b0fed404": {
+      "V1": {
+        "score": "2",
+        "reason": "分页增量给出选项、URL 更新、禁用状态和无水平位移等可观察结果。",
+        "evidence": [
+          "L10: - **THEN** the system updates the `size` query parameter",
+          "L23: - **THEN** it presents `10`, `20`, `50`, and `100` as the available page-size values",
+          "L51: - **THEN** the select control and neighboring toolbar controls keep their positions without horizontal shift"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "页大小变化、默认设置和 pending 过渡的检查条件明确。",
+        "evidence": [
+          "L9: - **WHEN** the user selects a different page size option",
+          "L27: - **WHEN** a list page uses the shared pagination default without an explicit product-specific override",
+          "L38: - **WHEN** a sort change transition is pending"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "共享选择器 pending 要求连接排序和页大小的具体场景。",
+        "evidence": [
+          "L32: ### Requirement: Disable-only pending feedback for shared list selects",
+          "L38: - **WHEN** a sort change transition is pending",
+          "L39: - **THEN** the sort select is disabled"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "共享分页和工具栏按功能称呼，未定位代码或测试；未检查外部工件。",
+        "evidence": [
+          "L34: The system SHALL use disable-only pending feedback for shared URL-driven toolbar select controls, including sort and page-size selectors, and SHALL NOT show inline select spinners for those controls.",
+          "L45: - **THEN** the page-size select is disabled"
+        ]
+      }
+    },
+    "main:a489ca434ebac364": {
+      "V1": {
+        "score": "2",
+        "reason": "hydration 增量给出根因调查、稳定 ID、禁止的修复方式和文档要求，均可检查。",
+        "evidence": [
+          "L19: - **THEN** the implementation MUST provide a stable content id and use the same id for the trigger/content relationship without changing visible behavior",
+          "L33: - **THEN** the implementation MUST prefer the app-level fix over disabling SSR, mount-only rendering, `suppressHydrationWarning`, or patching `components/ui/*`",
+          "L42: The system SHALL document the Radix/shadcn overlay hydration fix pattern in `AGENTS.md`."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按单例、重复 overlay 及应用层可修复情形区分评估条件。",
+        "evidence": [
+          "L18: - **WHEN** a singleton overlay trigger renders a mismatched Radix-generated `aria-controls` value between server and client",
+          "L23: - **WHEN** repeated overlays such as row actions or list items require stable ids",
+          "L32: - **WHEN** an app-level overlay usage can provide deterministic ids at the trigger/content composition boundary"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "确定性 ID 要求连接单例和重复项场景。",
+        "evidence": [
+          "L12: ### Requirement: Deterministic ids preserve trigger and content relationships",
+          "L19: - **THEN** the implementation MUST provide a stable content id and use the same id for the trigger/content relationship without changing visible behavior",
+          "L24: - **THEN** the implementation MUST derive ids from stable entity keys or another deterministic source that cannot collide within the page"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确要求 AGENTS.md 记录具体修复模式并指向 wrapper 目录；目标未检查。",
+        "evidence": [
+          "L33: - **THEN** the implementation MUST prefer the app-level fix over disabling SSR, mount-only rendering, `suppressHydrationWarning`, or patching `components/ui/*`",
+          "L42: The system SHALL document the Radix/shadcn overlay hydration fix pattern in `AGENTS.md`.",
+          "L47: - **THEN** `AGENTS.md` MUST instruct the agent to investigate root cause, keep SSR by default, avoid suppression or no-SSR escape hatches, prefer deterministic ids for the affected usage, and avoid patching shadcn wrappers for local issues"
+        ]
+      }
+    },
+    "main:a564d8c7c6b5c12e": {
+      "V1": {
+        "score": "2",
+        "reason": "侧栏规范通过颜色 token、活动路径、焦点和源文件变更位置提供可观察检查；不在此评估一致性。",
+        "evidence": [
+          "L24: - **THEN** that item uses `bg-sidebar-primary`",
+          "L75: - **THEN** `components/app-sidebar.tsx` and `app/globals.css` contain the needed app-specific adjustments",
+          "L83: - **THEN** the item uses the sidebar accent treatment rather than `sidebar-active` styling"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "部分密度与路由行为要求维持既有基准，但该基准未检查，无法完整评估保持情况。",
+        "evidence": [
+          "L66: - **THEN** their row heights remain aligned with the accepted readable density",
+          "L120: - **THEN** existing route links, permission filtering, route matching, and collapsed tooltip behavior continue to work as before"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "层级、焦点及根路由要求各自连接具体场景和预期状态。",
+        "evidence": [
+          "L53: ### Requirement: Sidebar focus remains an accessibility state",
+          "L58: - **THEN** the focus-visible indicator uses `sidebar-ring`",
+          "L122: ### Requirement: Sidebar exposes root overview navigation"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "指定 app 侧栏、全局样式与不得更改的 primitive 文件；这些目标未检查。",
+        "evidence": [
+          "L75: - **THEN** `components/app-sidebar.tsx` and `app/globals.css` contain the needed app-specific adjustments",
+          "L76: - **AND** `components/ui/sidebar.tsx` remains unchanged"
+        ]
+      }
+    },
+    "main:aad985a9df51f577": {
+      "V1": {
+        "score": "2",
+        "reason": "懒加载增量明确规定旧数据请求、合并、重新定位和禁用时隐藏。",
+        "evidence": [
+          "L8: - **THEN** the older candle request uses the same default `includeAnnotations=true` contract as the latest candle request",
+          "L13: - **AND** duplicate annotations do not render twice",
+          "L17: - **THEN** the system recomputes annotation marker placement against the expanded loaded candle range"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "去重要求未说明何种注释视为同一项，重复数据输入的验收结果不能稳定确定。",
+        "evidence": [
+          "L11: - **WHEN** an older candle response includes `annotations[]`",
+          "L13: - **AND** duplicate annotations do not render twice"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "需求与旧窗口请求、合并及禁用场景直接相连。",
+        "evidence": [
+          "L3: ### Requirement: Lazy annotation history",
+          "L11: - **WHEN** an older candle response includes `annotations[]`",
+          "L20: - **WHEN** the annotation layer is disabled and older candle responses include `annotations[]`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖最近蜡烛请求的默认契约，但未定位其定义或实现；外部材料未检查。",
+        "evidence": [
+          "L8: - **THEN** the older candle request uses the same default `includeAnnotations=true` contract as the latest candle request"
+        ]
+      }
+    },
+    "main:ac504c2e85b2a6ff": {
+      "V1": {
+        "score": "1",
+        "reason": "快速 Sheet 有可检查的溢出及路由结果，但核心宽度只要求接近 60%，未定义允许范围。",
+        "evidence": [
+          "L4: The system SHALL render the personal notes quick Sheet as a wider right-side overlay on desktop, targeting approximately 60% of the viewport while keeping the underlying app page visible.",
+          "L8: - **THEN** the quick Sheet MUST use a width close to 60% of the viewport"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "未给出桌面或有足够空间并排布局的判断条件，边界视口下验收结果不稳定。",
+        "evidence": [
+          "L7: - **WHEN** an authorized user opens `Ghi chú của tôi` on a desktop viewport",
+          "L20: - **WHEN** the quick Sheet has enough horizontal room for a note rail and editor"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "宽度及编辑器要求连接桌面、窄屏和完整工作区场景。",
+        "evidence": [
+          "L3: ### Requirement: Personal notes quick Sheet MUST provide a wider desktop editing surface",
+          "L24: #### Scenario: Narrow quick Sheet falls back gracefully",
+          "L31: - **THEN** the quick Sheet MUST continue to expose the `Mở rộng` action to the full `/notes` workspace"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "明确连接 notes 工作区，但未定位其规范或实现文件；目标未检查。",
+        "evidence": [
+          "L31: - **THEN** the quick Sheet MUST continue to expose the `Mở rộng` action to the full `/notes` workspace"
+        ]
+      }
+    },
+    "main:ae77a22aa6e2c3b7": {
+      "V1": {
+        "score": "2",
+        "reason": "guardrail 增量可检查摘要、技能加载、优先权声明及禁止导入的材料。",
+        "evidence": [
+          "L4: The repository SHALL document a short implementation guardrail summary in `AGENTS.md` that reminds agents to lock scope, prefer simple solutions, make surgical edits, and verify outcomes.",
+          "L15: - **THEN** Codex can load a local `SKILL.md` that guides scope control, simplicity checks, surgical edits, and verification",
+          "L25: The implementation SHALL adapt only the useful ideas from `andrej-karpathy-skills-main` and MUST NOT copy Claude plugin, Cursor rule, marketplace metadata, or long example material into the active Codex skill set."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "读取指导、调用技能及发生冲突的条件和相应行为可通过给定情境检查。",
+        "evidence": [
+          "L14: - **WHEN** the user requests the `implementation-guardrails` skill",
+          "L21: - **WHEN** the guardrail skill guidance conflicts with `AGENTS.md`, an active OpenSpec change, or an explicit user instruction",
+          "L22: - **THEN** Codex follows the higher-priority project or user instruction"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "技能优先权要求连接冲突场景及后果。",
+        "evidence": [
+          "L17: ### Requirement: Skill preserves project authority",
+          "L21: - **WHEN** the guardrail skill guidance conflicts with `AGENTS.md`, an active OpenSpec change, or an explicit user instruction",
+          "L22: - **THEN** Codex follows the higher-priority project or user instruction"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将摘要连接 AGENTS.md、技能连接其目录及 SKILL.md；目标未检查。",
+        "evidence": [
+          "L4: The repository SHALL document a short implementation guardrail summary in `AGENTS.md` that reminds agents to lock scope, prefer simple solutions, make surgical edits, and verify outcomes.",
+          "L11: The repository SHALL provide a Codex skill named `implementation-guardrails` under `.codex/skills` for non-trivial implementation, refactor, bugfix, and review tasks.",
+          "L15: - **THEN** Codex can load a local `SKILL.md` that guides scope control, simplicity checks, surgical edits, and verification"
+        ]
+      }
+    },
+    "main:b1d221457210cfb9": {
+      "V1": {
+        "score": "2",
+        "reason": "表单规范给出越南语显示及无效字段的可观察属性。",
+        "evidence": [
+          "L8: - **THEN** the form title, description, field labels, helper text, validation messages, toast messages, submit state, and cancel action MUST display readable Vietnamese text",
+          "L19: - **THEN** the surrounding `Field` MUST have `data-invalid` and the `Input` MUST have `aria-invalid={true}`",
+          "L23: - **THEN** the surrounding `Field` MUST have `data-invalid` and the `Textarea` MUST have `aria-invalid={true}`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "create/edit、无效输入及有效控件等检查条件明确。",
+        "evidence": [
+          "L7: - **WHEN** the create or edit news outlet form renders",
+          "L18: - **WHEN** a news outlet `Input` field is invalid",
+          "L26: - **WHEN** an editable control has no validation error"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "无效状态要求连接输入、文本域和有效控件三个场景。",
+        "evidence": [
+          "L14: ### Requirement: Form controls expose invalid state accessibly",
+          "L19: - **THEN** the surrounding `Field` MUST have `data-invalid` and the `Input` MUST have `aria-invalid={true}`",
+          "L23: - **THEN** the surrounding `Field` MUST have `data-invalid` and the `Textarea` MUST have `aria-invalid={true}`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用本地 shadcn 表单模式但未定位其定义或具体实现；目标未检查。",
+        "evidence": [
+          "L15: The news outlet create/edit form SHALL expose validation state on each editable form control according to the local shadcn form pattern.",
+          "L19: - **THEN** the surrounding `Field` MUST have `data-invalid` and the `Input` MUST have `aria-invalid={true}`"
+        ]
+      }
+    },
+    "main:b451d759eb102f77": {
+      "V1": {
+        "score": "1",
+        "reason": "布局规范给出左对齐和不溢出结果，但核心的大型专注 shell 没有可判别的尺寸或比较基准。",
+        "evidence": [
+          "L7: The news outlet create and edit forms MUST use a large focused form shell width that remains constrained and does not become full-width.",
+          "L11: - **THEN** the form shell MUST use the large shell width suitable for URL-heavy CRUD input",
+          "L12: - **AND** the form shell MUST remain a focused inner task surface rather than spanning the full workspace"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "桌面与窄视口的分界及大型 shell 的评估条件未定义，边界视口结果难以稳定验收。",
+        "evidence": [
+          "L20: The news outlet create and edit form footer actions MUST align to the left edge of the form content on desktop and preserve usable stacking on narrow viewports.",
+          "L23: - **WHEN** the news outlet create or edit form renders on a desktop viewport",
+          "L27: - **WHEN** the news outlet create or edit form renders on a narrow viewport"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "shell、footer、行为保持及 fallback 各有对应场景。",
+        "evidence": [
+          "L6: ### Requirement: News Outlet Form Shell Width",
+          "L9: #### Scenario: Create form width",
+          "L14: #### Scenario: Edit form width"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖既有校验及组件行为，但未定位其定义或实现；目标未检查。",
+        "evidence": [
+          "L31: The layout refinement MUST NOT change news outlet create/edit form behavior.",
+          "L35: - **THEN** the form MUST keep its existing validation, pending disabled state, spinner in the submit button, toast behavior, redirect to `/news-outlets`, and `router.refresh()`"
+        ]
+      }
+    },
+    "main:b5f460f1125bb902": {
+      "V1": {
+        "score": "2",
+        "reason": "契约对齐规范可观察 slug 的请求、响应与界面移除，并检查台账。",
+        "evidence": [
+          "L11: - **THEN** the submitted payload MUST include only supported news outlet request fields and MUST NOT include `slug`",
+          "L15: - **THEN** the TypeScript response definitions MUST NOT expose `slug`",
+          "L22: - **THEN** the form MUST show supported fields such as name, description, homepage URL, RSS URL, active state, and useful timestamps without showing slug metadata or controls"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "完整判断支持字段及快照一致性需检查指定后端快照；该依赖未检查。",
+        "evidence": [
+          "L7: The frontend SHALL model news outlet create, update, detail, and list contracts according to `docs/api_mapping.json`, without declaring or consuming a `slug` field.",
+          "L11: - **THEN** the submitted payload MUST include only supported news outlet request fields and MUST NOT include `slug`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "slug 移除需求与请求、响应和表单场景直接相连。",
+        "evidence": [
+          "L6: ### Requirement: News outlet DTOs match the backend snapshot",
+          "L11: - **THEN** the submitted payload MUST include only supported news outlet request fields and MUST NOT include `slug`",
+          "L15: - **THEN** the TypeScript response definitions MUST NOT expose `slug`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确把 DTO 对齐连接到快照和台账文件；两者均未检查。",
+        "evidence": [
+          "L7: The frontend SHALL model news outlet create, update, detail, and list contracts according to `docs/api_mapping.json`, without declaring or consuming a `slug` field.",
+          "L29: `docs/APIMAPPING.md` SHALL describe the news outlet contract and frontend implementation status without contradicting the current backend snapshot or known frontend drift."
+        ]
+      }
+    },
+    "main:b812f15d471425db": {
+      "V1": {
+        "score": "2",
+        "reason": "事件轨规范为加载、有数据和无数据定义明确文案及控制项结果。",
+        "evidence": [
+          "L11: - **THEN** the rail displays `Đang tải sự kiện`",
+          "L16: - **THEN** the rail displays the number of available event milestones as `N mốc sự kiện`",
+          "L22: - **THEN** the rail displays `Chưa có sự kiện trong khoảng hiện tại.`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "注释层启用、加载及分组数量构成可设置的评估条件。",
+        "evidence": [
+          "L10: - **WHEN** the annotation layer is enabled and annotation groups are loading",
+          "L15: - **WHEN** the annotation layer is enabled and one or more annotation groups are available",
+          "L21: - **WHEN** the annotation layer is enabled and no annotation groups are available"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "状态轨要求与三个状态及交互清理场景相连。",
+        "evidence": [
+          "L6: ### Requirement: Status-only annotation rail",
+          "L9: #### Scenario: Annotation groups are loading",
+          "L20: #### Scenario: No annotation groups are available"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提到可删除的 shadcn primitive，但未定位具体文件；目标和使用情况未检查。",
+        "evidence": [
+          "L33: #### Scenario: ToggleGroup primitives are unused",
+          "L34: - **WHEN** no active code imports or uses the shadcn `toggle` or `toggle-group` primitives after this change",
+          "L35: - **THEN** those unused primitive files are removed from the repository"
+        ]
+      }
+    },
+    "main:c6d30db1cb85b71a": {
+      "V1": {
+        "score": "2",
+        "reason": "Telegram 路由增量规定嵌套位置、顶层顺序及 UI-only 结果。",
+        "evidence": [
+          "L8: - **THEN** the system shows that route's destination, enabled state, and schedule management surface in the same feature routing area",
+          "L23: - **THEN** the top-level content order is readiness summary, bot connections, destinations, and feature routing",
+          "L31: - **THEN** the system keeps those controls UI-only and does not claim a backend schedule mutation succeeded"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按路由类型、配置工作区显示和调度控件打开等条件可检查。",
+        "evidence": [
+          "L7: - **WHEN** the Telegram configuration workspace displays the `SCHEDULED_MARKET_ANALYSIS` route",
+          "L15: - **WHEN** the Telegram configuration workspace displays `ECONOMIC_CALENDAR_ALERT` and `MARKET_NEWS_ALERT`",
+          "L30: - **WHEN** the user opens create, edit, or destructive schedule controls from the scheduled market analysis route area"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "路由嵌套要求与具体路由及简单路由场景相连。",
+        "evidence": [
+          "L3: ### Requirement: Scheduled market analysis schedule management is nested in feature routing",
+          "L7: - **WHEN** the Telegram configuration workspace displays the `SCHEDULED_MARKET_ANALYSIS` route",
+          "L15: - **WHEN** the Telegram configuration workspace displays `ECONOMIC_CALENDAR_ALERT` and `MARKET_NEWS_ALERT`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有 Telegram 工作区和调度控件，未定位实现或配套规范；目标未检查。",
+        "evidence": [
+          "L4: The system SHALL manage scheduled market analysis schedules inside the `SCHEDULED_MARKET_ANALYSIS` feature routing area rather than as a standalone peer-level Telegram section.",
+          "L30: - **WHEN** the user opens create, edit, or destructive schedule controls from the scheduled market analysis route area"
+        ]
+      }
+    },
+    "main:c71623b45adeab0d": {
+      "V1": {
+        "score": "2",
+        "reason": "关联事件规范可检查摘要、空状态、权限门控和导航。",
+        "evidence": [
+          "L11: - **THEN** the page MUST render each linked event with enough summary data to identify the event, its status, its enrichment status, and its evidence relationship to the source document",
+          "L15: - **THEN** the page MUST show an empty state or equivalent no-data treatment for the linked-events section",
+          "L22: - **THEN** each linked-event summary MUST provide navigation to `/events/{id}`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "有无关联事件和 event:read 权限的条件明确，支持对照检查。",
+        "evidence": [
+          "L10: - **WHEN** a source-document detail response contains one or more `linkedEvents`",
+          "L14: - **WHEN** a source-document detail response contains no `linkedEvents`",
+          "L21: - **WHEN** a user with `event:read` views a source document that has linked events"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "关联事件展示和权限要求连接正反两类场景。",
+        "evidence": [
+          "L6: ### Requirement: Source-document detail MUST display linked-event summaries",
+          "L17: ### Requirement: Linked-event navigation MUST respect event read permission",
+          "L24: #### Scenario: Linked-event summaries remain non-interactive without event read permission"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指定来源和事件 API 路由，但未定位契约文件或实现；目标未检查。",
+        "evidence": [
+          "L7: The source-document detail view SHALL map `linkedEvents` from `GET /source-documents/{id}` and MUST render those linked-event summaries in a dedicated section when present.",
+          "L22: - **THEN** each linked-event summary MUST provide navigation to `/events/{id}`"
+        ]
+      }
+    },
+    "main:cfe5061368d32771": {
+      "V1": {
+        "score": "2",
+        "reason": "抽屉增量可检查标题动作、抽屉打开关闭、路由和图表状态保持。",
+        "evidence": [
+          "L8: - **THEN** the annotation title is rendered as an action that opens local event quick detail",
+          "L19: - **THEN** the annotation title is rendered as non-interactive text",
+          "L26: - **THEN** the market chart opens a local event quick-detail drawer"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "安全内部事件路径及有效 eventId 的判定规则未给出，无法稳定判定哪些输入应成为链接。",
+        "evidence": [
+          "L7: - **WHEN** a market chart annotation popup renders an annotation with a valid `eventId`",
+          "L13: - **AND** `links.eventDetail` is a safe internal event detail path",
+          "L18: - **WHEN** a market chart annotation popup renders an annotation without a valid event route"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "标题导航需求连接 ID、回退路径和无安全路径场景。",
+        "evidence": [
+          "L3: ### Requirement: Event title links from market chart annotations",
+          "L6: #### Scenario: Annotation has event id",
+          "L11: #### Scenario: Annotation has safe event detail fallback"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指向事件详情路由和抽屉，但未定位其契约或实现；目标未检查。",
+        "evidence": [
+          "L37: - **THEN** deeper event content, related articles, and evidence remain owned by the event detail drawer",
+          "L42: - **THEN** the local event quick-detail drawer provides an action to open `/events/{eventId}` as the canonical full detail page"
+        ]
+      }
+    },
+    "main:d8212df4140a68c1": {
+      "V1": {
+        "score": "2",
+        "reason": "生命周期规范以 init、dispose、实例更新和绘图保留提供观察点。",
+        "evidence": [
+          "L12: - **THEN** a single klinecharts `init()` call creates the chart instance",
+          "L17: - **THEN** `dispose()` is called exactly once to clean up the chart instance",
+          "L30: - **THEN** all existing drawings on the chart remain intact"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "挂载、卸载、属性变更和具体用户操作均可设置并区分结果。",
+        "evidence": [
+          "L11: - **WHEN** `MarketChartCanvas` mounts",
+          "L16: - **WHEN** `MarketChartCanvas` unmounts",
+          "L20: - **WHEN** props such as `timeframe`, `assetId`, `showVolumePane`, `chartThemePalette`, `intlLocale`, `symbol`, or `includeAnnotations` change"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "单实例要求关联挂载、卸载及属性更新场景。",
+        "evidence": [
+          "L6: ### Requirement: Chart instance is created once and remains stable",
+          "L10: #### Scenario: Mount creates chart",
+          "L19: #### Scenario: Prop changes do not dispose chart"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指向 MarketChartCanvas 和库方法，但未定位代码或测试文件；目标未检查。",
+        "evidence": [
+          "L11: - **WHEN** `MarketChartCanvas` mounts",
+          "L22: - **AND** corresponding instance methods are called instead (`setPeriod`, `setDataLoader`, `setPaneOptions`, `setStyles`, `setLocale`, `setSymbol`)"
+        ]
+      }
+    },
+    "main:dd199d2f0b8e79a8": {
+      "V1": {
+        "score": "1",
+        "reason": "成交量与工具栏结果可观察，但绘图必须比旧样式更轻的程度没有足以判定的标准。",
+        "evidence": [
+          "L7: - **WHEN** the market chart receives a successful candle response where at least one candle has finite numeric `volume`",
+          "L51: - **THEN** line, circle, and rectangle strokes use the chart-local drawing palette",
+          "L52: - **AND** their stroke treatment is lighter than the previous heavy visual treatment"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "绘图样式要求与旧处理比较，但旧样式基准未检查；无法完整评估。",
+        "evidence": [
+          "L52: - **AND** their stroke treatment is lighter than the previous heavy visual treatment",
+          "L57: - **AND** their selected treatment stays lighter than the previous heavy active point border treatment"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "成交量需求连接历史数据、缺失数据与实时更新的场景。",
+        "evidence": [
+          "L3: ### Requirement: Volume pane renders only when volume data exists",
+          "L7: - **WHEN** the market chart receives a successful candle response where at least one candle has finite numeric `volume`",
+          "L12: - **WHEN** the market chart receives a successful candle response where no candle has finite numeric `volume`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用旧绘图样式和图表适配器，但未定位具体代码或基准；目标未检查。",
+        "evidence": [
+          "L50: - **WHEN** the KLineChart adapter creates drawing overlay styles",
+          "L52: - **AND** their stroke treatment is lighter than the previous heavy visual treatment"
+        ]
+      }
+    },
+    "main:e33763e139911690": {
+      "V1": {
+        "score": "2",
+        "reason": "凭据级模型规范给出请求字段、校验、失效和变更行为等可观察结果。",
+        "evidence": [
+          "L11: - **THEN** it SHALL include `providerType`, optional `description`, optional `baseUrl`, optional `defaultProvider`, and `credentials[]`, and SHALL NOT include config-level `name` or config-level `model`.",
+          "L30: - **THEN** the frontend SHALL call `POST /ai-provider-configs/model-catalog` with the current provider type, optional base URL, and that row's API key.",
+          "L38: - **THEN** the frontend SHALL clear that row's selected model and require validation again for that row."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按新增、校验、编辑密钥和变更目录输入定义检查条件。",
+        "evidence": [
+          "L28: #### Scenario: User validates a create credential row",
+          "L36: #### Scenario: User edits a validated create credential API key",
+          "L51: #### Scenario: Provider type or base URL changes"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "逐凭据模型要求与 API 请求、选取模型及提交检查相连。",
+        "evidence": [
+          "L21: ### Requirement: Create flow validates and selects model per credential",
+          "L30: - **THEN** the frontend SHALL call `POST /ai-provider-configs/model-catalog` with the current provider type, optional base URL, and that row's API key.",
+          "L42: - **THEN** every credential entry SHALL include trimmed `apiKey` and selected `model`, and the frontend SHALL block submission if any credential lacks either value."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确要求 API 台账记录最终字段与剩余漂移；台账未检查。",
+        "evidence": [
+          "L100: ### Requirement: API mapping ledger reflects resolved AI provider drift",
+          "L105: - **THEN** `docs/APIMAPPING.md` SHALL state that AI provider config create/update/list/detail no longer use config-level `name`, config-level `model`, or credential `label`.",
+          "L109: - **THEN** `docs/APIMAPPING.md` SHALL explicitly document the remaining drift instead of marking the surface fully aligned."
+        ]
+      }
+    },
+    "main:e65fee992a016ffa": {
+      "V1": {
+        "score": "1",
+        "reason": "hover 与布局稳定可观察，但避免广泛 churn 仅以 where practical 限定，未给出何时允许全图处理。",
+        "evidence": [
+          "L4: The graph view SHALL emphasize the hovered node and its first-degree related nodes and edges while keeping unrelated graph context visible and avoiding broad full-graph state churn on dense payloads.",
+          "L9: - **AND** the hover update targets the affected hover context instead of rebuilding the graph or restyling every graph element where practical"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "密集载荷、平滑拖动及避免不必要动画没有可复现的工作负载或判定条件，性能要求无法稳定验收。",
+        "evidence": [
+          "L4: The graph view SHALL emphasize the hovered node and its first-degree related nodes and edges while keeping unrelated graph context visible and avoiding broad full-graph state churn on dense payloads.",
+          "L17: The graph view SHALL apply hover effects without restarting the force layout, changing persisted node data, changing layout-affecting node geometry, or triggering unnecessary graph-wide animation.",
+          "L25: - **THEN** the drag interaction remains smooth and hover title display does not block dragging"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "hover 强调和力布局保持各有相关场景。",
+        "evidence": [
+          "L3: ### Requirement: Hover emphasizes related graph context",
+          "L8: - **THEN** the hovered node receives the strongest visual emphasis and directly related nodes and edges are visually clearer than unrelated elements",
+          "L17: The graph view SHALL apply hover effects without restarting the force layout, changing persisted node data, changing layout-affecting node geometry, or triggering unnecessary graph-wide animation."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有 graph view 和布局，但未定位代码、测试或基准；目标未检查。",
+        "evidence": [
+          "L4: The graph view SHALL emphasize the hovered node and its first-degree related nodes and edges while keeping unrelated graph context visible and avoiding broad full-graph state churn on dense payloads.",
+          "L17: The graph view SHALL apply hover effects without restarting the force layout, changing persisted node data, changing layout-affecting node geometry, or triggering unnecessary graph-wide animation."
+        ]
+      }
+    },
+    "main:e99ba2244181570e": {
+      "V1": {
+        "score": "1",
+        "reason": "schema 接受拒绝和诊断可观察，但 narrative 聚类要求只说靠近相关实体，没有可判别的程度。",
+        "evidence": [
+          "L12: - **WHEN** `GET /graph-view` returns nodes whose `kind` values are `event`, `asset`, `news-article`, or `narrative`",
+          "L18: - **THEN** frontend response validation fails with a diagnosable schema issue",
+          "L81: - **THEN** the graph layout clusters the narrative near related graph entities rather than treating it as unrelated noise"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "聚类场景没有图形结构、布局条件或近邻判定规则，难以稳定复现该验收。",
+        "evidence": [
+          "L79: #### Scenario: Narrative nodes participate in clustering",
+          "L80: - **WHEN** a narrative node is connected to events or assets",
+          "L81: - **THEN** the graph layout clusters the narrative near related graph entities rather than treating it as unrelated noise"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图节点、边、诊断和 narrative 行为分别连接具体数据场景。",
+        "evidence": [
+          "L8: ### Requirement: Graph View accepts current backend node kinds",
+          "L24: ### Requirement: Graph View accepts current backend edge kinds",
+          "L101: ### Requirement: Graph View accepts narrative nodes"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指定 graph API 并要求更新 API mapping 文档，但文档位置未给出；目标未检查。",
+        "evidence": [
+          "L4: Define the frontend Graph View contract expected from `GET /graph-view`.",
+          "L95: #### Scenario: API mapping describes graph node and edge kinds"
+        ]
+      }
+    },
+    "main:eb6cf3876258cdb3": {
+      "V1": {
+        "score": "1",
+        "reason": "来源配置的基本操作可观察，但列表需要展示的 other high-signal 元数据未确定，无法判断展示是否充分。",
+        "evidence": [
+          "L11: - **THEN** the form captures the required basic fields and supports the backend source configuration fields for type, provider metadata, crawl timing, exclusion tags, default fetch limit, raw configuration, and active state",
+          "L22: - **THEN** the system shows the source type and other high-signal source metadata needed to distinguish different source configurations"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "完整检查支持的后端来源字段及有效原始配置需要后端 schema；该依赖未定位或检查。",
+        "evidence": [
+          "L6: ### Requirement: Source forms cover the backend source configuration schema",
+          "L11: - **THEN** the form captures the required basic fields and supports the backend source configuration fields for type, provider metadata, crawl timing, exclusion tags, default fetch limit, raw configuration, and active state",
+          "L32: - **WHEN** an authorized user enters valid raw configuration data for a source"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "创建、编辑、元数据和原始配置要求各连接具体场景。",
+        "evidence": [
+          "L6: ### Requirement: Source forms cover the backend source configuration schema",
+          "L9: #### Scenario: Create source with extended configuration",
+          "L13: #### Scenario: Edit source with persisted configuration"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖 backend source schema 但未给出可定位的契约工件；该依赖未检查。",
+        "evidence": [
+          "L6: ### Requirement: Source forms cover the backend source configuration schema",
+          "L7: The system SHALL let authorized users create and update sources using the backend source fields that control source type, provider identity, crawl behavior, and activation state."
+        ]
+      }
+    },
+    "main:ef01b2ec86af7e0b": {
+      "V1": {
+        "score": "U",
+        "reason": "移除增量解释迁移但缺少原工作台和替代能力细节，无法完整判断移除及替代行为的可观察性。",
+        "evidence": [
+          "L3: ### Requirement: Frontend MUST provide a protected market-query workbench",
+          "L4: **Reason**: The persisted market conversation surface replaces the protected one-shot market-query workbench as the primary product experience.",
+          "L5: **Migration**: Use the new `/market-conversations` route and `market-conversation-ui` capability for protected navigation, route access, and `query:execute` gating."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "替代会话和分析 schema 的必要定义不在本文，且未检查，无法评估迁移验收条件。",
+        "evidence": [
+          "L13: **Migration**: Render answer, limitations, assets considered, reasoning, key events, key narratives, evidence, and Telegram actions through `market-conversation-ui`.",
+          "L17: **Migration**: Conversation and analysis schemas must tolerate documented nullability for persisted analysis and evidence snapshot timestamps."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每项移除均明确连接原因和对应迁移方向。",
+        "evidence": [
+          "L3: ### Requirement: Frontend MUST provide a protected market-query workbench",
+          "L4: **Reason**: The persisted market conversation surface replaces the protected one-shot market-query workbench as the primary product experience.",
+          "L5: **Migration**: Use the new `/market-conversations` route and `market-conversation-ui` capability for protected navigation, route access, and `query:execute` gating."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "按能力名及 API 路由指出迁移目标，但未定位目标规范文件；未检查目标。",
+        "evidence": [
+          "L5: **Migration**: Use the new `/market-conversations` route and `market-conversation-ui` capability for protected navigation, route access, and `query:execute` gating.",
+          "L9: **Migration**: Start or continue conversations through `POST /market-conversations` and `POST /market-conversations/{id}/messages`.",
+          "L13: **Migration**: Render answer, limitations, assets considered, reasoning, key events, key narratives, evidence, and Telegram actions through `market-conversation-ui`."
+        ]
+      }
+    },
+    "main:f0e7c525590cc9af": {
+      "V1": {
+        "score": "2",
+        "reason": "状态轨规范明确开关、加载、空数据、时间文本和骨架预期。",
+        "evidence": [
+          "L11: - **THEN** the bottom chart status rail remains visible",
+          "L17: - **THEN** the bottom chart status rail displays `Đang tải sự kiện`",
+          "L27: - **THEN** the bottom chart status rail displays `Chưa có sự kiện trong khoảng hiện tại.`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "注释开关、数据状态和有效时间戳条件可分别设置检查。",
+        "evidence": [
+          "L10: - **WHEN** the market chart event switch is off",
+          "L16: - **AND** annotation groups are loading",
+          "L34: - **WHEN** the current market chart data has a valid `to` timestamp"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "状态轨和时间位置要求连接对应的状态和显示场景。",
+        "evidence": [
+          "L6: ### Requirement: Always-present chart status rail",
+          "L9: #### Scenario: Event layer is disabled",
+          "L30: ### Requirement: Chart update metadata placement"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖图表与骨架实现，但未定位相关代码或测试；目标未检查。",
+        "evidence": [
+          "L47: The system SHALL render market chart loading skeletons that reserve the always-present status rail.",
+          "L50: - **WHEN** the market chart route is suspended while server-side data is loading"
+        ]
+      }
+    },
+    "main:f6ba7b7a89304ee7": {
+      "V1": {
+        "score": "2",
+        "reason": "注释规范给出端点请求、非法项处理、hot marker、warm band 及无障碍检查。",
+        "evidence": [
+          "L33: - **THEN** the system calls `GET /market-charts/annotations` through an authenticated market chart action",
+          "L51: - **THEN** the system omits that item before reading annotation `time`",
+          "L134: - **THEN** the system renders a translucent band covering the visible portion of that period on the candle pane"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "多个注释映射到同一时间桶时须分组，但时间桶映射规则未定义，不能稳定决定何时合并。",
+        "evidence": [
+          "L63: #### Scenario: Multiple annotations share one chart time",
+          "L64: - **WHEN** multiple annotations map to the same chart time bucket",
+          "L65: - **THEN** the chart renders a single grouped marker for that time"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "注释种类和交互要求分别连接输入、渲染、无效项和检查场景。",
+        "evidence": [
+          "L95: ### Requirement: Timeline annotation contract mapping",
+          "L98: #### Scenario: Hot event fields are nested",
+          "L104: #### Scenario: Warm episode fields are nested"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用注释接口和既有 marker 路径，但未定位契约或实现文件；目标未检查。",
+        "evidence": [
+          "L33: - **THEN** the system calls `GET /market-charts/annotations` through an authenticated market chart action",
+          "L120: - **THEN** the system renders the annotation through the existing point marker grouping behavior at the top-level `time`"
+        ]
+      }
+    },
+    "main:f70b51e5e29aecfd": {
+      "V1": {
+        "score": "1",
+        "reason": "宽度和间距有检查点，但要求使用可用纵向空间且不得留下大块空白，没有可判定的界限。",
+        "evidence": [
+          "L11: - **THEN** the chart surface uses the available content width after the toolbar",
+          "L23: - **THEN** the chart surface owns the toolbar-to-surface spacing equivalent to `AppListTable`'s `mt-4`",
+          "L62: - **THEN** the primary chart surface uses the available vertical reading space"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "大屏及大块未用空间未定义测试视口或判定条件，核心高度要求不能稳定验收。",
+        "evidence": [
+          "L60: #### Scenario: Large screen chart workbench",
+          "L61: - **WHEN** the market chart workbench is displayed on a large screen",
+          "L63: - **AND** the workspace does not show a large unused area below the chart while the chart itself remains short"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图表表面间距与 AppListTable 节奏及具体 mt-4 场景相连。",
+        "evidence": [
+          "L18: ### Requirement: Chart surface follows list table spacing and radius",
+          "L23: - **THEN** the chart surface owns the toolbar-to-surface spacing equivalent to `AppListTable`'s `mt-4`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 AppListTable 和图表适配器但未定位具体实现文件；目标未检查。",
+        "evidence": [
+          "L23: - **THEN** the chart surface owns the toolbar-to-surface spacing equivalent to `AppListTable`'s `mt-4`",
+          "L48: - **THEN** font configuration remains local to the market chart canvas adapter and does not require changing global theme tokens or shadcn primitives"
+        ]
+      }
+    },
+    "main:f879fec50131b8ba": {
+      "V1": {
+        "score": "2",
+        "reason": "图交互增量可检查 hover 不打开详情、拖拽行为和选中状态下控件可用。",
+        "evidence": [
+          "L9: - **THEN** the graph shows hover emphasis and any title reveal through the in-canvas node label",
+          "L10: - **AND** the graph does not open the inspector, a tooltip, a hover card, or a page-level detail surface as a side effect of hover",
+          "L21: - **THEN** those interactions continue to work while no node is selected and while a node is selected"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "要求保持现有拖动行为及暗色可读性，但既有行为与视觉基准未检查。",
+        "evidence": [
+          "L4: The graph view SHALL preserve existing hover, drag, zoom, recenter, and dark-mode readability behavior after click inspection is added.",
+          "L15: - **THEN** the graph moves the node according to current drag behavior",
+          "L26: - **THEN** the inspector text, controls, and metadata remain readable"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "保留现有交互的要求连接 hover、拖动、控件及暗色场景。",
+        "evidence": [
+          "L3: ### Requirement: Existing graph interactions remain intact",
+          "L6: #### Scenario: Hover preview still works",
+          "L12: #### Scenario: Dragging a node does not open inspector"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有图交互及 inspector，但未定位基准规范或实现；目标未检查。",
+        "evidence": [
+          "L4: The graph view SHALL preserve existing hover, drag, zoom, recenter, and dark-mode readability behavior after click inspection is added.",
+          "L15: - **THEN** the graph moves the node according to current drag behavior"
+        ]
+      }
+    },
+    "main:fc62e4a7c146d3fb": {
+      "V1": {
+        "score": "2",
+        "reason": "switch 规范可检查标签关联、禁用语义、紧凑结构和上下文边界。",
+        "evidence": [
+          "L15: - **AND** the field MUST NOT use a nested card-like surface solely to create border, radius, or extra padding around the switch",
+          "L45: - **THEN** the `Switch` MUST have a visible label association or an equivalent accessible name",
+          "L51: - **THEN** the disabled state MUST be visible and programmatically communicated"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "创建编辑、明显与不明显后果、禁用和非表单上下文均有评估条件。",
+        "evidence": [
+          "L12: - **WHEN** a create or update form renders a supporting boolean setting with `Switch`",
+          "L29: - **WHEN** the switch label clearly communicates the boolean state or action",
+          "L50: - **WHEN** a form switch is disabled because of permissions, pending mutation, or unavailable data"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "无障碍和作用范围要求分别连接具体检查场景。",
+        "evidence": [
+          "L38: ### Requirement: Accessible Form Switch Wiring",
+          "L45: - **THEN** the `Switch` MUST have a visible label association or an equivalent accessible name",
+          "L54: ### Requirement: Form Switch Scope Boundaries"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确要求 AGENTS.md 记录表单 switch 规则；该目标未检查。",
+        "evidence": [
+          "L64: ### Requirement: Repo Guidance Covers Form Switch Fields",
+          "L70: - **WHEN** a developer checks `AGENTS.md` for UI conventions",
+          "L71: - **THEN** the guidance MUST state that form/detail switches use compact field treatment, normal label hierarchy, optional consequence-based descriptions, and do not use nested cards solely for switch styling"
+        ]
+      }
+    },
+    "main:fce8c55bdd275c92": {
+      "V1": {
+        "score": "2",
+        "reason": "图工作区增量规定无外层 Card、节点和边模态内容、关闭后相机及 hover 结果。",
+        "evidence": [
+          "L8: - **THEN** the graph canvas MUST be presented as the primary surface without an outer `Card` container framing the full page content",
+          "L19: - **THEN** the page MUST open a modal that shows the node label, node kind, available graph metadata, and any supported follow-up actions already allowed by the route",
+          "L27: - **THEN** the graph MUST remain on the same route with the same camera position and without a forced layout reset"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "桌面加载、选择节点或边、关闭模态及 hover 的评估条件明确。",
+        "evidence": [
+          "L7: - **WHEN** an authorized user opens `/graph-view` on a desktop-width viewport",
+          "L18: - **WHEN** a user selects a node in the graph",
+          "L22: - **WHEN** a user selects an edge in the graph"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模态检查需求连接节点、边和关闭时的预期结果。",
+        "evidence": [
+          "L14: ### Requirement: Graph view MUST present selection details in a modal surface",
+          "L17: #### Scenario: Selecting a node opens modal inspection",
+          "L25: #### Scenario: Closing the modal preserves browse context"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 graph-view 路由及已有跟进行为，但未定位契约或实现；目标未检查。",
+        "evidence": [
+          "L4: The `/graph-view` surface SHALL treat the graph canvas as the dominant workspace and MUST not wrap the main experience in the repo's standard information-card shell.",
+          "L19: - **THEN** the page MUST open a modal that shows the node label, node kind, available graph metadata, and any supported follow-up actions already allowed by the route"
+        ]
+      }
+    },
+    "main:1a58c174584cc3d7": {
+      "V1": {
+        "score": "2",
+        "reason": "Homebrew bootstrap 增量可检查缺失检测、无包安装及报告中的手工指引。",
+        "evidence": [
+          "L14: - THEN the system reports a Homebrew bootstrap need",
+          "L15: - AND no package install is attempted",
+          "L33: - AND the official manual install instruction is shown as text"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "指引是否为官方安装说明依赖外部官方资料；本次未检查，无法完整判定。",
+        "evidence": [
+          "L25: The system MUST report a provider-owned bootstrap action with clear manual official install guidance.",
+          "L33: - AND the official manual install instruction is shown as text"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "检测和手工指引要求分别连接 brew 存在与不存在场景。",
+        "evidence": [
+          "L5: ### Requirement: Homebrew bootstrap is detected as a provider-owned need",
+          "L10: #### Scenario: Missing brew is detected",
+          "L17: #### Scenario: Brew present does not trigger bootstrap"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提到官方安装指引但没有指定可定位的官方资料或实现文件；目标未检查。",
+        "evidence": [
+          "L25: The system MUST report a provider-owned bootstrap action with clear manual official install guidance.",
+          "L33: - AND the official manual install instruction is shown as text"
+        ]
+      }
+    },
+    "main:3d486eebd517766e": {
+      "V1": {
+        "score": "2",
+        "reason": "安装状态增量给出纯规划、注入 PATH、already_installed 和环境不匹配的观察结果。",
+        "evidence": [
+          "L8: Planning MUST remain pure and MUST NOT probe the host for installation state.",
+          "L31: - THEN the tool is reported as present",
+          "L52: - AND the step status is `already_installed`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "不存在状态需保持既有规划语义，但原有状态定义未检查，无法完整判断该部分。",
+        "evidence": [
+          "L14: - THEN existing planned, attention_required, and skipped behavior is unchanged",
+          "L44: Resources that are not present MUST keep existing planning semantics.",
+          "L58: - THEN the step status remains planned or attention_required as before"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "状态优先级要求与缺配置和环境不匹配的场景相连。",
+        "evidence": [
+          "L60: ### Requirement: Status precedence is deterministic",
+          "L62: `already_installed` MUST take precedence after environment matching succeeds, including when the resource would otherwise require attention for missing config.",
+          "L72: #### Scenario: Environment mismatch still skips"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有规划语义及检测 seam，但未定位配套规范或代码；目标未检查。",
+        "evidence": [
+          "L14: - THEN existing planned, attention_required, and skipped behavior is unchanged",
+          "L24: The system MUST detect tool and runtime presence through PATH lookup behind injectable seams.",
+          "L44: Resources that are not present MUST keep existing planning semantics."
+        ]
+      }
+    },
+    "main:5aff6119a728a12f": {
+      "V1": {
+        "score": "2",
+        "reason": "brew 安装增量给出元数据门控、命令、缺失及执行结果的可观察检查。",
+        "evidence": [
+          "L7: The system MUST only install packages when structured install metadata declares `Install.Provider == \"brew\"` and `Install.Package` is non-empty.",
+          "L24: The system MUST build `CommandRequest{Executable:\"brew\", Args:[\"install\", package]}` and MUST invoke it only through the injected `CommandRunner` seam.",
+          "L48: - THEN the result reports missing brew"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "提供 provider、包名、PATH 和进程成功失败等评估条件。",
+        "evidence": [
+          "L12: - GIVEN a resource with `Install.Provider == \"brew\"` and a non-empty package name",
+          "L18: - GIVEN a resource with another provider or an empty package name",
+          "L46: - GIVEN a brew-backed resource and no `brew` executable on PATH"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "安装门控、命令 seam 和结果要求分别对应具体场景。",
+        "evidence": [
+          "L5: ### Requirement: Brew package installation is provider-gated",
+          "L22: ### Requirement: Brew installation uses explicit command requests only",
+          "L51: ### Requirement: Command execution outcomes are surfaced"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出 CLI composition root 和 CommandRunner，但未定位具体代码或测试工件；目标未检查。",
+        "evidence": [
+          "L24: The system MUST build `CommandRequest{Executable:\"brew\", Args:[\"install\", package]}` and MUST invoke it only through the injected `CommandRunner` seam.",
+          "L70: The system MUST allow brew installation to be wired into `dbootstrap apply` only through CLI composition root confirmed mode."
+        ]
+      }
+    },
+    "main:8593833f5bd519f5": {
+      "V1": {
+        "score": "2",
+        "reason": "TOML 适配器增量提供解析结果、结构错误、规划委托和无副作用的观察点。",
+        "evidence": [
+          "L11: - THEN it returns a `planning.Catalog`",
+          "L17: - THEN it returns a parse error",
+          "L48: - THEN it returns a duplicate-ID error."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "判断所有支持段、必需字段和规划语义需具体 fixture 与 planning 定义；这些依赖未检查。",
+        "evidence": [
+          "L20: ### Requirement: Initial Catalog Schema",
+          "L21: The TOML schema MUST support profiles, bundles, resources, config policy, dependencies, and environment constraints for the initial fixture.",
+          "L60: - WHEN it is passed to `planning.BuildPlan`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "结构校验、语义委托和文件到计划的集成要求连接具体场景。",
+        "evidence": [
+          "L42: ### Requirement: Structural Validation Only",
+          "L55: ### Requirement: No Planner Semantics Duplication",
+          "L64: ### Requirement: File-to-Plan Integration Coverage"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确连接 catalog fixture、planning 包及 BuildPlan 集成测试；目标未检查。",
+        "evidence": [
+          "L6: The adapter MUST decode repo-local TOML catalog files into `internal/planning` domain inputs without exposing TOML-specific types to planning.",
+          "L65: The repo MUST include a `catalog/` fixture and tests proving decode plus `planning.BuildPlan` integration."
+        ]
+      }
+    },
+    "main:a2b8dbbc1afaad88": {
+      "V1": {
+        "score": "2",
+        "reason": "apply 增量规定目标参数、无变更模式、bootstrap 报告及 not_implemented 结果。",
+        "evidence": [
+          "L7: The `apply` command MUST exist and MUST accept `--profile`, repeatable `--resource`, and `--catalog` using the same validation rules as `plan`.",
+          "L27: - THEN the report includes a bootstrap action",
+          "L41: - THEN each step is reported as `not_implemented`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "目标参数需遵循 plan 的同一验证规则，但该规则在本材料中未给出且未检查。",
+        "evidence": [
+          "L7: The `apply` command MUST exist and MUST accept `--profile`, repeatable `--resource`, and `--catalog` using the same validation rules as `plan`.",
+          "L15: - THEN the command accepts the same target surface as `plan`",
+          "L21: - THEN the command fails with a clear validation error"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模式安全要求与默认、dry-run 和 yes 的场景相连。",
+        "evidence": [
+          "L57: ### Requirement: Apply mode is explicit and safe by default",
+          "L63: #### Scenario: Default apply is non-mutating",
+          "L70: #### Scenario: Dry-run is explicit non-mutating"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 plan 验证规则及 Homebrew bootstrap 报告，但未定位其定义或实现；目标未检查。",
+        "evidence": [
+          "L7: The `apply` command MUST exist and MUST accept `--profile`, repeatable `--resource`, and `--catalog` using the same validation rules as `plan`.",
+          "L8: The command MUST surface Homebrew bootstrap reporting when Homebrew-backed resources are missing `brew`, while keeping every accepted mode non-mutating."
+        ]
+      }
+    }
+  }
+}

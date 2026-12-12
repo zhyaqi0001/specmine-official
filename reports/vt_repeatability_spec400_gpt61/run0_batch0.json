@@ -1,0 +1,88 @@
+{
+  "documents": {
+    "main:e492619f39855ca9": {
+      "V1": {"score":"1","reason":"回答安全行为规范规定逐条验证和降级，但没有可操作的充分支持或高确定性判定标准，核心结果存在主观判定空间。","evidence":["L30: 对每个 core claim 做证据充分性校验","L37: 当前支持强度是否足以支撑最终表述","L114: 对弱证据或冲突证据，系统不会维持高确定性结论"]},
+      "V2": {"score":"1","reason":"证据强度决定通过或降级，但核心 claim 的识别方法及 weak、none 和充分支持的区分规则不足，相同材料可能得出不同结果。","evidence":["L35: 引用是否能够支持该 claim 的关键含义","L41: validator 必须将该 claim 判为 weak 或 none","L54: 最终 decision 必须进入 revise、insufficient_evidence 或 conflict"]},
+      "T1": {"score":"2","reason":"规范将证据策略、逐条验证、降级场景与不同组件的验收输出明确关联。","evidence":["L23: executor 必须将这些结论拆分为独立 claims，供后续 validator 逐条检查","L113: validator 能为每个 core claim 给出 supportStrength、decision 与原因说明","L115: 对无检索结果或弱相关检索结果，系统会降级为安全回应"]},
+      "T2": {"score":"1","reason":"规范提到沿现有 Day7 结构演化并服务 CLI、Web Demo 和 eval，但未定位相应规范、代码或测试；未检查外部材料。","evidence":["L104: 该项目优先在现有 Day7 结构上演化","L106: 规范同时服务于 CLI、Web Demo 和 eval 流程"]}
+    },
+    "main:027a73816ab2ce3c": {
+      "V1": {"score":"2","reason":"运行时行为规范以返回值、资源注册和格式化结果描述核心操作，示例足以区分这些操作的成功与失败。","evidence":["L28: a QueryModel is returned with an accessible ResourceSet and Resource","L55: the result contains [A, B, C] in traversal order","L64: the results are `\"j01\"` and `\"j02\"`"]},
+      "V2": {"score":"1","reason":"递归连接结果要求按遍历顺序返回，但只有单链示例，没有规定同层多个分支的访问顺序，分支输入下无法确定预期列表。","evidence":["L50: return a flat list of all Joins reachable from a Select, including nested joins","L53: a Select with Join A, which has child Join B, which has child Join C","L55: the result contains [A, B, C] in traversal order"]},
+      "T1": {"score":"2","reason":"架构逐一指向运行时类，后续要求和具体场景将相应操作与结果连接起来。","evidence":["L11: **QueryUtils** — static utilities for join alias formatting, recursive join collection, and select tree pretty-printing","L50: `QueryUtils.getAllJoinsOfSelect(Select)` SHALL return a flat list","L53: a Select with Join A, which has child Join B, which has child Join C"]},
+      "T2": {"score":"2","reason":"规范定位手写和生成代码目录，并将类及方法与要求相连；目标未检查，不能据此证明实现。","evidence":["L9: Hand-written classes in `model/src/main/java/hu/blackbelt/judo/meta/query/runtime/`","L14: Generated classes (in `model/src-gen/`) that form the runtime API","L77: `QueryModelResourceSupport.queryModelResourceSupportBuilder().uri(uri).build()`"]}
+    },
+    "main:1b966d793264ef9b": {
+      "V1": {"score":"2","reason":"元模型规范以类型、下界、引用及示例返回结果描述核心义务，可通过模型检查和操作结果观察。","evidence":["L61: A Select SHALL contain at least one Target (lowerBound=1)","L70: Every Join SHALL have a `partner` (lowerBound=1)","L106: The MWE2 workflow (`model/src/workflow/generateModel.mwe2`) SHALL generate from `query.genmodel` into `model/src-gen/`"]},
+      "V2": {"score":"1","reason":"所有具体 Node 均须返回被查询实体类型，但规范只给出部分子类的求值规则；其他具体类型如何确定预期 EClass 不足以复核。","evidence":["L15: **SubSelect** — `transferRelation : EReference`, `select : Select`","L47: Every concrete Node subclass SHALL return an EClass via `getType()`","L57: the EReference's target EClass is returned"]},
+      "T1": {"score":"2","reason":"类层次和字段定义与后续下界、导航和代码生成场景相互连接，能追溯元模型义务。","evidence":["L14: **Select** — `from : EClass`, `targets : Target[*]`, `mainTarget : Target`","L61: A Select SHALL contain at least one Target (lowerBound=1)","L65: the model is validated"]},
+      "T2": {"score":"2","reason":"规范把元模型及生成义务具体关联到 Ecore、MWE2 工作流、genmodel 和输出目录；目标未检查。","evidence":["L9: The metamodel is defined in `model/model/query.ecore`","L106: The MWE2 workflow (`model/src/workflow/generateModel.mwe2`) SHALL generate from `query.genmodel` into `model/src-gen/`"]}
+    },
+    "main:a1a9bb0f108fb015": {
+      "V1": {"score":"2","reason":"验证器规范规定约束执行、异常、上下文注入及缓存等可观察结果，并给出正常和违反约束的场景。","evidence":["L23: SHALL execute all EVL rules from the `scriptRoot` URI","L33: a `ScriptExecutionException` (or `EvlScriptExecutionException`) is thrown with details of unexpected errors","L77: the wrapped EMF model context uses caching"]},
+      "V2": {"score":"1","reason":"接口接受 expectedWarnings，但成功条件只解释错误的匹配，未定义警告如何影响验证结果，因而无法确定警告场景预期。","evidence":["L37: `validateQuery` SHALL accept `expectedErrors` and `expectedWarnings` collections","L37: Validation SHALL succeed if all unexpected errors match expected errors, and no expected errors are missing"]},
+      "T1": {"score":"2","reason":"文档将执行上下文、注入的工具与验证器要求和具体 EVL 调用场景对应，内部关系可追踪。","evidence":["L11: Injecting `QueryUtils` as a helper context","L46: inject a `QueryUtils` instance as `\"queryUtils\"`","L49: an EVL rule that calls `queryUtils.getAllJoinsOfSelect(self)`"]},
+      "T2": {"score":"2","reason":"规范定位验证器、规则目录及具体 EVL 文件，并说明它们与校验的关系；目标未检查，实际规则仍为待核实依赖。","evidence":["L9: `model/src/main/java/.../runtime/QueryEpsilonValidator.java`","L14: `model/src/main/epsilon/validations/`","L15: `query.evl` — main model validation constraints (currently a TODO placeholder for JNG-4275)"]}
+    },
+    "main:e36dc98715fa844f": {
+      "V1": {"score":"2","reason":"OSGi 捆绑规范将发现、注册、重复名称拒绝和停止清理写成可观察的服务及日志结果。","evidence":["L26: registers a `QueryModel` OSGi service","L45: an error is logged: \"Query model already loaded: myQuery\"","L55: `modelServiceRegistration.unregister()` is called"]},
+      "V2": {"score":"2","reason":"主要场景给出了 manifest、启动或停止状态以及注册、查找和容器环境，足以执行适用检查。","evidence":["L24: `Query-Models: name=myQuery;file=model/query.model`","L43: a QueryModel \"myQuery\" is already registered","L63: the osgi bundle is provisioned into a Karaf 4.4.7 test container"]},
+      "T1": {"score":"2","reason":"架构中的跟踪器职责直接对应发现、注册和清理要求及各自场景。","evidence":["L12: Tracks bundles with `Query-Models` manifest header","L21: track bundles that have a `Query-Models` header","L50: unregister all QueryModel services that were loaded from that bundle"]},
+      "T2": {"score":"2","reason":"规范将跟踪器代码、OSGi 模块和集成测试模块与各自职责关联，目标可识别但未检查。","evidence":["L10: `osgi/src/main/java/.../osgi/QueryModelBundleTracker.java`","L15: **osgi-itest module** — Integration tests using Pax Exam 4.13.5 with Karaf 4.4.7","L60: The `osgi-itest` module SHALL verify that the Query model bundle loads correctly"]}
+    },
+    "main:a4b5576a5fe24146": {
+      "V1": {"score":"U","reason":"五阶段 MVP 定义了可观察的产物和工作流，但五条分块规则未在本文给出，所指源文档未检查，无法判断分块合格与否。","evidence":["L10: a five-stage, classification-aware document intelligence pipeline","L124: all chunking constitution rules are validated before chunk emission","L203: enforce all five chunking constitution rules"]},
+      "V2": {"score":"U","reason":"分块规则和四类挑战语料可能依赖所指源文档，但该源文档未提供且未检查，无法判定这些核心验收条件是否充分。","evidence":["L6: `docs/TRP1 Challenge Week 3_ The Document Intelligence Refinery.md`","L203: enforce all five chunking constitution rules","L211: all four required document classes in the challenge corpus"]},
+      "T1": {"score":"2","reason":"用户故事、独立测试、编号功能要求和成功指标围绕分流、溯源及模型选择形成可恢复的实质联系。","evidence":["L136: confirm all returned claims include `ProvenanceChain`","L209: return a `ProvenanceChain` for every answer","L266: Every query answer in demo includes full provenance"]},
+      "T2": {"score":"2","reason":"规范明确将范围和架构依据连接到挑战源文档，并将配置契约定位到规则文件；目标未检查，不代表来源已验证。","evidence":["L6: `docs/TRP1 Challenge Week 3_ The Document Intelligence Refinery.md`","L30: the challenge source document in `docs/TRP1 Challenge Week 3_ The Document Intelligence Refinery.md`","L212: externalize thresholds/rules in `rubric/extraction_rules.yaml`"]}
+    },
+    "main:31f664ab9423ef44": {
+      "V1": {"score":"2","reason":"文档型变更规范要求矩阵、列、初始条目和明确的范围边界，均可通过查看矩阵和变更内容观察。","evidence":["L8: `docs/webui-parity-matrix.md` exists","L11: The matrix SHALL include columns for WebUI or server capability","L43: changes are limited to documentation and OpenSpec artifacts"]},
+      "V2": {"score":"U","reason":"初始范围包含但未穷尽列出的条目，并要求对照路线图 Priority 2 的每个高价值条目；路线图未提供或检查，无法确定完整验收集合。","evidence":["L18: including source preferences, extension repositories, completed download history","L21: `docs/superpowers/specs/2026-05-22-plugin-roadmap.md`","L22: each initial high-value row from Priority 2 is represented"]},
+      "T1": {"score":"2","reason":"每项矩阵要求都对应检查场景，包括列、路线图条目、不确定性说明和文档范围。","evidence":["L24: Requirement: Feasibility Notes Are Evidence-Oriented","L29: the notes identify the uncertainty or required follow-up","L39: This change SHALL NOT alter runtime Lua behavior"]},
+      "T2": {"score":"2","reason":"规范明确标出待创建矩阵和要核对的路线图文件，关系与目标可导航；路线图未检查。","evidence":["L8: `docs/webui-parity-matrix.md` exists","L21: the matrix is reviewed against `docs/superpowers/specs/2026-05-22-plugin-roadmap.md`"]}
+    },
+    "main:06fea95cb761181e": {
+      "V1": {"score":"2","reason":"服务器右键分享规范可通过菜单、复制的 URI、往返解析和不支持类型的错误观察核心结果。","evidence":["L21: построить URI из outbounds по tag","L54: ссылка валидна и снова разбирается ParseNode","L56: Неподдерживаемый тип — понятное сообщение"]},
+      "V2": {"score":"U","reason":"URI 格式的字段和编码规则委托给 ParseNode、buildOutbound 及相关规范，所需目标未检查，不能判断所有支持协议的评估输入和预期是否充分。","evidence":["L42: Зеркало к ParseNode / buildOutbound","L63: WIREGUARD_URI: SPECS/009-F-C-WIREGUARD_URI","L64: SPECS/023-F-C-SUBSCRIPTION_TRANSPORT_VLESS_TROJAN"]},
+      "T1": {"score":"2","reason":"问题、菜单设计、编码规则及验收项按同一 tag 到 URI 流程对应。","evidence":["L19: По **ПКМ** на строке списка открывать меню","L44: **ShareProxyURIForOutboundTag**","L55: WireGuard только в endpoints — ссылка строится"]},
+      "T2": {"score":"2","reason":"文档指向实现计划、实现报告及 WireGuard 和订阅传输相关任务，并说明它们与本变更的关系；均未检查。","evidence":["L5: Детали реализации — **PLAN.md**, **IMPLEMENTATION_REPORT.md**","L63: WIREGUARD_URI: SPECS/009-F-C-WIREGUARD_URI","L64: Транспорты подписки: SPECS/023-F-C-SUBSCRIPTION_TRANSPORT_VLESS_TROJAN"]}
+    },
+    "main:0a782220678ddbf4": {
+      "V1": {"score":"2","reason":"macOS 路径变更规范规定数据存储、平台回归和 Bundle ID 一致性，可通过实际路径、重装及构建产物观察。","evidence":["L26: `~/Library/Application Support/<идентификатор>/`","L74: полная замена `.app` без удаления `~/Library` **сохраняет** данные пользователя","L76: смена идентификатора через согласованный механизм сборки даёт согласованные plist и пути"]},
+      "V2": {"score":"U","reason":"规范明确将 .app 检测准则、日志位置以及迁移是否必需交由 PLAN 确定；该计划未提供或检查，无法完整判断相应验收条件。","evidence":["L45: критерий — см. `PLAN.md`","L51: согласованное решение в `PLAN.md`","L63: обязательность уточнить в `PLAN.md`"]},
+      "T1": {"score":"2","reason":"原有数据丢失问题与 macOS 存储目标、平台边界及更新后数据保留验收直接对应。","evidence":["L11: полная замена `.app` (ошибочная или намеренная) **стирает пользовательские данные**","L31: **Windows и Linux:** поведение **без изменений**","L74: полная замена `.app` без удаления `~/Library` **сохраняет** данные пользователя"]},
+      "T2": {"score":"2","reason":"规范将待定决策委托给 PLAN，并定位现有路径代码与 macOS 构建脚本；这些目标未检查。","evidence":["L45: критерий — см. `PLAN.md`","L83: `internal/platform/platform_common.go`, `core/services/file_service.go`","L84: `build/build_darwin.sh` (`CFBundleIdentifier`)"]}
+    },
+    "main:2ba48fdb020ae954": {
+      "V1": {"score":"2","reason":"遥测规范的本地事件、预览、发送、allowlist 和默认关闭均有可观察结果，尽管其他决策仍待澄清。","evidence":["L47: `event`, `ts`, `client_id`, `app_version`, `os`, `arch`","L130: Все события сохраняются локально","L169: статистика выключена по умолчанию"]},
+      "V2": {"score":"1","reason":"错误事件的限流是安全要求，但每小时 N 的值仍未决定，无法判断给定事件序列是否正确受限。","evidence":["L68: rate limiting (N ошибок одного типа в час)","L142: Rate limiting ошибок: N одного типа в час на client_id","L182: Rate limiting параметры?"]},
+      "T1": {"score":"2","reason":"各事件将字段和触发条件关联到统计目的，验收又覆盖本地存储、发送与隐私控制。","evidence":["L53: `event`, `ts`, `client_id`, `session_id`, `app_version`, `os`, `arch`","L54: DAU/WAU/MAU, частота использования, retention","L173: только разрешённые поля проходят через relay"]},
+      "T2": {"score":"0","reason":"本文规定了客户端与 relay 的关系，但没有定位可导航的相关 relay 规范、代码或测试；事件数据文件不是这些配套工件。未检查外部材料。","evidence":["L103: Relay пропускает только следующие поля","L127: `bin/telemetry-events.jsonl` — накопленные события (JSONL)"]}
+    },
+    "main:2bc9fccf29bba2e2": {
+      "V1": {"score":"2","reason":"远程 Clash endpoint 的规范和设计给出可观察的连接、徽标、刷新与覆盖状态；状态之间的设计冲突不妨碍分别观察其结果。","evidence":["L67: 3-секундный reachability probe `GET /version`","L313: proxy list загружается с mock'а","L325: Refresh старого endpoint'а не пишет в UI (generation-guard)"]},
+      "V2": {"score":"2","reason":"输入规范、三秒探测、并发代际规则和带 mock 的验收矩阵为主要操作提供了可复现的判断条件。","evidence":["L61: reject `/` и `:` в результате","L62: **Port** — `1..65535`, парсится как int","L313: Local не запущен, Set override on `127.0.0.1:9091` (mock mihomo)"]},
+      "T1": {"score":"2","reason":"文档把远程选择、解析器和代际保护连接到组件修改、单元测试与手工验收矩阵。","evidence":["L83: **Storage scope:** RAM only","L190: **Generation guard** во всех refresh goroutine'ах","L325: Refresh старого endpoint'а не пишет в UI (generation-guard)"]},
+      "T2": {"score":"2","reason":"设计定位具体代码、测试和本地配置目标，并说明各自修改或验证职责；目标未检查。","evidence":["L183: `ui/clash_api_tab.go`","L192: `ui/app.go::updateClashAPITabState`","L296: Unit (`ui/clash_remote_test.go`)"]}
+    },
+    "main:2f9aaeb591090f0d": {
+      "V1": {"score":"2","reason":"XHTTP 变更规定解析、生成、分享往返和编辑器保存的可观察产物，且针对分离的 httpupgrade 给出回归结果。","evidence":["L36: `mode`, `host`, `path`, `headers`, `x_padding_bytes`, `no_grpc_header`","L143: unit на эмиттере","L147: URI с теми же query-параметрами (с точностью до порядка)"]},
+      "V2": {"score":"1","reason":"范围要求 headers 无损通过订阅和分享往返，但 URI 输入字段及分享输出映射未规定 headers 如何表示，含额外头的往返预期无法确定。","evidence":["L14: прокинуть их без потерь","L103: **URI-параметры (что читаем из подписки):**","L146: `type=xhttp` + `mode`/`path`/`host`/`x_padding_bytes`/`no_grpc_header`"]},
+      "T1": {"score":"2","reason":"当前退化问题连接到对应解析、输出和分享修复，分阶段验证及发布依赖均明确。","evidence":["L20: `case \"xhttp\", \"httpupgrade\"`","L123: Verify: unit-тест на VLESS-URI","L179: вливаться/релизиться только после"]},
+      "T2": {"score":"2","reason":"规范明确连接上游 SPEC 072、内核配置文档和具体解析及生成代码；这些依赖未检查，故其正确性和完成状态未知。","evidence":["L5: **Depends on:** **SPEC 072**","L57: `core/config/subscription/node_parser_transport.go`","L163: уточнено по `lx-config.md`"]}
+    },
+    "main:3723dd605b8a9b0d": {
+      "V1": {"score":"2","reason":"流量分析器设计给出实时流、录制、缓存和会话保留的可观察产物与验收项。","evidence":["L173: rolling buffer 60s × ~3000 events","L637: Connection issues (DnsTimeout, TcpRstEarly) детектируются и помечаются","L643: active session продолжается в background"]},
+      "V2": {"score":"1","reason":"按域和 IP 显示总字节是核心输出，但轮询仅更新已有连接的字节且事件聚合未定义如何取样或避免重复计数，因此无法为同一连接的多次快照计算唯一预期总数。","evidence":["L159: Aggregated unique domains, sorted by total bytes","L369: Aggregates — recomputed on each UI tick from events","L450: update bytes (without emit if no kind-change)"]},
+      "T1": {"score":"2","reason":"长文档将数据源、归因窗口、窗口生命周期和缓冲上限连接到 UI 行为及验收条件，并以最终决策明确后台录制。","evidence":["L188: attribute'нутый к этому target'у (10s window)","L604: rolling buffer не останавливается","L716: **Always on while app runs**"]},
+      "T2": {"score":"2","reason":"设计把采集、日志解析、界面和测试职责定位到具体代码目标，并指明现有配置依赖；这些目标未检查。","evidence":["L66: `bin/wizard_template.json`","L453: `internal/traffic/logtail.go` + `parser.go`","L656: `internal/traffic/parser.go` — regex parsing DNS/router/connection lines + unit-тесты на log samples"]}
+    },
+    "main:39a1ee998d179551": {
+      "V1": {"score":"2","reason":"自定义 SRS 本地下载规范以文件存在性、按钮状态、配置类型和失败处理提供可观察结果。","evidence":["L51: Локального файла `{ExecDir}/bin/rule-sets/{tag}.srs` нет **хотя бы для одного** tag правила","L72: `type: \"local\"`, `format: \"binary\"`, `path: \"<локальный путь>\"`","L85: правило переводится в состояние «выключено», кнопка `⬇`, показывается диалог ошибки"]},
+      "V2": {"score":"U","reason":"关键错误对话框的文本及用户规则 tag 模型委托给其他规范；这些文档未检查，无法完整确定对应测试的预期。","evidence":["L69: tag для пользовательских правил уже формируется в 014","L91: `SPECS/005-F-C-DOWNLOAD_FAILED_MANUAL`","L122: `SPECS/014-F-C-RULE_TYPE_SRS_URL`"]},
+      "T1": {"score":"2","reason":"问题中的内置与自定义规则差异连接到统一按钮、local/remote 配置规则及逐项验收。","evidence":["L16: Пользовательские SRS-правила работают не так, как встроенные правила с SRS","L53: Для **всех** tag правила SRS присутствуют локально","L105: корректно обрабатывает правила с несколькими SRS"]},
+      "T2": {"score":"2","reason":"规范明确列出内置下载、用户规则、子系统重构及错误处理文档，并指出各自关系；目标未检查。","evidence":["L121: `SPECS/004-F-C-SRS_LOCAL_DOWNLOAD`","L122: `SPECS/014-F-C-RULE_TYPE_SRS_URL`","L124: `SPECS/005-F-C-DOWNLOAD_FAILED_MANUAL`"]}
+    }
+  }
+}

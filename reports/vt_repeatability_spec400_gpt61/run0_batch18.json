@@ -1,0 +1,92 @@
+{
+  "documents": {
+    "main:a466f230fe6d73b2": {
+      "V1": {
+        "score": "1",
+        "reason": "该行为规格覆盖宠物市场的浏览、交易和卖家操作，许多场景具有可观察结果，但核心账户会话可选择防止重复会话或仅“安全地”管理，后者没有可判定的结果标准。已通读全文，未检查实现或执行测试。",
+        "evidence": ["L27: **Independent Test**: Can be fully tested by visiting the landing page unauthenticated, viewing featured pets, and accessing the full catalog.", "L90: 3. **Given** I'm logged in, **When** I attempt to log in again, **Then** the system prevents duplicate sessions (or manages them securely)", "L111: 5. **Given** I've completed all checkout steps, **When** I click \"Place Order\", **Then** the system creates an order, reserves inventory, and displays order confirmation with order number"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "全文给出部分性能阈值，但卖家交易佣金仅规定10–15%，没有规定特定交易应采用的费率或选择规则，无法判断计算是否准确。支付服务商及实现未检查。",
+        "evidence": ["L277: - **FR-041**: System MUST calculate and deduct platform commission (10-15%) from seller transactions", "L338: - **SC-009**: Seller payout calculations are accurate with ±$0 variance after commission deduction", "L368: - Platform commission rate is set at 10-15% per transaction; sellers accept this rate in terms of service"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文内用户故事将目标、独立测试和具体验收场景直接组织在一起，能从卖家及结账行为导航到相应验证材料。该判断仅涉及文内文字关系。",
+        "evidence": ["L42: As a pet owner/breeder, I want to create a seller account, verify my email, list my pets for sale with complete information, and manage my inventory so I can sell pets on the marketplace.", "L46: **Independent Test**: Can be fully tested by creating a seller account, verifying email, creating a pet listing, and viewing seller dashboard.", "L53: 4. **Given** I'm creating a pet listing, **When** I provide pet details (name, species, breed, age, health info, price, photos, description), **Then** the listing is created and visible to buyers"]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "市场规格涉及前后端和支付集成，但全文没有可定位到具体代码、测试或配套规格的相关跨制品连接；技术栈和支付服务商名称不足以导航到对应制品。没有检查外部目标，也无法确认目标支持关系。",
+        "evidence": ["L6: **Input**: User description: \"Full stack Petstore app that sells dogs, cats, fish and birds, or any pets. Frontend: React + Vite JavaScript. Backend: Java SpringBoot with PostgreSQL. Code must be fully documented. Features: cart, orders, and other applicable features.\"", "L367: - Payment processing will be handled through established payment gateway (Stripe, PayPal) - integration complexity is abstract from this spec"]
+      }
+    },
+    "main:2edb82cb065ef206": {
+      "V1": {
+        "score": "1",
+        "reason": "工作区选择行为规格可通过登录、切换和重载观察主要结果，但加载失败后的“如何继续”的指引没有定义可判定内容，不能一致验收该失败结果。已通读全文，未检查实现或执行测试。",
+        "evidence": ["L20: 1. **Given** a user with a previously selected workspace, **When** the user logs in successfully, **Then** the application automatically loads their last selected workspace", "L37: 2. **Given** a user viewing the workspace selector, **When** the user clicks on a different workspace, **Then** the application switches to that workspace and updates all workspace-dependent content", "L55: 3. **Given** workspace loading or switching fails, **When** the error occurs, **Then** a clear error message is displayed with guidance on how to proceed"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "登录加载、切换和加载反馈有时间阈值，但跨会话持久性允许仅用本地存储，却要求覆盖100%的登录会话，没有界定设备、浏览器或存储清除等评估条件，结果会随测试范围变化。后端与认证依赖未检查。",
+        "evidence": ["L79: - **FR-007**: System MUST persist the user's workspace selection so it's remembered across sessions (stored in local storage or user preferences)", "L99: - **SC-004**: Workspace selection persists across 100% of login sessions (no users need to reselect on every login)", "L112: 5. **Persistence Strategy**: Local storage is acceptable for storing the last selected workspace preference (with backend sync as an enhancement)"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文把自动加载和手动切换分别连接到独立测试及其具备前置条件的验收场景，足以在行为和验收之间导航。该结论不依赖测试实际执行。",
+        "evidence": ["L16: **Independent Test**: Can be fully tested by logging in as a user who has a previously selected workspace and verifying the workspace context is automatically loaded.", "L22: 3. **Given** a user whose last selected workspace no longer exists, **When** the user logs in successfully, **Then** the application loads their default workspace and displays a notification that the previous workspace is unavailable", "L32: **Independent Test**: Can be fully tested by opening the workspace selector, viewing available workspaces, selecting a different workspace, and verifying the application updates to show the new workspace context."]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "全文将功能与现有工作区端点、选择器和认证系统建立了依赖关系，但只作通称，没有给出具体接口、代码位置或配套制品链接，导航关系不完整。目标未检查，因此不确认其实际支持这些关系。",
+        "evidence": ["L6: The backend endpoints are already implemented. There is a basic component for selecting workspaces, but it lacks the logic to load available workspaces and select a workspace by updating the application.", "L121: - **Backend Workspace API**: Requires functional endpoints for listing user workspaces, retrieving workspace details, and identifying default workspaces", "L122: - **Authentication System**: Depends on reliable authentication state and user session management"]
+      }
+    },
+    "main:487134c364a693ff": {
+      "V1": {
+        "score": "1",
+        "reason": "认证行为规格对注册、登录和退出给出可观察场景，但联邦身份账户关联仅要求在“适当”时发生，未定义可判断的关联结果；不同关联决定均可能被视为符合要求。已通读全文，未检查实现或执行测试。",
+        "evidence": ["L20: 1. **Given** a new user visits the registration page, **When** they enter valid email, password, and required profile information, **Then** their account is created successfully and they are redirected to the main application area with an active session.", "L70: 4. **Given** a user has previously linked a federated identity provider, **When** they authenticate via that provider, **Then** they are logged into their existing account.", "L261: - **FR-025**: System MUST link federated identity provider accounts to existing user accounts when appropriate."]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "令牌刷新窗口有明确数值，但网络故障后的刷新重试只要求“合理次数”，三次仅为示例，因此无法确定何时必须停止重试并要求重新认证。Keycloak及其配置未检查。",
+        "evidence": ["L92: 4. **Given** a token refresh operation fails due to network issues, **When** the error is temporary, **Then** the system retries the refresh operation a reasonable number of times before prompting the user to re-authenticate.", "L267: - **FR-028**: System MUST retry failed token refresh operations a reasonable number of times (e.g., 3 attempts) before prompting user re-authentication.", "L363: 12. **Token Refresh Window**: Access tokens are refreshed automatically when they have 5 minutes or less remaining before expiration."]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文将注册、退出和会话管理等故事分别与独立测试及验收场景相连，并在要求和成功标准中延续这些行为，支持文内导航。该判断不代表场景已通过。",
+        "evidence": ["L16: **Independent Test**: Can be fully tested by navigating to the registration page, filling out the form with valid data, submitting, and verifying that a new user account is created and the user can immediately access protected resources.", "L126: **Independent Test**: Can be fully tested by authenticating, clicking logout, and verifying that the session is terminated, tokens are invalidated, and protected resources are no longer accessible without re-authentication.", "L331: - **SC-015**: Logout operations complete and revoke all tokens within 2 seconds, with zero instances of users accessing protected resources after logout."]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "全文明确把令牌签发、验证和撤销委派给具名Keycloak服务，但没有定位具体端点、接口文档或实现文件，跨制品导航仍不完整。该外部目标未检查，其实际支持关系未经验证。",
+        "evidence": ["L6: The frontend consumes Keycloak endpoints for all auth operations and maintains real-time user context across the application.", "L341: 1. **Authentication Provider**: The system integrates with Keycloak as the identity and access management provider, with Keycloak handling token issuance, validation, and revocation operations."]
+      }
+    },
+    "main:da58104089c32cd1": {
+      "V1": {
+        "score": "1",
+        "reason": "Hero背景变更规格能观察全幅渲染和遮挡，但鼠标响应只要求“微妙”的视差，没有可操作标准区分足够与不足的效果。已通读全文，未检查组件或执行视觉测试。",
+        "evidence": ["L8: - **THEN** the Aurora shader effect SHALL render across the full width and height of the Hero section background", "L12: - **THEN** the Aurora shader perspective SHALL subtly respond to mouse coordinates, creating a parallax-like depth effect", "L19: - **THEN** it SHALL appear clearly on top of the Aurora background without being obscured by the shader"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "高DPI场景给出了理想60 FPS，但没有规定可接受的最低帧率、测量条件或显著输入延迟的判定阈值，无法稳定验收性能义务。未检查设备或运行环境。",
+        "evidence": ["L22: The shader SHALL use efficient rendering techniques to maintain high frame rates.", "L25: - **WHEN** rendering on high-DPI displays", "L26: - **THEN** the shader SHALL maintain smooth movements (ideally 60 FPS) without causing significant input lag in the Video Generator UI"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文按需求组织视觉渲染、鼠标响应、层级和性能场景，将每项行为与对应触发条件和结果直接关联。该文内连接不证明实现正确。",
+        "evidence": ["L3: ### Requirement: Interactive Aurora Background", "L6: #### Scenario: Visual Rendering", "L24: #### Scenario: Frame Rate Stability"]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格明确指出要使用名为AuroraBackground的组件，但没有给出其文件、模块或其他可直接导航的制品链接，跨制品连接仍不完整。组件目标未检查，不能确认其支持所述行为。",
+        "evidence": ["L4: The Hero section SHALL implement the `AuroraBackground` component as the primary visual background layer.", "L18: - **WHEN** the Hero section content (Video Generator, text) is rendered"]
+      }
+    }
+  }
+}

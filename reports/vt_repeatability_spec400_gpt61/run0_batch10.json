@@ -1,0 +1,684 @@
+{
+  "documents": {
+    "main:18341ebf8203f2fc": {
+      "V1": {
+        "score": "2",
+        "reason": "Node SDK 行为规范给出诊断、资源生命周期和 IR 等可观察结果。",
+        "evidence": [
+          "L82: #### Scenario: Valid workspace returns no diagnostics",
+          "L134: #### Scenario: Disposed artifact rejects further operations",
+          "L193: #### Scenario: TypeScript metadata uses string fingerprint"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "身份标准化及求值对等性依赖既有规则和底层宿主，所给材料不足以检查完整评价条件；外部宿主及 .NET SDK 未审阅。",
+        "evidence": [
+          "L56: logical identities and string or UTF-8 byte source payloads. Workspace behavior SHALL follow the",
+          "L57: existing NX logical identity normalization rules and SHALL NOT require normal workspace modules to",
+          "L202: native host, including `root()` JSON and byte evaluation parity with the existing .NET SDK."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "SDK 的要求与具名场景直接连接，场景将输入、行为和预期结果对应起来。",
+        "evidence": [
+          "L100: ### Requirement: Node program artifacts build from source and workspaces",
+          "L106: #### Scenario: Workspace artifact builds for selected entry module",
+          "L113: #### Scenario: Missing workspace entry reports diagnostics"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范识别 SDK 包、共享 Rust IR 管线和其他 SDK 的对等关系，但缺少管线及对等测试的精确位置；目标未检查。",
+        "evidence": [
+          "L11: The repository SHALL expose a Node package named `@nx-lang/sdk-node` for native NX",
+          "L147: source convenience APIs by delegating to the shared Rust IR emission pipeline.",
+          "L260:   evaluation where supported, missing `root()` diagnostics, and comparison against existing Rust,"
+        ]
+      }
+    },
+    "main:1b00e767a3263723": {
+      "V1": {
+        "score": "2",
+        "reason": "发布变更以测试结果、导出和 tarball 内容等可观察结果约束编辑器资产。",
+        "evidence": [
+          "L10: - **THEN** the existing NX editor grammar tests SHALL run successfully before publication continues",
+          "L20: - **THEN** the tarball SHALL contain public exports for `@nx-lang/language/grammar`,",
+          "L51: - **THEN** CI SHALL upload the tested `.tgz` artifact"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "生成、打包、PR 构建和发布分别给出触发条件与检查对象。",
+        "evidence": [
+          "L12: #### Scenario: Packed package uses release pipeline version",
+          "L24: #### Scenario: Import smoke test uses packed package",
+          "L49: #### Scenario: Pull request editor assets are testable without registry publication"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "包验证及双包发布要求分别关联具名场景，具体说明验证和发布结果。",
+        "evidence": [
+          "L3: ### Requirement: Editor asset package generation is verified before publication",
+          "L18: #### Scenario: Packed package exposes expected exports",
+          "L41: #### Scenario: Editor assets package stays runtime-free"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范识别语言包、VSIX 和编译器 GitHub Release 的关系，但测试及工作流目标没有精确位置；外部目标未检查。",
+        "evidence": [
+          "L8: #### Scenario: Grammar tests run before package publication",
+          "L30: NX SHALL publish the full VS Code extension through its VSIX workflow and SHALL publish reusable",
+          "L43: - **THEN** the workflow SHALL use the npm tarball attached to the corresponding compiler package"
+        ]
+      }
+    },
+    "main:26ed181e06dc9264": {
+      "V1": {
+        "score": "2",
+        "reason": "继承规范给出解析、拒绝无效继承、默认值和子类型检查等可区分结果。",
+        "evidence": [
+          "L31: #### Scenario: Multiple base records are rejected",
+          "L140: #### Scenario: Base default applies to concrete derived record construction",
+          "L196: ### Requirement: Concrete derived records are substitutable for abstract parent records"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "具体声明、绑定上下文以及可接受或拒绝的条件由相关要求和场景共同界定。",
+        "evidence": [
+          "L50: ### Requirement: Only abstract records may act as base records",
+          "L82: #### Scenario: Imported alias to an abstract record can be extended",
+          "L144: #### Scenario: Duplicate inherited field name is rejected"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "继承规则分别连接声明示例、跨库绑定、字段继承与子类型场景。",
+        "evidence": [
+          "L8: ### Requirement: Record inheritance declaration syntax",
+          "L128: ### Requirement: Derived records inherit base fields and defaults",
+          "L204: #### Scenario: Concrete derived record is accepted where ancestor abstract parent is expected"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文档通过准备绑定和构建上下文隐含关联分析契约，但未定位对应规范或测试文件；外部目标未检查。",
+        "evidence": [
+          "L52: declaration of the same family through the prepared binding model of the analyzing file. That",
+          "L54: imported-library declarations resolved through the caller's build context, and it SHALL be able to",
+          "L76: - **AND** creates a `ProgramBuildContext` from that registry"
+        ]
+      }
+    },
+    "main:302a7c806acb372b": {
+      "V1": {
+        "score": "2",
+        "reason": "运行时输出规范提供格式选择、诊断和枚举及联合值形状的可观察结果。",
+        "evidence": [
+          "L18: - **THEN** the runtime SHALL return the UTF-8 JSON payload `42`",
+          "L35: - **THEN** the returned canonical raw value SHALL be the bare authored member string `\"active\"`",
+          "L65: - **THEN** the returned canonical raw value SHALL include `$type` with value `LoadState.idle`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "要求保留既有规范化 MessagePack 载荷，但所给文本没有完整定义该载荷，因此无法判断全部输出类型的比较条件；既有格式定义未检查。",
+        "evidence": [
+          "L10: contains canonical NX values, JSON and MessagePack SHALL agree on the same value semantics,",
+          "L30: - **THEN** the runtime SHALL return the existing canonical MessagePack payload for that call"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "输出格式与联合值规则分别连接具体请求和预期载荷场景。",
+        "evidence": [
+          "L6: ### Requirement: Native runtime calls support caller-selected output formats",
+          "L21: #### Scenario: Program-artifact evaluation returns JSON diagnostics directly",
+          "L48: ### Requirement: Raw discriminated union cases serialize as `$type` maps"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文本指向既有规范化 MessagePack 契约及程序工件，但未定位定义该契约的具体工件；外部格式未检查。",
+        "evidence": [
+          "L22: - **WHEN** a host evaluates a previously built `ProgramArtifact`, the call fails with diagnostics,",
+          "L30: - **THEN** the runtime SHALL return the existing canonical MessagePack payload for that call"
+        ]
+      }
+    },
+    "main:33b573358af776d0": {
+      "V1": {
+        "score": "2",
+        "reason": "action 规范可通过解析节点、HIR 标记、构造和类型兼容结果检查。",
+        "evidence": [
+          "L14: - **THEN** the parser SHALL produce an ACTION_DEFINITION node with name `ValueChanged` and one",
+          "L46: - **THEN** HIR lowering SHALL produce a record item named `SaveRequested` that is marked as an action",
+          "L69: - **THEN** type checking SHALL accept the call because `ValueChanged` is compatible with the"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景给出具体 action 声明和调用，配合单继承及公共命名规则确定判定条件。",
+        "evidence": [
+          "L7: The parser SHALL support top-level action declarations introduced by the `action` keyword,",
+          "L29: - **WHEN** a file contains `action SearchSubmitted extends InputAction, TrackingAction = { query:string }`",
+          "L73: An inline emitted action definition inside a component `emits` group SHALL introduce a public action"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "语法、记录兼容和内联 action 要求均有直接对应的具体解析或类型场景。",
+        "evidence": [
+          "L6: ### Requirement: Action declaration syntax",
+          "L38: ### Requirement: Action records remain record-compatible",
+          "L79: #### Scenario: Inline emitted action can be constructed through its public name"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "记录兼容及抽象父 action 隐含依赖其他记录和继承契约，但未直接定位对应规范或测试；外部目标未检查。",
+        "evidence": [
+          "L39: The system SHALL treat an action declaration, including abstract and derived action declarations, as",
+          "L40: a record-compatible declaration everywhere normal records are accepted, while preserving that the",
+          "L75: declare a single optional `extends BaseAction` clause and SHALL remain a concrete action record"
+        ]
+      }
+    },
+    "main:395341862b40ba4c": {
+      "V1": {
+        "score": "2",
+        "reason": "分析管线变更的导入解析、缺失诊断和禁止磁盘加载均有可观察结果。",
+        "evidence": [
+          "L12: - **THEN** shared analysis SHALL resolve the import through the supplied build context",
+          "L17: - **THEN** shared analysis SHALL return a library-load diagnostic for the missing normalized root",
+          "L35: - **THEN** the analysis result SHALL preserve the module's import metadata"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景具体区分注册表中已加载、上下文不可见及未准备模块等条件，并指定各自结果。",
+        "evidence": [
+          "L15: - **WHEN** a host analyzes source file `app/main.nx` containing `import \"../question-flow\"`",
+          "L22: - **AND** a `ProgramBuildContext` exposes only `../ui`",
+          "L34: - **AND** passes that lowered module to the shared type-analysis core without an import-preparation step"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "两个变更要求与正反例及调用者准备场景直接相连。",
+        "evidence": [
+          "L3: ### Requirement: Shared source analysis resolves imports through a supplied registry-backed build context",
+          "L20: #### Scenario: Program construction does not re-select a direct library hidden from analysis",
+          "L32: #### Scenario: Prepared-module analysis preserves imports without loading libraries"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "构建上下文、注册表和程序工件表明与其他构建工件的联系，但未指出其定义或测试的位置；外部目标未检查。",
+        "evidence": [
+          "L4: Shared source analysis SHALL resolve local library imports through a supplied `ProgramBuildContext` backed by a `LibraryRegistry`. Shared analysis SHALL NOT silently load missing local libraries from disk during that request.",
+          "L6: snapshots for the resulting `ProgramArtifact`."
+        ]
+      }
+    },
+    "main:45b419ab698c4843": {
+      "V1": {
+        "score": "2",
+        "reason": "action 继承变更可由解析树、继承字段、公开名字和类型检查结果验证。",
+        "evidence": [
+          "L11: - **THEN** the parser SHALL produce an ACTION_DEFINITION node with name `ValueChanged` and one",
+          "L50: - **AND** `ValueChanged` SHALL preserve `InputAction` as its abstract base action rather than",
+          "L91: - **THEN** type checking SHALL accept the call because `SearchBox.ValueChanged` is compatible with"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "具体语法及继承、构造与父类型上下文足以判断给定 action 变更要求。",
+        "evidence": [
+          "L5: including optional `abstract` modifiers and single-base inheritance through `extends`. An action",
+          "L25: #### Scenario: Multiple base actions are rejected",
+          "L84: #### Scenario: Inline emitted derived action can be constructed with inherited and local fields"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "语法、记录兼容和公开内联 action 各自连接具体验收场景。",
+        "evidence": [
+          "L3: ### Requirement: Action declaration syntax",
+          "L35: ### Requirement: Action records remain record-compatible",
+          "L79: #### Scenario: Inline emitted action can extend an abstract action base"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "变更通过普通记录兼容及抽象 action 基类隐含关联其他契约，但未定位这些工件或测试；外部目标未检查。",
+        "evidence": [
+          "L36: The system SHALL treat an action declaration, including abstract and derived action declarations, as",
+          "L37: a record-compatible declaration everywhere normal records are accepted, while preserving that the",
+          "L67: declare a single optional `extends BaseAction` clause and SHALL remain a concrete action record"
+        ]
+      }
+    },
+    "main:46bb4fceb55aa723": {
+      "V1": {
+        "score": "2",
+        "reason": "解析和类型验证规范给出语法树、诊断、类型错误及资源消耗等可观察结果。",
+        "evidence": [
+          "L31: 1. **Given** a syntactically valid .nx file, **When** parsed by the NX parser, **Then** parsing succeeds and produces a concrete syntax tree",
+          "L49: 1. **Given** a function expects an integer parameter, **When** called with a string argument, **Then** the type checker reports a type mismatch error",
+          "L108: - **SC-004a**: Parser and type checker use less than 100MB of memory when processing 10,000-line files"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "性能阈值虽有数字，但只说典型开发者硬件，未规定基准机器及工作负载，无法一致判定 1 秒和 2 秒要求。",
+        "evidence": [
+          "L87: - **FR-014**: System MUST maintain performance under 1 second for parsing files up to 10,000 lines",
+          "L107: - **SC-004**: Type checking completes within 2 seconds for files up to 10,000 lines",
+          "L123: - Performance targets are based on typical developer hardware (not low-end devices)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事及其独立测试和验收场景连接到解析、类型检查的功能要求与成功标准。",
+        "evidence": [
+          "L27: **Independent Test**: Can be tested by running a CLI command or library API to parse .nx files and verify that valid files parse successfully while invalid files report specific errors with line/column numbers. Delivers value by catching syntax errors early.",
+          "L70: - **FR-001**: System MUST parse valid NX syntax including elements, properties, expressions, control flow, functions, and type definitions",
+          "L104: - **SC-001**: Parser successfully parses all existing example .nx files without errors"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "依赖明确识别 grammar.js、nx-syntax 和 nx-diagnostics，并说明它们提供语法、解析和诊断基础；目标未检查。",
+        "evidence": [
+          "L118: - NX grammar is already defined and stable (tree-sitter grammar.js exists and is complete)",
+          "L121: - Existing crates (nx-diagnostics, nx-syntax) provide foundation for error reporting and parsing",
+          "L130: - tree-sitter library and infrastructure (already integrated in nx-syntax crate)"
+        ]
+      }
+    },
+    "main:4b3aa085260fbcbe": {
+      "V1": {
+        "score": "2",
+        "reason": "编辑器资产规范给出可导入的包路径、打包内容、测试结果及 PR 产物等可观察结果。",
+        "evidence": [
+          "L19: - **THEN** the application SHALL be able to import the NX TextMate grammar from",
+          "L35: - **AND** the package SHALL NOT include VS Code extension runtime outputs or native `nx-lsp`",
+          "L92: - **THEN** CI SHALL upload the tested `.tgz` artifact"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "包安装、发布前打包和 PR 构建等不同条件及对应检查对象明确。",
+        "evidence": [
+          "L17: #### Scenario: Web editor consumer installs editor assets package",
+          "L59: #### Scenario: Packed package exposes expected exports",
+          "L90: #### Scenario: Pull request editor assets are testable without registry publication"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "复用资产、包验证与双包发布要求均直接关联具体使用及验收场景。",
+        "evidence": [
+          "L11: ### Requirement: NX editor assets are published as an npm package",
+          "L44: ### Requirement: Editor asset package generation is verified before publication",
+          "L70: ### Requirement: VS Code extension and editor asset packages are both published"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "包、VSIX、语法测试和编译器发布资产的关系可识别，但测试与发布工件缺少具体定位；外部目标未检查。",
+        "evidence": [
+          "L50: - **WHEN** the `@nx-lang/language` package is generated for release",
+          "L51: - **THEN** the existing NX editor grammar tests SHALL run successfully before publication continues",
+          "L84: - **THEN** the workflow SHALL use the npm tarball attached to the corresponding compiler package"
+        ]
+      }
+    },
+    "main:5331e19dd3c644e2": {
+      "V1": {
+        "score": "2",
+        "reason": "发布变更以标签版本、草稿资产、注册表写入及安全门禁为可观察结果。",
+        "evidence": [
+          "L13: - **THEN** CI SHALL compute the VSIX version by deriving `major.minor.patch` from the tag",
+          "L24: - **AND** CI SHALL NOT publish those VSIX artifacts to Marketplace or Open VSX while the GitHub Release",
+          "L46: - **THEN** the workflow SHALL skip that registry write for that VSIX artifact as an idempotent retry"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "标签格式、草稿与正式发布、凭据和版本已存在等条件区分了不同发布结果。",
+        "evidence": [
+          "L11: - **WHEN** a maintainer pushes a valid VS Code extension release tag matching",
+          "L32: #### Scenario: Published VS Code release uses release assets",
+          "L42: #### Scenario: Already-published registry version is skipped"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "版本触发、注册表发布及文档要求直接关联相应发布和修复场景。",
+        "evidence": [
+          "L3: ### Requirement: VS Code extension versioned release trigger",
+          "L50: #### Scenario: Manual repair uses release assets",
+          "L104: ### Requirement: VS Code extension release documentation"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范明确关联发布工作流和两份部署文档，并说明配置与运行手册用途；目标未检查，不能验证其实际内容。",
+        "evidence": [
+          "L34: - **THEN** the `Publish VS Code extension` workflow SHALL validate the release tag and attached VSIX",
+          "L118: - **AND** it SHALL link to `docs/deployment-setup.md` for GitHub environment, registry credential,",
+          "L120: - **AND** it SHALL link to `docs/deployment.md` for the ongoing publish, verification, artifact"
+        ]
+      }
+    },
+    "main:66dc854d6dee15aa": {
+      "V1": {
+        "score": "2",
+        "reason": "IR 规范通过确定性输出、限定模块的引用、边界结果和错误诊断等可观察结果描述义务。",
+        "evidence": [
+          "L11: `ProgramArtifact` inputs with equivalent IR options SHALL produce byte-for-byte stable JSON output",
+          "L71: - **THEN** the emitted type reference SHALL be nominal and SHALL include the imported declaration's",
+          "L151: - **THEN** IR emission SHALL fail with a diagnostic identifying the unsupported construct"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "IR 与原生规范化输出一致的完整评价依赖外部原生值语义及支持的运行时契约，所给文档不足以覆盖全部相关语义；外部运行时未检查。",
+        "evidence": [
+          "L101: schema check. The IR runtime output SHALL match native canonical JSON-compatible output for",
+          "L102: nullable union fields and content-derived required fields.",
+          "L175: NX IR SHALL preserve enough type and value metadata for runtimes to produce canonical raw NX values."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "版本、引用、表达式、组件和规范化值等要求均与具体场景相连。",
+        "evidence": [
+          "L44: ### Requirement: NX IR preserves resolved module-qualified references",
+          "L97: ### Requirement: Emitted IR is boundary-clean for valid nullable and content-boundary programs",
+          "L187: #### Scenario: Union case output includes discriminator"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文本识别 ProgramArtifact、TypeScript IR runtime 和原生输出的关系，但未定位相关工件的具体定义或测试；外部目标未检查。",
+        "evidence": [
+          "L8: `ProgramArtifact`. The IR document SHALL include a format identifier, IR schema version, expected",
+          "L58: - **AND** the TypeScript runtime SHALL NOT need to rediscover the function by scanning visible",
+          "L101: schema check. The IR runtime output SHALL match native canonical JSON-compatible output for"
+        ]
+      }
+    },
+    "main:76173ce892978c27": {
+      "V1": {
+        "score": "2",
+        "reason": "运行时引用变更可通过检查模块和局部定义身份，并验证执行不按名称重扫来判断。",
+        "evidence": [
+          "L4: Any runtime-owned reference to executable NX code SHALL identify both the owning module and the",
+          "L13: - **THEN** that callable reference SHALL include the identity of `forms/input.nx`",
+          "L22: - **AND** runtime execution SHALL use that resolved reference without rescanning the owning module"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "函数、导入组件和捕获处理器各自明确了引用产生条件及应保留的身份。",
+        "evidence": [
+          "L10: #### Scenario: Function references identify the owning lowered module and exact local definition",
+          "L17: #### Scenario: Imported component references do not require a name rescan at execution time",
+          "L25: #### Scenario: Captured handler references identify the owning lowered module"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模块限定引用的总体规则直接连接函数、组件和处理器三个实例。",
+        "evidence": [
+          "L3: ### Requirement: Runtime references are module-qualified",
+          "L10: #### Scenario: Function references identify the owning lowered module and exact local definition",
+          "L25: #### Scenario: Captured handler references identify the owning lowered module"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "变更只给出示例源名和运行时概念，没有可恢复的具体伴随规范、代码或测试连接；外部工件未检查。",
+        "evidence": [
+          "L10: #### Scenario: Function references identify the owning lowered module and exact local definition",
+          "L12:   `forms/input.nx`",
+          "L26: - **WHEN** a component action handler captures an expression from `search-box.nx`"
+        ]
+      }
+    },
+    "main:7d892d814e2444cd": {
+      "V1": {
+        "score": "2",
+        "reason": "枚举变更可通过检查成员原样拼写、宿主转换和第一方示例命名判断。",
+        "evidence": [
+          "L12: - **THEN** the runtime enum variant SHALL preserve the member name `pending_review`",
+          "L13: - **AND** any first-party host value conversion for that enum value SHALL expose `$variant:",
+          "L24: - **THEN** those first-party examples SHALL use member names such as `active`, `north`, or"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "源声明、求值成员和新增或更新示例的条件均明确，大小写约定可直接比较。",
+        "evidence": [
+          "L9: #### Scenario: Snake_case enum member survives evaluation and host value conversion",
+          "L10: - **WHEN** source defines `enum DealStage = draft | pending_review | closed_won`",
+          "L22: - **WHEN** the repository adds or updates an enum example such as `Status`, `Direction`, or"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "拼写保留和示例约定各自直接关联具体枚举场景。",
+        "evidence": [
+          "L3: ### Requirement: Enum member spellings are preserved exactly across runtime and tooling",
+          "L9: #### Scenario: Snake_case enum member survives evaluation and host value conversion",
+          "L21: #### Scenario: Repository examples follow the documented enum convention"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "文档仅泛指第一方示例、文档和测试，未指明可定位的伴随工件或测试连接；外部工件未检查。",
+        "evidence": [
+          "L17: ### Requirement: First-party enum examples and fixtures use snake_case by convention",
+          "L18: First-party NX examples, docs, test fixtures, and grammar tests that introduce enum members SHALL"
+        ]
+      }
+    },
+    "main:8b146a8fde6a8022": {
+      "V1": {
+        "score": "2",
+        "reason": "处理器变更给出惰性捕获、匹配失败、动作读取及有序非空结果等可观察行为。",
+        "evidence": [
+          "L10: - **THEN** interpreting `render(\"u1\")` SHALL succeed without requiring `action` to exist at component invocation time and SHALL retain a callable handler value that captures `userId`",
+          "L30: - **THEN** the interpreter SHALL evaluate `action.searchString` inside the handler body as `\"docs\"`",
+          "L50: - **THEN** invocation SHALL fail with a runtime error because action handlers must return one or more actions"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景指定组件声明、处理器输入和结果形状，足以区分接受、拒绝与执行条件。",
+        "evidence": [
+          "L16: #### Scenario: Unknown emitted action handler is rejected",
+          "L32: #### Scenario: Inline emitted action payload fields are readable through `action`",
+          "L44: #### Scenario: Multiple returned actions preserve order"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "降低、匹配、调用绑定和结果规范化各有直接连接的具体场景。",
+        "evidence": [
+          "L3: ### Requirement: Matching handler bindings lower as lazy callbacks",
+          "L24: ### Requirement: Handler invocation binds the implicit action value",
+          "L48: #### Scenario: Empty or non-action results are rejected"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "处理器与组件的 emits 声明及 action 值存在可恢复关联，但没有直接定位相关规范或测试；外部目标未检查。",
+        "evidence": [
+          "L12: ### Requirement: Handler bindings must match declared emitted actions",
+          "L13: The system SHALL validate component action handler bindings against the target component's declared",
+          "L25: The interpreter SHALL allow a lowered component action handler to be invoked with an emitted action"
+        ]
+      }
+    },
+    "main:8e75b16f9fdf7716": {
+      "V1": {
+        "score": "2",
+        "reason": "VS Code 发布规范规定 VSIX 内容、发布资产、凭据失败与目标平台二进制等可观察结果。",
+        "evidence": [
+          "L22: - **THEN** the VSIX SHALL include the extension manifest, README, changelog, license, language",
+          "L152: - **THEN** the workflow MUST fail before publishing to either registry",
+          "L243: - **THEN** the packaged `nx-lsp` executable SHALL match that target platform"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规范明确标签、发布状态、凭据、包目标和校验失败等评价条件。",
+        "evidence": [
+          "L37: - **WHEN** a maintainer pushes a valid VS Code extension release tag matching",
+          "L147: #### Scenario: Required production CI credentials are missing",
+          "L226: #### Scenario: Package verification detects missing server asset"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "包装、发布、凭据和 LSP 验证要求分别连接具体构建与失败场景。",
+        "evidence": [
+          "L7: ### Requirement: VS Code extension package verification",
+          "L141: ### Requirement: VS Code extension publishing credentials",
+          "L222: ### Requirement: VS Code package verification validates LSP assets"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档明确连接发布工作流、src/vscode 和两份部署文档，并说明用途；目标未检查，不能验证其实际内容。",
+        "evidence": [
+          "L14: - **WHEN** a maintainer runs the documented package verification command from `src/vscode`",
+          "L183: - **AND** it SHALL link to `docs/deployment-setup.md` for GitHub environment, registry credential,",
+          "L185: - **AND** it SHALL link to `docs/deployment.md` for the ongoing publish, verification, artifact"
+        ]
+      }
+    },
+    "main:92dc34fcc86536ad": {
+      "V1": {
+        "score": "2",
+        "reason": "分析管线规范以聚合诊断、禁止执行、准备绑定和工作区源映射等可观察结果界定行为。",
+        "evidence": [
+          "L22: - **THEN** the analysis result SHALL include a prepared-module validation diagnostic rejecting the",
+          "L55: - **AND** `eval_source` SHALL NOT build a `ProgramArtifact` or `ResolvedProgram`",
+          "L184: - **THEN** the diagnostic span SHALL be calculated from the submitted workspace source text"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规范为上下文可见性、分析阶段次序、模块输入与源映射优先级给出具体条件。",
+        "evidence": [
+          "L76: #### Scenario: Program construction does not re-select a direct library hidden from analysis",
+          "L120: ### Requirement: Name-resolution-dependent semantic validation runs only on prepared modules",
+          "L180: #### Scenario: Path-like workspace identity is not re-read from disk"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分析阶段、执行门禁、准备绑定和工作区行为与相应场景直接相连。",
+        "evidence": [
+          "L8: ### Requirement: Shared source analysis aggregates static diagnostics",
+          "L45: ### Requirement: Source-driven runtime execution stops on static analysis errors",
+          "L142: ### Requirement: Workspace source analysis aggregates module diagnostics"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "ModuleArtifact、ProgramBuildContext 和 eval_source 标识跨组件关系，但没有定位定义或测试它们的具体工件；外部目标未检查。",
+        "evidence": [
+          "L13: return a `ModuleArtifact` for the analyzed source file. That `ModuleArtifact` SHALL preserve the",
+          "L59: Shared source analysis SHALL resolve local library imports through a supplied `ProgramBuildContext`",
+          "L52: - **WHEN** `eval_source` is called with source that contains a lowering error and also defines a"
+        ]
+      }
+    },
+    "main:9a1cf1a51aeb02e4": {
+      "V1": {
+        "score": "2",
+        "reason": "工件模型规范给出模块、库和程序的保存内容、闭包选择及指纹差异等可观察结果。",
+        "evidence": [
+          "L16: - **THEN** the result SHALL include one `ModuleArtifact` for `widgets/search-box.nx`",
+          "L130: - **THEN** the resulting `ProgramArtifact` SHALL preserve both the selected `../widgets` snapshot",
+          "L222: - **THEN** the two program artifacts SHALL preserve different fingerprint metadata"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规范区分分析成功与失败、直接和传递依赖、工作区身份及入口变化的条件。",
+        "evidence": [
+          "L21: #### Scenario: Parse failure still yields a file-scoped artifact record",
+          "L126: #### Scenario: Program artifact preserves the transitive closure of a selected direct import",
+          "L224: #### Scenario: Entry identity change changes workspace artifact fingerprint"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "不同工件层次及身份、快照和指纹规则均直接连接相关具体场景。",
+        "evidence": [
+          "L8: ### Requirement: Module artifacts cache per-source analysis products",
+          "L111: ### Requirement: Program artifacts record the exact library snapshots selected through registry-backed build context",
+          "L214: ### Requirement: Workspace artifact fingerprints include in-memory module inputs"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范通过共享分析、注册表和解释器说明工件间关系，但没有定位对应分析规范、代码或测试；外部目标未检查。",
+        "evidence": [
+          "L15: - **WHEN** shared source analysis succeeds for `widgets/search-box.nx`",
+          "L113: library snapshots selected from the underlying `LibraryRegistry` rather than rebuilding those",
+          "L53: interpreter."
+        ]
+      }
+    },
+    "main:9eec550865755c30": {
+      "V1": {
+        "score": "2",
+        "reason": "工作区导入变更明确绑定目标、缺失诊断、禁止磁盘探测和根目录逃逸拒绝等结果。",
+        "evidence": [
+          "L11: - **THEN** NX SHALL resolve the import to the submitted `shared/questions.nx` workspace module",
+          "L24: - **THEN** NX SHALL report a missing import diagnostic for `shared/missing.nx`",
+          "L50: - **THEN** NX SHALL report a workspace import diagnostic that the target escapes the workspace root"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景区分工作区存在、库回退、文件源加载以及相对路径越界条件，具备可用检查条件。",
+        "evidence": [
+          "L13: #### Scenario: Workspace module takes precedence over library fallback",
+          "L33: #### Scenario: File-backed relative import resolves through shared module graph",
+          "L48: #### Scenario: Relative import escaping workspace root is rejected"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "逻辑身份解析、源提供者职责和越界规则直接关联各自实例。",
+        "evidence": [
+          "L3: ### Requirement: Workspace imports resolve by logical module identity",
+          "L27: ### Requirement: Filesystem imports use the shared resolver after source loading",
+          "L44: ### Requirement: Workspace import normalization rejects root escapes"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "ProgramBuildContext 和文件源提供者表明与构建及源加载工件的关系，但未定位其规范或测试；外部目标未检查。",
+        "evidence": [
+          "L16: - **AND** the supplied `ProgramBuildContext` also exposes a library that could otherwise match the",
+          "L28: Filesystem-backed NX code SHALL use the same logical import resolver as in-memory workspaces after",
+          "L30: Filesystem discovery, existence checks, and canonicalization SHALL remain provider responsibilities"
+        ]
+      }
+    }
+  }
+}

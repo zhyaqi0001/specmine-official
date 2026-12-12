@@ -1,0 +1,733 @@
+{
+  "documents": {
+    "main:7d80baf0981184ba": {
+      "V1": {
+        "score": "1",
+        "reason": "路由和 Slot 可观察，但 bridge“降低编写复杂度”未给出可判定的完成标准。",
+        "evidence": [
+          "L264: ### Requirement: 动态插件复用公共 bridge 组件降低编写复杂度",
+          "L272: - **AND** 插件业务代码主要实现路由处理函数，不需要重复实现底层内存读写与 bridge envelope 打包流程"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "Hook 失败可注入检查，但其他插件何时继续或安全跳过依赖未指定的策略，影响判定。",
+        "evidence": [
+          "L29: - **WHEN** 某插件在登录成功 Hook 中超时、崩溃或返回错误",
+          "L32: - **AND** 其他插件的 Hook 仍按顺序继续执行或按策略被安全跳过"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "失败隔离要求直接连接登录成功及其他插件处理的具体场景。",
+        "evidence": [
+          "L25: ### Requirement: Hook 执行失败必须与主流程隔离",
+          "L30: - **THEN** 用户登录主流程仍然返回成功",
+          "L32: - **AND** 其他插件的 Hook 仍按顺序继续执行或按策略被安全跳过"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "插槽发布关联具名开发指南，bridge 复用指向具体组件；目标未检查。",
+        "evidence": [
+          "L215: - **THEN** 宿主同步更新 `apps/lina-plugins/README.md`",
+          "L271: - **THEN** 开发者可以复用`apps/lina-core/pkg/pluginbridge`中的请求／响应信封、二进制编解码和处理器适配逻辑"
+        ]
+      }
+    },
+    "main:844970894ed30718": {
+      "V1": {
+        "score": "1",
+        "reason": "核心边界规范能检查 DTO 标记，但核心修改如何证明服务框架级通用能力缺少可判定标准。",
+        "evidence": [
+          "L13: - **THEN** 该修改必须能够证明其服务于框架级通用能力而非单一页面形态",
+          "L21: - **THEN** 其接口说明、DTO 注释和相关规范明确标注该输出属于工作台适配语义"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "页面需求可作为检查输入，但何种证据足以证明通用性未定义，影响接受判定。",
+        "evidence": [
+          "L12: - **WHEN** 开发者计划因某个前端页面需求修改 `lina-core` 的核心接口、领域模型或持久化结构",
+          "L13: - **THEN** 该修改必须能够证明其服务于框架级通用能力而非单一页面形态"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "核心边界及接口分类分别连接页面修改、证明和 DTO 注释等具体场景。",
+        "evidence": [
+          "L3: ### Requirement: lina-core 核心宿主能力保持通用边界",
+          "L8: - **THEN** 系统优先通过工作台适配接口或前端适配层完成该变更",
+          "L21: - **THEN** 其接口说明、DTO 注释和相关规范明确标注该输出属于工作台适配语义"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文中指明宿主路径及接口说明、DTO 注释，但未定位须分类的具体接口或说明文件；目标未检查。",
+        "evidence": [
+          "L4: 系统 SHALL 将 `apps/lina-core` 视为框架核心宿主服务，并优先保障通用模块接口能力、组件能力、系统治理能力和插件扩展能力的稳定性与可复用性。",
+          "L21: - **THEN** 其接口说明、DTO 注释和相关规范明确标注该输出属于工作台适配语义"
+        ]
+      }
+    },
+    "main:a06f4ec0ee8b10c0": {
+      "V1": {
+        "score": "2",
+        "reason": "初始化规范的构建产物、数据库初始化和启停均给出可观察结果；未实际运行。",
+        "evidence": [
+          "L14: - **THEN** 项目成功编译为可执行文件",
+          "L36: - **THEN** 自动创建 SQLite 数据库文件并执行初始化 SQL",
+          "L54: - **THEN** 前端和后端服务同时启动"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "“最新版”未固定评价时点，SQL 在 MySQL 上可执行也未指定目标版本，可能改变验收结果。",
+        "evidence": [
+          "L21: 系统 SHALL 提供基于 Vben5 最新版 + Ant Design Vue 的前端项目，使用 pnpm monorepo 结构。",
+          "L40: - **THEN** 所有 SQL 语句不使用 SQLite 特有语法，可在 MySQL 上执行"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "初始化、代理和开发环境要求各有直接相连的输入动作与预期结果。",
+        "evidence": [
+          "L42: ### Requirement: API 代理配置",
+          "L46: - **WHEN** 前端发起 `/api/v1/*` 请求",
+          "L47: - **THEN** 请求被代理到后端服务地址（默认 `http://localhost:8080`）"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "构建要求明确定位前后端目录，并给出对应构建命令；目标目录与实现未检查。",
+        "evidence": [
+          "L13: - **WHEN** 在 `apps/lina-core/` 目录下执行 `go build` 或 `make build`",
+          "L24: - **WHEN** 在 `apps/lina-vben/` 目录下执行 `pnpm install && pnpm build`"
+        ]
+      }
+    },
+    "main:aff693296046c1b5": {
+      "V1": {
+        "score": "2",
+        "reason": "权限治理规范将注册、禁用、重启和卸载关联到可检查的菜单、授权及数据状态。",
+        "evidence": [
+          "L25: - **THEN** 宿主停止这些授权的实际生效",
+          "L26: - **AND** 宿主不删除原有角色与插件菜单之间的授权关系",
+          "L48: - **AND** 宿主默认保留插件业务表和业务数据，除非管理员显式执行额外清理"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景给出了已授权插件、启停和卸载等条件，并明确授权和数据应如何变化。",
+        "evidence": [
+          "L24: - **WHEN** 一个已分配角色授权的插件被禁用",
+          "L29: - **WHEN** 一个之前被禁用的插件重新启用",
+          "L30: - **THEN** 宿主恢复该插件菜单、按钮权限与角色授权的实际生效状态"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "禁用与恢复场景直接细化同一授权保持义务。",
+        "evidence": [
+          "L21: 系统 SHALL 在插件禁用时保留其角色授权关系，并在插件重新启用后恢复生效。",
+          "L26: - **AND** 宿主不删除原有角色与插件菜单之间的授权关系",
+          "L30: - **THEN** 宿主恢复该插件菜单、按钮权限与角色授权的实际生效状态"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文中将授权维护指向具名表，但复用的菜单与角色治理规范或实现未具体定位；目标未检查。",
+        "evidence": [
+          "L7: 系统 SHALL 要求插件菜单、按钮权限与角色授权复用 Lina 现有的菜单管理和角色管理体系。",
+          "L17: - **THEN** 宿主通过 `menu_key` 定位对应 `sys_menu` 记录并维护 `sys_role_menu` 授权关系"
+        ]
+      }
+    },
+    "main:d899237c541e0241": {
+      "V1": {
+        "score": "1",
+        "reason": "粘贴加载可观察，但“few seconds”和消息“clear, specific”缺少判断界线，时效与质量难以一致判定。",
+        "evidence": [
+          "L35: 1. **Given** the active tab is not a Suno page and the user is signed in to Suno, **When** the user pastes a valid Suno song link into the popup's link input, **Then** the extension loads that song's lyrics and available assets.",
+          "L37: 3. **Given** the user pastes a string that is not a valid Suno song link, **When** the extension processes it, **Then** it shows a clear, specific message that the link is not a recognized Suno song link and does not enter a broken state.",
+          "L117: - **SC-001**: A signed-in user can load a Suno song's lyrics from a **non-Suno active tab** by pasting its link in **3 actions or fewer** (open popup → paste → load) and see the song within a few seconds."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "多标签优先级有输入条件，但加载速度的“few seconds”缺少具体阈值及测量环境。",
+        "evidence": [
+          "L117: - **SC-001**: A signed-in user can load a Suno song's lyrics from a **non-Suno active tab** by pasting its link in **3 actions or fewer** (open popup → paste → load) and see the song within a few seconds.",
+          "L130: - **Input precedence**: explicit pasted/dropped link > active Suno song tab > a single other open Suno song tab. If multiple background Suno song tabs are open and no link is pasted, the extension asks the user / offers a choice rather than guessing."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事将加载、多标签与恢复连接到相应场景和要求，优先级明确回指假设。",
+        "evidence": [
+          "L54: 3. **Given** more than one Suno song tab is open, **When** the user opens the popup with no pasted link, **Then** the extension resolves which song to use predictably (see precedence in Assumptions) and never loads an ambiguous/wrong song silently.",
+          "L98: - **FR-008**: The extension MUST resolve input precedence deterministically when multiple sources are present (explicit pasted link > active Suno tab > another open Suno tab) and MUST never load an ambiguous or wrong song silently.",
+          "L130: - **Input precedence**: explicit pasted/dropped link > active Suno song tab > a single other open Suno song tab. If multiple background Suno song tabs are open and no link is pasted, the extension asks the user / offers a choice rather than guessing."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范复用现有界面、下载和凭据能力，但未定位具体实现或先前设计工件；目标未检查。",
+        "evidence": [
+          "L132: - **Reuses existing presentation**: Once a song is identified and retrieved, it is shown using the popup's existing loaded-song views and download actions; this feature changes *how a song is sourced*, not how it is displayed.",
+          "L140: - The existing popup loaded-song presentation and download flows, reused unchanged."
+        ]
+      }
+    },
+    "main:064c5670cc299ed7": {
+      "V1": {
+        "score": "U",
+        "reason": "实现规范将屏幕行为与绑定委托给 spec 013 的五份合同，合同未提供，无法判断全部核心行为的正确结果。",
+        "evidence": [
+          "L10: 変更せず、spec 013 とその 5 つの contracts を唯一の正本として参照し、Auth / AppShell /",
+          "L45: 4. spec 013 canonical screen catalog の 10 画面すべてが widget test で render 検証",
+          "L76: - spec 013 contracts (5 本): navigation-topology / screen-source-binding /"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "测试命令及覆盖率阈值已给出，但 subscription 与 feature gate 的完整转移矩阵依赖未提供的合同。",
+        "evidence": [
+          "L41: 2. `cd applications/mobile && flutter test --coverage` が 90%+ のラインカバレッジで",
+          "L51: 6. subscription-access-recovery-contract.md の 5 subscription state × feature gate",
+          "L52:    の遷移行列が feature test で網羅されている。"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "范围中的屏幕、完成结果规则和订阅状态分别连接渲染、类型约束和转移矩阵验证。",
+        "evidence": [
+          "L18: - spec 013 canonical screen catalog の 10 画面を実装する (`Login`, `SessionResolving`,",
+          "L45: 4. spec 013 canonical screen catalog の 10 画面すべてが widget test で render 検証",
+          "L48: 5. generation-result-visibility-contract.md の「完了結果のみ表示」規則が Dart の"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "实现、合同及测试明确关联 spec 013 和具体合同名；已检查本批次 spec 013，五份合同及其他目标未检查。",
+        "evidence": [
+          "L3: **Branch**: `024-flutter-client-ui-implementation` | **Date**: 2026-04-21 | **Source Design**: [spec 013-flutter-ui-state-design](/Users/lihs/workspace/vocastock/specs/013-flutter-ui-state-design/spec.md)",
+          "L46:    済みであり、screen-source-binding-contract.md の reader / gate / command 対応が",
+          "L76: - spec 013 contracts (5 本): navigation-topology / screen-source-binding /"
+        ]
+      }
+    },
+    "main:55bcdd9a73d122f2": {
+      "V1": {
+        "score": "2",
+        "reason": "UI 状态设计成果物的入口路由、未完成内容显示禁令和追踪任务均有可观察的审查结果。",
+        "evidence": [
+          "L85: - **User Visibility Rule**: completed `Explanation` と completed `VisualImage` だけを本文 / 画像として表示し、pending / failed / timed-out / dead-letter 状態では status のみを表示する。未確認 premium unlock も completed entitlement として見せない",
+          "L123: - **SC-001**: レビュー参加者が 10 分以内に、主要画面とその入口条件、出口条件、参照する reader / gate を 100% 対応付けられる",
+          "L126: - **SC-004**: 未完了生成物や未確認 premium unlock を completed として見せる画面が 0 件である"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "评审任务及时间限制明确，但“解釈ぶれが 0 件”未定义评审者、比较或判定程序。",
+        "evidence": [
+          "L60: **Independent Test**: 第三者が設計書だけを読み、paywall、restore、`pending-sync`、`grace`、`expired`、`revoked` の表示差分と reader / gate 参照先を 5 分以内に割り当てられれば成立する。",
+          "L125: - **SC-003**: `pending-sync`、`grace`、`revoked`、generation failure、stale read の表示方針について、レビュー時の解釈ぶれが 0 件になる"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "入口、生成和恢复情景对应相应功能要求及评审标准。",
+        "evidence": [
+          "L48: 2. **Given** 解説生成または画像生成が進行中または失敗中である, **When** 詳細画面を確認する, **Then** status-only 表示に留め、未完了 payload を表示しないことを説明できる",
+          "L102: - **FR-010**: 成果物は、`VocabularyExpression Detail` を generation status 集約画面として定義し、completed explanation 本文は専用 explanation detail 画面でのみ表示し、未完了 explanation payload を表示してはならない",
+          "L123: - **SC-001**: レビュー参加者が 10 分以内に、主要画面とその入口条件、出口条件、参照する reader / gate を 100% 対応付けられる"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范明确将认证、命令及可见性权威来源分别委托给 008、011 和 012；目标未提供或检查。",
+        "evidence": [
+          "L133: - login / logout / actor handoff の behavioral contract は 008 を正本とし、この feature では画面遷移への反映だけを扱う",
+          "L134: - command request / response の shape は 011 を正本とし、この feature では command acceptance 後の画面状態と message 表示だけを扱う",
+          "L135: - completed result と status-only の公開条件、stale read、workflow runtime state の意味は 012 を正本とする"
+        ]
+      }
+    },
+    "main:7da5af2a11aaa022": {
+      "V1": {
+        "score": "2",
+        "reason": "架构设计委托书规定将职责对应主边界、说明状态及失败责任等可观察成果检查。",
+        "evidence": [
+          "L73: - **FR-002**: 設計は、英単語登録、解説生成、画像生成、結果表示の各責務について、主責務を持つ境界を一意に示さなければならない",
+          "L94: - **SC-001**: レビュー参加者が 10 分以内に、単語登録・解説生成・画像生成・結果表示の各責務を 1 つの主境界へ対応付けられる",
+          "L96: - **SC-003**: 解説生成と画像生成の各状態について、ユーザーに見える状態と内部状態の違いを 100% 定義できる"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "审查有时限和职责输入，但“主要フローの 100%”未界定主要流程集合，覆盖率分母不确定。",
+        "evidence": [
+          "L94: - **SC-001**: レビュー参加者が 10 分以内に、単語登録・解説生成・画像生成・結果表示の各責務を 1 つの主境界へ対応付けられる",
+          "L95: - **SC-002**: 外部依存を伴う主要フローの 100% について、呼び出し境界、失敗時責務、表示規則の整合を説明できる"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "架构职责、异步流和外部边界故事连接具体要求与评审标准。",
+        "evidence": [
+          "L31: **Independent Test**: 第三者が pending/running/succeeded/failed の各状態で「何を保存し、何を表示し、誰が再試行を担うか」を説明できれば独立に価値を確認できる。",
+          "L74: - **FR-003**: 設計は、解説生成と画像生成の非同期ライフサイクル、再試行責務、失敗時の扱いを定義しなければならない",
+          "L95: - **SC-002**: 外部依存を伴う主要フローの 100% について、呼び出し境界、失敗時責務、表示規則の整合を説明できる"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "架构职责明确连接具体领域文档，产物还须与既有领域术语和不变量一致；目标未检查。",
+        "evidence": [
+          "L61: - **Domain Models Affected**: `docs/internal/domain/common.md`, `docs/internal/domain/explanation.md`, `docs/internal/domain/visual.md`, `docs/internal/domain/service.md`",
+          "L78: - **FR-007**: 設計は、既存ドメイン文書と整合する用語集と不変条件を含まなければならない"
+        ]
+      }
+    },
+    "main:b936def69f2cc579": {
+      "V1": {
+        "score": "2",
+        "reason": "最小注册 command 的成功、重放、冲突和派发失败指定可观察响应或写入效果。",
+        "evidence": [
+          "L28: 1. **Given** completed actor handoff、`idempotencyKey`、新規の登録対象 text がある, **When** `registerVocabularyExpression` を受理する, **Then** `command-api` は `accepted`、target 参照、状態要約、`statusHandle`、必須 `message` を返す",
+          "L48: 4. **Given** 同じ actor が同じ `idempotencyKey` だが異なる正規化 request を送る, **When** `command-api` が replay を判定する, **Then** `idempotency-conflict` を返して write を行わない",
+          "L99: - **FR-010**: 成果物は、authoritative write と workflow dispatch が成立した場合だけ accepted 応答を返し、dispatch failure 時は `dispatch-failed` を返して accepted を返してはならず、registration write も確定させてはならない"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "本文确定规范化与默认值，但完整 request、response、error 契约的正本 011 未提供，无法判断全部字段和条件。",
+        "evidence": [
+          "L13: - Q: `text` の canonical normalization rule → A: 前後空白を除去し、小文字化し、連続する内部空白を 1 つに畳み込む",
+          "L131: - command semantics は `specs/007-backend-command-design/`、request / response / error / idempotency 契約は `specs/011-api-command-io-design/` を正本参照とする"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "注册和派发场景直接对应默认值、回滚及响应限制等要求。",
+        "evidence": [
+          "L31: 4. **Given** `startExplanation` が省略される, **When** 登録要求を受理する, **Then** `command-api` は `startExplanation = true` と同等に扱い、通常の explanation 開始対象として状態要約を返す",
+          "L99: - **FR-010**: 成果物は、authoritative write と workflow dispatch が成立した場合だけ accepted 応答を返し、dispatch failure 時は `dispatch-failed` を返して accepted を返してはならず、registration write も確定させてはならない",
+          "L100: - **FR-011**: 成果物は、`command-api` が completed explanation payload、image payload、query projection payload、premium unlock 確定情報を返してはならないことを定義しなければならない"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "具体 command 语义、I/O、持久化和运行时约束分别连接具名正本目录；目标未检查。",
+        "evidence": [
+          "L131: - command semantics は `specs/007-backend-command-design/`、request / response / error / idempotency 契約は `specs/011-api-command-io-design/` を正本参照とする",
+          "L132: - authoritative write / idempotency record / workflow ordering は `specs/012-persistence-workflow-design/` を正本参照とする",
+          "L134: - runtime / readiness / container scope は `specs/016-application-docker-env/` を正本参照とする"
+        ]
+      }
+    },
+    "main:d37e3976a10250a6": {
+      "V1": {
+        "score": "2",
+        "reason": "图像 worker 的成功、交接失败、重复和所有权失败连接到可观察的记录、指针或工作流状态。",
+        "evidence": [
+          "L31: 4. **Given** 新しい `VisualImage` の保存は成功したが `currentImage` handoff が未完了である, **When** worker が failure を処理する, **Then** 保存済み `VisualImage` は non-current の completed 成果物として保持され、handoff だけが再試行対象になる",
+          "L48: 3. **Given** 同じ業務キーの image generation 要求が再送または重複到着する, **When** `image-worker` がそれを処理する, **Then** completed `VisualImage` の重複保存や `Explanation.currentImage` の二重切替を起こさない",
+          "L107: - **FR-010a**: 成果物は、target 不在、ownership mismatch、未完了 `Explanation`、`Sense` ownership mismatch のような deterministic な前提不正を `failed-final` に写像し、`dead-lettered` は不明系または operator review 必須の異常に限定しなければならない"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "失败和并发示例规定部分条件，但重试耗尽和超时的完整判断依赖未提供的 012 workflow 规则。",
+        "evidence": [
+          "L40: **Why this priority**: image workflow は completed `Explanation` を前提にした別 worker であり、失敗分類と idempotent handling が曖昧だと 012 の workflow rule と 015 の worker allocation が崩れるため。",
+          "L47: 2. **Given** image generation が timeout または retry exhaustion に達する, **When** `image-worker` が処理を終える, **Then** `failed-final` または `dead-lettered` へ遷移し、current image は切り替わらない"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "成功、重试及所有权异常的验收场景与功能要求和验证路径有明确主题对应。",
+        "evidence": [
+          "L46: 1. **Given** image generation adapter が retryable failure を返す, **When** `image-worker` が failure を処理する, **Then** completed `VisualImage` を保存せず `retry-scheduled` へ遷移する",
+          "L107: - **FR-010a**: 成果物は、target 不在、ownership mismatch、未完了 `Explanation`、`Sense` ownership mismatch のような deterministic な前提不正を `failed-final` に写像し、`dead-lettered` は不明系または operator review 必須の異常に限定しなければならない",
+          "L110: - **FR-013**: 成果物は、validation 経路として success、retryable failure、terminal failure の少なくとも 3 系統を再現可能にしなければならない"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "部署与运行时责任连接具体正本目录，领域对象也定位到领域文档；目标未检查。",
+        "evidence": [
+          "L82: - **Domain Models Affected**: `docs/internal/domain/visual.md`、`docs/internal/domain/explanation.md`、`docs/internal/domain/service.md`",
+          "L138: - deployment catalog と worker runtime 契約は `specs/015-command-query-topology/` および `specs/016-application-docker-env/` の正本を踏襲する"
+        ]
+      }
+    },
+    "main:cbb7671031c03102": {
+      "V1": {
+        "score": "2",
+        "reason": "代理规范对监听、路径转发、请求响应字段和运行时给出可观察结果。",
+        "evidence": [
+          "L3: The proxy service SHALL listen on TCP port 7003.",
+          "L28: The proxy service SHALL preserve the HTTP method, query string, headers, and body when forwarding requests, and SHALL relay the upstream response status, headers, and body to the client.",
+          "L43: The proxy service SHALL run on Node.js 20."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "路径、上游地址、端口、HTTP 字段及运行时已指定，可使用受控请求检查；未运行测试。",
+        "evidence": [
+          "L11: - `/o/oauth2/v2/auth` → `https://accounts.google.com/o/oauth2/v2/auth`",
+          "L31: - **WHEN** a client POSTs a form body to `/token`",
+          "L40: - **THEN** the request is forwarded to `https://accounts.google.com/health?ping=1`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "路由和转发义务紧接对应场景，POST 及未知路径场景可追踪到行为要求。",
+        "evidence": [
+          "L27: ### Requirement: Request/Response Forwarding",
+          "L31: - **WHEN** a client POSTs a form body to `/token`",
+          "L33: - **AND THEN** the client receives the upstream response status, headers, and body"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "代理行为明确链接到三个可识别的外部 OAuth 上游端点；未访问端点，不证明实际转发。",
+        "evidence": [
+          "L11: - `/o/oauth2/v2/auth` → `https://accounts.google.com/o/oauth2/v2/auth`",
+          "L12: - `/token` → `https://oauth2.googleapis.com/token`",
+          "L13: - `/oauth2/v3/userinfo` → `https://www.googleapis.com/oauth2/v3/userinfo`"
+        ]
+      }
+    },
+    "main:35b39645b0ddcc12": {
+      "V1": {
+        "score": "1",
+        "reason": "旋转方向和上限可观察，但自由落体阻尼要求“decays noticeably”没有区分达标与否的幅度。",
+        "evidence": [
+          "L20: 1. **Given** a puck is falling, **When** it strikes the left side of a pin, **Then** the puck spins clockwise (positive angular velocity) at a rate proportional to the contact speed.",
+          "L106: - **FR-015**: Puck angular velocity MUST be capped at a configurable maximum (~2 full rotations per second by default) to keep patterns visually readable.",
+          "L120: - **SC-003**: A spinning puck's rotation decays noticeably within ~1 second of free fall (no contact), confirming angular damping is effective and visible during a typical board traversal."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "角速度上限和确定性运行次数明确，但阻尼检查缺少初始旋转和可接受衰减范围。",
+        "evidence": [
+          "L106: - **FR-015**: Puck angular velocity MUST be capped at a configurable maximum (~2 full rotations per second by default) to keep patterns visually readable.",
+          "L120: - **SC-003**: A spinning puck's rotation decays noticeably within ~1 second of free fall (no contact), confirming angular damping is effective and visible during a typical board traversal.",
+          "L122: - **SC-005**: Physics determinism is maintained — dropping a puck from the same position with the same shoves produces the same final angle and bucket landing across 10 consecutive runs."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "接触旋转、球间摩擦和视觉反馈连接要求与标准，澄清解释静止角度与后续碰撞。",
+        "evidence": [
+          "L71: - Q: Should settled pucks freeze their angle permanently (FR-005) or react to new collisions (US2)? → A: Settled pucks rest at their final angle but react to new collisions (angle can change).",
+          "L87: - **FR-005**: Settled pucks MUST retain their final rotation angle while undisturbed; subsequent collisions from other pucks MAY change their angle and spin."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范依赖现有物理配置、计分和回归测试，但未定位具体配置、实现或测试工件；目标未检查。",
+        "evidence": [
+          "L97: - **FR-009**: Pin friction, puck friction, and angular damping MUST be configurable through the existing physics configuration, enabling tuning without code changes.",
+          "L121: - **SC-004**: All existing tests continue to pass — no regression in scoring, state machine, or collision event detection."
+        ]
+      }
+    },
+    "main:88a0308c83266661": {
+      "V1": {
+        "score": "1",
+        "reason": "音效触发、静音和推球次数有结果可观察，但“calm”或“town-fair”音轨风格缺少可重复的质量判断标准。",
+        "evidence": [
+          "L73: The game features two distinct music tracks. A calm, ambient lobby track plays during the registration/start screen and the end-score/results screen, setting a relaxed mood. When the first puck is dropped and active gameplay begins, the music crossfades to an upbeat town-fair, carnival-style track — suspenseful yet playful — evoking the atmosphere of a fairground game. When the game ends and the results screen appears, the music transitions back to the calm lobby track. Both tracks loop seamlessly. Players can mute or unmute music independently of sound effects.",
+          "L130: - **FR-015**: The game MUST play two distinct looping music tracks: a calm lobby track (for registration and results screens) and an upbeat town-fair / carnival gameplay track (during active play)."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "声音频率和事件延迟有参考条件，但“no frame-rate degradation”没有基线、工作负载或测量环境。",
+        "evidence": [
+          "L126: - **FR-014a**: Collision sound effects (pin hit, drop) MUST use a low-pitched, wooden timbre — synthesized with a low base frequency (~200–400 Hz), a bandpass-filtered noise burst for woody character, and a fast exponential decay (~80–120 ms) to evoke the feel of a ball striking a wooden peg.",
+          "L159: - **SC-003**: Drop, pin-hit, shove, and bucket-land sound effects play within 100ms of their triggering event.",
+          "L162: - **SC-006**: The game remains playable and responsive with no frame-rate degradation when a player performs rapid successive shoves."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事与推球、图案、音效和背景音乐要求及验收标准成组连接。",
+        "evidence": [
+          "L13: - Q: Should music and SFX have separate mute controls or a single unified toggle? → A: Two separate toggles — one for music, one for sound effects.",
+          "L132: - **FR-017**: The game MUST provide two separate mute toggles: one for background music and one for sound effects, each operating independently.",
+          "L161: - **SC-005**: Muting the SFX toggle silences only sound effects; muting the music toggle silences only background music; each operates independently."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "音乐音量要求明确引用 spec 009 的 FR-009，木质音效动机关联 spec 011；目标未提供或检查。",
+        "evidence": [
+          "L150: - Background music volume will be set at a lower level relative to sound effects so it does not mask gameplay audio feedback. Specifically, music volume MUST be exactly 30% of the SFX volume level (see spec 009-round-persistence-audio FR-009).",
+          "L151: - Collision sound effects (pin hit, drop) are designed with a low-pitched wooden timbre to match the wood-themed board aesthetic introduced in spec 011-graphics-overhaul."
+        ]
+      }
+    },
+    "main:bd75bd269c670985": {
+      "V1": {
+        "score": "1",
+        "reason": "行数、增长和撤销分数可观察，但满板时“run smoothly”及无视觉或玩法退化缺少可判定下限。",
+        "evidence": [
+          "L46: 1. **Given** a player has a puck resting on the board, **When** that player's next puck comes into contact with the resting puck, **Then** both pucks grow by 20% surface area each.",
+          "L100: 3. **Given** the board has many persistent pucks, **When** a new puck is dropped, **Then** the game continues to run smoothly without visual or gameplay degradation."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "增长比例和行边界明确，但链反应深度只给出示例而无确定上限或配置规则，影响截断验收。",
+        "evidence": [
+          "L130: - **FR-011**: Growth MUST be able to chain-react — if a growth-induced push causes a new same-player puck contact, that contact MUST also trigger growth.",
+          "L131: - **FR-012**: Chain-reaction growth MUST be capped at a maximum depth (e.g., 10 events per drop) to prevent runaway cascades."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "布局、增长及分数撤销的场景对应要求与成功标准，澄清解释分数扣回。",
+        "evidence": [
+          "L14: - Q: Is scoring finalized on first bucket entry, or can it be reversed if a puck is knocked out? → A: Score is revocable — if a puck is knocked out of a bucket by a growth event or collision, the score is subtracted from the owning player.",
+          "L135: - **FR-016**: Bucket scoring MUST be revocable — if a puck that previously scored in a bucket is knocked out of that bucket by a collision or growth event, the bucket's score MUST be subtracted from the owning player's total. If the displaced puck subsequently lands in a different bucket, it scores the new bucket's value.",
+          "L158: - **SC-009**: When a puck is knocked out of a bucket, a negative score indicator is visibly displayed within 0.5 seconds, and the player's scoreboard total updates accordingly (never dropping below zero)."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范依赖原有自动推球、停滞检测和倍率规则，但未定位实现、规范或回归测试；目标未检查。",
+        "evidence": [
+          "L164: - The bounce multiplier rate (1.15× per bounce) and cap (10.0×) remain unchanged; only the reset-per-turn behavior is new.",
+          "L165: - The existing auto-shove and stall-detection mechanisms continue to function as-is to handle stuck pucks on a crowded board."
+        ]
+      }
+    },
+    "main:05d7b3c3b20c459a": {
+      "V1": {
+        "score": "1",
+        "reason": "通道采样和 bypass 可检查，但零偏移时 out2 要求黑色，同时被定义为完整分离 RGB，输出判定不明确。",
+        "evidence": [
+          "L58: - **No vecfield connected:** `src_vecfield` = 0 → field suppressed → dir = (0,0)",
+          "L59:   → R/G/B all sample at uv → out1 = source passthrough, out2 = black. Clean.",
+          "L65: out2 (isolated layer) is the raw chroma-split RGB — separated channels only,"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "参数与采样公式明确，但分离层要求既指向原始分离图像又要求无场时黑色，缺少确定零场期望的规则。",
+        "evidence": [
+          "L29: field = sample(in2, uv)  →  remap 0–1 to -1–1, suppress when disconnected",
+          "L59:   → R/G/B all sample at uv → out1 = source passthrough, out2 = black. Clean.",
+          "L65: out2 (isolated layer) is the raw chroma-split RGB — separated channels only,"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "信号链、公式、参数、默认行为和验收清单直接对应，合成模型说明 crossfade 的理由。",
+        "evidence": [
+          "L32: R = sample(in1, uv + dir).x",
+          "L70: out1 = mix(src_px, chroma, strength)",
+          "L82: - [ ] No vecfield connected: out1 = clean source, out2 = black"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范以 f_vf_vortex 和 f_vf_fieldmap 作为验收输入并比较相关模块，但未定位具体工件；目标未检查。",
+        "evidence": [
+          "L80: - [ ] f_vf_vortex into in2: fringing spirals around the vortex center",
+          "L81: - [ ] f_vf_fieldmap (gradient source) into in2: fringing follows gradient direction"
+        ]
+      }
+    },
+    "main:08d0094c335aa84c": {
+      "V1": {
+        "score": "2",
+        "reason": "内部组件说明以 Sobel 公式、bypass 输出和平坦区方向特征定义可观察结果，不将其当成独立模块要求。",
+        "evidence": [
+          "L5: The Sobel codebox is used internally by f_vf_repulse. It is not registered in f_modules or f_addmod.js.",
+          "L11: - Flat regions → neutral (R≈0.5, G≈0.5)",
+          "L36: out1 = mix(field, neutral, bypass);"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "说明给出像素邻域、亮度系数、卷积核、强度、夹取和 bypass 计算；scratch patch 未检查或运行。",
+        "evidence": [
+          "L18: sx = 1.0 / dim.x;",
+          "L30: gx = (-1.0 * luma_tl) + (1.0 * luma_tr) + (-2.0 * luma_ml) + (2.0 * luma_mr) + (-1.0 * luma_bl) + (1.0 * luma_br);",
+          "L33: field = vec(clamp(gx * strength * 0.5 + 0.5, 0.0, 1.0), clamp(gy * strength * 0.5 + 0.5, 0.0, 1.0), 0.5, 1.0);"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "报告的平坦区与方向行为连接同一说明中的亮度采样、梯度编码和 bypass 实现。",
+        "evidence": [
+          "L11: - Flat regions → neutral (R≈0.5, G≈0.5)",
+          "L30: gx = (-1.0 * luma_tl) + (1.0 * luma_tr) + (-2.0 * luma_ml) + (2.0 * luma_mr) + (-1.0 * luma_bl) + (1.0 * luma_br);",
+          "L33: field = vec(clamp(gx * strength * 0.5 + 0.5, 0.0, 1.0), clamp(gy * strength * 0.5 + 0.5, 0.0, 1.0), 0.5, 1.0);"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "说明识别消费模块和验证所用 scratch patch，但未给出 codebox 或 patch 的具体位置；目标未检查。",
+        "evidence": [
+          "L5: The Sobel codebox is used internally by f_vf_repulse. It is not registered in f_modules or f_addmod.js.",
+          "L9: Confirmed working in scratch patch:"
+        ]
+      }
+    },
+    "main:487786427fd4c63d": {
+      "V1": {
+        "score": "1",
+        "reason": "零 reach 和邻居传播有可观察结果，但“No encoding artifacts”未定义何种输出构成缺陷。",
+        "evidence": [
+          "L15: Per-pass logic: for each pixel, if current vector is neutral, check 4 neighbors (N/S/E/W). Adopt the neighbor with the highest magnitude (furthest from 0.5). If no non-neutral neighbors, stay neutral.",
+          "L42: - [ ] No encoding artifacts at field boundaries"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "规则给出四邻域和最大幅值，但未定义多个邻居幅值相同时如何选择；方向不同会影响期望输出。",
+        "evidence": [
+          "L15: Per-pass logic: for each pixel, if current vector is neutral, check 4 neighbors (N/S/E/W). Adopt the neighbor with the highest magnitude (furthest from 0.5). If no non-neutral neighbors, stay neutral.",
+          "L29: | reach  | integer | 0–32  | 4       | Number of dilation passes. Each pass spreads field 1 pixel outward. |"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "传播算法与 reach 参数、零次传播和中性区域的验收条件直接对应。",
+        "evidence": [
+          "L17: After `reach` passes, non-neutral vectors have spread outward by `reach` pixels.",
+          "L39: - [ ] reach=0 → output identical to input (no spread)",
+          "L40: - [ ] Neutral regions (0.5, 0.5) remain neutral where no neighbor has signal"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "上下游模块被指名用于验收，但未定位可运行 patch 或模块文件；已检查本批次 Sobel 内部说明，其他目标未检查。",
+        "evidence": [
+          "L38: - [ ] Scratch patch: ring field from f_vf_sobel visibly spreads outward with increasing reach",
+          "L44: - [ ] f_vf_advect downstream produces fluid motion extending beyond edge boundary"
+        ]
+      }
+    },
+    "main:b89e3da4a37f5010": {
+      "V1": {
+        "score": "1",
+        "reason": "音符与幅度影响输出，但核心模式选择尚待 scratch patch 决定，音符间实际模式缺少唯一验收预期。",
+        "evidence": [
+          "L14: - Single resonant mode animates visibly in response to MIDI note input",
+          "L34: A `note` param (MIDI 0–127) maps to the Bessel zero space (z0=2.4048 through z7=11.0864). Two selection behaviors to be evaluated in scratch patch:",
+          "L40: The scratch patch determines which behavior is preferred, or whether a `snap` param blending between them is warranted."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "note 与 amp 范围已列明，但实际有用 MIDI 范围和插值或共振选择尚未确定，影响同一音符的预期。",
+        "evidence": [
+          "L40: The scratch patch determines which behavior is preferred, or whether a `snap` param blending between them is warranted.",
+          "L44: MIDI is the canonical input unit — natural common currency for sigmund, analog inputs, and manual dials. The useful playing range within 0–127 is determined empirically in scratch patch. One to two octaves is the expected expressive range for navigating 8 mode characters."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "当前音频驱动架构、参数和两个输出与验收清单相连，文末明确被新设计取代的旧要求。",
+        "evidence": [
+          "L17: - Vecfield outlet encodes gradient of modal field, verified by routing to f_caustic",
+          "L65: The gradient of the modal amplitude field ∇(total) is computed analytically or via numerical differencing of `total` at offset UV positions. Encodes as f_vecfield (RG float32, 0.5 = zero vector). Vectors point toward nodal lines — convergence at nodes, divergence at antinodes.",
+          "L118: The following from the previous spec are superseded by this reframe:"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "梯度输出验收指向 f_caustic，另点名 companion patch 和重建来源 definition.py；目标未检查。",
+        "evidence": [
+          "L17: - Vecfield outlet encodes gradient of modal field, verified by routing to f_caustic",
+          "L73: **f_chladni_audio.maxpat** — mic/audio source:",
+          "L112: - Previous 8-mode manual params (`m0amp`–`m7amp`, `z0`–`z7`, `ph1`–`ph7`) are superseded; existing patcher will be rebuilt from definition.py"
+        ]
+      }
+    },
+    "main:c5fd47f29c2ecf2c": {
+      "V1": {
+        "score": "2",
+        "reason": "帮助文件规范要求可打开、默认演示可见、参数范围与代码一致，并检查引用同步，均有可观察结果。",
+        "evidence": [
+          "L13: - Option-clicking the patcher in Max opens the helpfile immediately",
+          "L14: - The demo produces visible output without any user configuration",
+          "L15: - Param ranges in the External Control Messages block match the actual codebox and live.dial ranges"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "参数比对有明确步骤，但布局、字体和结构判定委托给未提供的 skill 与模板，无法完整评估条件。",
+        "evidence": [
+          "L21: - Use the `f-helpfile` skill for all layout, font, and structural conventions",
+          "L22: - `f_droste.maxhelp` is the canonical template — read it before writing a new helpfile",
+          "L26: - Ranges in the helpfile must be verified against the actual codebox and attrui, not assumed"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "帮助文件所需演示、参数和引用与工作检查直接相连。",
+        "evidence": [
+          "L8: 2. **External control reference** — a list of all params addressable via named messages on in0, with correct ranges.",
+          "L15: - Param ranges in the External Control Messages block match the actual codebox and live.dial ranges",
+          "L17: - `docs/f_name.md` has a `## References` section that matches and expands on the helpfile block"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "帮助文件明确连接具名模板、代码参数及对应文档中的 References 节；目标未检查。",
+        "evidence": [
+          "L17: - `docs/f_name.md` has a `## References` section that matches and expands on the helpfile block",
+          "L22: - `f_droste.maxhelp` is the canonical template — read it before writing a new helpfile",
+          "L26: - Ranges in the helpfile must be verified against the actual codebox and attrui, not assumed"
+        ]
+      }
+    },
+    "main:0d16999296071273": {
+      "V1": {
+        "score": "1",
+        "reason": "算术示例和错误结果可检查，但结果“structured format”及“easily tested”未指定可判定性质。",
+        "evidence": [
+          "L26: **Independent Test**: Write an NX function `let <add a:int b:int /> = { a + b }`, call it with parameters `add(5, 3)`, and verify it returns `8`.",
+          "L109: - **FR-013**: System MUST provide execution results in a structured format",
+          "L134: - **SC-008**: Interpreter provides execution results in a format that can be easily tested and validated"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "递归深度有具体阈值，但 1000 次操作的性能要求未定义操作计数口径和硬件或计时环境。",
+        "evidence": [
+          "L111: - **FR-015**: System MUST enforce recursion depth limit of 1000 calls to prevent stack overflow",
+          "L132: - **SC-006**: Interpreter executes functions with up to 1000 operations in under 100 milliseconds"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "函数执行、分支、循环和错误故事连接例子、场景、要求与成功标准。",
+        "evidence": [
+          "L43: **Independent Test**: Write a function `let <max a:int b:int /> = { if a > b { a } else { b } }`, test with different inputs, and verify correct branch execution.",
+          "L47: 1. **Given** a function with if/else conditional, **When** condition evaluates to true, **Then** the true branch executes and returns its value",
+          "L102: - **FR-006**: System MUST evaluate conditional expressions (if/else)"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文档指出 HIR、类型和测试 fixture 依赖，但未定位 NX 语义规范或具体测试用例；依赖未检查。",
+        "evidence": [
+          "L99: - **FR-003**: System MUST execute HIR instructions following NX semantics",
+          "L142: - NX semantics for operations (arithmetic, logical, etc.) are well-defined",
+          "L156: - Test fixtures from nx-syntax and nx-types for validation"
+        ]
+      }
+    }
+  }
+}

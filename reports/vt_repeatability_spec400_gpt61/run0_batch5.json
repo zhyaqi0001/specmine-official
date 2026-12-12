@@ -1,0 +1,999 @@
+{
+  "documents": {
+    "main:103b6b8c9210997e": {
+      "V1": {
+        "score": "2",
+        "reason": "图契约变更规格的节点、边和元数据保留都有可观察结果。",
+        "evidence": [
+          "L32: frontend response validation fails with a diagnosable schema issue"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "验收完整有效响应依赖未提供的当前后端契约，无法确定其余字段。",
+        "evidence": [
+          "L4: The system SHALL validate Graph View responses using the current backend graph contract"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "节点要求直接关联验证及元数据保留场景。",
+        "evidence": [
+          "L51: Narrative node metadata is preserved"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出 API 映射及图接口，但未定位映射文档或后端契约；目标未检查。",
+        "evidence": [
+          "L37: API mapping describes graph node and edge kinds"
+        ]
+      }
+    },
+    "main:1cd192b6661cea92": {
+      "V1": {
+        "score": "2",
+        "reason": "页面外壳、面包屑、内层卡片和清理结果均能检查。",
+        "evidence": [
+          "L8: the page renders list content directly in the layout workspace without wrapping the whole page in Card"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "列出列表、工具、详情、权限拒绝和加载等条件，内层卡片例外明确。",
+        "evidence": [
+          "L42: Permission denied state"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "迁移规则与各页面类型及后续审查场景直接相连。",
+        "evidence": [
+          "L63: Future list page guidance"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将约定落实到仓库 AGENTS.md；目标未检查。",
+        "evidence": [
+          "L61: The system SHALL document the cardless main-page workspace convention in AGENTS.md"
+        ]
+      }
+    },
+    "main:204eacc25ba172cb": {
+      "V1": {
+        "score": "2",
+        "reason": "本地化规格将 cookie、字典和语言头关联到可检查结果。",
+        "evidence": [
+          "L69: Vietnamese and English dictionaries MUST expose the same message keys"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "日期、数字及货币仅要求兼容英语或越南语设置，地区和格式基准不足以统一判定。",
+        "evidence": [
+          "L98: user-facing date, time, number, percent, and currency formatting MUST use English-compatible locale settings"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全局 locale 规则连接 cookie、字典、请求头和落地页场景。",
+        "evidence": [
+          "L8: The system SHALL use a cookie-based app locale preference as the source of truth for frontend product language."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确连接落地页文件与字典来源，也要求 API 映射记录语言契约；目标未检查。",
+        "evidence": [
+          "L155: app/[lang]/page.tsx renders visible or assistive landing text"
+        ]
+      }
+    },
+    "main:27a2439a6320eafd": {
+      "V1": {
+        "score": "1",
+        "reason": "状态、链接和解析可检查，但图边既有视觉处理未定义，无法判断是否保持。",
+        "evidence": [
+          "L42: those edges retain the intended evidence-to-event visual treatment"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "边的既有视觉基准未提供，缺少比较该保持性要求所需条件。",
+        "evidence": [
+          "L42: those edges retain the intended evidence-to-event visual treatment"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文章关联事件、图边及注释证据分别连接到对应迁移场景。",
+        "evidence": [
+          "L16: Market chart annotation evidence uses news article identifiers"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "接口和路由可识别，但当前事件契约和视觉基准没有具体位置；目标未检查。",
+        "evidence": [
+          "L3: News article linked events use the current event summary contract"
+        ]
+      }
+    },
+    "main:2b789430f6f4cd51": {
+      "V1": {
+        "score": "1",
+        "reason": "局部聚焦可观察，但画布主导和镜头平滑缺乏足够的通过准则。",
+        "evidence": [
+          "L32: the graph-view camera MUST transition smoothly enough to preserve spatial context"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "动画须短暂并稳定，但未界定结束或空间方向感的评估标准。",
+        "evidence": [
+          "L28: the surface MUST provide a brief settle or orientation animation and then stabilize into an interactive browsing state"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "画布优先、运动、局部聚焦和上下文披露均对应具体使用场景。",
+        "evidence": [
+          "L41: Users can adjust neighborhood depth"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出导航层级关系，但没有可定位的导航定义或配套规格；目标未检查。",
+        "evidence": [
+          "L20: the displayed hierarchy MUST match the sidebar/navigation hierarchy"
+        ]
+      }
+    },
+    "main:307661679aef6ed0": {
+      "V1": {
+        "score": "2",
+        "reason": "标签优先、节点分离和拖放后不调用后端均有可见或可观测结果。",
+        "evidence": [
+          "L38: no backend mutation SHALL be sent for the adjusted position"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "间距使用配置的最小距离，但没有给出该配置或取得方式，临界距离无法判定。",
+        "evidence": [
+          "L35: the user drags a node and releases it within the configured minimum spacing distance of another visible node"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "默认标签、布局后间距和拖放约束均连接到具体场景。",
+        "evidence": [
+          "L17: Graph view applies minimum node spacing after layout"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提及 ForceAtlas2 和间距配置，但未定位相应代码或配置；目标未检查。",
+        "evidence": [
+          "L22: the frontend SHALL run a bounded spacing pass after the ForceAtlas2 layout"
+        ]
+      }
+    },
+    "main:3116b50ad0d0900a": {
+      "V1": {
+        "score": "2",
+        "reason": "文档规格规定的用例、路由行为和检查项可通过审阅判断。",
+        "evidence": [
+          "L15: the document identifies Graph View node detail and Market Chart annotation reading as the initial motivating surfaces"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "文档审阅条件、允许的工作区覆盖层及正常链接回退均明确。",
+        "evidence": [
+          "L25: a user reloads, pastes, opens, or clicks a normal internal link to the same event or news article URL"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文档目标与工作区示例、规范 URL 和未来验证场景明确关联。",
+        "evidence": [
+          "L17: Documentation defines canonical URL behavior"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出目标文档、组件目录及路由槽，但未给出目标文档路径；相关文件未检查。",
+        "evidence": [
+          "L37: it references shadcn primitives already wrapped in @/components/ui"
+        ]
+      }
+    },
+    "main:318fc9f0102fec4e": {
+      "V1": {
+        "score": "2",
+        "reason": "主工具栏默认尺寸、例外场景和仓库指导均可检查。",
+        "evidence": [
+          "L21: the trigger uses the default SelectTrigger size"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "区分工具栏主控件、行操作和分页按钮，并规定例外审查条件。",
+        "evidence": [
+          "L42: Pagination navigation uses compact sizing"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "共同尺寸规则与具体包装器、允许例外及未来审查相联系。",
+        "evidence": [
+          "L16: Shared toolbar wrappers do not introduce height drift"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指定 AGENTS.md 更新与共享组件目标；目标内容未检查。",
+        "evidence": [
+          "L48: The system SHALL document the list toolbar control-height convention in AGENTS.md"
+        ]
+      }
+    },
+    "main:3841509755db9d6a": {
+      "V1": {
+        "score": "2",
+        "reason": "排序、开关、完整 URL 获取、行操作和骨架有可观察结果。",
+        "evidence": [
+          "L42: the full URL remains accessible through a secondary affordance such as tooltip, link target, detail/edit, or copy/open action"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "列出显式排序、权限、空列表和加载状态，并允许具体 URL 辅助入口。",
+        "evidence": [
+          "L11: an authorized user opens /news-outlets with a supported sort query parameter"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "列表操作要求与排序、状态、URL、操作和加载场景逐项连接。",
+        "evidence": [
+          "L3: News outlet list sort state is visible"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出现有表单行为及 data-icon 约定，但未提供其来源文件；目标未检查。",
+        "evidence": [
+          "L68: slug remains available according to the existing form behavior"
+        ]
+      }
+    },
+    "main:3a3f792349b3fe1d": {
+      "V1": {
+        "score": "2",
+        "reason": "路由、权限、获取、迁移字段及旧路由重定向都有可检查结果。",
+        "evidence": [
+          "L24: the frontend MUST fetch paginated data from GET /news-articles"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "多个操作只指定对应的后端端点，具体映射依赖未提供的契约，无法完整判定请求。",
+        "evidence": [
+          "L34: the frontend MUST call the corresponding /news-articles* endpoint"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "迁移目标与列表、详情、操作及兼容重定向分别建立场景连接。",
+        "evidence": [
+          "L60: Legacy source-document routes MUST remain temporarily compatible"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "API 端点和响应类型可识别，但后端契约及各操作端点未定位；目标未检查。",
+        "evidence": [
+          "L30: it MUST parse the payload using the backend NewsArticleResponse shape"
+        ]
+      }
+    },
+    "main:3b4cb6e77e91dece": {
+      "V1": {
+        "score": "2",
+        "reason": "报价仅更新收盘价、旧新桶处理和忽略 SSE 蜡烛均有明确结果。",
+        "evidence": [
+          "L18: the system ignores the quote for candle rendering until REST refresh supplies the newer candle bucket"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "同桶与跨桶是核心条件，但未定义报价时间如何映射到各 timeframe 的桶。",
+        "evidence": [
+          "L7: a live quote belongs to the same timeframe bucket as the latest displayed candle"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "收盘价规则分解为同桶、范围外、较新、较旧及 SSE 蜡烛场景。",
+        "evidence": [
+          "L24: SSE candle payload ignored for rendering"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 REST 和 SSE 数据流，但未定位其契约或桶定义；目标未检查。",
+        "evidence": [
+          "L4: The system SHALL update only the displayed close value of the latest REST-loaded candle from live quote events for the active timeframe."
+        ]
+      }
+    },
+    "main:3f852ddf01413fea": {
+      "V1": {
+        "score": "2",
+        "reason": "预览请求、最多三条、权限隐藏以及错误隔离均有观察结果。",
+        "evidence": [
+          "L26: the section displays no more than three narratives"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "请求大小仅称 overview-sized page，且要求渲染返回结果同时最多展示三条，缺少超出时的选择条件。",
+        "evidence": [
+          "L12: the request is limited to an overview-sized page of results"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "后端请求、显示限制以及权限和数据状态均与概览预览需求对应。",
+        "evidence": [
+          "L33: Narrative preview handles permission and data states"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指定叙事端点和权限，但没有定位后端响应契约或概览策略；目标未检查。",
+        "evidence": [
+          "L7: The root overview SHALL load its narrative preview from GET /narratives when the user has narrative read permission."
+        ]
+      }
+    },
+    "main:41278fc0940c2aa7": {
+      "V1": {
+        "score": "2",
+        "reason": "画布外壳、节点及边模态、关闭后的视角和悬停行为均可观察。",
+        "evidence": [
+          "L30: the graph MUST remain on the same route with the same camera position and without a forced layout reset"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规定桌面打开、选中节点或边、关闭模态及重复悬停条件。",
+        "evidence": [
+          "L24: Selecting an edge opens modal inspection"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "画布工作区、模态检查和轻量悬停分别映射到操作和结果。",
+        "evidence": [
+          "L17: Graph view MUST present selection details in a modal surface"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "路由与原始图载荷可识别，但载荷契约和既有允许操作未定位；目标未检查。",
+        "evidence": [
+          "L26: the page MUST open a modal that shows the edge kind, relation type, and any available relation metadata from the original graph-view payload"
+        ]
+      }
+    },
+    "main:43340274d794110b": {
+      "V1": {
+        "score": "2",
+        "reason": "绘图创建、上下文隔离、注释共存、选中样式及删除都有可观察结果。",
+        "evidence": [
+          "L191: the selected drawing updates to the chosen stroke size without recreating the overlay"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "调色板只要求 limited preset color set，未规定可选颜色或范围，难以判定核心颜色控制。",
+        "evidence": [
+          "L183: it exposes only a limited preset color set"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "工具栏需求连接绘制、锁定、注释交互和选中样式的具体场景。",
+        "evidence": [
+          "L114: Selected drawing style controls use compact popovers"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "标识图表路由、KLineCharts 及现有注释行为，但未定位具体代码或契约；目标未检查。",
+        "evidence": [
+          "L20: The system SHALL allow users to create common drawing overlays on the market chart through KLineCharts overlay behavior."
+        ]
+      }
+    },
+    "main:477f694a3b775108": {
+      "V1": {
+        "score": "2",
+        "reason": "创建和更新表单归属、共享组件禁令以及仓库规则均可审查。",
+        "evidence": [
+          "L16: there MUST NOT be a shared NewsOutletForm-style component that decides create versus edit using initialData, mode, or isEdit"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按创建、编辑、共享字段和差异化行为分别定义检查条件。",
+        "evidence": [
+          "L21: Shared field helper is used"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "实现边界与字段复用例外和后续仓库规则明确相连。",
+        "evidence": [
+          "L18: Shared field primitives remain mode-agnostic"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指向 AGENTS.md、路由及创建更新动作作为落实目标；未检查这些目标。",
+        "evidence": [
+          "L33: a developer reads AGENTS.md"
+        ]
+      }
+    },
+    "main:48d28f85d1dffabd": {
+      "V1": {
+        "score": "1",
+        "reason": "可检查配色稳定及适配器边界，但明暗调色板预期未定义，无法判断初始颜色是否正确。",
+        "evidence": [
+          "L8: KLineCharts receives the light chart palette for candle up/down colors, grid, axes, tooltip text, crosshair labels, volume, and drawing overlays"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "初始配色验收需要未提供的明暗图表调色板定义或基准。",
+        "evidence": [
+          "L13: KLineCharts receives the dark chart palette for candle up/down colors, grid, axes, tooltip text, crosshair labels, volume, and drawing overlays"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "确定性配色目标明确联系明暗初始状态、往返切换和回退。",
+        "evidence": [
+          "L16: Light dark light transition is stable"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提到图表适配器和主题提供者，但没有可定位的实现或调色板定义；目标未检查。",
+        "evidence": [
+          "L28: KLineCharts palette selection stays inside the market chart canvas adapter boundary"
+        ]
+      }
+    },
+    "main:51de06e961bb74c6": {
+      "V1": {
+        "score": "2",
+        "reason": "移除 slug 的请求、响应、表单及文档状态均有可检查结果。",
+        "evidence": [
+          "L12: the TypeScript response definitions MUST NOT expose slug"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "全部支持的请求字段依赖明确引用但未提供的后端快照，无法判断非 slug 字段是否受支持。",
+        "evidence": [
+          "L4: The frontend SHALL model news outlet create, update, detail, and list contracts according to docs/api_mapping.json, without declaring or consuming a slug field."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "后端字段变化连接 DTO、表单和 API 映射文档的具体整改场景。",
+        "evidence": [
+          "L14: News outlet form excludes obsolete slug controls"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确给出后端快照及需要更新的文档路径；两者均未检查。",
+        "evidence": [
+          "L26: docs/APIMAPPING.md SHALL describe the news outlet contract and frontend implementation status without contradicting the current backend snapshot or known frontend drift."
+        ]
+      }
+    },
+    "main:538b8190699997fd": {
+      "V1": {
+        "score": "2",
+        "reason": "市场反应展示、权限、单次与批量派生均对应可观察行为。",
+        "evidence": [
+          "L38: the system calls POST /events/{id}/derive-market-reactions, disables the action while pending, shows a spinner, refreshes event data on success, and shows a Vietnamese toast summary using reactionCount, neutralCount, and message"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "派生权限仅称 configured permission，具体值及后端请求响应契约未提供，无法完整构造验收。",
+        "evidence": [
+          "L45: a user without the configured market reaction derivation permission opens event detail"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "反应类型、详情显示、单次和批量操作均连接对应条件与结果。",
+        "evidence": [
+          "L48: User can derive pending market reactions in batch"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "识别两个后端端点与前端提示类型，但未定位接口契约或权限定义；目标未检查。",
+        "evidence": [
+          "L53: the system calls POST /events/derive-pending-market-reactions with optional batchSize"
+        ]
+      }
+    },
+    "main:53bd66221bbdaf60": {
+      "V1": {
+        "score": "2",
+        "reason": "圆、矩形和 Gann Box 的填充与线工具不填充可通过渲染检查。",
+        "evidence": [
+          "L31: the inner grid lines remain as stroke-only"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "明确形状、绘制操作、边框颜色及半透明和不填充条件，无须固定透明度。",
+        "evidence": [
+          "L13: the circle interior is filled with a semi-transparent version of the same color"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每种形状的填充要求直接连接对应绘制场景和线工具例外。",
+        "evidence": [
+          "L33: Line tools remain unchanged"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖 drawing palette 及既有绘图工具，但未定位其定义或实现；目标未检查。",
+        "evidence": [
+          "L12: the circle has a colored border using the drawing palette color"
+        ]
+      }
+    },
+    "main:562fc20db186f36f": {
+      "V1": {
+        "score": "2",
+        "reason": "新建、历史抽屉、路由跳转和详情主内容均有可观察页面及交互结果。",
+        "evidence": [
+          "L37: the frontend MUST navigate to /market-conversations/{id} with the active locale preserved"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规定授权打开、非空提交、空历史、关闭和切换会话等检查条件。",
+        "evidence": [
+          "L13: the user submits a non-empty first question from the centered composer"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "入口、历史和详情之间通过选中及关闭场景连接。",
+        "evidence": [
+          "L32: Selecting history MUST open canonical conversation detail"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用现有会话创建流程和规范详情路由，但未定位创建流程的实现或契约；目标未检查。",
+        "evidence": [
+          "L14: the frontend MUST create a market conversation using the existing conversation creation flow"
+        ]
+      }
+    },
+    "main:5fc7b013dd6b478b": {
+      "V1": {
+        "score": "2",
+        "reason": "骨架需要的图表、图例、成交量提示及禁止虚构文字均可检查。",
+        "evidence": [
+          "L14: the skeleton includes a lower volume or indicator pane cue"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "区分已挂载工作台、服务端加载和可选注释区域，并要求与最终视口尺寸比较。",
+        "evidence": [
+          "L37: the chart-level skeleton uses the same viewport-aware chart surface sizing as the loaded chart"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图表形态与视口规则分别对应页面级和图表级加载场景。",
+        "evidence": [
+          "L32: Viewport-aware chart skeleton"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "与最终图表、工具栏和注释图例有关联，但没有定位具体组件或基准规格；目标未检查。",
+        "evidence": [
+          "L7: The system SHALL render market chart loading skeletons that resemble the final chart surface rather than generic content blocks."
+        ]
+      }
+    },
+    "main:604a21023c6a028f": {
+      "V1": {
+        "score": "1",
+        "reason": "定位和滚动可检查，但热事件证据和详情链接同时要求省略与渲染，无法统一判定。",
+        "evidence": [
+          "L58: the popup does not render those rich detail blocks",
+          "L144: the popup renders title, summary, predicted reaction, actual outcome, confidence, evidence, and detail link data from each annotation's hotEvent"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "相同热事件数据条件下预览与嵌套数据场景未说明优先级，影响证据和链接的验收。",
+        "evidence": [
+          "L57: a hot event annotation includes reaction reasoning, evidence items, event detail links, or non-primary hotEvent.marketReactions[]",
+          "L142: a user opens a marker group containing one or more HOT_EVENT annotations"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "定位、内容、反应结果和冷热事件分别配有具体场景，冲突不消除这些连接。",
+        "evidence": [
+          "L150: Warm episode popup overview"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指明 Popover、ScrollArea 及嵌套字段，但缺少可定位的数据契约或组件文件；目标未检查。",
+        "evidence": [
+          "L131: the popup body scrolls through shadcn ScrollArea"
+        ]
+      }
+    },
+    "main:6165b00ff95798c4": {
+      "V1": {
+        "score": "2",
+        "reason": "时间元数据的排版、图标、徽章例外及指导文本都可检查。",
+        "evidence": [
+          "L35: the icon uses size-3"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "区分普通时间、表格、详情以及业务信号例外，并规定可审阅准则。",
+        "evidence": [
+          "L45: The system SHALL NOT render plain time metadata as a badge unless the timestamp is part of a true status or business signal."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "时间展示规则与表格、详情、图标和指导场景有直接连接。",
+        "evidence": [
+          "L16: Time metadata is shown in a table"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确要求在 AGENTS.md 中记录具体约定；该文件未检查。",
+        "evidence": [
+          "L59: an implementer reads AGENTS.md"
+        ]
+      }
+    },
+    "main:619c72cd56b495a2": {
+      "V1": {
+        "score": "2",
+        "reason": "滚动容器、单选项、当前选择及确认回调可通过交互和代码检查。",
+        "evidence": [
+          "L26: the matching radio choice is selected when the dialog opens"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "覆盖有选项、空列表、现有匹配项和更换选择等可重复条件。",
+        "evidence": [
+          "L25: currentModel matches an available model option"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "容器、选项组合及业务行为保护各自连接到相应场景。",
+        "evidence": [
+          "L16: Model options use shadcn radio choice cards"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "给出组件包装目录，但既有目录数据、验证流程和回调具体位置未定位；目标未检查。",
+        "evidence": [
+          "L40: feature code imports only shadcn wrappers from @/components/ui/ rather than primitive UI libraries directly"
+        ]
+      }
+    },
+    "main:621aa696da8560d4": {
+      "V1": {
+        "score": "2",
+        "reason": "开发模式守卫、令牌省略、权限通配和回退身份均有可观察结果。",
+        "evidence": [
+          "L17: development auth mode remains disabled"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "明确环境变量、生产与非生产环境、无会话、普通请求及 SSE 条件。",
+        "evidence": [
+          "L10: SIGNAPSE_AUTH_MODE is disabled"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "启用条件与仪表盘、后端请求、权限及用户回退场景直接相连。",
+        "evidence": [
+          "L51: Development permissions"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 Clerk、/me 和 live SSE 代理，但未给出相关代码或接口契约位置；目标未检查。",
+        "evidence": [
+          "L52: The system SHALL grant frontend permission gates in development auth mode without requiring a real /me permission list."
+        ]
+      }
+    },
+    "main:65a78248e0c1b6f3": {
+      "V1": {
+        "score": "2",
+        "reason": "首度邻居高亮、无额外全图循环和不重建图实例均可观察或检查。",
+        "evidence": [
+          "L14: the interaction does not rebuild the G6 graph instance"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "分别明确稠密图悬停和已有活动节点时重新激活的条件。",
+        "evidence": [
+          "L12: the user activates a node after another node was already active"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "避免额外状态循环的需求直接对应悬停及选择两个场景。",
+        "evidence": [
+          "L6: Hover uses built-in relation activation"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "识别 G6 行为作为实现目标，但未定位所用版本、实现或内建行为文档；目标未检查。",
+        "evidence": [
+          "L8: G6 hover activation applies first-degree highlight and dim states"
+        ]
+      }
+    },
+    "main:7281cc83be111b89": {
+      "V1": {
+        "score": "1",
+        "reason": "流连接与状态可观察，但实时蜡烛被要求渲染，同时又禁止 SSE 蜡烛用于渲染，无法统一判定。",
+        "evidence": [
+          "L68: the system displays it as a new partial candle at the right edge of the chart",
+          "L127: the system does not use that payload to create, replace, or update rendered chart candles"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "新旧实时渲染规则的适用范围和优先级未解决，影响同一蜡烛事件的验收。",
+        "evidence": [
+          "L63: a live partial candle has the same time as the latest displayed candle",
+          "L125: SSE candle payload ignored for rendering"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "连接、事件、状态和新旧渲染规则均有对应场景，尽管规则间存在冲突。",
+        "evidence": [
+          "L27: Live stream event handling"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指定实时端点和 Clerk 认证但未定位事件模式或相关代码；目标未检查。",
+        "evidence": [
+          "L11: the system opens GET /market-charts/live with assetId and timeframe"
+        ]
+      }
+    },
+    "main:7bf50f962c1bcfd9": {
+      "V1": {
+        "score": "2",
+        "reason": "Lexical 读取上下文、HTML 保存和只读约束均有可检查结果。",
+        "evidence": [
+          "L11: the export MUST run inside editor.read(...) or editorState.read(..., { editor })"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "要求既有创建、切换、取消和删除行为不变，但这些工作流完整基准没有在该文档提供。",
+        "evidence": [
+          "L37: the existing workflow behavior MUST remain unchanged except that the Lexical active-editor runtime error no longer occurs"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "读取修复与导出、保存及只读工作流分别连接到场景。",
+        "evidence": [
+          "L19: Personal note HTML persistence MUST remain stable after the fix"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名 Lexical 版本、/notes 与既有保存动作，但没有指定相关代码或行为基准位置；目标未检查。",
+        "evidence": [
+          "L14: Generated plugin reads remain compatible with Lexical 0.44"
+        ]
+      }
+    },
+    "main:7e455058ecda35e4": {
+      "V1": {
+        "score": "2",
+        "reason": "旧数据请求、去重、耗尽、注释合并和失败反馈均有可观察结果。",
+        "evidence": [
+          "L42: the system de-duplicates candles by chart timestamp before applying them"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "只要求 to 早于最旧蜡烛而未限定偏移，合法选择可能跳过历史区间，无法一致验证窗口连续性。",
+        "evidence": [
+          "L20: to is before the oldest loaded candle time"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "懒加载目标连接请求窗口、合并、耗尽、注释、错误和范围边界。",
+        "evidence": [
+          "L60: Older history exhaustion"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "识别蜡烛及注释端点，但其 API 契约和既有 action 具体文件未给出；目标未检查。",
+        "evidence": [
+          "L81: the system requests annotations from GET /market-charts/annotations for the same assetId, from, and to window"
+        ]
+      }
+    },
+    "main:8377d503f6896da6": {
+      "V1": {
+        "score": "2",
+        "reason": "本地详情打开、规范 URL 回退、权限及缺失状态均有可见结果。",
+        "evidence": [
+          "L59: the Drawer renders an access-denied state instead of event content"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "区分事件、文章、不支持节点、直接 URL、无权限和找不到实体的条件。",
+        "evidence": [
+          "L70: the requested event or news article cannot be found"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图检查器、详情动作、本地抽屉和规范页面通过场景相互连接。",
+        "evidence": [
+          "L80: Detail action opens local quick detail"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指定事件和文章页面路由并引用既有权限获取路径，但未定位实现或配套契约；目标未检查。",
+        "evidence": [
+          "L55: Quick detail SHALL reuse existing permission-aware fetch paths for event and news article detail access while keeping loading, missing, and denied states inside the local Drawer."
+        ]
+      }
+    },
+    "main:885a282489e3406f": {
+      "V1": {
+        "score": "2",
+        "reason": "个人笔记的接口调用、权限、保存、展示、删除及错误状态有可观察结果。",
+        "evidence": [
+          "L21: the frontend MUST call POST /me/notes with { contentHtml }"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "保存启用取决于 visible-text normalization 和 meaningful content，但未定义非文本内容处理，部分草稿能否保存无法判定。",
+        "evidence": [
+          "L76: the editor content is empty after visible-text normalization or has no changes from the last saved server value"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "API、权限、快捷入口、保存、展示和删除的各组义务均对应具体场景。",
+        "evidence": [
+          "L72: Saving MUST be explicit and rehydrate from sanitized HTML"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "明确列出笔记 API 和 fetchAuthenticated，但未定位 DTO 契约或动作代码；目标未检查。",
+        "evidence": [
+          "L11: the frontend MUST call GET /me/notes through fetchAuthenticated()"
+        ]
+      }
+    },
+    "main:8b3fef7f79640100": {
+      "V1": {
+        "score": "1",
+        "reason": "正数、负数和缺失值可检查，但未说明零应呈现何种信号，零值结果不可判定。",
+        "evidence": [
+          "L41: The economic calendar list SHALL render actual, forecast, and previous numeric values with restrained text-level signal colors."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "正负和缺失输入有条件，零值不属于任一已列场景，缺少判定零值颜色所需规则。",
+        "evidence": [
+          "L44: an actual, forecast, or previous value parses as a positive number",
+          "L48: an actual, forecast, or previous value parses as a negative number"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "影响、状态、数值、主题及数据约束分别连接到具体呈现场景。",
+        "evidence": [
+          "L40: Numeric value colors"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用现有经济日历行数据和主题 token，但未指定其契约或定义文件；目标未检查。",
+        "evidence": [
+          "L67: The economic calendar signal color treatment SHALL use only existing economic calendar row data and MUST NOT infer unsupported country or event category information."
+        ]
+      }
+    },
+    "main:8ce0a76147d0f83c": {
+      "V1": {
+        "score": "2",
+        "reason": "胶囊组成、行级无障碍标签、禁用、待处理和骨架尺寸都可观察。",
+        "evidence": [
+          "L23: the switch MUST have an aria-label that names the action and the entity"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规定行状态、无权限、请求待处理及列表加载的具体检查条件。",
+        "evidence": [
+          "L33: a row switch mutation is pending"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "胶囊规则连接新闻源实例、无障碍、待处理反馈和对应骨架场景。",
+        "evidence": [
+          "L37: Matching List Skeleton"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出新闻源列表作为应用目标，但未定位具体列表组件、相关契约或测试；目标未检查。",
+        "evidence": [
+          "L15: the news outlet list renders the Kích hoạt column"
+        ]
+      }
+    }
+  }
+}

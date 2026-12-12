@@ -1,0 +1,1213 @@
+{
+  "documents": {
+    "main:8cfd4cbdf6307889": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：笔记标签取自有意义的开头文本但未界定提取结果。",
+        "evidence": [
+          "L119: - **WHEN** a note's `contentHtml` contains meaningful text near the start of the document"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：可见文本归一化规则未定义导致可保存内容边界不能稳定判定。",
+        "evidence": [
+          "L73: - **WHEN** the editor content is empty after visible-text normalization or has no changes from the last saved server value"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Frontend MUST integrate the personal note API contract",
+          "L6: #### Scenario: Personal notes are listed through the authenticated API"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确指向认证调用和个人笔记 API，未检查目标实现。",
+        "evidence": [
+          "L8: - **THEN** the frontend MUST call `GET /me/notes` through `fetchAuthenticated()`"
+        ]
+      }
+    },
+    "main:8ea75eb833be3af6": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：待处理状态是否造成令人不适的宽度变化缺少可复现标准。",
+        "evidence": [
+          "L35: - **AND** the pending state does not change the row layout width in a jarring way"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：桌面视口范围及第35行的宽度变化容差未定义。",
+        "evidence": [
+          "L41: - **WHEN** a user views an editable credential row on a desktop-width viewport"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L19: ### Requirement: Row-level model action",
+          "L22: #### Scenario: Model action copy is compact"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：通过 shadcn Input 间接指向组件基准但未标明文件。",
+        "evidence": [
+          "L43: - **AND** the model summary height aligns with the default shadcn `Input` height"
+        ]
+      }
+    },
+    "main:9174c2f5a39a9815": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：wrapper 检查和差异审查等核心结果可观察且例外须记录。",
+        "evidence": [
+          "L24: - **WHEN** `pnpm dlx shadcn@latest add <component> --dry-run` reports an installed wrapper as `overwrite`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：合规基准依赖未提供的 radix-nova registry 与 CLI 输出。",
+        "evidence": [
+          "L10: - **WHEN** `pnpm dlx shadcn@latest info --json` is run in the project"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L20: ### Requirement: Installed shadcn wrappers conform to radix-nova output",
+          "L23: #### Scenario: Existing wrapper differs from the preset"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确指定 AGENTS.md 和组件目录为落实目标，未检查目标。",
+        "evidence": [
+          "L57: The system SHALL document shadcn preset conformance in `AGENTS.md` so future implementation and review work preserve the `radix-nova` baseline."
+        ]
+      }
+    },
+    "main:93602270d51bb7b0": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：周数据采用大型固定 size 却未给值，无法判定请求是否满足要求。",
+        "evidence": [
+          "L23: - **THEN** it uses backend `page=0`, a large fixed `size`, and `sort=scheduledAt_asc` unless the user has selected another supported sort"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：有效 week 的周起始规则和单次请求的固定 size 未界定。",
+        "evidence": [
+          "L11: - **WHEN** the URL contains a valid `week=YYYY-MM-DD` query parameter"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: UTC+7 week-window loading",
+          "L6: #### Scenario: Page loads without an explicit week"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：保留既有权限行为依赖原日历功能但未标明具体工件。",
+        "evidence": [
+          "L82: - **THEN** search and sync controls remain available with localized labels and existing permission behavior"
+        ]
+      }
+    },
+    "main:95f0dc677a0e8e22": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：刷新时间位置及图表价格标记配置均有可观察结果。",
+        "evidence": [
+          "L29: - **THEN** `candle.priceMark.last.text.family` uses the app font family resolved from the chart style helper"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：以成功加载和有效 to 为条件并列出隐藏标记后的替代路径。",
+        "evidence": [
+          "L7: - **WHEN** the market chart has successfully loaded candle data with a valid response `to` time"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L24: ### Requirement: Last price mark typography",
+          "L27: #### Scenario: Last price marker is visible"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：图表样式 helper 是可识别的实现目标但未给出文件位置。",
+        "evidence": [
+          "L29: - **THEN** `candle.priceMark.last.text.family` uses the app font family resolved from the chart style helper"
+        ]
+      }
+    },
+    "main:989a0c5c596166c2": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：区域设置仅要求 Vietnamese-compatible，无法稳定判断格式是否满足要求。",
+        "evidence": [
+          "L90: - **THEN** user-facing date, time, number, percent, and currency formatting MUST use Vietnamese-compatible locale settings"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：日期数字和货币所用区域与格式规则未定义。",
+        "evidence": [
+          "L89: - **WHEN** the active app locale is `vi`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Cookie-Based App Locale",
+          "L7: #### Scenario: Locale cookie is valid"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确将语言头和错误响应契约关联到 API 映射文档，目标未检查。",
+        "evidence": [
+          "L140: - **WHEN** a developer reads the API mapping documentation"
+        ]
+      }
+    },
+    "main:996248d4c58c0d5e": {
+      "V1": {
+        "score": "U",
+        "reason": "行为规格：映射对齐的整体结果取决于未提供的后端快照和台账。",
+        "evidence": [
+          "L7: The system SHALL keep `docs/APIMAPPING.md` aligned with `docs/api_mapping.json` for documented endpoint semantics, including paths, operation IDs, request and response schema names, enum values, and `x-signapse-auth` permission metadata."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：需检查引用的 schema 枚举及认证元数据才能确定比较条件。",
+        "evidence": [
+          "L11: - **THEN** it lists the feature keys from `UpdateTelegramFeatureSettingRequest.featureKey` and `TelegramFeatureSettingResponse.featureKey`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: API mapping ledger reflects backend snapshot semantics",
+          "L9: #### Scenario: Telegram feature setting keys are documented from the feature setting schema"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确把台账和后端快照连接起来，两个目标均未检查。",
+        "evidence": [
+          "L7: The system SHALL keep `docs/APIMAPPING.md` aligned with `docs/api_mapping.json` for documented endpoint semantics, including paths, operation IDs, request and response schema names, enum values, and `x-signapse-auth` permission metadata."
+        ]
+      }
+    },
+    "main:9c6393fb325c14db": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：骨架宽度节奏与最终界面镜像缺少明确对齐标准。",
+        "evidence": [
+          "L18: - **THEN** the leading placeholder mirrors the asset select width rhythm"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：相同间距和圆角的基准依赖未提供的最终图表界面。",
+        "evidence": [
+          "L23: - **THEN** the placeholder uses the same top spacing and rounded chart surface rhythm as the final market chart surface"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Page-level workbench skeleton",
+          "L9: #### Scenario: Market chart page is suspended"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：关联最终图表及事件栏但未指向具体工件，未检查目标。",
+        "evidence": [
+          "L23: - **THEN** the placeholder uses the same top spacing and rounded chart surface rhythm as the final market chart surface"
+        ]
+      }
+    },
+    "main:9dea84f7b0fed404": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：页大小选项、URL 更新、禁用状态与水平位移均可观察。",
+        "evidence": [
+          "L23: - **THEN** it presents `10`, `20`, `50`, and `100` as the available page-size values"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：定义选择变更和 pending 条件以及页码重置和参数保留规则。",
+        "evidence": [
+          "L9: - **WHEN** the user selects a different page size option"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: URL-driven page-size updates",
+          "L7: #### Scenario: Change page size"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：共享分页与列表选择控件的关联可恢复但未标出组件文件。",
+        "evidence": [
+          "L34: The system SHALL use disable-only pending feedback for shared URL-driven toolbar select controls, including sort and page-size selectors, and SHALL NOT show inline select spinners for those controls."
+        ]
+      }
+    },
+    "main:a489ca434ebac364": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：稳定 id、保留 SSR 和调查步骤可通过输出及实施记录检查。",
+        "evidence": [
+          "L19: - **THEN** the implementation MUST provide a stable content id and use the same id for the trigger/content relationship without changing visible behavior"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：区分单例、重复实例和跨多个 overlay 的触发条件。",
+        "evidence": [
+          "L18: - **WHEN** a singleton overlay trigger renders a mismatched Radix-generated `aria-controls` value between server and client"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L12: ### Requirement: Deterministic ids preserve trigger and content relationships",
+          "L16: #### Scenario: Singleton overlay has generated id mismatch"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确规定 AGENTS.md 中的后续指导内容，目标未检查。",
+        "evidence": [
+          "L42: The system SHALL document the Radix/shadcn overlay hydration fix pattern in `AGENTS.md`."
+        ]
+      }
+    },
+    "main:a564d8c7c6b5c12e": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：舒适可读的行高和对比度缺少可复现的验收基准。",
+        "evidence": [
+          "L105: - **THEN** parent and child navigation items have enough height, icon alignment, and text contrast to read comfortably in normal dashboard usage"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：既有 accepted density 与新行高比较基准不可得。",
+        "evidence": [
+          "L66: - **THEN** their row heights remain aligned with the accepted readable density"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L19: ### Requirement: Sidebar active item uses primary treatment",
+          "L22: #### Scenario: Top-level route is active"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确指向侧栏和主题文件以及不应修改的 primitive，未检查目标。",
+        "evidence": [
+          "L75: - **THEN** `components/app-sidebar.tsx` and `app/globals.css` contain the needed app-specific adjustments"
+        ]
+      }
+    },
+    "main:aad985a9df51f577": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：旧响应合并、去重与禁用时隐藏均有可观察结果。",
+        "evidence": [
+          "L11: - **WHEN** an older candle response includes `annotations[]`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：重复 annotation 的身份判定和 marker 放置规则未定义。",
+        "evidence": [
+          "L11: - **WHEN** an older candle response includes `annotations[]`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Lazy annotation history",
+          "L6: #### Scenario: Request annotations for older windows"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：联系最新与历史 candle 请求但未指向具体接口契约或实现文件。",
+        "evidence": [
+          "L8: - **THEN** the older candle request uses the same default `includeAnnotations=true` contract as the latest candle request"
+        ]
+      }
+    },
+    "main:ac504c2e85b2a6ff": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：接近 60% 和工具栏可扫描性未提供可复现的接受范围。",
+        "evidence": [
+          "L8: - **THEN** the quick Sheet MUST use a width close to 60% of the viewport"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：桌面范围、宽度容差及何时空间足够未定义。",
+        "evidence": [
+          "L20: - **WHEN** the quick Sheet has enough horizontal room for a note rail and editor"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Personal notes quick Sheet MUST provide a wider desktop editing surface",
+          "L6: #### Scenario: Desktop quick Sheet opens at a wider width"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：明确关联完整笔记工作区路由但未指定其规格或代码文件。",
+        "evidence": [
+          "L31: - **THEN** the quick Sheet MUST continue to expose the `Mở rộng` action to the full `/notes` workspace"
+        ]
+      }
+    },
+    "main:ae77a22aa6e2c3b7": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：只适配有用理念而不整体导入缺少可操作判断准则。",
+        "evidence": [
+          "L25: The implementation SHALL adapt only the useful ideas from `andrej-karpathy-skills-main` and MUST NOT copy Claude plugin, Cursor rule, marketplace metadata, or long example material into the active Codex skill set."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：非平凡任务和有用理念的应用边界未定义。",
+        "evidence": [
+          "L11: The repository SHALL provide a Codex skill named `implementation-guardrails` under `.codex/skills` for non-trivial implementation, refactor, bugfix, and review tasks."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Repo-wide guardrail summary",
+          "L6: #### Scenario: Agent reads repo instructions"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确关联 AGENTS.md、技能目录及 SKILL.md，目标未检查。",
+        "evidence": [
+          "L11: The repository SHALL provide a Codex skill named `implementation-guardrails` under `.codex/skills` for non-trivial implementation, refactor, bugfix, and review tasks."
+        ]
+      }
+    },
+    "main:b1d221457210cfb9": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：越南语文字和输入错误状态可通过渲染及 DOM 属性检查。",
+        "evidence": [
+          "L19: - **THEN** the surrounding `Field` MUST have `data-invalid` and the `Input` MUST have `aria-invalid={true}`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：分别定义文本框、文本域和有效控件的判断条件。",
+        "evidence": [
+          "L17: #### Scenario: A text input has a validation error"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L14: ### Requirement: Form controls expose invalid state accessibly",
+          "L17: #### Scenario: A text input has a validation error"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：引用本地 shadcn 表单模式但未标出可检查的模式文件。",
+        "evidence": [
+          "L15: The news outlet create/edit form SHALL expose validation state on each editable form control according to the local shadcn form pattern."
+        ]
+      }
+    },
+    "main:b451d759eb102f77": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：large shell 和 focused surface 无量化或可复核的比较基准。",
+        "evidence": [
+          "L11: - **THEN** the form shell MUST use the large shell width suitable for URL-heavy CRUD input"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：桌面和窄视口的区间及 large shell 宽度未界定。",
+        "evidence": [
+          "L23: - **WHEN** the news outlet create or edit form renders on a desktop viewport"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: News Outlet Form Shell Width",
+          "L9: #### Scenario: Create form width"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：提及既有验证和提交行为但未指向工件或原始契约。",
+        "evidence": [
+          "L35: - **THEN** the form MUST keep its existing validation, pending disabled state, spinner in the submit button, toast behavior, redirect to `/news-outlets`, and `router.refresh()`"
+        ]
+      }
+    },
+    "main:b5f460f1125bb902": {
+      "V1": {
+        "score": "U",
+        "reason": "行为规格：支持字段集依赖未提供的后端快照，无法完整判断 DTO 对齐。",
+        "evidence": [
+          "L7: The frontend SHALL model news outlet create, update, detail, and list contracts according to `docs/api_mapping.json`, without declaring or consuming a `slug` field."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：请求中哪些字段受支持须查阅 api_mapping.json 才能确定。",
+        "evidence": [
+          "L11: - **THEN** the submitted payload MUST include only supported news outlet request fields and MUST NOT include `slug`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: News outlet DTOs match the backend snapshot",
+          "L9: #### Scenario: News outlet request payload excludes slug"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确关联后端快照和 API 映射文档，未检查内容。",
+        "evidence": [
+          "L7: The frontend SHALL model news outlet create, update, detail, and list contracts according to `docs/api_mapping.json`, without declaring or consuming a `slug` field."
+        ]
+      }
+    },
+    "main:b812f15d471425db": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：有事件、空状态及控件删除的输出均可检查。",
+        "evidence": [
+          "L15: - **WHEN** the annotation layer is enabled and one or more annotation groups are available"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：分离加载、非空、空列表及无引用原语的触发条件。",
+        "evidence": [
+          "L9: #### Scenario: Annotation groups are loading"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Status-only annotation rail",
+          "L9: #### Scenario: Annotation groups are loading"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：涉及 shadcn toggle 原语文件但未给出直接定位路径。",
+        "evidence": [
+          "L34: - **WHEN** no active code imports or uses the shadcn `toggle` or `toggle-group` primitives after this change"
+        ]
+      }
+    },
+    "main:c6d30db1cb85b71a": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：路由区域、排列顺序及禁止声称后端变更均可观察。",
+        "evidence": [
+          "L7: - **WHEN** the Telegram configuration workspace displays the `SCHEDULED_MARKET_ANALYSIS` route"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：为计划分析路由和简单路由分别定义检查输入。",
+        "evidence": [
+          "L14: #### Scenario: Simple routes remain compact"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Scheduled market analysis schedule management is nested in feature routing",
+          "L6: #### Scenario: Scheduled market analysis route includes schedule management"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：UI-only 变更涉及后端调度行为但未指定接口或实现工件。",
+        "evidence": [
+          "L29: #### Scenario: Nested schedule controls preserve UI-only boundary"
+        ]
+      }
+    },
+    "main:c71623b45adeab0d": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：事件摘要要求足够识别证据关系但未定义应显示哪些字段。",
+        "evidence": [
+          "L11: - **THEN** the page MUST render each linked event with enough summary data to identify the event, its status, its enrichment status, and its evidence relationship to the source document"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：未规定摘要字段与 linkedEvents 响应的映射，难以稳定构造验收数据。",
+        "evidence": [
+          "L10: - **WHEN** a source-document detail response contains one or more `linkedEvents`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Source-document detail MUST display linked-event summaries",
+          "L9: #### Scenario: Linked events are shown with traceability metadata"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：指向 GET 端点与详情路由但未给出契约或实现文件。",
+        "evidence": [
+          "L7: The source-document detail view SHALL map `linkedEvents` from `GET /source-documents/{id}` and MUST render those linked-event summaries in a dedicated section when present."
+        ]
+      }
+    },
+    "main:cfe5061368d32771": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：可从链接打开详情但安全内部路径的判断标准未定义。",
+        "evidence": [
+          "L13: - **AND** `links.eventDetail` is a safe internal event detail path"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：无 eventId 时是否允许路径回退取决于未规定的安全路径规则。",
+        "evidence": [
+          "L12: - **WHEN** a market chart annotation popup renders an annotation without `eventId`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Event title links from market chart annotations",
+          "L6: #### Scenario: Annotation has event id"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：关联事件详情路由和本地 drawer 但未定位规格或代码文件。",
+        "evidence": [
+          "L42: - **THEN** the local event quick-detail drawer provides an action to open `/events/{eventId}` as the canonical full detail page"
+        ]
+      }
+    },
+    "main:d8212df4140a68c1": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：初始化、销毁次数及属性变化时不销毁可通过调用记录检查。",
+        "evidence": [
+          "L11: - **WHEN** `MarketChartCanvas` mounts"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：明确列出属性变化、卸载、刷新和绘图保留等检查条件。",
+        "evidence": [
+          "L19: #### Scenario: Prop changes do not dispose chart"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Chart instance is created once and remains stable",
+          "L10: #### Scenario: Mount creates chart"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：明确组件及 chart 库接口但未指向可检查的代码文件。",
+        "evidence": [
+          "L11: - **WHEN** `MarketChartCanvas` mounts"
+        ]
+      }
+    },
+    "main:dd199d2f0b8e79a8": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：绘图线条须比旧样式更轻但未给出可操作的比较标准。",
+        "evidence": [
+          "L51: - **THEN** line, circle, and rectangle strokes use the chart-local drawing palette"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：图表本地调色板和旧版粗重样式未提供，影响视觉结果判定。",
+        "evidence": [
+          "L49: #### Scenario: Drawing overlay styles are created"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Volume pane renders only when volume data exists",
+          "L6: #### Scenario: Historical candles contain volume"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：指向图表 adapter 和本地样式但未指定实现工件。",
+        "evidence": [
+          "L50: - **WHEN** the KLineChart adapter creates drawing overlay styles"
+        ]
+      }
+    },
+    "main:e33763e139911690": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：元数据更新仅称支持字段而未定义完整允许集合，无法检查多余字段。",
+        "evidence": [
+          "L15: - **THEN** it SHALL include only supported metadata fields and SHALL NOT send `name`, config-level `model`, or `apiKey`."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：更新请求的完整支持字段依赖未提供的后端契约。",
+        "evidence": [
+          "L15: - **THEN** it SHALL include only supported metadata fields and SHALL NOT send `name`, config-level `model`, or `apiKey`."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L21: ### Requirement: Create flow validates and selects model per credential",
+          "L24: #### Scenario: User adds a create credential row"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确把字段移除与 docs/APIMAPPING.md 关联，目标未检查。",
+        "evidence": [
+          "L105: - **THEN** `docs/APIMAPPING.md` SHALL state that AI provider config create/update/list/detail no longer use config-level `name`, config-level `model`, or credential `label`."
+        ]
+      }
+    },
+    "main:e65fee992a016ffa": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：拖动需保持平滑且 hover 不竞争但缺少可操作的流畅性判据。",
+        "evidence": [
+          "L25: - **THEN** the drag interaction remains smooth and hover title display does not block dragging"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：密集图上的 where practical 和不必要的全图更新未提供评判条件。",
+        "evidence": [
+          "L9: - **AND** the hover update targets the affected hover context instead of rebuilding the graph or restyling every graph element where practical"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Hover emphasizes related graph context",
+          "L6: #### Scenario: Related elements are highlighted"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：涉及 force layout 和持久化数据但未定位相关实现工件。",
+        "evidence": [
+          "L17: The graph view SHALL apply hover effects without restarting the force layout, changing persisted node data, changing layout-affecting node geometry, or triggering unnecessary graph-wide animation."
+        ]
+      }
+    },
+    "main:e99ba2244181570e": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：关系连线使用 intended 颜色及线型但具体参照未给出。",
+        "evidence": [
+          "L69: - **THEN** the edge uses the intended evidence-to-event color and line treatment"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：叙事节点应聚集在附近却没有可判断的距离或布局评估规则。",
+        "evidence": [
+          "L79: #### Scenario: Narrative nodes participate in clustering"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L8: ### Requirement: Graph View accepts current backend node kinds",
+          "L11: #### Scenario: Backend returns known graph node kinds"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：API 映射文档与后端端点可识别但未提供文档文件路径或检查目标。",
+        "evidence": [
+          "L95: #### Scenario: API mapping describes graph node and edge kinds"
+        ]
+      }
+    },
+    "main:eb6cf3876258cdb3": {
+      "V1": {
+        "score": "U",
+        "reason": "行为规格：完整后端配置字段依赖未提供的来源 schema，无法判断表单是否覆盖。",
+        "evidence": [
+          "L11: - **THEN** the form captures the required basic fields and supports the backend source configuration fields for type, provider metadata, crawl timing, exclusion tags, default fetch limit, raw configuration, and active state"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：原始 configuration 的合法格式及所需字段依赖未提供的后端契约。",
+        "evidence": [
+          "L32: - **WHEN** an authorized user enters valid raw configuration data for a source"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Source forms cover the backend source configuration schema",
+          "L9: #### Scenario: Create source with extended configuration"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：明确依赖后端配置 schema 但未给出工件地址。",
+        "evidence": [
+          "L11: - **THEN** the form captures the required basic fields and supports the backend source configuration fields for type, provider metadata, crawl timing, exclusion tags, default fetch limit, raw configuration, and active state"
+        ]
+      }
+    },
+    "main:ef01b2ec86af7e0b": {
+      "V1": {
+        "score": "U",
+        "reason": "移除及迁移说明：移除规格及迁移说明依赖未提供的新 conversation schema，不能检查具体 nullability。",
+        "evidence": [
+          "L17: **Migration**: Conversation and analysis schemas must tolerate documented nullability for persisted analysis and evidence snapshot timestamps."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "移除及迁移说明：新 schema 中允许空值的时间戳集合未在本文给出。",
+        "evidence": [
+          "L15: ### Requirement: Market-query response parsing MUST tolerate nullable optional timestamps"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "移除及迁移说明以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Frontend MUST provide a protected market-query workbench",
+          "L4: **Reason**: The persisted market conversation surface replaces the protected one-shot market-query workbench as the primary product experience."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "移除及迁移说明：明确指定 market-conversation-ui 能力及迁移路由，目标未检查。",
+        "evidence": [
+          "L5: **Migration**: Use the new `/market-conversations` route and `market-conversation-ui` capability for protected navigation, route access, and `query:execute` gating."
+        ]
+      }
+    },
+    "main:f0e7c525590cc9af": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：事件状态、更新时间及骨架占位都有可区分输出。",
+        "evidence": [
+          "L19: #### Scenario: Event groups are available"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：按事件开关、加载和时间戳有效性定义各检查条件。",
+        "evidence": [
+          "L33: #### Scenario: Candle data has update time"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Always-present chart status rail",
+          "L9: #### Scenario: Event layer is disabled"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：骨架和最终状态栏有关联但未给出具体工件位置。",
+        "evidence": [
+          "L47: The system SHALL render market chart loading skeletons that reserve the always-present status rail."
+        ]
+      }
+    },
+    "main:f6ba7b7a89304ee7": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：方向对应 distinct 视觉处理但缺少可复现的辨别标准。",
+        "evidence": [
+          "L42: - **THEN** the system maps the direction to a distinct marker treatment that helps users scan positive, negative, mixed, and neutral events"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：共享 chart time bucket 的映射规则未定义，影响分组验收。",
+        "evidence": [
+          "L63: #### Scenario: Multiple annotations share one chart time"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Annotation layer control",
+          "L9: #### Scenario: Annotation layer defaults to enabled"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：明确依赖认证图表 action 和 annotations API 但未定位对应工件。",
+        "evidence": [
+          "L33: - **THEN** the system calls `GET /market-charts/annotations` through an authenticated market chart action"
+        ]
+      }
+    },
+    "main:f70b51e5e29aecfd": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：使用可用垂直空间及避免大块空白未给出可复核阈值。",
+        "evidence": [
+          "L62: - **THEN** the primary chart surface uses the available vertical reading space"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：大屏和空白面积的边界未定义，影响布局验收。",
+        "evidence": [
+          "L60: #### Scenario: Large screen chart workbench"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Market chart uses full-width primary chart surface",
+          "L9: #### Scenario: Chart data workspace is displayed"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：引用 AppListTable 的 mt-4 作为比较基准但未指定文件。",
+        "evidence": [
+          "L23: - **THEN** the chart surface owns the toolbar-to-surface spacing equivalent to `AppListTable`'s `mt-4`"
+        ]
+      }
+    },
+    "main:f879fec50131b8ba": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：暗色模式可读性没有可操作的对比度或人工评估规则。",
+        "evidence": [
+          "L26: - **THEN** the inspector text, controls, and metadata remain readable"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：未限定暗色主题或可读性检查条件，影响一致评判。",
+        "evidence": [
+          "L23: #### Scenario: Inspector remains readable in dark mode"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Existing graph interactions remain intact",
+          "L6: #### Scenario: Hover preview still works"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：须保持原图交互但未指向可核验的原始规格或实现。",
+        "evidence": [
+          "L4: The graph view SHALL preserve existing hover, drag, zoom, recenter, and dark-mode readability behavior after click inspection is added."
+        ]
+      }
+    },
+    "main:fc62e4a7c146d3fb": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：行高不得超过必要值但没有可判断的视觉边界。",
+        "evidence": [
+          "L14: - **AND** the switch MUST align with the field content without making the row taller than necessary"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：标签何时已清楚表达后果未给评估标准，影响描述显示规则。",
+        "evidence": [
+          "L29: - **WHEN** the switch label clearly communicates the boolean state or action"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L6: ### Requirement: Compact Form Switch Field",
+          "L10: #### Scenario: Create or update form renders a boolean setting"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确要求 AGENTS.md 包含开关字段规则，目标未检查。",
+        "evidence": [
+          "L70: - **WHEN** a developer checks `AGENTS.md` for UI conventions"
+        ]
+      }
+    },
+    "main:fce8c55bdd275c92": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：紧凑或上下文区域取代等权重信息栏的判据不足。",
+        "evidence": [
+          "L12: - **THEN** overview copy, helper guidance, and graph settings MUST appear in compact or contextual regions instead of a persistent equal-weight information column"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：桌面视口及紧凑视觉层级没有确定的评价条件。",
+        "evidence": [
+          "L7: - **WHEN** an authorized user opens `/graph-view` on a desktop-width viewport"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L3: ### Requirement: Graph view MUST render as a canvas-first workspace",
+          "L6: #### Scenario: Desktop route opens as a graph-first workspace"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：关联现有路由与可用动作但未标明实现或配套规格。",
+        "evidence": [
+          "L19: - **THEN** the page MUST open a modal that shows the node label, node kind, available graph metadata, and any supported follow-up actions already allowed by the route"
+        ]
+      }
+    },
+    "main:1a58c174584cc3d7": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：官方手动安装指导必须显示但具体指导或可定位出处未指定。",
+        "evidence": [
+          "L33: - AND the official manual install instruction is shown as text"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：如何判断指导为官方且清楚未定义，影响缺 brew 时的验收。",
+        "evidence": [
+          "L25: The system MUST report a provider-owned bootstrap action with clear manual official install guidance."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L5: ### Requirement: Homebrew bootstrap is detected as a provider-owned need",
+          "L10: #### Scenario: Missing brew is detected"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：要求关联官方安装说明但未提供可识别的具体文档目标。",
+        "evidence": [
+          "L25: The system MUST report a provider-owned bootstrap action with clear manual official install guidance."
+        ]
+      }
+    },
+    "main:3d486eebd517766e": {
+      "V1": {
+        "score": "U",
+        "reason": "行为规格：空状态和缺失状态的既有规划语义依赖未提供的原规划契约。",
+        "evidence": [
+          "L14: - THEN existing planned, attention_required, and skipped behavior is unchanged"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：absent 时具体 planned 或 attention_required 条件必须查阅原规划规则。",
+        "evidence": [
+          "L54: #### Scenario: Absent resource keeps existing semantics"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L41: ### Requirement: Planned resources reflect installation state",
+          "L47: #### Scenario: Present resource is already installed"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：显式承接既有规划语义但未定位原规格或实现。",
+        "evidence": [
+          "L44: Resources that are not present MUST keep existing planning semantics."
+        ]
+      }
+    },
+    "main:5aff6119a728a12f": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格：命令请求、runner 调用、错误结果和默认非变更均可观察。",
+        "evidence": [
+          "L24: The system MUST build `CommandRequest{Executable:\"brew\", Args:[\"install\", package]}` and MUST invoke it only through the injected `CommandRunner` seam."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "行为规格：提供 provider 和 package 门槛、PATH 缺失及命令退出条件。",
+        "evidence": [
+          "L7: The system MUST only install packages when structured install metadata declares `Install.Provider == \"brew\"` and `Install.Package` is non-empty."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L5: ### Requirement: Brew package installation is provider-gated",
+          "L10: #### Scenario: Brew install is accepted"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：命名 CLI composition root 与 CommandRunner seam 但未提供工件路径。",
+        "evidence": [
+          "L70: The system MUST allow brew installation to be wired into `dbootstrap apply` only through CLI composition root confirmed mode."
+        ]
+      }
+    },
+    "main:8593833f5bd519f5": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格：初始 TOML schema 未列出字段或表示形式，完整映射难以核验。",
+        "evidence": [
+          "L21: The TOML schema MUST support profiles, bundles, resources, config policy, dependencies, and environment constraints for the initial fixture."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "行为规格：哪些实体的 identifier 或 name 为必填没有给定，错误边界无法一致判断。",
+        "evidence": [
+          "L29: #### Scenario: Missing required field"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L5: ### Requirement: TOML Catalog Decode",
+          "L8: #### Scenario: Decode fixture catalog"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为规格：明确指向 catalog fixture 和 planning.BuildPlan 集成测试，目标未检查。",
+        "evidence": [
+          "L65: The repo MUST include a `catalog/` fixture and tests proving decode plus `planning.BuildPlan` integration."
+        ]
+      }
+    },
+    "main:a2b8dbbc1afaad88": {
+      "V1": {
+        "score": "U",
+        "reason": "行为规格：目标参数校验继承 plan 的规则，相关原始契约未提供。",
+        "evidence": [
+          "L7: The `apply` command MUST exist and MUST accept `--profile`, repeatable `--resource`, and `--catalog` using the same validation rules as `plan`."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "行为规格：何为格式错误或不支持的 target 取决于未检查的 plan 验证规则。",
+        "evidence": [
+          "L19: - GIVEN the user provides malformed or unsupported target input"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格以需求及其相邻场景直接连接义务和验收情形，内部关系可追溯。",
+        "evidence": [
+          "L5: ### Requirement: Apply command exists with plan-style target flags",
+          "L11: #### Scenario: Apply accepts the same targets as plan"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "行为规格：明确关联 plan 的校验规则但未定位配套规格或代码。",
+        "evidence": [
+          "L7: The `apply` command MUST exist and MUST accept `--profile`, repeatable `--resource`, and `--catalog` using the same validation rules as `plan`."
+        ]
+      }
+    }
+  }
+}

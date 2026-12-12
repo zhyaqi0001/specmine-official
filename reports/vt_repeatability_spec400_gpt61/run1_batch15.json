@@ -1,0 +1,1244 @@
+{
+  "documents": {
+    "main:6d3983674743d903": {
+      "V1": {
+        "score": "1",
+        "reason": "Android 对齐行为规格中跳转和笔记可观察，但语音识别的准确性缺少可判定的命令集和正确结果定义。",
+        "evidence": [
+          "L67: Can be tested by saying \"Hey Google, skip forward 30 seconds in Strollcast\"",
+          "L142: Voice commands successfully execute playback actions with 95% accuracy when supported"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "95% 语音准确率没有样本、噪声环境或统计方法，影响验收。",
+        "evidence": [
+          "L139: Android users can navigate episode transcripts and jump to any point in playback within 2 seconds",
+          "L142: Voice commands successfully execute playback actions with 95% accuracy when supported"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事与独立测试和场景相连，需求和成功标准亦对应所述功能。",
+        "evidence": [
+          "L16: Can be fully tested by playing an episode, opening the transcript view, tapping any transcript line",
+          "L21: user taps any transcript line"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格以 iOS 现有能力为基准并提到同一 API，但未指出可定位的基准文档或接口定义；外部目标未检查。",
+        "evidence": [
+          "L6: Implement the missing features in the android app as compared with the ios one.",
+          "L149: Episode transcripts are available via the same API endpoint that iOS uses"
+        ]
+      }
+    },
+    "main:d5f77561f91a8434": {
+      "V1": {
+        "score": "2",
+        "reason": "双平台底部导航标签变更规格给出可直接检查的文本、图标、导航和无障碍结果。",
+        "evidence": [
+          "L59: iOS app MUST display \"Strolls\" as the visible label for the podcast list tab instead of \"Podcasts\"",
+          "L61: iOS app MUST display the Settings tab with icon only (no visible text label)",
+          "L66: Screen readers MUST announce \"Settings\" for the settings tab even without visible label"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "标签不截断可检查，但要求覆盖所有支持设备尺寸却未定义支持设备集合，无法确定完整验收范围。",
+        "evidence": [
+          "L50: What happens on very small screen devices (e.g., iPhone SE)?",
+          "L92: Bottom navigation labels fit comfortably within the available space on all supported device sizes without truncation"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "两个故事分别连接平台验收场景、功能要求和视觉检查成功标准。",
+        "evidence": [
+          "L39: the Settings tab displays only the gear icon without a text label",
+          "L61: iOS app MUST display the Settings tab with icon only (no visible text label)",
+          "L96: Visual inspection confirms Settings tab shows icon only on both iOS and Android"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格识别了 SwiftUI TabView 和 Android 字符串资源，但没有定位具体资源或测试文件；目标未检查。",
+        "evidence": [
+          "L84: iOS: Uses SwiftUI TabView with Label components",
+          "L85: Android: Uses bottom navigation bar with string resources"
+        ]
+      }
+    },
+    "main:8b0d0e852084a9fb": {
+      "V1": {
+        "score": "1",
+        "reason": "Facebook 登录与 API 测试规格可观察 JWT 和授权，但所有端点功能正常及主要端点覆盖缺少可判定的具体结果。",
+        "evidence": [
+          "L20: 系統返回有效的 JWT token 且使用者狀態為已認證",
+          "L35: 所有端點返回成功狀態且功能正常",
+          "L68: 系統 MUST 提供完整的 API 測試套件，涵蓋所有主要功能端點"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "95% 端点成功率没有界定端点清单、计数分母和各端点正确响应，无法重复判定覆盖目标。",
+        "evidence": [
+          "L27: 包括配對活動、評論、管理員功能等",
+          "L83: 95% 以上的 API 端點在使用 Facebook 登入後的 JWT token 訪問時能正常運作"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "登录、API 操作与本地设置分别连接独立测试及其验收场景。",
+        "evidence": [
+          "L16: 可以獨立測試 Facebook OAuth 流程的完整性和正確性",
+          "L20: 系統返回有效的 JWT token 且使用者狀態為已認證",
+          "L50: 所有測試都能順利運行且結果可重複"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格需要现有 Facebook 配置和受保护 API，但只泛称端点及环境变量，未指向具体接口或测试文件；外部目标未检查。",
+        "evidence": [
+          "L59: FACEBOOK_KEY 或 INSTAGRAM_SECRET",
+          "L67: 使用者 MUST 能夠使用 Facebook 登入後取得的 JWT token 訪問所有受保護的 API 端點"
+        ]
+      }
+    },
+    "main:a7a0bdcbd071350d": {
+      "V1": {
+        "score": "1",
+        "reason": "API 工作流测试规格中的登录和审批状态可观察，但完整安全性要求没有可判定的漏洞范围或验证结果。",
+        "evidence": [
+          "L20: they receive an authenticated session token",
+          "L53: the item status is updated to approved",
+          "L103: All authentication and authorization requirements are validated through API tests with zero security vulnerabilities"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "500ms 目标未定义 normal load，95% 覆盖目标也未列出端点和工作流分母，结果依测试环境而异。",
+        "evidence": [
+          "L101: All API endpoints respond within 500ms under normal load conditions",
+          "L102: Comprehensive API test coverage of 95% of all endpoints and workflows"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "登录、创建及审批故事分别连接具体 API 场景和结果。",
+        "evidence": [
+          "L29: validate the creation of free2free items",
+          "L37: a new item is successfully created and returned",
+          "L38: appropriate validation errors are returned and no item is created"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "现有认证与数据库是声明的依赖，但没有可定位的 API 合同或测试套件文件链接；依赖未检查。",
+        "evidence": [
+          "L84: A working authentication system is already implemented and functional",
+          "L86: Current API endpoints exist but are not comprehensively tested"
+        ]
+      }
+    },
+    "main:0035b75a529b4109": {
+      "V1": {
+        "score": "2",
+        "reason": "商店前端脚手架和 E2E 设计规格列出模型、功能和可观察测试结果，可据此检查核心交付。",
+        "evidence": [
+          "L12: Models: `Product` (id, name, description, price, stock, imageUrl, createdAt, updatedAt)",
+          "L54: Checkout: place order, verify stock decremented, order in history"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "设计质量要求在不同视口响应式，但除宽度外缺少哪些布局变化构成合格的规则，会影响界面验收。",
+        "evidence": [
+          "L41: Responsive: mobile (375px), tablet (768px), desktop (1200px+)",
+          "L56: Responsive: mobile viewport (375px) layout adapts"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "路线图说明变更依赖顺序，E2E 测试列表对应商品、购物车、结账及管理功能。",
+        "evidence": [
+          "L20: `cart-feature` (depends: products-page)",
+          "L24: `playwright-e2e` (depends: all) — Full journey E2E tests",
+          "L53: Cart: add from storefront, quantity update, remove, total calculation"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确连接路线图文件、运行脚本和截图产物；这些目标未检查，不代表实现已存在。",
+        "evidence": [
+          "L17: Feature Roadmap Spec (v1-minishop.md)",
+          "L34: `tests/e2e/run.sh` updated for pnpm",
+          "L58: page.screenshot({ path: 'e2e-screenshots/<name>.png' })"
+        ]
+      }
+    },
+    "main:09bd7b1614bb171e": {
+      "V1": {
+        "score": "2",
+        "reason": "门禁增量规格给出注册与跳过的可观察结果和运行时跳过状态。",
+        "evidence": [
+          "L11: the design-fidelity gate SHALL be registered in the pipeline",
+          "L16: the design-fidelity gate SHALL NOT be registered in the pipeline",
+          "L30: return `GateResult` with status `\"skipped\"` and output `\"skipped-no-design-source\"`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "分别规定 predicate 返回值、directive 与运行时来源文件缺失条件，足以执行适用检查。",
+        "evidence": [
+          "L15: `has_design_pipeline(project_path, directives)` returns `False`",
+          "L19: orchestration directives contain `design_pipeline: \"none\"`",
+          "L29: neither `scaffold.yaml` nor `v0-export/` exists in the worktree or parents"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "注册过滤及运行时防御分别有对应输入和输出场景。",
+        "evidence": [
+          "L6: filtering happens at the pipeline registration call site in the verifier",
+          "L24: Runtime skip preserved as defense-in-depth",
+          "L30: the gate SHALL return `GateResult` with status `\"skipped\"`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "明确命名 verifier 和 gate 方法，但没有定位具体实现文件或关联规格；命名目标未检查。",
+        "evidence": [
+          "L6: `register_gates()` method continues to return the GateDefinition unconditionally",
+          "L25: existing runtime skip in `execute_design_fidelity_gate()`"
+        ]
+      }
+    },
+    "main:0d5f55b6b1adc5c0": {
+      "V1": {
+        "score": "1",
+        "reason": "digest 迁移设计列出可检查的输出和验证，但基于内容相似度保留 ID 的结果缺少相似度定义。",
+        "evidence": [
+          "L27: Files: `index.yaml`, `requirements.yaml`, `dependencies.yaml`, `coverage.yaml`",
+          "L33: Match requirements by content similarity (>80% match keeps same ID)"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "80% 相似度没有计算方法或比较单位，使同一对需求是否保留 ID 无法可靠复现。",
+        "evidence": [
+          "L31: DIGEST-05: Requirement ID Stabilization",
+          "L33: Match requirements by content similarity (>80% match keeps same ID)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各 digest 功能连接命名接口与输出，单元测试章节明确对应扫描、稳定 ID、验证和覆盖等功能。",
+        "evidence": [
+          "L8: `scan_spec_directory(spec_path)` accepts a directory or single file path",
+          "L69: Test spec scanning with mock directory structures",
+          "L70: Test ID stabilization with overlapping/changed requirements"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格标明迁移源和目标文件以及相关配置与输出路径；未检查这些外部目标。",
+        "evidence": [
+          "L3: Migrate `lib/orchestration/digest.sh` (1,311 LOC) to `lib/set_orch/digest.py`",
+          "L16: Include project context (from orchestration.yaml directives)"
+        ]
+      }
+    },
+    "main:120fc476bd54c83c": {
+      "V1": {
+        "score": "2",
+        "reason": "注册表 API 规格的响应字段、顺序、错误退化和日志均有可观察结果。",
+        "evidence": [
+          "L16: returning JSON `{gates: GateRegistryEntry[], warning?: string}`",
+          "L30: HTTP 200 with `{\"gates\": [], \"warning\": \"<one-line cause>\"}`",
+          "L47: emit a DEBUG log on every call naming the project, the resolved profile class, and the count"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "给定 profile、失败和 retry policy 输入时，期望列表、状态和默认值均可按场景判定。",
+        "evidence": [
+          "L19: active profile is `WebProjectType`",
+          "L20: all 8 universal gates (`build`, `test`, `scope_check`, `test_files`, `e2e_coverage`, `review`, `rules`, `spec_verify`) AND all 5 web gates (`i18n_check`, `e2e`, `lint`, `design-fidelity`, `required-components`)",
+          "L34: Gates with no explicit policy SHALL default to `\"always\"`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "响应、重试策略和日志要求各配有具体场景，形成明确的行为到验收连接。",
+        "evidence": [
+          "L33: Registry entries shall declare retry policy per gate",
+          "L37: the web profile declares `gate_retry_policy()[\"e2e\"] == \"cached\"`",
+          "L39: the entry's `retry_policy` field SHALL equal `\"cached\"`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格定位关联的现有变更 API，并标明注册表数据源方法；外部实现未检查。",
+        "evidence": [
+          "L9: `/api/{project}/changes/{name}` response",
+          "L16: universal gates (from `_get_universal_gates()`) and profile-registered gates (from `profile.register_gates()`)"
+        ]
+      }
+    },
+    "main:13da937d144cd68b": {
+      "V1": {
+        "score": "2",
+        "reason": "插件规则部署规格给出源到目标路径、前缀、manifest 和重新部署的可观察结果。",
+        "evidence": [
+          "L28: map `framework-rules/` to `.claude/rules/` and apply the `set-` filename prefix",
+          "L51: `.claude/rules/web/set-auth-middleware.md` in the consumer project contains the updated content"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "输入文件位置、目标映射、manifest core 和重新初始化条件足够支持具体检查。",
+        "evidence": [
+          "L31: processes a file at `framework-rules/web/security-patterns.md`",
+          "L32: written to `<target>/.claude/rules/web/set-security-patterns.md`",
+          "L42: `manifest.yaml` contains `framework-rules/web/auth-middleware.md` in its `core` list"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "包布局、部署、manifest 和更新要求各有明确对应的示例场景。",
+        "evidence": [
+          "L38: Framework rules included in manifest",
+          "L42: `manifest.yaml` contains `framework-rules/web/auth-middleware.md` in its `core` list",
+          "L43: the file is deployed during `set-project init` without requiring `--modules` flag"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "部署函数文件、插件模板和 manifest 均可定位，规格说明它们的责任；未检查目标。",
+        "evidence": [
+          "L28: `deploy_templates()` function in `set-project-base/deploy.py`",
+          "L39: plugin's `manifest.yaml` SHALL list framework rule files in the `core` section"
+        ]
+      }
+    },
+    "main:154601def939eec7": {
+      "V1": {
+        "score": "U",
+        "reason": "颜色配置增量的四个 bar_time 色值可观察，但对所有语义颜色键的覆盖依赖未提供的应用键集合，不能完整判定。",
+        "evidence": [
+          "L4: Each profile SHALL define all semantic color keys used by the application, including `text_secondary` and `text_primary`",
+          "L8: bar_time color SHALL be light gray (#d1d5db)"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "四个色值条件已给出，但判断全部语义键是否齐全需要未提供的应用键清单。",
+        "evidence": [
+          "L4: Each profile SHALL define all semantic color keys used by the application",
+          "L20: bar_time color SHALL be gray (#888888)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "四个配置名分别连接其 bar_time 颜色场景，能够从要求导航至对应判定。",
+        "evidence": [
+          "L4: four preset color profiles: light, gray (default), dark, and high_contrast",
+          "L8: bar_time color SHALL be light gray (#d1d5db)",
+          "L20: bar_time color SHALL be gray (#888888)"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "应用中的语义颜色键是必要参照，但规格没有指出可定位的定义文件；该参照未检查。",
+        "evidence": [
+          "L4: all semantic color keys used by the application, including `text_secondary` and `text_primary`"
+        ]
+      }
+    },
+    "main:24033dfd8539d09f": {
+      "V1": {
+        "score": "2",
+        "reason": "永久错误监督规格用返回值、状态码、API 字段、日志及测试结果描述可观察行为。",
+        "evidence": [
+          "L13: `_restart_orchestrator()` returns `False` immediately without consuming a retry slot",
+          "L14: daemon sets `stop_reason` to `permanent_error:spec_not_found`",
+          "L72: response includes `\"permanent_error\": {\"code\": \"spec_not_found\", \"stderr_tail\": \"Error: Spec file not found: docs/spec.md\"}`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "分类器检查 stderr 最后 N 行，但未给出 N；相同错误出现在尾部边界时分类结果无法确定。",
+        "evidence": [
+          "L30: iterate this catalog against the last N lines of stderr.log",
+          "L58: `_classify_exit()` returns `None`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "错误目录、状态接口与具体测试场景相互关联，示例也解释重试与停止的判定。",
+        "evidence": [
+          "L37: (\"Error: Spec file not found:\", \"spec_not_found\")",
+          "L81: Every entry in `PERMANENT_ERROR_SIGNALS` SHALL have a corresponding unit test",
+          "L85: the function returns `\"spec_not_found\"`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格直接指定分类器模块、单测文件和 manager API；这些目标未检查。",
+        "evidence": [
+          "L30: `lib/set_orch/supervisor/anomaly.py`",
+          "L64: unit tests in `tests/unit/test_supervisor_anomaly.py`",
+          "L67: `/api/{project}/sentinel/status` endpoint"
+        ]
+      }
+    },
+    "main:2aba6839b0a1f80b": {
+      "V1": {
+        "score": "1",
+        "reason": "覆盖跟踪规格定义匹配和计算结果，但部分覆盖的场景总数如何从摘要与计划确定未说明，难以判定输出。",
+        "evidence": [
+          "L54: match them by test_file + test_name (case-insensitive, whitespace-tolerant)",
+          "L83: the covered scenario count and total scenario count SHALL both be available"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "有测试条目但没有测试文件引用的需求既不满足 covered 条件也不满足 zero test cases 的 uncovered 条件，影响覆盖率的可判定性。",
+        "evidence": [
+          "L63: covered_reqs SHALL contain REQ IDs that have at least one test case with a test file reference",
+          "L64: uncovered_reqs SHALL contain REQ IDs from the digest that have zero test cases",
+          "L65: coverage_pct SHALL be `len(covered_reqs) / (len(covered_reqs) + len(uncovered_reqs)) * 100`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "计划解析、测试结果匹配与覆盖计算的输入输出通过 REQ ID 和文件名连接。",
+        "evidence": [
+          "L18: extracting REQ IDs, risk levels, test cases with Given/When/Then, and test file references",
+          "L54: match them by test_file + test_name (case-insensitive, whitespace-tolerant)",
+          "L63: covered_reqs SHALL contain REQ IDs that have at least one test case with a test file reference"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确指向 acceptance 测试计划和 profile 解析接口；目标未检查。",
+        "evidence": [
+          "L21: `tests/e2e/JOURNEY-TEST-PLAN.md` exists after acceptance-tests merge",
+          "L41: project type profile's `parse_test_results()` method"
+        ]
+      }
+    },
+    "main:2b3154f486313550": {
+      "V1": {
+        "score": "U",
+        "reason": "失败日志和通用前缀拒绝可检查，但模板 helper 的 neutral-default directives 引用未提供的文档，无法完整判定返回值。",
+        "evidence": [
+          "L9: a WARNING-level log record is emitted with the exception details captured via `exc_info=True`",
+          "L10: the function returns the documented neutral-default directives"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "通用前缀集合和豁免已列明，但异常时模板应返回的文档化默认值未随文提供，影响评价条件。",
+        "evidence": [
+          "L10: the function returns the documented neutral-default directives",
+          "L19: universal backstop set `{\"test-\", \"e2e-\", \"playwright-\", \"vitest-\"}`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "异常处理和前缀回退要求分别连接带触发输入和预期日志、异常或放行结果的场景。",
+        "evidence": [
+          "L5: emit a `logger.warning(...)` message including `exc_info=True`",
+          "L9: a WARNING-level log record is emitted",
+          "L23: raises `RuntimeError` whose message names `playwright-smoke`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格定位两个实现文件及函数，并命名相关 decompose-test-bundling 能力；未检查这些目标。",
+        "evidence": [
+          "L5: `lib/set_orch/templates.py::_get_test_bundling_directives` and `lib/set_orch/planner.py::_assert_no_standalone_test_changes`",
+          "L23: capability `decompose-test-bundling`"
+        ]
+      }
+    },
+    "main:30b0f6ca531759a3": {
+      "V1": {
+        "score": "1",
+        "reason": "模型选择规格规定调用参数，但无 directive 时同时给出 opus 默认与 S cleanup 的 sonnet 回退，使该条件下的目标结果不能唯一判定。",
+        "evidence": [
+          "L26: the default SHALL be `\"opus\"`",
+          "L45: no `default_model` directive, complexity `\"S\"`, change_type `\"cleanup-after\"`",
+          "L46: the effective model SHALL be `\"sonnet\"`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "无 default_model directive 时默认值和启用启发式的适用条件未调和，会改变 S cleanup 的测试期望。",
+        "evidence": [
+          "L18: Default value SHALL be `\"opus\"`",
+          "L32: Complexity-based heuristic",
+          "L45: no `default_model` directive, complexity `\"S\"`, change_type `\"cleanup-after\"`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模型状态字段、解析顺序及 dispatch、resume 均连接了具体场景。",
+        "evidence": [
+          "L29: The effective model for a change SHALL be resolved in this order",
+          "L37: change has `\"model\": \"haiku\"` and directive has `\"default_model\": \"opus\"`",
+          "L38: the effective model SHALL be `\"haiku\"`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确指定需更新的两个文档及其预期内容；目标未检查。",
+        "evidence": [
+          "L64: `docs/plan-checklist.md` SHALL include a checklist item for model selection. `docs/planning-guide.md` SHALL include a section explaining model selection strategy and cost implications."
+        ]
+      }
+    },
+    "main:33ee6846a3e079b3": {
+      "V1": {
+        "score": "2",
+        "reason": "replan 补丁规格给出操作、拒绝、原子回滚、事件和停滞状态等可观察结果。",
+        "evidence": [
+          "L23: each operation SHALL be one of",
+          "L58: SHALL leave the state file unchanged",
+          "L85: stop further replans, set status to `replan_stalled`, and require operator acknowledgment"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "完整重规划产生的是新计划而非操作列表，但计数器条件仍要求对其统计 add 和 operation count，未定义差分方法会改变停滞判断。",
+        "evidence": [
+          "L18: operations describing additions, removals, and modifications to the existing plan, rather than a full new plan",
+          "L70: if the resulting patch (or new plan) contains at least one `add` operation AND the total operation count is greater than 1"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "补丁形状、验证、回滚、回退和停滞阈值分别连接具名场景与可观察结果。",
+        "evidence": [
+          "L29: Patch validation rejects invalid operations",
+          "L33: auth-foundation.status == \"merged\"",
+          "L35: the orchestrator SHALL fall back to the full replan path"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格提到状态确认端点和重规划函数，但没有给出确认端点的可定位路径或对应外部规格；目标未检查。",
+        "evidence": [
+          "L66: invoke `_auto_replan_cycle()` (full replan)",
+          "L98: an operator POSTs the stall-acknowledgment endpoint"
+        ]
+      }
+    },
+    "main:3491bb5b7ec4adf8": {
+      "V1": {
+        "score": "2",
+        "reason": "E2E 依赖漂移增量提供安装、重试次数、日志和结果标记等可直接观察的结果。",
+        "evidence": [
+          "L23: the gate SHALL run `pnpm install` before starting Playwright",
+          "L75: the gate SHALL return GateResult pass",
+          "L89: self-heal SHALL NOT run"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "mtime 判定、缺失 marker、120 秒超时及 scoped package 例外均给出了可执行条件。",
+        "evidence": [
+          "L18: If the install marker is absent (fresh worktree), drift SHALL be treated as detected",
+          "L48: the install subprocess exceeds 120 seconds",
+          "L96: the full scoped name `@radix-ui/react-slot` SHALL be used for the package.json lookup"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "预检、自愈和取证要求分别与触发条件和日志、标记、失败路径相连。",
+        "evidence": [
+          "L60: Self-heal SHALL run AT MOST ONCE per gate invocation",
+          "L103: the pre-gate install does not count as the self-heal attempt",
+          "L118: the output SHALL include at least one `e2e_self_heal_installed_and_rerun` event"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格定位 package.json、安装 marker 及取证 CLI，明确它们与门禁的关系；外部目标未检查。",
+        "evidence": [
+          "L18: `node_modules/.modules.yaml` for pnpm, `node_modules/.package-lock.json` for npm",
+          "L117: `set-run-logs <run-id> --change foundation-setup`"
+        ]
+      }
+    },
+    "main:361b68a1136f0be6": {
+      "V1": {
+        "score": "2",
+        "reason": "checkpoint 恢复规格规定状态、日志、事件以及队列继续执行等可观察结果。",
+        "evidence": [
+          "L14: set status to \"running\"",
+          "L30: emit a `CHECKPOINT_TIMEOUT` event",
+          "L40: merge queue retries and completion detection SHALL still run"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "directive、审批和超时的优先顺序以及无条件满足时的输入均明确。",
+        "evidence": [
+          "L5: `checkpoint_auto_approve` directive (if true, resume immediately)",
+          "L6: Latest checkpoint record `approved` field (if true, resume)",
+          "L7: Checkpoint timeout (if configured and exceeded, resume with warning)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "恢复优先级与各自场景直接对应，暂停时仍执行的队列和完成检测也有独立场景。",
+        "evidence": [
+          "L4: check the following sources in order",
+          "L17: Scenario: Resume via API approval record",
+          "L45: Scenario: Merge queue retried during checkpoint"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格依赖 API 创建的审批记录与 monitor loop，但只以概念或方法描述，没有定位接口或实现文件；目标未检查。",
+        "evidence": [
+          "L17: Resume via API approval record",
+          "L20: the latest checkpoint record has `approved: true`",
+          "L42: Merge queue and completion during checkpoint"
+        ]
+      }
+    },
+    "main:3e5ec5620e53c8f3": {
+      "V1": {
+        "score": "1",
+        "reason": "主动记忆规格可检查引用与确认格式，但未来会话价值阈值没有足以稳定判定边界案例的规则。",
+        "evidence": [
+          "L11: If a match is found, cite it explicitly: \"From memory: ...\"",
+          "L35: save only when the user shares something that would be valuable to recall in a FUTURE session"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "记忆匹配和未来价值由主观判断，没有评价程序或足够边界规则，不同检查者可能对是否应保存得出不同结果。",
+        "evidence": [
+          "L10: Check if any memory directly answers the user's question or provides a known fix",
+          "L35: valuable to recall in a FUTURE session",
+          "L38: this project uses PySide6 not PyQt5"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "扫描、匹配和引用的指令与后续轮次示例相连；保存阈值和确认也各有具体场景。",
+        "evidence": [
+          "L9: On every prompt, scan `<system-reminder>` tags",
+          "L28: Scenario: Injected memory cited on subsequent turn",
+          "L31: the agent SHALL cite: \"From memory: Prisma 7 requires driver adapters...\""
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格指定需修改的项目 CLAUDE.md 和已有技能钩子关系；这些目标未检查。",
+        "evidence": [
+          "L7: The project's `CLAUDE.md` SHALL include a \"Persistent Memory\" section",
+          "L25: user is inside `/opsx:apply` or `/opsx:explore`",
+          "L26: the CLAUDE.md instruction defers to the skill's built-in hooks"
+        ]
+      }
+    },
+    "main:3ff5019cab2e0569": {
+      "V1": {
+        "score": "NA",
+        "reason": "该文是规格编写模板，仅含占位提示，并未声明待实现的产品行为，因此没有适用的产品结果。",
+        "evidence": [
+          "L11: ### Requirement: <!-- requirement name -->",
+          "L12: <!-- requirement text using SHALL/MUST for normative requirements -->"
+        ]
+      },
+      "V2": {
+        "score": "NA",
+        "reason": "模板中的 WHEN 和 THEN 均为占位符，没有具体行为需要设置验收环境。",
+        "evidence": [
+          "L15: - **WHEN** <!-- condition -->",
+          "L16: - **THEN** <!-- expected outcome -->"
+        ]
+      },
+      "T1": {
+        "score": "NA",
+        "reason": "模板只示范需求与场景的结构，没有实际义务或验收材料需要追踪。",
+        "evidence": [
+          "L11: ### Requirement: <!-- requirement name -->",
+          "L14: #### Scenario: <!-- scenario name -->"
+        ]
+      },
+      "T2": {
+        "score": "NA",
+        "reason": "模板没有声明产品范围或需与其他具体工件建立联系的义务。",
+        "evidence": [
+          "L4: <!-- Bullet list of functionality explicitly included in this spec -->",
+          "L8: <!-- Bullet list of functionality explicitly excluded from this spec -->"
+        ]
+      }
+    },
+    "main:4076fd9bf0262c21": {
+      "V1": {
+        "score": "2",
+        "reason": "截图画廊规格规定图标、缩略图、API 列表与目录外路径拒绝等可观察结果。",
+        "evidence": [
+          "L14: a camera icon appears next to the smoke gate badge",
+          "L32: returns JSON with `smoke: [{path, name}]` and `e2e: [{path, name}]` arrays",
+          "L37: paths outside the project's `set/orchestration/` directory are rejected"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "截图计数、目录、阶段结果和请求路径等条件与各预期相连，可构造相应检查。",
+        "evidence": [
+          "L13: a change has `smoke_screenshot_count > 0` and `smoke_screenshot_dir` set",
+          "L24: `smoke_screenshot_count` is 0 or the directory is empty",
+          "L35: a screenshot image path is requested via the static mount"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "画廊和 API 要求分别连接有、无截图及列表、图片服务场景。",
+        "evidence": [
+          "L9: Screenshot gallery for smoke and E2E results",
+          "L15: clicking it opens an inline gallery showing all PNG files from the screenshot directory",
+          "L30: Scenario: List screenshots for a change"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格给出截图列表 API 和安全路径边界，可定位相关接口；未检查接口实现。",
+        "evidence": [
+          "L31: `GET /api/{project}/changes/{name}/screenshots`",
+          "L37: paths outside the project's `set/orchestration/` directory are rejected"
+        ]
+      }
+    },
+    "main:463d9ccf3a580ae6": {
+      "V1": {
+        "score": "1",
+        "reason": "活动子阶段规格规定分类、合并和展示，但命令同时匹配 test 和 build 正则时两个不同类别均适用，无法确定期望输出。",
+        "evidence": [
+          "L25: exactly one of six operator-facing categories",
+          "L39: `detail.preview` matches the test regex",
+          "L44: `detail.preview` matches the build regex"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "两类正则的重叠输入缺少优先级，导致相同命令的类别和后续统计不能可靠判定。",
+        "evidence": [
+          "L39: `detail.preview` matches the test regex",
+          "L44: `detail.preview` matches the build regex",
+          "L45: the rollup category SHALL be `build`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分类、合并及前端呈现要求分别连接输入输出场景，范围也说明排除项。",
+        "evidence": [
+          "L7: Mapping rules from the drilldown's `agent:tool:<name>` and `agent:subagent:*` categories",
+          "L54: a drilldown sub-span has a `category` starting with `agent:subagent:`",
+          "L55: the rollup category SHALL be `subagent`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格把子阶段连接到既有 activity_detail.py 数据和前端本地存储；目标未检查。",
+        "evidence": [
+          "L25: every drilldown sub-span produced by `activity_detail.py`",
+          "L136: the expand state SHALL be persisted in `localStorage` keyed by change name"
+        ]
+      }
+    },
+    "main:4666d410d1b8778e": {
+      "V1": {
+        "score": "1",
+        "reason": "子代理记忆注入规格规定 hook 调用和超时，但没有可执行的相关记忆判断标准，无法稳定判定召回结果。",
+        "evidence": [
+          "L4: calls `wt-hook-memory SubagentStart` to inject relevant project memory context",
+          "L19: performing a proactive context recall based on the subagent's task description and returning relevant memories"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "任务描述与输出相关性没有定义评价条件或人工判断程序，无法确定应召回哪些记忆。",
+        "evidence": [
+          "L22: stdin containing subagent task description",
+          "L23: it SHALL perform proactive context recall and output relevant memories"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "hook 注册、脚本处理、无描述回退和超时均有对应触发场景。",
+        "evidence": [
+          "L4: register a SubagentStart hook (matcher: `\"\"`)",
+          "L7: a custom subagent (e.g., code-reviewer, gui-tester) is spawned via the Task tool",
+          "L8: the SubagentStart hook SHALL fire and inject relevant memories as additional context"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确连接 hook 与命名的 wt-hook-memory 脚本；脚本实现未检查。",
+        "evidence": [
+          "L4: calls `wt-hook-memory SubagentStart`",
+          "L18: wt-hook-memory supports SubagentStart event"
+        ]
+      }
+    },
+    "main:4d59c89a448ef12c": {
+      "V1": {
+        "score": "1",
+        "reason": "规划策略规格可观察路由，但固定开销没有值或计算规则，无法判断估算器返回的整数是否正确。",
+        "evidence": [
+          "L34: select `serial` if the estimate is less than or equal to `SINGLE_CALL_MAX_INPUT_TOKENS`",
+          "L58: sum their byte sizes plus a fixed overhead for the planner-rules block, output schema, and replan context"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "固定开销的值、replan context 在其中如何计算以及字节转整数的舍入方式未定义，会影响阈值附近的路由判定。",
+        "evidence": [
+          "L58: sum their byte sizes plus a fixed overhead for the planner-rules block, output schema, and replan context",
+          "L59: SHALL divide by 3.5 to convert chars to tokens",
+          "L69: SHALL add the byte size of the serialized `replan_ctx` to the total"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "配置优先级、自动阈值、估算器与元数据均有相应场景，能追踪路由结果。",
+        "evidence": [
+          "L33: Auto strategy decision rule",
+          "L37: `estimate_flat_prompt_tokens()` returns 45000",
+          "L38: the system SHALL route to the `serial` path"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文中定位现有 planner 代码并命名相关规划和 replan 能力；这些目标未检查。",
+        "evidence": [
+          "L9: existing flat path at `planner.py:2674-2693`",
+          "L13: covered by `orch-plan-python`",
+          "L14: covered by `replan-scoped-patch`"
+        ]
+      }
+    },
+    "main:4dde26938a6d3ca5": {
+      "V1": {
+        "score": "2",
+        "reason": "项目 brief 规格规定查找顺序、路线图解析、配置默认值与摘要，均有可观察输出。",
+        "evidence": [
+          "L8: it SHALL check for `openspec/project-brief.md` in the project root",
+          "L9: fall back to `openspec/project.md` if project-brief.md does not exist",
+          "L72: it SHALL compute SHA-256 of the file contents for staleness detection"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "输入路径、段落、指令格式、默认值和无效值处理已具体到可构造检查。",
+        "evidence": [
+          "L41: one per line, `key: value` format",
+          "L43: `merge_policy`: one of \"eager\", \"checkpoint\", \"manual\" (default: \"checkpoint\")",
+          "L56: print a warning and use the default value for that directive"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "brief 的功能要求与查找、路线图及 directive 解析场景相连接。",
+        "evidence": [
+          "L16: Feature roadmap section",
+          "L23: `### Next`: capabilities to implement (orchestrator input)",
+          "L63: extract all bullet items under `### Next` as strings"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确连接新的 brief 与现有 project.md 回退及格式兼容性；目标未检查。",
+        "evidence": [
+          "L8: `openspec/project-brief.md` in the project root",
+          "L9: fall back to `openspec/project.md`",
+          "L13: it SHALL be a valid superset of the existing `project.md` format"
+        ]
+      }
+    },
+    "main:5343533be5801602": {
+      "V1": {
+        "score": "2",
+        "reason": "UI 同步规格可通过比较源目标字节、日志和禁用时不修改文件来观察结果。",
+        "evidence": [
+          "L12: `src/components/ui/command.tsx` is overwritten with the v0 content",
+          "L19: the file's mtime on disk is unchanged",
+          "L67: no file under `src/components/ui/` is created or modified by the importer"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "源目标路径、字节相同与不同、配置默认和命令行优先级均明确，足以构造检查。",
+        "evidence": [
+          "L5: whenever the existing target's bytes differ",
+          "L17: `v0-export/components/ui/button.tsx` and `src/components/ui/button.tsx` are byte-identical",
+          "L78: The flag MUST take precedence over `design_import.sync_ui: true`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "覆盖、新建、保留、禁用和不同导入模式分别连接对应条件与结果。",
+        "evidence": [
+          "L42: ui sync preserves project-only files",
+          "L48: `src/components/ui/payment-card.tsx` exists in the project",
+          "L51: `src/components/ui/payment-card.tsx` is byte-identical before and after the run"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确关联源目标目录、配置文件及 design-fidelity-gate 增量；外部目标未检查。",
+        "evidence": [
+          "L5: `v0-export/components/ui/`",
+          "L61: specified in the `design-fidelity-gate` spec delta",
+          "L65: `orchestration.yaml`"
+        ]
+      }
+    },
+    "main:54f366aefe5424f5": {
+      "V1": {
+        "score": "U",
+        "reason": "开发者记忆文档规格列出大量可检查的内容，但要求记录所有 CLI 子命令和标志，其完整性依赖未审查的 CLI 定义。",
+        "evidence": [
+          "L76: complete CLI reference for `set-memory` and `set-memory-hooks` with all subcommands, flags, and examples",
+          "L80: entries for: `health`, `remember` (with --type and --tags), `recall`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "指南列出具体命令和示例，但验证所有 CLI 标志与文档一致仍需要未提供的命令定义。",
+        "evidence": [
+          "L76: all subcommands, flags, and examples",
+          "L117: all user-facing `set-memory` subcommands including audit, dedup, sync, proactive, stats, and cleanup"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各文档要求连接到章节、表格、命令示例及具体验收场景。",
+        "evidence": [
+          "L13: Quick Start Section",
+          "L14: showing the three essential commands: health check, remember, and recall",
+          "L18: they see `set-memory health`, a `remember` example with piped content, and a `recall` example with a query"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确指定指南、README 与生成指南等目标及各自应有内容；这些目标未检查。",
+        "evidence": [
+          "L7: `docs/developer-memory.md`",
+          "L116: Developer Memory CLI documentation in README",
+          "L153: `docs/readme-guide.md` mandatory Developer Memory CLI list"
+        ]
+      }
+    },
+    "main:6056c7eaf6fb9a40": {
+      "V1": {
+        "score": "2",
+        "reason": "作用域检测规格规定状态字段、检测返回值及提示词内容，结果可观察。",
+        "evidence": [
+          "L14: `loop-state.json` SHALL contain `\"change\": \"my-change\"`",
+          "L25: detect SHALL return `ff:smoke-config`",
+          "L42: no `openspec_instructions` block SHALL be injected into the prompt"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按是否指定 change、任务文件是否存在及勾选状态区分条件，并保留退出检查的例外。",
+        "evidence": [
+          "L24: `--change smoke-config` is set AND `openspec/changes/smoke-config/tasks.md` does not exist",
+          "L29: `openspec/changes/smoke-config/tasks.md` exists with unchecked tasks",
+          "L46: done-check in `check_done_criteria()` SHALL still evaluate OpenSpec completion by scanning all changes"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "作用域检测、无 change 处理及 orchestrator 传参要求各配有具名场景。",
+        "evidence": [
+          "L20: Scoped detection when change is specified",
+          "L28: Scenario: Assigned change needs apply",
+          "L30: detect SHALL return `apply:smoke-config`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格连接状态文件、OpenSpec 任务文件及 set-loop 的调用目标；这些目标未检查。",
+        "evidence": [
+          "L10: stored in `loop-state.json` under the `change` key",
+          "L24: `openspec/changes/smoke-config/tasks.md`",
+          "L49: `dispatch_change()` function in `set-orchestrate` SHALL pass `--change \"$change_name\"`"
+        ]
+      }
+    },
+    "main:619bcf1a526affc8": {
+      "V1": {
+        "score": "2",
+        "reason": "ff 耗尽恢复增量给出创建任务、重置计数、日志和保留既有任务等可观察结果。",
+        "evidence": [
+          "L10: create a fallback `tasks.md` with a single task referencing the proposal",
+          "L11: SHALL reset `ff_attempts` to 0",
+          "L20: SHALL NOT overwrite the existing `tasks.md`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "重试阈值及 proposal、tasks 文件存在与否提供了相关场景的测试条件。",
+        "evidence": [
+          "L7: `ff_attempts` reaches `ff_max_retries`",
+          "L8: no `tasks.md` exists in the change directory",
+          "L9: `proposal.md` exists in the change directory"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "回退任务要求连接 proposal 存在、任务已存在和 proposal 缺失等场景。",
+        "evidence": [
+          "L3: FF exhausted fallback tasks.md generation",
+          "L6: Scenario: FF exhausted with proposal.md present",
+          "L22: Scenario: FF exhausted without proposal.md"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确关联每个 change 的 proposal.md 和 tasks.md，并说明生成或保留关系；文件目标未检查。",
+        "evidence": [
+          "L9: `proposal.md` exists in the change directory",
+          "L10: create a fallback `tasks.md` with a single task referencing the proposal"
+        ]
+      }
+    },
+    "main:63ffd8ec47042d35": {
+      "V1": {
+        "score": "2",
+        "reason": "循环控制规格提供同次调用、迭代元数据、计数器和失败处理的可观察结果。",
+        "evidence": [
+          "L18: pipe it to a second `claude` invocation in the same iteration",
+          "L19: the iteration record SHALL include both the ff and apply phases",
+          "L31: this SHALL NOT be counted as a stall"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "根据 ff 生成任务、检测结果、apply 失败或提交等条件区分预期，适合构造检查。",
+        "evidence": [
+          "L14: after the Claude invocation, `tasks.md` exists in the change directory",
+          "L15: `detect_next_change_action()` returns `apply:*`",
+          "L28: the chained apply invocation fails (non-zero exit) or exceeds the iteration timeout"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "同迭代链式执行的核心要求对应成功、失败、提交和计数场景。",
+        "evidence": [
+          "L10: chain the apply phase within the same iteration",
+          "L12: Scenario: ff creates tasks.md — chain apply",
+          "L19: the iteration record SHALL include both the ff and apply phases"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格指向 opsx 命令和 tasks.md，但未定位循环实现或相关技能规格；命名目标未检查。",
+        "evidence": [
+          "L13: a loop iteration runs `opsx:ff` for a change",
+          "L17: build a new prompt with the `/opsx:apply` instruction"
+        ]
+      }
+    },
+    "main:64cbc172f05b063c": {
+      "V1": {
+        "score": "U",
+        "reason": "记忆保存 hook 增量要求代码映射块被评估，但何时实际生成沿用未审查的既有安全网条件，无法完整判定。",
+        "evidence": [
+          "L10: code-map safety net in `set-hook-memory-save` SHALL fire for every new commit",
+          "L14: still check and potentially generate a code map",
+          "L22: the code-map block SHALL skip (existing dedup behavior preserved)"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "测试去重与 design marker 组合可设定，但具体 code-map 生成条件和现有去重机制未提供。",
+        "evidence": [
+          "L18: code-map block SHALL still evaluate (using its own `$CODEMAP_MARKER`)",
+          "L22: the code-map block SHALL skip (existing dedup behavior preserved)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "代码映射和 recall-then-verify 要求各自对应 marker 与模板内容场景。",
+        "evidence": [
+          "L24: Recall-Then-Verify Pattern",
+          "L25: recalled code maps and implementation details MUST be verified against current codebase state",
+          "L29: Proactive Memory section SHALL contain a paragraph instructing the agent to grep/verify recalled details"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确连接 set-hook-memory-save 和 with-memory.md 模板及其责任；目标未检查。",
+        "evidence": [
+          "L10: code-map safety net in `set-hook-memory-save`",
+          "L25: benchmark CLAUDE.md template for memory-enabled runs (`with-memory.md`)"
+        ]
+      }
+    },
+    "main:6803fb3358d5953c": {
+      "V1": {
+        "score": "1",
+        "reason": "模型 CLI 规格有可观察的解析与预设值，但 cost-optimized 声称覆盖每个角色，却未给列出的 agent-small 角色指定结果。",
+        "evidence": [
+          "L19: `--agent-small-model <name>`",
+          "L37: the preset SHALL pre-populate every role with the preset's mapping",
+          "L43: `cost-optimized` — agent / digest / decompose_* / supervisor / canary → `sonnet`; review / spec_verify / classifier → `haiku`; review_escalation / spec_verify_escalation / trigger.* → `sonnet`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "可接受模型取决于文中未提供的 validation regex；缺少该定义无法确定任意输入应被接受还是拒绝。",
+        "evidence": [
+          "L21: Each flag SHALL accept any short model name in the validation regex",
+          "L32: CLI is invoked with `--agent-model not-a-real-model`",
+          "L33: argparse raises a clear error naming the invalid value"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "命令行各角色与 preset、覆盖顺序、环境变量及示例解析结果相连。",
+        "evidence": [
+          "L37: individual `--<role>-model` flags supplied alongside SHALL override on top of the preset",
+          "L50: `--model-profile cost-optimized --review-model opus-4-6`",
+          "L51: `resolve_model(\"review\")` returns `\"opus-4-6\"`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格依赖 models 块、DIRECTIVE_DEFAULTS 和 validation regex，但没有定位它们的定义工件；目标未检查。",
+        "evidence": [
+          "L5: flags that map to each role in the `models:` block",
+          "L21: short model name in the validation regex",
+          "L40: `default` — values from DIRECTIVE_DEFAULTS as-is"
+        ]
+      }
+    },
+    "main:6a345412ab8d264b": {
+      "V1": {
+        "score": "2",
+        "reason": "Discord 截图行为规格给出附件、消息内容及无截图或未连接时的结果。",
+        "evidence": [
+          "L24: the screenshots are posted to the run thread with `spoiler=True`",
+          "L25: the message includes the change name and \"smoke failed\"",
+          "L34: screenshots are not posted and no error is raised"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "用状态转换、PNG 目录内容和 Discord 连接状态定义适用场景，可以检查结果。",
+        "evidence": [
+          "L22: a change transitions to `verify-failed` status",
+          "L23: `SetRuntime().smoke_screenshots_dir(change_name)` contains `.png` files",
+          "L33: screenshots are available but the Discord bot is not connected"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "发送截图的要求连接成功发送、不存在截图和未连接三类验收场景。",
+        "evidence": [
+          "L18: Smoke failure screenshots posted to thread",
+          "L21: Scenario: Smoke failure with screenshots",
+          "L27: Scenario: Smoke failure without screenshots"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格命名截图目录接口和 Discord 线程，但没有定位通知实现或协议规格；外部目标未检查。",
+        "evidence": [
+          "L19: post the screenshots to the active run's Discord thread",
+          "L23: `SetRuntime().smoke_screenshots_dir(change_name)` contains `.png` files"
+        ]
+      }
+    },
+    "main:6deff2bdc3ffe37c": {
+      "V1": {
+        "score": "2",
+        "reason": "web bootstrap 增量规定命令、超时、失败日志与独立继续执行，结果可观察。",
+        "evidence": [
+          "L8: `npx prisma generate` is executed in the worktree directory",
+          "L10: failure is logged but does not fail the overall bootstrap (non-fatal)",
+          "L35: each step is independent — failure of one does not skip subsequent steps"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "schema 文件和依赖项决定执行或跳过，两个超时及完整执行顺序明确。",
+        "evidence": [
+          "L7: `prisma/schema.prisma` exists in the worktree after `pnpm install` completes",
+          "L20: `@playwright/test` appears in `devDependencies` of `package.json`",
+          "L34: the bootstrap runs in order: (1) `pnpm install`, (2) `prisma generate`, (3) `playwright install chromium`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "Prisma、Playwright 与顺序要求各有正反场景或组合场景。",
+        "evidence": [
+          "L3: Prisma client generation after install",
+          "L6: Scenario: Worktree with Prisma schema",
+          "L12: Scenario: Worktree without Prisma"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确将 web profile 的 bootstrap 函数与 Prisma schema 和 package.json 中依赖联系起来；目标未检查。",
+        "evidence": [
+          "L4: The web profile `bootstrap_worktree()`",
+          "L7: `prisma/schema.prisma`",
+          "L20: `@playwright/test` appears in `devDependencies` of `package.json`"
+        ]
+      }
+    },
+    "main:6ed02d06bc48cc35": {
+      "V1": {
+        "score": "U",
+        "reason": "digest 缓存增量定义命中和写入等可观察结果，但缓存完整语义显式委托未提供的 digest-determinism-cache 能力。",
+        "evidence": [
+          "L4: content-addressed local cache (defined in capability `digest-determinism-cache`)",
+          "L15: the function returns the cached raw response string",
+          "L23: cache is written only after a successful attempt whose response parses"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "命中、绕过和键示例已规定，但缓存定义及既有调用行为未提供，不能完整评价所有适用条件。",
+        "evidence": [
+          "L4: defined in capability `digest-determinism-cache`",
+          "L10: keyed by `sha256(prompt + model)`",
+          "L22: the existing retry loop (`max_retries=3`) executes as today"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "缓存命中、未命中、重试和 bypass 要求连接明确的场景与可观察结果。",
+        "evidence": [
+          "L13: Scenario: Cache hit avoids API call",
+          "L16: no Claude subprocess is spawned",
+          "L25: Scenario: --no-digest-cache forces a fresh call AND skips write"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确命名配套缓存能力、digest.py 和事件日志及其关系；目标未检查。",
+        "evidence": [
+          "L4: `call_digest_api()` in `digest.py`",
+          "L4: cache (defined in capability `digest-determinism-cache`)",
+          "L17: the events.jsonl `LLM_CALL` event for `purpose=\"digest\"` is NOT emitted"
+        ]
+      }
+    }
+  }
+}

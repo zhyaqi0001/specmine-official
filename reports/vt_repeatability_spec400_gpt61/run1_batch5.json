@@ -1,0 +1,1199 @@
+{
+  "documents": {
+    "main:103b6b8c9210997e": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规范覆盖图节点、边和主题元数据；接受、拒绝及保留结果可观察；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-07-03-sync-graph-view-theme-metadata-contract/specs/graph-view-backend-contract/spec.md。",
+        "evidence": [
+          "L31: - **WHEN** `GET /graph-view` returns an edge whose `kind` is `event-theme`",
+          "L32: - **THEN** frontend response validation fails with a diagnosable schema issue",
+          "L95: The system SHALL preserve `metadata.themes[]` returned on Graph View event and narrative nodes without turning those themes into graph nodes or edges."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "叙事节点必须有不同颜色和尺寸，但未规定与既有节点的可判定区别标准，视觉验收可能不一致。",
+        "evidence": [
+          "L72: - **WHEN** the graph renders a narrative node",
+          "L73: - **THEN** the node uses a distinct narrative color and size treatment"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "需求明确连接到不同边类型的验收场景，以及主题元数据与拓扑计数的关系。",
+        "evidence": [
+          "L4: The system SHALL validate Graph View responses using the current backend graph contract, including `event-asset`, `news-article-event`, `narrative-event`, and `narrative-asset` edges.",
+          "L27: - **WHEN** `GET /graph-view` returns edges whose `kind` values are `event-asset`, `news-article-event`, `narrative-event`, or `narrative-asset`",
+          "L110: - **THEN** the graph edge counts do not include those themes as edges"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文中将图契约与 API 映射文档及画布检查器关联，但未给出可直接定位的文档或代码路径；目标未检查。",
+        "evidence": [
+          "L38: - **WHEN** the API mapping documentation describes Graph View node and edge kinds",
+          "L53: - **THEN** the frontend parsed graph response preserves those fields for the canvas inspector"
+        ]
+      }
+    },
+    "main:1cd192b6661cea92": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规范以页面外壳、面包屑和加载骨架的具体组成区分符合与违反；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-04-29-standardize-main-page-surfaces/specs/cardless-main-page-workspace/spec.md。",
+        "evidence": [
+          "L8: - **THEN** the page renders list content directly in the layout workspace without wrapping the whole page in `Card`",
+          "L22: - **AND** the page does not render a replacement static heading solely to duplicate the breadcrumb",
+          "L58: - **AND** it does not reintroduce a main-card header, separator, or content wrapper that the final state no longer uses"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "列表、工具、详情及拒绝访问等情境与允许保留内层卡片的条件均可用于检查。",
+        "evidence": [
+          "L12: - **WHEN** an active tool page under `app/(main)` renders a workbench or control surface",
+          "L14: - **AND** meaningful tool panels may still use contained surfaces inside the workspace",
+          "L43: - **WHEN** a user lacks permission for an active page"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "需求与不同页面类型及未来评审场景直接相连，例外也在相邻场景说明。",
+        "evidence": [
+          "L30: The system SHALL allow `Card` usage below the page level when the card groups a distinct unit of content or interaction instead of acting as the decorative main page shell.",
+          "L34: - **THEN** those inner cards may remain because they represent repeated content units"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将页面约定连接到 `AGENTS.md` 和未来列表页面评审；目标未检查，不能确认其实际内容。",
+        "evidence": [
+          "L61: The system SHALL document the cardless main-page workspace convention in `AGENTS.md` and SHALL update review expectations so new work does not reintroduce decorative main-card shells.",
+          "L65: - **THEN** repo guidance requires a cardless workspace using shared list surfaces"
+        ]
+      }
+    },
+    "main:204eacc25ba172cb": {
+      "V1": {
+        "score": "2",
+        "reason": "本地化行为规范给出 cookie、语言切换、字典和请求头的可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/product-localization/spec.md。",
+        "evidence": [
+          "L17: - **WHEN** the `signapse_locale` cookie is absent, empty, or contains an unsupported value",
+          "L18: - **THEN** the system MUST fall back to Vietnamese (`vi`)",
+          "L112: - **THEN** the request MUST include `Accept-Language` set to the active app locale"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "日期、数字及货币只要求与语言兼容，未确定区域或格式判定规则，可能无法一致验收输出。",
+        "evidence": [
+          "L88: The system SHALL format human-facing dates, times, numbers, percentages, and currency values according to the active app locale.",
+          "L98: - **THEN** user-facing date, time, number, percent, and currency formatting MUST use English-compatible locale settings"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "cookie、语言切换和服务端请求明确串联，字典与落地页场景也可回溯到相应需求。",
+        "evidence": [
+          "L33: - **WHEN** an authenticated user selects a different supported language from the app shell",
+          "L35: - **AND** refresh the current route so Server Components, Client Components, and backend API calls use the selected locale",
+          "L155: - **WHEN** `app/[lang]/page.tsx` renders visible or assistive landing text"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将落地页源码文件关联到字典文案要求；API 映射文档也被提及但路径不明，目标均未检查。",
+        "evidence": [
+          "L155: - **WHEN** `app/[lang]/page.tsx` renders visible or assistive landing text",
+          "L156: - **THEN** the text comes from the active locale dictionary except canonical product identifiers, route paths, symbols, and numeric illustrative values",
+          "L143: - **WHEN** a developer reads the API mapping documentation"
+        ]
+      }
+    },
+    "main:27a2439a6320eafd": {
+      "V1": {
+        "score": "1",
+        "reason": "文章链接和注释字段可检查，但图边的既定视觉处理未定义，无法判定是否保持；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-remove-event-confirmed-at/specs/event-adjacent-news-article-contracts/spec.md。",
+        "evidence": [
+          "L13: - **THEN** the event link points to `/events/{eventId}`",
+          "L40: #### Scenario: Graph edge visuals remain stable",
+          "L42: - **THEN** those edges retain the intended evidence-to-event visual treatment"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "图边视觉处理依赖未提供的既有基线，缺少比较依据，不能判断评估条件是否充分。",
+        "evidence": [
+          "L29: The system SHALL accept, label, filter, and style graph edges with kind `news-article-event` instead of `source-artifact-event`.",
+          "L42: - **THEN** those edges retain the intended evidence-to-event visual treatment"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文章状态、标识符及图边改名分别连接到对应解析、链接和控件场景。",
+        "evidence": [
+          "L17: The system SHALL model market chart annotation evidence with `newsArticleId` instead of `sourceDocumentId`.",
+          "L20: - **WHEN** the market chart candle response includes annotation evidence with `newsArticleId`",
+          "L22: - **THEN** the parsed evidence preserves the id for downstream displays or links"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "响应模式、图控件和路由是可推知的实现目标，但文中未定位相关源码或契约文件；未检查外部目标。",
+        "evidence": [
+          "L20: - **WHEN** the market chart candle response includes annotation evidence with `newsArticleId`",
+          "L36: - **WHEN** graph edge filters or legends are rendered"
+        ]
+      }
+    },
+    "main:2b789430f6f4cd51": {
+      "V1": {
+        "score": "1",
+        "reason": "焦点控制和面包屑可观察，但动画须足以保留空间感且未给出可判定标准，核心浏览体验的验收会分歧；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/graph-view-exploration-ux/spec.md。",
+        "evidence": [
+          "L28: - **THEN** the surface MUST provide a brief settle or orientation animation and then stabilize into an interactive browsing state",
+          "L32: - **THEN** the graph-view camera MUST transition smoothly enough to preserve spatial context"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "未说明如何评估过渡是否足够平滑或动画何时算短暂，不能稳定复现该验收。",
+        "evidence": [
+          "L28: - **THEN** the surface MUST provide a brief settle or orientation animation and then stabilize into an interactive browsing state",
+          "L32: - **THEN** the graph-view camera MUST transition smoothly enough to preserve spatial context"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "画布优先、焦点和检查器各自关联明确场景与可见效果。",
+        "evidence": [
+          "L35: The graph-view surface SHALL support a client-side focus mode that narrows attention around a selected node or cluster without requiring a new backend endpoint.",
+          "L38: - **WHEN** a user selects a node and enables a focus or neighborhood mode",
+          "L39: - **THEN** the page MUST provide a graph view centered on that node's local relationships while preserving a way to return to the broader graph"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "路由和导航层级隐含关联实现及导航模型，但未定位具体代码或关联规范；外部目标未检查。",
+        "evidence": [
+          "L10: - **WHEN** an authorized user opens `/graph-view` with a non-empty graph payload",
+          "L20: - **THEN** the displayed hierarchy MUST match the sidebar/navigation hierarchy"
+        ]
+      }
+    },
+    "main:307661679aef6ed0": {
+      "V1": {
+        "score": "2",
+        "reason": "图标签显隐、重叠分离和拖放后不发送后端变更均有可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-refine-graph-view-label-spacing/specs/graph-view-label-spacing/spec.md。",
+        "evidence": [
+          "L14: - **THEN** that node SHALL reveal its full title with visual priority over neighboring default labels",
+          "L28: - **THEN** the spacing pass SHALL separate them into distinct visible positions",
+          "L38: - **AND** no backend mutation SHALL be sent for the adjusted position"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "间距依赖配置的最小距离，但未给出值或配置位置，验收无法确定何时必须触发推开。",
+        "evidence": [
+          "L23: - **AND** node circles that are closer than the configured minimum distance SHALL be nudged apart before the graph is rendered",
+          "L35: - **WHEN** the user drags a node and releases it within the configured minimum spacing distance of another visible node"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "默认标签策略、后布局间距和拖放情境分别连接到对应需求。",
+        "evidence": [
+          "L18: The graph view SHALL apply a deterministic post-layout spacing pass so node circles keep a readable minimum gap after the initial layout settles.",
+          "L22: - **THEN** the frontend SHALL run a bounded spacing pass after the ForceAtlas2 layout"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "ForceAtlas2 与图画布是隐含实现目标，但没有明确关联代码或配置工件；相关目标未检查。",
+        "evidence": [
+          "L22: - **THEN** the frontend SHALL run a bounded spacing pass after the ForceAtlas2 layout",
+          "L35: - **WHEN** the user drags a node and releases it within the configured minimum spacing distance of another visible node"
+        ]
+      }
+    },
+    "main:3116b50ad0d0900a": {
+      "V1": {
+        "score": "2",
+        "reason": "这是关于快速详情模式的文档要求，规范要求的路由、支持实体和检查清单均可通过阅读目标文档检验；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/entity-quick-detail-overlay-documentation/spec.md。",
+        "evidence": [
+          "L33: The documentation SHALL recommend explicit workspace-owned quick-detail overlays and SHALL NOT recommend a global `app/(main)/@quickDetail` intercepted route slot as the default implementation pattern.",
+          "L61: - **THEN** it identifies `event` and `news-article` as entity types that may be rendered in local analytical quick detail when a workspace explicitly supports them"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "各场景指定文档应描述的具体内容、动作及不应推荐的路由模式。",
+        "evidence": [
+          "L24: #### Scenario: Hard navigation renders full page",
+          "L26: - **THEN** the documented pattern expects the full detail page to render instead of a quick-detail overlay",
+          "L65: - **THEN** it includes checks for local open and close behavior, unchanged workspace URL, full detail escalation, focus handling, scroll containment, loading, error, and permission states"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模式指导与规范 URL、本地覆盖层和后续验证之间有明确关联。",
+        "evidence": [
+          "L18: The documentation SHALL state that full entity detail pages remain the canonical destination for reload, direct URL entry, copied links, hard navigation, and normal internal detail links.",
+          "L22: - **THEN** the documented pattern allows the workspace to render a local quick-detail overlay without changing the current route"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指出相关 UI 原语目录和不推荐的路由槽，并规定各自关系；它们及待更新文档均未检查。",
+        "evidence": [
+          "L33: The documentation SHALL recommend explicit workspace-owned quick-detail overlays and SHALL NOT recommend a global `app/(main)/@quickDetail` intercepted route slot as the default implementation pattern.",
+          "L37: - **THEN** it references shadcn primitives already wrapped in `@/components/ui`"
+        ]
+      }
+    },
+    "main:318fc9f0102fec4e": {
+      "V1": {
+        "score": "2",
+        "reason": "工具栏尺寸规范提供默认组件尺寸、禁止覆盖和紧凑控件例外的可检查结果；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-04-29-standardize-toolbar-control-heights/specs/shared-toolbar-control-sizing/spec.md。",
+        "evidence": [
+          "L8: - **THEN** each primary control uses the default shadcn primitive height",
+          "L9: - **AND** the toolbar does not force those controls to `h-10`, `h-8`, or `size=\"sm\"`",
+          "L39: - **THEN** the action may use compact button sizing"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "同一环境下可直接比较默认组件及触发器尺寸，按主要工具栏和稠密上下文区分适用条件。",
+        "evidence": [
+          "L20: - **WHEN** `SortSelect` renders its trigger for primary toolbar usage",
+          "L21: - **THEN** the trigger uses the default `SelectTrigger` size",
+          "L43: - **WHEN** pagination navigation renders previous, next, or page number buttons"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "主工具栏规则与共享包装器、紧凑例外及未来评审场景相连。",
+        "evidence": [
+          "L35: The system SHALL allow compact control sizes outside primary list toolbar controls when the surrounding UI intentionally needs higher density.",
+          "L44: - **THEN** those buttons may keep compact or icon sizing appropriate to pagination density"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确要求把尺寸约定写入 `AGENTS.md`，并关联未来评审；该目标未检查。",
+        "evidence": [
+          "L48: The system SHALL document the list toolbar control-height convention in `AGENTS.md` and SHALL update review expectations so future toolbar work does not reintroduce ad hoc height overrides."
+        ]
+      }
+    },
+    "main:3841509755db9d6a": {
+      "V1": {
+        "score": "2",
+        "reason": "新闻来源列表行为通过排序、状态、URL 可访问性及加载骨架场景给出可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-refine-news-outlet-list-operations/specs/news-outlet-list-operations/spec.md。",
+        "evidence": [
+          "L8: - **THEN** the sort select shows the Vietnamese label for the effective `id_desc` default sort",
+          "L42: - **THEN** the full URL remains accessible through a secondary affordance such as tooltip, link target, detail/edit, or copy/open action",
+          "L64: - **THEN** the table does not show a `Slug` column or slug value cells"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "骨架需足够匹配以避免布局偏移，但缺少比较条件或容差，无法一致判断该性能目标。",
+        "evidence": [
+          "L82: The system SHALL keep the loading skeleton aligned with the final `/news-outlets` table structure.",
+          "L90: - **THEN** the skeleton mirrors the final active-state column structure closely enough to avoid layout shift"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "排序、状态和 URL 显示要求分别有触发条件与结果，骨架还关联最终列结构。",
+        "evidence": [
+          "L10: #### Scenario: Explicit sort still wins",
+          "L12: - **THEN** the sort select shows the label matching that explicit sort value",
+          "L86: - **THEN** the skeleton table does not render a slug column placeholder"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "列表路由和本地按钮图标约定隐含相关实现及指导，但没有具体工件链接；未检查目标。",
+        "evidence": [
+          "L4: The system SHALL show the effective default sort state on the `/news-outlets` list when no explicit sort query parameter is present.",
+          "L57: - **THEN** those icons use the local `data-icon` convention for button icons"
+        ]
+      }
+    },
+    "main:3a3f792349b3fe1d": {
+      "V1": {
+        "score": "2",
+        "reason": "文章管理迁移规范提供端点、受保护路由、旧 URL 重定向和字段剔除的可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-04-29-migrate-source-documents-to-news-articles/specs/news-article-management/spec.md。",
+        "evidence": [
+          "L24: - **THEN** the frontend MUST fetch paginated data from `GET /news-articles`",
+          "L47: - **THEN** it MUST NOT render `documentType`, `lifecycleStatus`, `readinessStatus`, or `eventDerivationStatus`",
+          "L69: - **THEN** the frontend MUST redirect to `/news-articles/{id}`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "操作调用对应后端端点及复用保护路由模式依赖未给出的接口和权限定义，不能完整评估条件。",
+        "evidence": [
+          "L13: - **THEN** the frontend MUST deny access using the repo's protected-route pattern",
+          "L33: - **WHEN** an authorized user runs analyze, crawl full content, derive primary event, derive pending news events, delete, or update feature image",
+          "L34: - **THEN** the frontend MUST call the corresponding `/news-articles*` endpoint"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "迁移到新路由与新 API、旧字段移除及兼容重定向的场景明确关联。",
+        "evidence": [
+          "L4: The system SHALL expose canonical article-management routes under `/news-articles`, and it MUST use that route family as the primary frontend surface for article management instead of `/source-documents`.",
+          "L64: - **WHEN** a user opens `/source-documents`",
+          "L65: - **THEN** the frontend MUST redirect to `/news-articles`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "后端响应类型和路由族可识别为相关契约或实现，但没有定位它们的工件；未检查外部目标。",
+        "evidence": [
+          "L25: - **AND** it MUST parse rows using the `NewsArticleListResponse` shape instead of the legacy `SourceDocumentListResponse` shape",
+          "L30: - **AND** it MUST parse the payload using the backend `NewsArticleResponse` shape"
+        ]
+      }
+    },
+    "main:3b4cb6e77e91dece": {
+      "V1": {
+        "score": "2",
+        "reason": "增量规范区分同桶、前后桶及 SSE candle 的结果，可观察最新蜡烛变化；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-07-03-fix-market-chart-live-candle-gap/specs/market-chart-live-sse-stream/spec.md。",
+        "evidence": [
+          "L8: - **THEN** the system displays that candle with close updated to the quote price",
+          "L18: - **THEN** the system ignores the quote for candle rendering until REST refresh supplies the newer candle bucket",
+          "L26: - **THEN** the system does not use that payload to create, replace, or update rendered chart candles"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "以 quote 所属时间桶与最后 REST 蜡烛比较为条件，并规定须保留的 OHLCV 字段。",
+        "evidence": [
+          "L7: - **WHEN** a live quote belongs to the same timeframe bucket as the latest displayed candle",
+          "L9: - **AND** preserves the candle open, high, low, time, and volume from REST data",
+          "L21: - **WHEN** a live quote belongs to a timeframe bucket before the latest displayed candle"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "仅更新收盘价的要求连接了不同时间桶和 candle 事件场景。",
+        "evidence": [
+          "L4: The system SHALL update only the displayed close value of the latest REST-loaded candle from live quote events for the active timeframe.",
+          "L12: - **WHEN** a live quote price is above the latest REST candle high or below the latest REST candle low",
+          "L14: - **AND** does not change the displayed high or low value"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "修改已有要求并涉及 REST 与 SSE 契约，但没有指定可导航的原规范或代码工件；目标未检查。",
+        "evidence": [
+          "L1: ## MODIFIED Requirements",
+          "L25: - **WHEN** a live `candle` event or `snapshot.candle` payload arrives"
+        ]
+      }
+    },
+    "main:3f852ddf01413fea": {
+      "V1": {
+        "score": "2",
+        "reason": "概览预览的请求、权限、空态和错误态均有可见或网络层结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/workspace-overview-narrative-preview/spec.md。",
+        "evidence": [
+          "L11: - **THEN** the frontend requests narrative summaries from `GET /narratives`",
+          "L26: - **AND** the section displays no more than three narratives",
+          "L38: - **THEN** the overview does not render the narrative preview section"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "请求大小仅称适合概览，尽管显示不超过三条，却未说明请求条数，影响对请求限制的验收。",
+        "evidence": [
+          "L12: - **AND** the request is limited to an overview-sized page of results",
+          "L26: - **AND** the section displays no more than three narratives"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "API 请求、后端排序权威性、权限和错误反馈的关联在场景中明确。",
+        "evidence": [
+          "L7: The root overview SHALL load its narrative preview from `GET /narratives` when the user has narrative read permission.",
+          "L17: - **THEN** the frontend MUST NOT client-filter the returned narratives by workspace, watchlist assets, primary asset, theme, or graph relationships",
+          "L18: - **AND** relevance, filtering, and ranking are treated as backend-owned behavior"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "接口和已有字典系统可识别为相关依赖，但未给出可导航的工件位置；未检查目标。",
+        "evidence": [
+          "L7: The root overview SHALL load its narrative preview from `GET /narratives` when the user has narrative read permission.",
+          "L59: - **AND** user-facing copy is localized through the existing dictionary system"
+        ]
+      }
+    },
+    "main:41278fc0940c2aa7": {
+      "V1": {
+        "score": "2",
+        "reason": "画布工作区规范的选择弹窗、悬停和关闭后的浏览上下文均可观察；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/graph-view-canvas-workspace/spec.md。",
+        "evidence": [
+          "L22: - **THEN** the page MUST open a modal that shows the node label, node kind, available graph metadata, and any supported follow-up actions already allowed by the route",
+          "L30: - **THEN** the graph MUST remain on the same route with the same camera position and without a forced layout reset",
+          "L48: - **THEN** the page MUST highlight local relationships without opening the selection modal"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "通过选节点、选边、悬停及关闭弹窗的明确操作可检查相应显示与状态保持。",
+        "evidence": [
+          "L24: #### Scenario: Selecting an edge opens modal inspection",
+          "L26: - **THEN** the page MUST open a modal that shows the edge kind, relation type, and any available relation metadata from the original graph-view payload",
+          "L51: - **WHEN** a user hovers into and out of graph nodes repeatedly"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "选择、悬停与保持图上下文分别关联到其验收场景。",
+        "evidence": [
+          "L44: The graph-view workspace SHALL use hover for lightweight emphasis only and reserve rich inspection for click selection.",
+          "L48: - **THEN** the page MUST highlight local relationships without opening the selection modal"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "图路由和原始图响应隐含关联实现与后端契约，但具体工件未定位或检查。",
+        "evidence": [
+          "L7: The `/graph-view` surface SHALL treat the graph canvas as the dominant workspace and MUST not wrap the main experience in the repo's standard information-card shell.",
+          "L26: - **THEN** the page MUST open a modal that shows the edge kind, relation type, and any available relation metadata from the original graph-view payload"
+        ]
+      }
+    },
+    "main:43340274d794110b": {
+      "V1": {
+        "score": "2",
+        "reason": "绘图规范对创建、删除、上下文隔离和样式控制提供可观察操作及结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/market-chart-drawing-toolbar/spec.md。",
+        "evidence": [
+          "L34: - **THEN** the user can create a horizontal line, trend or segment line, channel or parallel line, fibonacci line, circle, and rectangle or area drawing",
+          "L60: - **THEN** only the selected drawing overlay is removed from the chart",
+          "L196: - **THEN** it exposes only `1px`, `2px`, and `3px` size choices"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "磁吸只说引擎支持时吸附到价格上下文，没有判定支持范围或吸附条件，不能一致验收此操作。",
+        "evidence": [
+          "L44: #### Scenario: Magnet mode is enabled",
+          "L46: - **THEN** new drawing overlays use a KLineCharts magnet mode so points can snap to price context where supported by the chart engine"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "创建和选择后的样式操作、删除及确认清空关系通过关联场景可追踪。",
+        "evidence": [
+          "L42: The system SHALL provide drawing controls for magnet mode, lock state, visibility, selected deletion, and clear-all behavior.",
+          "L203: - **THEN** only the selected drawing overlay is removed from the chart",
+          "L209: - **AND** clear-all remains available only through the existing confirmed destructive action"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "关联 KLineCharts 覆盖层与图表标注交互，但未定位具体实现或外部契约工件；目标未检查。",
+        "evidence": [
+          "L20: The system SHALL allow users to create common drawing overlays on the market chart through KLineCharts overlay behavior.",
+          "L84: The system SHALL prevent drawing interactions from conflicting with market chart annotation marker interactions."
+        ]
+      }
+    },
+    "main:477f694a3b775108": {
+      "V1": {
+        "score": "2",
+        "reason": "创建与编辑表单拆分可通过组件归属、提交动作和共享代码边界检查；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-split-news-outlet-create-edit-forms/specs/news-outlet-form-separation/spec.md。",
+        "evidence": [
+          "L8: - **THEN** it MUST render a create-specific form component that owns create copy, create defaults, create payload construction, and `createNewsOutlet` submission",
+          "L12: - **THEN** it MUST render an update-specific form component that owns update copy, fetched initial values, metadata display, reset-to-original behavior, and `updateNewsOutlet` submission",
+          "L23: - **THEN** the shared code MUST receive concrete field/control props and MUST NOT call `createNewsOutlet`, call `updateNewsOutlet`, own footer actions, or branch on `isEdit`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按创建与编辑路由及是否共享提交职责给出充分的源码检查条件。",
+        "evidence": [
+          "L7: - **WHEN** `/news-outlets/create` renders",
+          "L11: - **WHEN** `/news-outlets/{id}` renders the current edit surface",
+          "L16: - **THEN** there MUST NOT be a shared `NewsOutletForm`-style component that decides create versus edit using `initialData`, `mode`, or `isEdit`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分离提交与共享字段例外均由具体场景衔接到仓库规则。",
+        "evidence": [
+          "L19: The news outlet feature MAY share field-level primitives or helpers between create and edit only when those shared pieces do not own submission and do not branch on create/edit mode.",
+          "L38: - **THEN** the rules MUST allow only mode-agnostic field primitives/helpers that do not own submit behavior or create/edit branching"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指向 `AGENTS.md` 并规定其应记录的表单规则；该目标未检查。",
+        "evidence": [
+          "L33: - **WHEN** a developer reads `AGENTS.md`",
+          "L34: - **THEN** the create/update form rules MUST say each create and edit flow needs its own form component and MUST NOT use a single form that branches by `initialData`, `mode`, or `isEdit`"
+        ]
+      }
+    },
+    "main:48d28f85d1dffabd": {
+      "V1": {
+        "score": "2",
+        "reason": "主题颜色规范可通过 light/dark 切换、回退及适配器导入边界检查；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-31-stabilize-market-chart-theme-palette/specs/market-chart-klinechart-engine/spec.md。",
+        "evidence": [
+          "L17: - **WHEN** a user switches the market chart from light mode to dark mode and then back to light mode",
+          "L18: - **THEN** the chart returns to the same light palette used before switching",
+          "L29: - **AND** shared app theme providers, global shadcn tokens, backend DTO definitions, and non-chart features do not import KLineCharts style helpers"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "要求分别使用明暗调色板，却未给出颜色值或可定位定义，无法判断初始各图表颜色是否正确。",
+        "evidence": [
+          "L7: - **WHEN** the market chart renders while the resolved app theme is light",
+          "L8: - **THEN** KLineCharts receives the light chart palette for candle up/down colors, grid, axes, tooltip text, crosshair labels, volume, and drawing overlays",
+          "L13: - **THEN** KLineCharts receives the dark chart palette for candle up/down colors, grid, axes, tooltip text, crosshair labels, volume, and drawing overlays"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "显式主题模式连接到初始、往返切换和回退等场景。",
+        "evidence": [
+          "L4: The system SHALL build market chart KLineCharts color styles from an explicit chart theme mode instead of timing-sensitive DOM color reads.",
+          "L22: - **WHEN** the chart adapter cannot resolve a dark theme mode",
+          "L23: - **THEN** the adapter uses the light chart palette"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "适配器与主题提供者被指定为实现边界，但并无可导航的具体代码路径；目标未检查。",
+        "evidence": [
+          "L28: - **THEN** KLineCharts palette selection stays inside the market chart canvas adapter boundary",
+          "L29: - **AND** shared app theme providers, global shadcn tokens, backend DTO definitions, and non-chart features do not import KLineCharts style helpers"
+        ]
+      }
+    },
+    "main:51de06e961bb74c6": {
+      "V1": {
+        "score": "2",
+        "reason": "新闻来源 slug 对齐可通过检查请求、类型、界面和映射文档来区分符合与违反；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-align-news-outlet-slug-contract/specs/news-outlet-contract-alignment/spec.md。",
+        "evidence": [
+          "L8: - **THEN** the submitted payload MUST include only supported news outlet request fields and MUST NOT include `slug`",
+          "L12: - **THEN** the TypeScript response definitions MUST NOT expose `slug`",
+          "L23: - **THEN** the form MUST NOT ask the user to enter or leave blank a slug"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "支持的完整字段取决于明确引用但未随输入提供的后端快照，无法判断全部请求字段的验收条件。",
+        "evidence": [
+          "L4: The frontend SHALL model news outlet create, update, detail, and list contracts according to `docs/api_mapping.json`, without declaring or consuming a `slug` field.",
+          "L8: - **THEN** the submitted payload MUST include only supported news outlet request fields and MUST NOT include `slug`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "后端移除 slug 的原因连接到 DTO、表单及文档漂移更新的场景。",
+        "evidence": [
+          "L15: The create/edit news outlet form SHALL remove editable and read-only `slug` UI because the backend no longer exposes this field.",
+          "L34: - **THEN** `docs/APIMAPPING.md` MUST no longer claim that news outlet form/DTO code still renders or sends optional `slug`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指向后端契约快照与映射文档并说明其关系；两者均未检查，不推断其一致性。",
+        "evidence": [
+          "L4: The frontend SHALL model news outlet create, update, detail, and list contracts according to `docs/api_mapping.json`, without declaring or consuming a `slug` field.",
+          "L26: `docs/APIMAPPING.md` SHALL describe the news outlet contract and frontend implementation status without contradicting the current backend snapshot or known frontend drift."
+        ]
+      }
+    },
+    "main:538b8190699997fd": {
+      "V1": {
+        "score": "2",
+        "reason": "市场反应规范对渲染、权限和两种派生操作给出可见结果和具体请求；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-add-event-market-reactions-ui/specs/event-market-reactions-ui/spec.md。",
+        "evidence": [
+          "L12: - **THEN** the system treats the market reactions collection as empty instead of failing render",
+          "L38: - **THEN** the system calls `POST /events/{id}/derive-market-reactions`, disables the action while pending, shows a spinner, refreshes event data on success, and shows a Vietnamese toast summary using `reactionCount`, `neutralCount`, and `message`",
+          "L46: - **THEN** the system does not render the market reaction derivation action"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "单事件派生权限被称作配置的权限但未识别具体权限值或配置位置，无法构造稳定的授权及拒绝验收。",
+        "evidence": [
+          "L44: #### Scenario: User lacks derivation permission",
+          "L45: - **WHEN** a user without the configured market reaction derivation permission opens event detail",
+          "L46: - **THEN** the system does not render the market reaction derivation action"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "响应字段连接到详情卡片，单事件与批量派生各有请求和结果场景。",
+        "evidence": [
+          "L8: - **THEN** the system exposes typed reaction data including asset identity, asset type, direction, time horizon, confidence, reasoning, and observed time",
+          "L23: - **THEN** the system renders scannable reaction cards showing asset symbol or name, asset type, direction, time horizon, confidence, observed time, and reasoning"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "后端 API 和前端类型选项构成隐含实现关联，但没有定位契约文件或代码工件；目标未检查。",
+        "evidence": [
+          "L38: - **THEN** the system calls `POST /events/{id}/derive-market-reactions`, disables the action while pending, shows a spinner, refreshes event data on success, and shows a Vietnamese toast summary using `reactionCount`, `neutralCount`, and `message`",
+          "L64: The system SHALL include `EVENT_MARKET_REACTION_DERIVATION` in frontend system prompt type options."
+        ]
+      }
+    },
+    "main:53bd66221bbdaf60": {
+      "V1": {
+        "score": "2",
+        "reason": "形状填充行为可通过绘制圆、矩形和 Gann Box 及线工具观察；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/drawing-shape-fills/spec.md。",
+        "evidence": [
+          "L13: - **AND** the circle interior is filled with a semi-transparent version of the same color",
+          "L31: - **AND** the inner grid lines remain as stroke-only",
+          "L39: - **THEN** the tool renders as stroke-only without fill"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "检查条件明确区分不同工具及同色半透明内部与只描边的例外；此处不要求特定透明度。",
+        "evidence": [
+          "L19: #### Scenario: Draw rectangle",
+          "L22: - **AND** the rectangle interior is filled with a semi-transparent version of the same color",
+          "L38: - **WHEN** the user draws any line tool (trend-line, ray, segment, arrow, fibonacci, pattern)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每种形状的填充义务和相应绘制场景直接相连，线工具作为对照边界。",
+        "evidence": [
+          "L26: The system SHALL render the Gann Box outer rectangle with a semi-transparent interior fill.",
+          "L28: #### Scenario: Draw Gann Box",
+          "L30: - **THEN** the outer rectangle has a colored border and semi-transparent fill"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "绘图调色板及图表工具隐含关联现有实现，但没有具体源码或规范工件位置；目标未检查。",
+        "evidence": [
+          "L12: - **THEN** the circle has a colored border using the drawing palette color",
+          "L35: The system SHALL NOT add fills to line-based drawing tools."
+        ]
+      }
+    },
+    "main:562fc20db186f36f": {
+      "V1": {
+        "score": "2",
+        "reason": "会话入口、历史侧栏、选择导航和保留草稿都有可观察行为；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-06-17-refine-market-conversation-chat-surface/specs/market-conversation-chat-surface/spec.md。",
+        "evidence": [
+          "L10: - **AND** the page MUST NOT show the conversation history table by default",
+          "L37: - **THEN** the frontend MUST navigate to `/market-conversations/{id}` with the active locale preserved",
+          "L43: - **AND** it MUST preserve any typed composer value on the current page"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "针对有权限用户、非空首问、空历史、选择及关闭侧栏分别列出触发条件和结果。",
+        "evidence": [
+          "L7: - **WHEN** a user with `query:execute` opens `/market-conversations`",
+          "L13: - **WHEN** the user submits a non-empty first question from the centered composer",
+          "L28: - **WHEN** the history sheet opens and the conversation page is empty"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "入口 composer、历史侧栏与详情路由之间的导航和状态关系明确。",
+        "evidence": [
+          "L19: The market conversation surface SHALL expose saved conversation history through a local right-side sheet, and the sheet MUST render history as a compact selectable list rather than as a table.",
+          "L35: #### Scenario: User selects a conversation from history",
+          "L38: - **AND** the destination page MUST show the full conversation timeline for that conversation"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖现有会话创建流程和规范详情路由，但未定位对应工件；目标未检查。",
+        "evidence": [
+          "L14: - **THEN** the frontend MUST create a market conversation using the existing conversation creation flow",
+          "L37: - **THEN** the frontend MUST navigate to `/market-conversations/{id}` with the active locale preserved"
+        ]
+      }
+    },
+    "main:5fc7b013dd6b478b": {
+      "V1": {
+        "score": "2",
+        "reason": "图表加载骨架可以通过检查图例、绘图区、成交量提示和禁止伪文字来验收；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/market-chart-chartlike-skeleton/spec.md。",
+        "evidence": [
+          "L12: - **AND** the skeleton includes a compact legend-row cue",
+          "L14: - **AND** the skeleton includes a lower volume or indicator pane cue",
+          "L29: - **THEN** it does not render fake symbol, timeframe, update-time, or event milestone labels inside the chart body"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "区分挂载后、页面挂起和高视口场景，并以最终图表尺寸为比较依据。",
+        "evidence": [
+          "L10: - **WHEN** candle data is loading in the mounted market chart workbench",
+          "L18: - **WHEN** the market chart route is suspended while server-side data is loading",
+          "L37: - **THEN** the chart-level skeleton uses the same viewport-aware chart surface sizing as the loaded chart"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图表形状及视口自适应两项要求连接到不同阶段的加载场景。",
+        "evidence": [
+          "L33: The system SHALL render market chart skeletons that mirror the final viewport-aware chart surface and footer structure.",
+          "L42: - **THEN** the page-level skeleton mirrors the final toolbar and viewport-aware chart surface shape"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "骨架明确关联最终图表和工具栏，但没有定位其实现或关联规范；目标未检查。",
+        "evidence": [
+          "L7: The system SHALL render market chart loading skeletons that resemble the final chart surface rather than generic content blocks.",
+          "L15: - **AND** the mounted toolbar remains visible"
+        ]
+      }
+    },
+    "main:604a21023c6a028f": {
+      "V1": {
+        "score": "1",
+        "reason": "热事件预览一处禁止展示证据和详情链接，另一处又要求渲染这些数据，故同一输入的合格结果不可稳定判定；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/market-chart-annotation-popup-surface/spec.md。",
+        "evidence": [
+          "L57: - **WHEN** a hot event annotation includes reaction reasoning, evidence items, event detail links, or non-primary `hotEvent.marketReactions[]`",
+          "L58: - **THEN** the popup does not render those rich detail blocks in this quick preview surface",
+          "L144: - **AND** the popup renders title, summary, predicted reaction, actual outcome, confidence, evidence, and detail link data from each annotation's `hotEvent`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "存在热事件证据和详情链接时的相互竞争验收条件，文中未说明覆盖优先级，导致评估程序无法得到唯一结论。",
+        "evidence": [
+          "L57: - **WHEN** a hot event annotation includes reaction reasoning, evidence items, event detail links, or non-primary `hotEvent.marketReactions[]`",
+          "L58: - **THEN** the popup does not render those rich detail blocks in this quick preview surface",
+          "L144: - **AND** the popup renders title, summary, predicted reaction, actual outcome, confidence, evidence, and detail link data from each annotation's `hotEvent`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "布局碰撞、滚动和热事件及暖事件数据源各有对应场景；上述冲突不抹去这些内部连接。",
+        "evidence": [
+          "L18: The system SHALL position the desktop annotation popup near the selected marker while avoiding obvious viewport or chart-surface overflow.",
+          "L25: - **WHEN** the selected marker is too close to the right edge for the popup width",
+          "L26: - **THEN** the popup flips toward the left or clamps inside the available surface"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "Popover、ScrollArea 和后端数据结构是相关目标，但未定位其组件或契约文件；目标未检查。",
+        "evidence": [
+          "L121: The system SHALL render the desktop market chart annotation popup shell through shadcn Popover composition while preserving existing annotation behavior.",
+          "L144: - **AND** the popup renders title, summary, predicted reaction, actual outcome, confidence, evidence, and detail link data from each annotation's `hotEvent`"
+        ]
+      }
+    },
+    "main:6165b00ff95798c4": {
+      "V1": {
+        "score": "2",
+        "reason": "时间元数据规范用具体样式、图标尺寸和 badge 例外提供可检查结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/time-metadata-presentation/spec.md。",
+        "evidence": [
+          "L13: - **THEN** it uses compact muted typography equivalent to `text-xs text-muted-foreground tabular-nums`",
+          "L35: - **AND** the icon uses `size-3`",
+          "L45: The system SHALL NOT render plain time metadata as a badge unless the timestamp is part of a true status or business signal."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "对支持性时间、表格、详情和纯时间与业务信号的区别提供了评估条件。",
+        "evidence": [
+          "L12: - **WHEN** a timestamp such as created, updated, published, occurred, scheduled, synced, validated, or next-triggered time is rendered as supporting metadata",
+          "L49: - **WHEN** a timestamp is displayed near status, confidence, or workflow badges",
+          "L51: - **AND** it is not rendered as a `Badge` solely for decoration"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "展示约定与图标、表格及仓库指导场景有显式连接。",
+        "evidence": [
+          "L29: The system SHALL render every visible time metadata value with an icon that uses the same compact size.",
+          "L34: - **THEN** an icon is displayed next to the time value",
+          "L35: - **AND** the icon uses `size-3`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确要求 `AGENTS.md` 记录时间元数据规则；该文件未检查。",
+        "evidence": [
+          "L59: - **WHEN** an implementer reads `AGENTS.md`",
+          "L60: - **THEN** the guidance states that rendered time metadata uses compact muted typography, tabular numbers, an icon with `size-3`, and avoids primary value or badge styling unless the timestamp is a true business signal"
+        ]
+      }
+    },
+    "main:619c72cd56b495a2": {
+      "V1": {
+        "score": "2",
+        "reason": "模型选择器规范给出滚动容器、单选项、确认回调和空态的可检查行为；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-05-19-refine-ai-provider-model-picker-choice-list/specs/ai-provider-model-picker-choice-list/spec.md。",
+        "evidence": [
+          "L8: - **THEN** the model options are contained in a shadcn `ScrollArea`",
+          "L14: - **AND** the confirm action remains disabled",
+          "L32: - **AND** confirming the dialog calls the existing confirm callback with the selected model id"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "要求目录、凭证验证和文案保持不变，但这些旧行为基线未提供，不能完整评估回归条件。",
+        "evidence": [
+          "L35: The AI provider model picker refinement SHALL be a presentation and interaction-semantics change only.",
+          "L39: - **THEN** the existing model catalog data shape, credential validation flow, dialog open state, confirm callback, and Vietnamese user-facing copy remain unchanged"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "滚动、单选组成和选择后的确认行为分别连接到明确场景。",
+        "evidence": [
+          "L17: The AI provider model picker dialog SHALL render model options as a controlled shadcn `RadioGroup` composed with `Field` choice-card primitives.",
+          "L21: - **THEN** each option is rendered with `FieldLabel`, `Field`, `FieldContent`, `FieldTitle`, `FieldDescription` when applicable, and `RadioGroupItem`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将功能代码导入限制连接到 `@/components/ui/` 包装器目录；目录及既有行为未检查。",
+        "evidence": [
+          "L40: - **AND** feature code imports only shadcn wrappers from `@/components/ui/` rather than primitive UI libraries directly"
+        ]
+      }
+    },
+    "main:621aa696da8560d4": {
+      "V1": {
+        "score": "2",
+        "reason": "开发认证规范对生产保护、无登录访问、token 和权限给出可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/dev-auth-mode/spec.md。",
+        "evidence": [
+          "L15: - **WHEN** `SIGNAPSE_AUTH_MODE` is `disabled`",
+          "L17: - **THEN** development auth mode remains disabled",
+          "L39: - **THEN** the request is sent without an `Authorization` bearer token"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "认证开关、生产环境、会话及权限检查条件具体，可分别构造请求检查。",
+        "evidence": [
+          "L10: - **WHEN** `SIGNAPSE_AUTH_MODE` is `disabled`",
+          "L11: - **AND** the app is running outside production",
+          "L16: - **AND** the app is running in production"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "开发模式守卫明确连接到路由访问、后端请求和权限授予场景。",
+        "evidence": [
+          "L7: The system SHALL support a server-side development auth mode that is enabled only when the configured auth mode is disabled and the app is not running in production.",
+          "L34: The system SHALL omit Clerk bearer tokens from backend API and live stream proxy requests when development auth mode is enabled.",
+          "L52: The system SHALL grant frontend permission gates in development auth mode without requiring a real `/me` permission list."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "Clerk、用户 API 和 SSE 代理是隐含的相关实现，但未指定其工件路径；目标未检查。",
+        "evidence": [
+          "L20: The system SHALL allow protected dashboard routes to render without a Clerk session when development auth mode is enabled.",
+          "L43: - **AND** the market chart live SSE proxy opens the backend stream"
+        ]
+      }
+    },
+    "main:65a78248e0c1b6f3": {
+      "V1": {
+        "score": "2",
+        "reason": "图交互性能增量规范可检查一阶高亮、避免额外全图循环与不重建实例；全文已审阅，未检查实现或执行测试；原路径：openspec/changes/archive/2026-07-03-align-graph-view-built-in-activation/specs/graph-view-large-graph-performance/spec.md。",
+        "evidence": [
+          "L8: - **THEN** G6 hover activation applies first-degree highlight and dim states",
+          "L14: - **AND** the interaction does not rebuild the G6 graph instance",
+          "L15: - **AND** Graph View does not run a separate custom full-graph selected-state loop"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "明确悬停密集图和已有激活节点后再次激活的输入与预期处理路径。",
+        "evidence": [
+          "L7: - **WHEN** the user hovers a node in a dense graph",
+          "L12: - **WHEN** the user activates a node after another node was already active",
+          "L13: - **THEN** G6 behavior-equivalent selection handling updates the active highlight and dim states"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "避免额外循环的要求连接到悬停和激活两种行为路径。",
+        "evidence": [
+          "L4: Graph View SHALL avoid additional custom full-graph state loops for common hover and active interactions when G6 built-in behavior can provide the requested highlight and dim semantics.",
+          "L9: - **AND** Graph View does not add a second custom active-state update on top of the G6 hover behavior"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "G6 行为和原有被修改要求是隐含依赖，但未给出原规范或实现的链接；目标未检查。",
+        "evidence": [
+          "L1: ## MODIFIED Requirements",
+          "L8: - **THEN** G6 hover activation applies first-degree highlight and dim states"
+        ]
+      }
+    },
+    "main:7281cc83be111b89": {
+      "V1": {
+        "score": "1",
+        "reason": "实时蜡烛部分先要求追加较新 partial candle，后又禁止用 SSE candle 更新渲染，未指明优先级，符合结果无法唯一判定；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/market-chart-live-sse-stream/spec.md。",
+        "evidence": [
+          "L66: #### Scenario: Append newer partial candle",
+          "L68: - **THEN** the system displays it as a new partial candle at the right edge of the chart",
+          "L127: - **THEN** the system does not use that payload to create, replace, or update rendered chart candles"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "对于来自 SSE 且时间较新的 partial candle，两组验收条件同时可能适用但结果不同；缺少版本覆盖说明。",
+        "evidence": [
+          "L41: - **WHEN** the stream emits a `candle` event",
+          "L42: - **THEN** the system stores the event as the current live partial candle for the active timeframe",
+          "L127: - **THEN** the system does not use that payload to create, replace, or update rendered chart candles"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "流连接、事件处理、状态显示和图表渲染通过具体事件与场景连接，尽管渲染场景存在冲突。",
+        "evidence": [
+          "L27: ### Requirement: Live stream event handling",
+          "L40: #### Scenario: Candle event",
+          "L59: ### Requirement: Live partial candle rendering"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "SSE 端点与 Clerk 身份验证是明确接口但未定位到具体契约或源码工件；目标未检查。",
+        "evidence": [
+          "L11: - **THEN** the system opens `GET /market-charts/live` with `assetId` and `timeframe`",
+          "L12: - **AND** the stream request is authenticated with a fresh Clerk bearer token"
+        ]
+      }
+    },
+    "main:7bf50f962c1bcfd9": {
+      "V1": {
+        "score": "2",
+        "reason": "Lexical 修复规范通过读取上下文、HTML 导出和只读控件等可观察结果描述；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/x-editor-lexical-runtime-safety/spec.md。",
+        "evidence": [
+          "L11: - **THEN** the export MUST run inside `editor.read(...)` or `editorState.read(..., { editor })`",
+          "L25: - **AND** it MUST NOT send Lexical JSON or plugin state",
+          "L41: - **THEN** the editor MUST render backend-returned HTML without exposing enabled edit or save controls"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "全流程保持不变的比较基线没有提供，无法完整判定创建、切换、取消及删除是否回归。",
+        "evidence": [
+          "L33: The system SHALL preserve the quick Sheet, full `/notes`, dirty-state, empty-note, permission, and read-only presentation behaviors while removing the active-editor runtime error.",
+          "L37: - **THEN** the existing workflow behavior MUST remain unchanged except that the Lexical active-editor runtime error no longer occurs"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "错误修复和 HTML 持久化边界、只读行为由具体操作场景衔接。",
+        "evidence": [
+          "L20: The system SHALL keep the personal note persistence boundary as `contentHtml` while fixing Lexical read context handling.",
+          "L24: - **THEN** the frontend MUST send the current exported HTML through the existing create or update action",
+          "L29: - **THEN** the editor MUST rehydrate from that returned HTML"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "Lexical 插件和笔记工作流为相关实现，但没有具体代码或配套规范路径；目标未检查。",
+        "evidence": [
+          "L15: - **WHEN** x-editor toolbar, floating UI, image, code action, or selection plugins read editor state during normal editing",
+          "L33: The system SHALL preserve the quick Sheet, full `/notes`, dirty-state, empty-note, permission, and read-only presentation behaviors while removing the active-editor runtime error."
+        ]
+      }
+    },
+    "main:7e455058ecda35e4": {
+      "V1": {
+        "score": "2",
+        "reason": "历史加载规范对请求、去重、耗尽、错误及注释合并给出可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/market-chart-lazy-history-loading/spec.md。",
+        "evidence": [
+          "L16: - **AND** it sends the selected watchlist asset `assetId`, current `timeframe`, computed `from`, computed `to`, and current `includeAnnotations` value",
+          "L42: - **THEN** the system de-duplicates candles by chart timestamp before applying them",
+          "L66: - **AND** the system stops requesting older windows until the chart identity resets"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "何时接近最旧蜡烛应触发请求没有给出距离或触发判定，影响加载时机的验收。",
+        "evidence": [
+          "L7: The system SHALL load older market chart candles when users navigate toward the oldest currently loaded candle range.",
+          "L10: - **WHEN** an authorized user pans the market chart toward the oldest loaded candles",
+          "L11: - **THEN** the system requests an older candle window for the selected watchlist asset and timeframe"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "请求范围、合并、耗尽及重试通过场景构成明确生命周期。",
+        "evidence": [
+          "L21: - **AND** `from` is computed from `to` using this older-history lookback mapping: `1m=1 day`, `5m=1 day`, `15m=1 day`, `30m=2 days`, `1h=4 days`, `1d=75 days`, `1w=385 days`, `1mo=1825 days`",
+          "L73: - **WHEN** the user changes asset, timeframe, annotation layer state, refreshes the chart, or the workspace watchlist context changes",
+          "L74: - **THEN** the older-history exhaustion state resets for the new chart identity"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "关联蜡烛和注释 API 及现有 action，但未定位对应契约或代码工件；目标未检查。",
+        "evidence": [
+          "L15: - **THEN** it calls `GET /market-charts/candles` through the authenticated market chart action",
+          "L81: - **THEN** the system requests annotations from `GET /market-charts/annotations` for the same `assetId`, `from`, and `to` window"
+        ]
+      }
+    },
+    "main:8377d503f6896da6": {
+      "V1": {
+        "score": "2",
+        "reason": "图节点快速详情的打开、规范 URL、权限和加载状态都有可观察行为；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/graph-view-quick-detail-overlay/spec.md。",
+        "evidence": [
+          "L11: - **THEN** the event detail renders in a local quick-detail drawer above the existing Graph View workspace",
+          "L12: - **AND** the current Graph View URL remains unchanged",
+          "L59: - **THEN** the Drawer renders an access-denied state instead of event content"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "针对事件、文章、不支持节点、无权限和实体不存在分别给出输入与结果。",
+        "evidence": [
+          "L14: #### Scenario: News article node opens local quick detail",
+          "L20: - **WHEN** a user selects an `asset` or `theme` node in Graph View",
+          "L70: - **WHEN** the requested event or news article cannot be found"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "图检查器的详情动作、局部抽屉和规范整页路由之间建立明确导航关系。",
+        "evidence": [
+          "L24: The system SHALL keep `/events/{id}` and `/news-articles/{id}` as canonical full detail pages, while Graph View quick detail remains local workspace state.",
+          "L82: - **THEN** the inspector provides a detail action that opens local quick detail for that entity"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范详情路由和既有权限获取路径是相关依赖，但未定位实现或配套规范；目标未检查。",
+        "evidence": [
+          "L24: The system SHALL keep `/events/{id}` and `/news-articles/{id}` as canonical full detail pages, while Graph View quick detail remains local workspace state.",
+          "L55: Quick detail SHALL reuse existing permission-aware fetch paths for event and news article detail access while keeping loading, missing, and denied states inside the local Drawer."
+        ]
+      }
+    },
+    "main:885a282489e3406f": {
+      "V1": {
+        "score": "2",
+        "reason": "个人笔记规范的 API、权限、保存和删除均有可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/personal-notes-workspace/spec.md。",
+        "evidence": [
+          "L21: - **THEN** the frontend MUST call `POST /me/notes` with `{ contentHtml }`",
+          "L46: - **THEN** the UI MUST render the note without an enabled save action for edits",
+          "L164: - **THEN** the frontend MUST keep the note unchanged and MUST NOT call the delete endpoint"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "保存门槛依赖可见文本归一化，但未说明如何对空白、嵌入内容等进行归一化，可能产生不同的启用结果。",
+        "evidence": [
+          "L75: #### Scenario: Save button is enabled only for meaningful dirty content",
+          "L76: - **WHEN** the editor content is empty after visible-text normalization or has no changes from the last saved server value",
+          "L77: - **THEN** the save button MUST be disabled"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "权限、显式保存、服务端 HTML 与展示模式的依赖关系明确连接到场景。",
+        "evidence": [
+          "L73: The system SHALL save notes only through an explicit save action, and it MUST treat backend-returned `contentHtml` as the saved source of truth.",
+          "L86: - **THEN** the frontend MUST replace the editor draft with the returned `contentHtml`",
+          "L143: - **THEN** it MUST use the backend-returned `contentHtml` for that note"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "笔记 API 和共享组件是明确接口或实现目标，但未提供契约或源码工件位置；目标未检查。",
+        "evidence": [
+          "L11: - **THEN** the frontend MUST call `GET /me/notes` through `fetchAuthenticated()`",
+          "L155: The system SHALL allow authorized users to delete personal notes, and it MUST protect the destructive action with an `AlertDialog`."
+        ]
+      }
+    },
+    "main:8b3fef7f79640100": {
+      "V1": {
+        "score": "2",
+        "reason": "经济日历颜色规范的正负数、影响级别、状态及禁止推断信息均有可观察输出；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/economic-calendar-signal-colors/spec.md。",
+        "evidence": [
+          "L15: - **THEN** its impact badge uses a warning signal treatment distinct from high and low impact",
+          "L49: - **THEN** the value text uses a negative signal treatment",
+          "L71: - **THEN** the row does not infer country names, country flags, or unsupported categories from currencyCode or title text"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "数值着色依赖解析为正负数，但未说明带百分号或单位等日历数据的解析规则，可能改变实际颜色。",
+        "evidence": [
+          "L44: - **WHEN** an actual, forecast, or previous value parses as a positive number",
+          "L48: - **WHEN** an actual, forecast, or previous value parses as a negative number",
+          "L52: - **WHEN** an actual, forecast, or previous value is missing, `N/A`, or cannot be parsed as a number"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "影响、状态和数值的颜色规则分别连接到输入类别与展示场景。",
+        "evidence": [
+          "L7: The economic calendar list SHALL render impact badges with distinct visual treatments that help users scan event importance.",
+          "L11: - **THEN** its impact badge uses the strongest danger or warm signal treatment among impact levels",
+          "L23: - **THEN** its impact badge uses a neutral treatment"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "主题令牌与经济日历行数据是相关实现依赖，但未定位具体代码或契约工件；目标未检查。",
+        "evidence": [
+          "L60: - **THEN** the implementation uses existing variants, semantic tokens, or narrowly scoped feature-local styling instead of broad global theme token changes",
+          "L67: The economic calendar signal color treatment SHALL use only existing economic calendar row data and MUST NOT infer unsupported country or event category information."
+        ]
+      }
+    },
+    "main:8ce0a76147d0f83c": {
+      "V1": {
+        "score": "2",
+        "reason": "列表开关规范对胶囊组成、可访问标签、禁用和加载骨架提供可观察结果；全文已审阅，未检查实现或执行测试；原路径：openspec/specs/list-switch-status-capsules/spec.md。",
+        "evidence": [
+          "L12: - **AND** the switch MUST remain inside the same visual control surface as the label",
+          "L23: - **THEN** the switch MUST have an `aria-label` that names the action and the entity",
+          "L42: - **THEN** the skeleton for that column MUST use a capsule-like placeholder that matches the final control width and height"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "不同开关状态、无权限、请求中和加载时的检查条件明确，骨架尺寸以最终控件为比较基线。",
+        "evidence": [
+          "L16: - **THEN** each row MUST show a capsule-style active control with `Đang bật` or `Tạm dừng` next to the switch",
+          "L26: - **WHEN** the user does not have permission to update the row state",
+          "L33: - **WHEN** a row switch mutation is pending"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "胶囊控制、权限、请求状态和最终布局与骨架的关系均有对应场景。",
+        "evidence": [
+          "L30: List row switch controls MUST provide pending feedback without changing the table column width or shifting nearby content.",
+          "L34: - **THEN** the affected row control MUST indicate pending or disabled state",
+          "L38: List skeletons MUST mirror the final switch capsule layout for columns that contain list row switch controls."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "新闻来源列表和加载骨架是可推知的相关实现，但未指定可导航工件；目标未检查。",
+        "evidence": [
+          "L15: - **WHEN** the news outlet list renders the `Kích hoạt` column",
+          "L38: List skeletons MUST mirror the final switch capsule layout for columns that contain list row switch controls."
+        ]
+      }
+    }
+  }
+}

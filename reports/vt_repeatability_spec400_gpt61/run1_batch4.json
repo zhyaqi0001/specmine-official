@@ -1,0 +1,904 @@
+{
+  "documents": {
+    "main:a3f3d3c798d4ea1f": {
+      "V1": {
+        "score": "2",
+        "reason": "数据库配置规范对连接优先级、方言、凭据和连接池给出可观察结果。",
+        "evidence": [
+          "L12: the Sequelize instance SHALL use `DATABASE_URL` as the connection string",
+          "L41: `pool.max` SHALL be 5 and `pool.min` SHALL be 0"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "环境变量条件和配置值可用作检查输入与判定标准。",
+        "evidence": [
+          "L15: `DATABASE_URL` is not set",
+          "L20: `DB_HOST` SHALL default to `localhost`, `DB_PORT` to `5432`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "连接池要求直接关联配置检查场景。",
+        "evidence": [
+          "L37: a maximum of 5 connections and a minimum of 0",
+          "L41: `pool.max` SHALL be 5 and `pool.min` SHALL be 0"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范指出配置实现及开发环境文件的位置；目标未检查。",
+        "evidence": [
+          "L8: `config/database.js`",
+          "L23: `backend/.env`"
+        ]
+      }
+    },
+    "main:577cb93f412f9019": {
+      "V1": {
+        "score": "2",
+        "reason": "变更规范给出添加成功、缺失或空白备注和成环拒绝的可观察结果。",
+        "evidence": [
+          "L8: 从 n1 到 n2 的边被添加到传播图",
+          "L18: 从 n1 到 n2 的边不会被添加到传播图",
+          "L22: 输出错误信息，包含环路径，拒绝添加"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景明确命令、备注及已有边等条件，能够检查错误和边状态。",
+        "evidence": [
+          "L11: 且未提供 `--notes`",
+          "L16: `openargos arc add n1 n2 --notes \"   \"`",
+          "L21: 且 n1 → n2 的边已存在"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "备注义务连接具体命令及拒绝场景。",
+        "evidence": [
+          "L4: 每次添加边时必须提供非空的 `--notes`",
+          "L17: 提示必须提供非空的 `--notes`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "修改型规范涉及现有 arc add 命令，但没有定位基线规范、代码或测试。",
+        "evidence": [
+          "L1: ## MODIFIED Requirements",
+          "L3: ### Requirement: openargos arc add 命令"
+        ]
+      }
+    },
+    "main:8f31ee86aa3896a6": {
+      "V1": {
+        "score": "2",
+        "reason": "新增参考文档规范列出搜索运算符、多语言策略及工具和平台指导，可检查其是否存在。",
+        "evidence": [
+          "L8: Google/Bing 的搜索运算符用法",
+          "L15: 国际搜索引擎用英文、中文平台用中文、其他语言按平台匹配",
+          "L33: 各平台的搜索入口和高级搜索方法"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "待检查文件、示例工具和调查情境明确，支持定性核验；目标未检查。",
+        "evidence": [
+          "L4: `references/search-guide.md`",
+          "L22: Google Fact Check Explorer",
+          "L26: Internet Archive / Wayback Machine 和 archive.today"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "参考资料义务与相应调查情境和预期指导直接关联。",
+        "evidence": [
+          "L11: 包含跨语言搜索的具体策略指导",
+          "L15: 国际搜索引擎用英文、中文平台用中文"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范明确定位目标参考文件及其应承担的内容；未检查目标。",
+        "evidence": [
+          "L4: 在 `references/search-guide.md` 中提供详细的搜索技巧参考",
+          "L18: `references/search-guide.md` SHALL 包含事实核查和新闻调查中常用的工具和网站"
+        ]
+      }
+    },
+    "main:95cf0a208a377e74": {
+      "V1": {
+        "score": "1",
+        "reason": "移除和迁移方向可检查，但未界定哪些调查流程和事实核查入口必须保留，无法判断迁移是否完整。",
+        "evidence": [
+          "L5: 将仍需保留的调查流程说明合并到 `SKILL.md`",
+          "L13: 将必要的 fact-checking 和 news aggregator 入口迁移到 `SKILL.md`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "文中没有规定判断流程或入口是否属于必要保留内容的标准。",
+        "evidence": [
+          "L9: 将高层多语言调查原则收拢到 `SKILL.md`",
+          "L13: 将必要的 fact-checking 和 news aggregator 入口迁移到 `SKILL.md`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每项移除内容均附有理由及迁移方向。",
+        "evidence": [
+          "L3: ### Requirement: 提供详细的搜索技巧参考文档",
+          "L4: 浏览器使用和搜索技巧将由 coding CLI 的默认能力封装",
+          "L5: 将仍需保留的调查流程说明合并到 `SKILL.md`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "迁移说明指定 SKILL.md 和被取消的参考文档；未检查这些目标。",
+        "evidence": [
+          "L9: `SKILL.md`",
+          "L17: 不再维护 `references/search-guide.md`"
+        ]
+      }
+    },
+    "main:e8176c9e17390e8d": {
+      "V1": {
+        "score": "2",
+        "reason": "arc 行为规范给出添加、编辑、删除及错误结果。",
+        "evidence": [
+          "L13: 从 n1 到 n2 的边不会被添加到传播图",
+          "L37: n1 → n2 边的 notes 字段被更新",
+          "L48: n1 → n2 的边被删除"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "命令、节点或边状态以及预期结果支持构造检查。",
+        "evidence": [
+          "L21: 且 n1 → n2 的边已存在",
+          "L36: `openargos arc edit n1 n2",
+          "L51: 且该边不存在"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各命令义务直接连接具体输入和状态变化或错误。",
+        "evidence": [
+          "L43: ### Requirement: openargos arc delete 命令",
+          "L47: `openargos arc delete n1 n2`",
+          "L48: n1 → n2 的边被删除"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "规范没有指出相关实现、测试或其他配套工件。",
+        "evidence": [
+          "L3: ### Requirement: openargos arc add 命令",
+          "L32: ### Requirement: openargos arc edit 命令",
+          "L43: ### Requirement: openargos arc delete 命令"
+        ]
+      }
+    },
+    "main:0da3a89fe67d3c93": {
+      "V1": {
+        "score": "2",
+        "reason": "启动修复规范区分正常启动、创建设置文件及损坏文件回退的可观察结果。",
+        "evidence": [
+          "L20: the main GUI window appears without any `AttributeError` in the logs",
+          "L38: fall back to default settings and log an error"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "首次启动须写入默认值，但具体默认值未在文中列出，无法仅凭本文判定文件内容是否正确。",
+        "evidence": [
+          "L36: create it with default values",
+          "L49: populated with default values within 1 second"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "启动用户故事的验收场景与配置创建要求相互对应。",
+        "evidence": [
+          "L21: a new `settings.ini` file is created with default values",
+          "L36: the system MUST create it with default values"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范标识 load_settings 和设置文件，但未定位函数源文件或相关测试；实现未检查。",
+        "evidence": [
+          "L35: `load_settings` function",
+          "L42: Stored in `settings.ini`"
+        ]
+      }
+    },
+    "main:7bc79516147dd354": {
+      "V1": {
+        "score": "2",
+        "reason": "并发修复规范以重置、历史导航、无崩溃及无残留进程描述可观察结果。",
+        "evidence": [
+          "L20: the board is reset, and the application remains responsive",
+          "L52: no orphaned `stockfish`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "50 局随机检查有数量，但线程安全的广泛义务没有规定需覆盖哪些交错或充分性判定方法。",
+        "evidence": [
+          "L36: managed in a thread-safe manner to prevent race conditions",
+          "L51: a test suite of 50 games with random, concurrent UI interactions"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户场景、取消要求和进程管理检查相互连接。",
+        "evidence": [
+          "L21: the engine calculation is gracefully cancelled",
+          "L37: any in-progress calculations are safely cancelled before the engine process is killed"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范识别相关 Api 类和引擎包装，但未给出项目内源文件或测试位置；未检查实现。",
+        "evidence": [
+          "L43: **`Api` class**",
+          "L44: **`chess.engine.SimpleEngine`**"
+        ]
+      }
+    },
+    "main:02cb599a2f253146": {
+      "V1": {
+        "score": "1",
+        "reason": "引导规范可检查命令执行和入门步骤，但未界定全部项目原则，无法判断宪章覆盖是否完整。",
+        "evidence": [
+          "L92: All speckit commands MUST be able to execute without errors",
+          "L108: Constitution document covers all project principles with testable criteria"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "入门时间和六个命令可检查，但没有判断全部项目原则已覆盖的基准或清单。",
+        "evidence": [
+          "L106: within 15 minutes",
+          "L107: All 6 speckit commands",
+          "L108: all project principles with testable criteria"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "入门、工作流和架构理解故事分别连接独立测试、场景和要求。",
+        "evidence": [
+          "L18: **Independent Test**: A developer with no prior knowledge of the project can set up their",
+          "L19: environment and run tests within 15 minutes by following documentation.",
+          "L106: New developers can set up their environment and run tests within 15 minutes"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范将 README 和模板目录与开发指引及模板义务关联；目标未检查。",
+        "evidence": [
+          "L93: README MUST contain or reference all essential developer instructions",
+          "L116: `.specify/templates/` are the canonical source"
+        ]
+      }
+    },
+    "main:2542c61141ae7d49": {
+      "V1": {
+        "score": "2",
+        "reason": "捕获规范给出错误快照、部分捕获、重试及输出等可观察结果。",
+        "evidence": [
+          "L20: up to 5 seconds of pre-context events, and up to 5 seconds of post-context events",
+          "L71: emit in-flight captures when the input stream ends"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "100MB 无内存问题和一秒响应缺少资源环境与负载条件，性能验收难以稳定复现。",
+        "evidence": [
+          "L95: log files up to 100MB without memory issues",
+          "L96: under 1 second after error occurrence"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "捕获场景与流转换、重叠窗口策略和实体定义相联系。",
+        "evidence": [
+          "L61: single-active-capture policy",
+          "L70: `captureFromStream`",
+          "L85: **SpanShot**: A captured error with context"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "文中虽提及集成测试和文档，但没有指出可识别的位置或具体接口工件。",
+        "evidence": [
+          "L6: integration tests, documentation",
+          "L80: Project MUST include usage documentation"
+        ]
+      }
+    },
+    "main:5f5445550e6240e2": {
+      "V1": {
+        "score": "2",
+        "reason": "输入模式规范给出会话、退出码、保存位置、状态和平台拒绝等可观察结果。",
+        "evidence": [
+          "L23: full snapshot including pre-window context, the error event, and post-window context",
+          "L40: exit code passthrough",
+          "L82: not supported on Windows"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "无换行输出要求在超时后处理，却未规定超时时长或配置方式，无法稳定判定何时处理。",
+        "evidence": [
+          "L63: Buffer until newline or timeout",
+          "L107: 100% of errors matching configured detection rules are captured"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "包装场景连接命令、保存结果、退出码和相应功能要求。",
+        "evidence": [
+          "L34: verify capture is saved and exit code matches npm's exit code",
+          "L78: preserve exit code from wrapped commands"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "保留策略关联配置文件中的 max_captures，捕获义务也定位输出目录；目标未检查。",
+        "evidence": [
+          "L75: `.spanshot/captures/`",
+          "L97: `max_captures` in `.spanshot.yaml`"
+        ]
+      }
+    },
+    "main:a3adfa06202b9a21": {
+      "V1": {
+        "score": "1",
+        "reason": "供暖费用设计中 CO₂ 已包含在总费用中，示例又将租户 CO₂ 份额单列相加，未明确如何避免重复计费，核心账单结果不能稳定判定。",
+        "evidence": [
+          "L244: WW_wärme        = Heiz_Gesamtkosten × WW_wärme_anteil",
+          "L462: EUR inkl. CO₂-Abgabe",
+          "L531: summe_eur:                     198.60"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "CO₂ 等级边界如 32 同时落入相邻区间，且恰为 12 时没有区间，缺少唯一判定条件。",
+        "evidence": [
+          "L264: | 32–42                     | 20 %",
+          "L265: | 22–32                     | 35 %",
+          "L267: | < 12                      | 65 %"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "设计将计算公式、模块接口、账单格式与验证清单连接。",
+        "evidence": [
+          "L125: HKVE_gesamt = Σ HKVE_Jahreswert_NE_i",
+          "L331: calc_heating(costs, hkve, areas, split)",
+          "L609: Plausibilitätsprüfungen aus Abschnitt 9"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计指向 Spec 002、计算和 PDF 程序及复用的 CSV 模块；目标未检查。",
+        "evidence": [
+          "L49: → Spec 002",
+          "L600: `immocloud_common.py`",
+          "L612: `heizkosten_pdf.py`"
+        ]
+      }
+    },
+    "main:d4f49290edbb6723": {
+      "V1": {
+        "score": "1",
+        "reason": "Kd 工作流对非零起始读数的消费量同时给出终值乘系数和原始消费量乘系数，不能唯一判定输出。",
+        "evidence": [
+          "L20: HKE_korrigiert = Rohablesewert_Ende × Kd-Faktor",
+          "L202: return raw_consumption * kd",
+          "L239: Stand Ende × Kd-Faktor"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "非零起始读数时两种公式会得到不同结果，缺乏唯一判定条件。",
+        "evidence": [
+          "L20: Rohablesewert_Ende × Kd-Faktor",
+          "L202: raw_consumption * kd",
+          "L239: Stand Ende × Kd-Faktor"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "规范把采集、因子表、CSV 加工、计算与输出及复核清单连接起来。",
+        "evidence": [
+          "L87: mit der Referenztabelle (Abschnitt 4)",
+          "L122: `heizkosten_calc.py`",
+          "L248: gegen Abschnitt 4 prüfen"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "工作流明确指定配置、计算程序和输出工件之间的关系；目标未检查。",
+        "evidence": [
+          "L115: `heizkosten_rechner/output/heizkosten_config.yaml`",
+          "L251: `python3 heizkosten_calc.py` ausführen → `output/heizkosten_ergebnis.yaml` prüfen",
+          "L252: `python3 heizkosten_pdf.py`"
+        ]
+      }
+    },
+    "main:699e4793e3a1012d": {
+      "V1": {
+        "score": "2",
+        "reason": "主题规范提供选择、持久化、系统切换和各平台根属性的可观察结果。",
+        "evidence": [
+          "L20: SHALL update automatically when the system preference changes",
+          "L52: update the visible theme immediately",
+          "L68: correct `data-theme` attribute"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "选择三种模式、重启和更改系统配色可在指定平台检查表现和存储。",
+        "evidence": [
+          "L26: `localStorage` inside the WebView",
+          "L89: `window.matchMedia('(prefers-color-scheme: dark)')`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "主题选择和跨平台应用义务与具体场景和 DOM 状态关联。",
+        "evidence": [
+          "L63: `apply_theme_to_document` function SHALL NOT be a no-op",
+          "L78: `data-theme` attribute SHALL update immediately"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范指出实现函数，但没有源文件位置或具体测试链接；目标未检查。",
+        "evidence": [
+          "L63: `apply_theme_to_document` function"
+        ]
+      }
+    },
+    "main:732b3c4acad867c0": {
+      "V1": {
+        "score": "2",
+        "reason": "主题新增规范对选择、保存恢复和控件给出可见的通过或失败结果。",
+        "evidence": [
+          "L15: dark backgrounds, light text",
+          "L20: SHALL update automatically when the system preference changes",
+          "L47: update the visible theme immediately and SHALL persist the new preference"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "选择模式、系统变化、重新加载和桌面重启等条件支持行为检查。",
+        "evidence": [
+          "L30: later loads the web application",
+          "L31: before or as part of initial render",
+          "L35: later launches the desktop application"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "主题控件义务下的场景直接连接用户动作和应有结果。",
+        "evidence": [
+          "L42: a visible control",
+          "L51: on a main screen",
+          "L52: a consistent, visible location"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "行为变更规范没有识别相关实现、配套规范或测试工件的位置。",
+        "evidence": [
+          "L1: ## ADDED Requirements",
+          "L3: ### Requirement: User can set theme preference",
+          "L40: ### Requirement: User can change theme from the UI"
+        ]
+      }
+    },
+    "main:9a56a6d9ec8d527e": {
+      "V1": {
+        "score": "2",
+        "reason": "跨平台主题变更有可检查的显示、存储、根属性和系统配色结果。",
+        "evidence": [
+          "L20: stored theme preference",
+          "L52: correct `data-theme` attribute",
+          "L76: display in dark theme"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "文中指定平台、选择值、重启和系统配色条件，足以执行检查。",
+        "evidence": [
+          "L26: Light",
+          "L75: desktop application is running with preference set to System and the OS is in dark mode"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "修改和新增要求与平台特定启动、切换及系统色彩场景对应。",
+        "evidence": [
+          "L45: Theme application works on desktop and mobile",
+          "L61: the user toggles the theme on the desktop application",
+          "L62: persisted to `localStorage`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "修改型规范指向已有主题义务和实现函数，但未指明基线文件或函数所在文件；目标未检查。",
+        "evidence": [
+          "L1: ## MODIFIED Requirements",
+          "L47: `apply_theme_to_document` function"
+        ]
+      }
+    },
+    "main:7d7f7640d55fa2b8": {
+      "V1": {
+        "score": "2",
+        "reason": "核心功能规范给出导出格式、分页、拖动、翻译与搜索的可观察验收结果。",
+        "evidence": [
+          "L18: array of {id, timestamp, language, text, translation}",
+          "L30: load 50 entries at a time",
+          "L72: debounced 300ms"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "翻译延迟目标小于一秒，但没有指定硬件、输入长度或测量条件，难以稳定验收。",
+        "evidence": [
+          "L56: facebook/nllb-200-distilled-600M",
+          "L64: <1s additional after transcription"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事连接验收项，格式例子和文件结构进一步对应导出设计。",
+        "evidence": [
+          "L15: .srt (SubRip), .vtt (WebVTT)",
+          "L80: SRT Format Example",
+          "L154: SRT/VTT/TXT/JSON export"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文件结构将导出、翻译和历史行为映射到具体预期实现文件；目标未检查。",
+        "evidence": [
+          "L154: export.rs",
+          "L157: nllb.rs",
+          "L163: HistoryList.tsx"
+        ]
+      }
+    },
+    "main:a1b8ec9aceb694c0": {
+      "V1": {
+        "score": "2",
+        "reason": "稳定性规范以指定模块测试、CI 步骤、通知和文档内容提供可观察结果。",
+        "evidence": [
+          "L20: All tests pass with `cargo test`",
+          "L31: cargo check → cargo test",
+          "L47: Toast stack max 3 visible, oldest dismissed first"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "测试模块、80% 行覆盖、CI 触发及通知数量和时长均有具体检查条件。",
+        "evidence": [
+          "L21: Minimum 80% line coverage on critical modules",
+          "L30: Runs on push to main and PRs",
+          "L42: auto-dismiss 5s"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "测试、CI 和通知故事分别与验收清单、技术注记和最终检查相连。",
+        "evidence": [
+          "L20: All tests pass with `cargo test`",
+          "L63: built-in `#[cfg(test)]` with `cargo test`",
+          "L107: `cargo test` — all pass"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范具体定位模块、CI 工作流和通知实现文件；目标未检查。",
+        "evidence": [
+          "L14: `audio/buffer.rs`",
+          "L29: `.github/workflows/ci.yml`",
+          "L68: `src/components/ui/Toast.tsx`"
+        ]
+      }
+    },
+    "main:be5c7788af83dc08": {
+      "V1": {
+        "score": "2",
+        "reason": "转录规范的控制、字幕、模型、历史和设置行为均有可观察结果。",
+        "evidence": [
+          "L16: Ctrl+Shift+S toggles capture",
+          "L29: Overlay auto-hides after 5 seconds of silence",
+          "L74: History is persisted in SQLite"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "语音结束后 500ms 的字幕目标缺少模型、设备和音频负载条件，难以形成可重复性能验收。",
+        "evidence": [
+          "L26: within 500ms of speech ending",
+          "L49: Tiny/Base/Small/Medium/Large-v3"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事通过数据流、IPC 命令和测试策略连接组件职责及检查。",
+        "evidence": [
+          "L14: Start Capture",
+          "L233: `start_capture`",
+          "L261: Start capture → speak → see text in overlay"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范将功能映射至具体源文件，并列出测试目标；这些文件未检查。",
+        "evidence": [
+          "L172: capture.rs",
+          "L191: db.rs",
+          "L249: `audio/buffer.rs`: Ring buffer operations"
+        ]
+      }
+    },
+    "main:4c4dc706023dd0c6": {
+      "V1": {
+        "score": "2",
+        "reason": "人类游戏模式对命令、状态、地图和终局展示提供可观察结果，基础规则委托既有环境。",
+        "evidence": [
+          "L60: o jogador digita `status`",
+          "L61: o jogo exibe: posição atual, direção",
+          "L129: mesmo ambiente (`WumpusWorldEnv`)"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "新增界面的多数场景可检查，但全部游戏动作沿用既有环境规则，其基线未在本次检查。",
+        "evidence": [
+          "L111: aceitar os seguintes comandos de texto",
+          "L129: mesmo ambiente (`WumpusWorldEnv`)",
+          "L130: as mesmas regras se aplicam a ambos"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "游戏、状态和地图故事各有独立测试与验收场景，并映射到功能要求。",
+        "evidence": [
+          "L80: visitando 3 células",
+          "L81: exatamente essas 3 células",
+          "L121: aceitar o comando `map`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范识别应复用 WumpusWorldEnv，但没有定位其文件或测试；相关实现未检查。",
+        "evidence": [
+          "L129: `WumpusWorldEnv`",
+          "L154: flag `--human`"
+        ]
+      }
+    },
+    "main:51b9070f1a310f96": {
+      "V1": {
+        "score": "2",
+        "reason": "算法比较规范给出选择、同种子结果、指标与调试输出等可观察行为。",
+        "evidence": [
+          "L22: defaults to BFS",
+          "L38: final score, number of steps taken, and number of distinct cells visited"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "保持既有 BFS 行为是核心要求，但逐字节相同的比较基线是未检查的当前实现，本文不足以确定全部预期输出。",
+        "evidence": [
+          "L70: byte-for-byte identical to the current implementation",
+          "L92: all current tests continue to pass unchanged"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "同种子比较故事与对应功能要求相连。",
+        "evidence": [
+          "L29: exactly the same randomly generated world (same seed)",
+          "L75: same `--seed` value to initialise the environment"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范识别现有 _find_path 和测试作为兼容性依赖，但未给出源文件或测试位置；目标未检查。",
+        "evidence": [
+          "L73: `_find_path`",
+          "L92: all current tests continue to pass unchanged"
+        ]
+      }
+    },
+    "main:648448846ac3ae48": {
+      "V1": {
+        "score": "2",
+        "reason": "射箭规范以是否开火、尖叫、信念更新与调试得分展示可观察行为。",
+        "evidence": [
+          "L23: does NOT fire speculatively",
+          "L77: SHOOT action MUST appear in the per-step log"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "唯一候选位置的定义对非臭味感知的使用前后不一致，导致某些候选集合和开火时机缺乏唯一判定规则。",
+        "evidence": [
+          "L72: consistent with all observed Stench and non-Stench percepts",
+          "L100: adjacent to every stench cell seen so far AND was never visited safely"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "射箭触发和信念更新连接用户故事、形式要求与成功标准。",
+        "evidence": [
+          "L20: pinpoint a single cell as the Wumpus's location with certainty",
+          "L71: when, and only when, the Wumpus's location can be determined with certainty"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范关联算法比较 feature 003 和项目宪章，但仅用名称或编号识别，没有提供可导航位置；目标未检查。",
+        "evidence": [
+          "L31: project constitution",
+          "L47: comparison feature (feature 003)"
+        ]
+      }
+    },
+    "main:bb2b5d9d1ceb8334": {
+      "V1": {
+        "score": "2",
+        "reason": "历史视图规范给出摘要、逐步记录、比较表和空历史等可观察结果。",
+        "evidence": [
+          "L53: exatamente N registros de passo",
+          "L54: número do passo, posição, direção",
+          "L78: uma tabela com uma linha por episódio"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "一秒摘要和两秒比较的性能目标给出数量，但没有设备或运行负载条件，无法稳定复现验收。",
+        "evidence": [
+          "L129: menos de 1 segundo",
+          "L133: até 50 episódios na mesma sessão é exibida em menos",
+          "L134: de 2 segundos"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "逐步历史与比较的场景、字段要求和成功标准形成内部连接。",
+        "evidence": [
+          "L46: a lista de passos",
+          "L104: registrar, para cada passo",
+          "L135: 100% dos passos executados"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "规范依赖现有 CLI 和代理，但没有定位具体实现、测试或配套规范工件。",
+        "evidence": [
+          "L112: decisões do agente",
+          "L144: entry point já existente"
+        ]
+      }
+    },
+    "main:058551a125ae95e9": {
+      "V1": {
+        "score": "2",
+        "reason": "会话规范对工作区隔离、提交失败、分页去重和紧凑界面给出可观察结果。",
+        "evidence": [
+          "L23: ignores that result",
+          "L42: permits retry without creating a duplicate conversation",
+          "L76: instead of rendering the identifier twice"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "新会话标题要求有界，但没有给出最大长度或确定界限的方法，不能判断边界输入的结果是否符合要求。",
+        "evidence": [
+          "L30: derives a bounded conversation title",
+          "L68: bounded size of 30"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "工作区隔离、分页和提交义务均连接条件、结果及故障场景。",
+        "evidence": [
+          "L63: Paginated persisted message timeline",
+          "L72: `beforeMessageId` page",
+          "L84: localized retry state"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范依赖既有后端分页契约和认证操作，但没有定位接口规范或代码；目标未检查。",
+        "evidence": [
+          "L64: backend message-page contract",
+          "L87: existing authenticated market conversation action"
+        ]
+      }
+    },
+    "main:0afd13134c795b93": {
+      "V1": {
+        "score": "2",
+        "reason": "标记变更规范给出事件点、聚合计数、弹窗内容、窄屏回退和键盘访问等可观察行为。",
+        "evidence": [
+          "L17: one notification marker with compact count treatment",
+          "L44: direction, severity, confidence, event time",
+          "L70: keyboard-focusable controls outside the canvas"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "重要事件强调有具体处理示例，但 high-priority 事件的判定标准未定义，无法确定哪些输入必须加强显示。",
+        "evidence": [
+          "L23: represents a high-priority event",
+          "L24: stronger visual emphasis"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "标记、详情、响应式和可访问性要求均与对应场景和结果相连。",
+        "evidence": [
+          "L35: Marker-triggered annotation popup",
+          "L39: clicks an annotation marker",
+          "L40: opens a compact annotation detail popup"
+        ]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "规范提及后端注释与图表，但未定位相关 API 契约、实现或测试工件。",
+        "evidence": [
+          "L7: backend annotations are available",
+          "L44: event detail link"
+        ]
+      }
+    },
+    "main:0f62f422cc396d4d": {
+      "V1": {
+        "score": "U",
+        "reason": "默认外观可通过类名检查，但保持各工作流原有业务行为的结果依赖未审查的现有实现或基线。",
+        "evidence": [
+          "L8: does not reset default content padding or gap",
+          "L30: preserve the business behavior of each affected workflow",
+          "L39: behavior remain unchanged"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "布局覆盖条件可检查，但验证业务行为不变需要具体旧行为和比较基线，本文未提供且依赖未检查。",
+        "evidence": [
+          "L21: MAY set width or max-width classes",
+          "L34: flow and disabled confirm behavior remain unchanged",
+          "L49: filtering, selection, pending state, and save behavior remain unchanged"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "外观约束与例外布局及各业务工作流的保留条件直接连接。",
+        "evidence": [
+          "L16: Dialog overrides are layout-only",
+          "L21: width or max-width classes",
+          "L22: does not add unrelated visual styling classes"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范将默认外观连接到共享 dialog 组件路径；业务基线未检查，不能据此验证保留行为。",
+        "evidence": [
+          "L4: `@/components/ui/dialog`",
+          "L30: preserve the business behavior of each affected workflow"
+        ]
+      }
+    }
+  }
+}

@@ -311,10 +311,17 @@ def compare(args):
         if "_batch" not in path.name:
             runs[path.stem] = json.loads(
                 path.read_text(encoding="utf-8"))["documents"]
-    sources = {"original": {d["id"]: {k: {"score": v}
-                                      for k, v in d["original"].items()}
-                            for d in docs}}
+    has_original = ["original" in d for d in docs]
+    if any(has_original) and not all(has_original):
+        raise ValueError("Original scores must be present for all documents or none.")
+    sources = {}
+    if all(has_original):
+        sources["original"] = {d["id"]: {k: {"score": v}
+                                         for k, v in d["original"].items()}
+                               for d in docs}
     sources.update(runs)
+    if len(sources) < 2:
+        raise ValueError("At least two complete scoring runs are required.")
     names = list(sources)
     summaries, per_group = [], {}
     with (args.output / "score_comparison.csv").open(
@@ -323,16 +330,16 @@ def compare(args):
         writer.writerow(["id", "group", "tool", "item"] + names)
         for d in docs:
             for item in ITEMS:
-                writer.writerow([d["id"], d["group"], d["tool"], item] +
+                writer.writerow([d["id"], d.get("group", "all"), d["tool"], item] +
                                 [sources[n][d["id"]][item]["score"]
                                  for n in names])
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            rows = [(item, d["group"], sources[a][d["id"]][item]["score"],
+            rows = [(item, d.get("group", "all"), sources[a][d["id"]][item]["score"],
                      sources[b][d["id"]][item]["score"])
                     for d in docs for item in ITEMS]
             summaries.append(summarize(a, b, rows))
-            for group in sorted({d["group"] for d in docs}):
+            for group in sorted({d.get("group", "all") for d in docs}):
                 per_group[f"{a} vs {b} | {group}"] = summarize(
                     a, b, [r for r in rows if r[1] == group])["by_item"]["ALL"]
     result = {"summaries": summaries, "by_group": per_group,

@@ -1,0 +1,366 @@
+{
+  "documents": {
+    "main:a25ed1559dc0c8ca": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格 specs/005-user-profile-settings/spec.md 覆盖资料与设置；密码强度指示器要求中、强等级，但未给出区分等级的可观察规则，无法判断这些输出是否正确。",
+        "evidence": [
+          "L41: the password strength indicator shows \"weak\" and specific unmet criteria are highlighted.",
+          "L187: System MUST display a password strength indicator (weak/medium/strong) in real-time as the user types."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "密码验证和图片尺寸可检查，但敏感接口限流未指定次数、时间窗口或其他判定条件，不能确定限流是否达标。",
+        "evidence": [
+          "L166: System MUST reject uploads exceeding 5MB with a clear error message.",
+          "L186: System MUST enforce password requirements: minimum 8 characters, at least 1 uppercase letter, at least 1 digit, at least 1 special character.",
+          "L226: System MUST apply rate limiting on sensitive endpoints (password change, email change)."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "照片、密码、主题等故事把用户操作连接到对应的验收结果和功能要求，可沿具体行为导航。",
+        "evidence": [
+          "L20: 1. **Given** a logged-in user on the Settings page, **When** they click \"Change Photo\" and select a valid JPG/PNG/WebP image under 5MB, **Then** a circular preview of the image is displayed before confirmation.",
+          "L171: System MUST display a circular preview of the selected image before upload confirmation.",
+          "L185: System MUST verify the current password before allowing a password change."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确将现有上下文和页面级编辑器列为扩展或注入目标，目标可按名称定位；仅审阅输入中的文本，未检查代码目标或验证其实现。",
+        "evidence": [
+          "L253: The existing `AuthContext`, `ThemeContext`, and `LanguageContext` will be extended rather than replaced.",
+          "L257: code editors exist inline in pages (Problem, DuelRoom, SketchpadPage, CanvasEditor). The editor theme preference will need to be injected into each of these page-level editors."
+        ]
+      }
+    },
+    "main:dd0eae140371aa91": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格 specs/003-interview-ai-domains/spec.md 涵盖领域面试与评分报告；报告格式可检查，但评分与录用结论缺少质量判定标准，无法区分评价是否恰当。",
+        "evidence": [
+          "L47: an overall score out of 100, per-competency scores, identified strengths, improvement areas with recommended resources, and a hiring verdict (Hire / Maybe / No Hire).",
+          "L147: The scoring logic will be driven by the AI's evaluation of the conversation (prompt-based), not by a separate scoring algorithm."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "问题相关性设有90%目标和用户抽样，但未定义相关性判断标准或抽样程序，难以复现通过判定。",
+        "evidence": [
+          "L110: The AI MUST ask open-ended questions (not multiple choice) specific to the selected domain and difficulty.",
+          "L136: 90% of AI-generated questions are relevant to the selected domain and sub-topics, as validated by user sampling."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "选择流程和面试报告的故事分别连接了具体场景、功能要求和可观察结果。",
+        "evidence": [
+          "L23: 4. **Given** all three choices are made, **When** they press \"Start Interview\", **Then** a new interview session is created with the selected parameters.",
+          "L108: System MUST disable the \"Start Interview\" button until all 3 selections are made.",
+          "L117: The scoring report MUST include per-competency breakdown, strengths, improvements, and a verdict (Hire / Maybe / No Hire)."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档明确将已有 InterviewSession 数据模型指定为扩展目标，并指出复用现有面试模块；这些目标未在输入外检查，无法验证代码关系。",
+        "evidence": [
+          "L144: The existing AI Interview module (with text and voice messaging) will be reused and extended, not rebuilt from scratch.",
+          "L148: The existing `InterviewSession` data model will be extended with new fields (domain, difficulty, language, verdict) rather than replaced."
+        ]
+      }
+    },
+    "main:c62263cda86acb32": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格 specs/003-the-preview-must/spec.md 包含预览保真和交互；返回设计模式时数据保留还是重置仍待澄清，不能判定该核心交互的正确结果。",
+        "evidence": [
+          "L36: 1. **Given** a form with repeatable table rows in preview mode, **When** the designer clicks \"Add Row\", **Then** a new row is inserted with proper styling and functionality",
+          "L77: System MUST maintain data entered in preview mode when toggling back to designer mode [NEEDS CLARIFICATION: should preview changes persist or reset?]"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "纸质表单视觉偏差虽给出2px阈值，却未规定纸质参考与预览的缩放、对齐和测量条件，难以重现比较。",
+        "evidence": [
+          "L16: visually comparing it to the paper form reference.",
+          "L92: Preview mode forms visually match paper form references with ≤2px deviation in spacing/padding measurements"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "重复行操作的场景、对应功能要求和成功标准形成可恢复的内部连接。",
+        "evidence": [
+          "L37: 2. **Given** a table with multiple rows in preview, **When** the designer clicks \"Remove\" on a specific row, **Then** that row is deleted and remaining rows renumber correctly",
+          "L74: Remove Row functionality in preview mode MUST delete the target row and update any dependent row numbering or calculations",
+          "L93: 100% of Add/Remove button interactions in preview mode complete successfully without errors"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文档依赖纸质参考和生产运行视图作对照，但未指定可定位的参考文件或运行视图实现，跨产物连接不完整；目标未检查。",
+        "evidence": [
+          "L16: visually comparing it to the paper form reference.",
+          "L70: Preview mode MUST render forms with identical spacing, padding, and margins as the production/runtime view"
+        ]
+      }
+    },
+    "main:dbfab7938e9fb215": {
+      "V1": {
+        "score": "1",
+        "reason": "行为与设计规格 specs/001-designer-implement-please/spec.md 覆盖表单设计、导出和运行；预览是否交互仍未决定，无法判定该承诺功能的完成状态。",
+        "evidence": [
+          "L70: Preview the form layout",
+          "L207: System MUST provide a preview mode to visualize the form layout [NEEDS CLARIFICATION: Should preview be interactive or static?]"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "表单保存和提交有可观察场景，但授权对象与预览交互条件尚未确定；外部 DSL 及其模式也未审阅，不能据此验证完整导出契约。",
+        "evidence": [
+          "L159: System MUST [NEEDS CLARIFICATION: user authentication/authorization not specified - who can create/edit/submit forms?]",
+          "L207: System MUST provide a preview mode to visualize the form layout [NEEDS CLARIFICATION: Should preview be interactive or static?]",
+          "L234: System MUST generate YAML that validates against DSL v0.1 JSON schema"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "设计、提交与运行的故事、场景和要求相互对应，提供可导航的行为至验收连接。",
+        "evidence": [
+          "L85: 4. **Given** a form with multiple widgets configured, **When** user clicks \"Save Draft\", **Then** the form definition is persisted as draft and can be reopened for editing",
+          "L140: System MUST allow users to save form definitions as drafts for later editing",
+          "L155: System MUST validate data against form constraints before submission"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "输入明确指向设计文档路径，并将 YAML 导出连接到 DSL v0.1 模式；这些外部目标未检查，不能认定其支持或验证了规格。",
+        "evidence": [
+          "L6: User description: \"designer-implement - Please read doc/spec/designer.md and implement\"",
+          "L234: System MUST generate YAML that validates against DSL v0.1 JSON schema",
+          "L327: DSL v0.1 specification must be finalized and accessible"
+        ]
+      }
+    },
+    "main:25f39034f587fa8e": {
+      "V1": {
+        "score": "1",
+        "reason": "行为与测试基础设施规格 specs/009-oauth-e2e-tests/spec.md 覆盖模拟供应商及 CI；要求捕获 OAuth 回归，但未界定应覆盖哪些回归或怎样证明覆盖。",
+        "evidence": [
+          "L21: 2. **Given** a PR modifies OAuth-related code, **When** CI runs, **Then** OAuth E2E tests catch regressions before merge",
+          "L125: All 29 OAuth E2E tests in `oauth-flow.spec.ts` pass in CI"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "运行时限和连续运行次数可检查，但全部 OAuth 错误场景的测试覆盖率缺少确定的场景清单及对列出的开放问题的判定结果。",
+        "evidence": [
+          "L93: What happens when OAuth state token expires between initiation and callback (typically 10 minutes)?",
+          "L95: What happens if the same authorization code is used twice (replay attack)?",
+          "L128: 100% of OAuth error scenarios have corresponding passing tests"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "模拟 Google、Apple 与错误处理的故事分别对应验收场景和模拟服务器要求，测试使能也连接到 CI 目标。",
+        "evidence": [
+          "L36: the mock provider returns a valid authorization URL with state token",
+          "L103: System MUST provide a mock OAuth server that responds to OAuth initiation requests with valid authorization URLs",
+          "L125: All 29 OAuth E2E tests in `oauth-flow.spec.ts` pass in CI"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "现有 OAuth 测试文件有明确路径，并被指定为解除跳过及在 CI 通过的对象；测试文件和辅助函数未检查，关系仅为文本层面的追踪。",
+        "evidence": [
+          "L14: 650+ lines of OAuth E2E tests exist (`frontend/e2e/oauth-flow.spec.ts`) but are **completely skipped**",
+          "L112: All previously skipped OAuth tests (650+ lines in oauth-flow.spec.ts) MUST be enabled and passing",
+          "L139: The existing test helpers (`simulateOAuthCallback`, `generateMockOAuthTokens`) provide a good foundation"
+        ]
+      }
+    },
+    "main:6ef414e2b7f64150": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格 specs/016-topic-management/spec.md 包含创建、生命周期、发现和分析；参与者多样性指标未定义如何从道德基础资料得出，无法判断显示值是否正确。",
+        "evidence": [
+          "L93: the system displays perspective diversity (e.g., \"23% progressive, 31% conservative, 46% moderate viewpoints\")",
+          "L180: System MUST calculate and display participant diversity metrics based on user moral foundation profiles when available"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "重复主题检测给出80%文本匹配和85%准确率，但没有定义匹配算法、标注真值或评估样本，因此无法稳定评定阈值。",
+        "evidence": [
+          "L148: System MUST validate topic titles for uniqueness within a similarity threshold (80% text match) and suggest existing similar topics before allowing creation",
+          "L218: Duplicate topic detection suggests existing similar topics with 85% accuracy based on title and description text similarity"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "创建、状态管理和合并均有故事、场景和相应功能要求，行为与验收之间可直接追踪。",
+        "evidence": [
+          "L38: the topic status changes to \"Archived\" and it no longer appears in default topic listings",
+          "L155: Archived (read-only, hidden from default listings)",
+          "L186: System MUST allow moderators to merge two topics by designating primary and secondary topics, moving all discussions from secondary to primary"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文档列出验证、标签、审核和通知系统等相关依赖，但未给出可定位的具体规格或代码目标；这些依赖未检查，连接仍不完整。",
+        "evidence": [
+          "L232: - **User Verification System**: Topic creation requires users to have completed verification (FR-030 depends on existing verification levels)",
+          "L235: - **Notification System**: Status changes and merges trigger notifications to participants (requires notification delivery infrastructure)"
+        ]
+      }
+    },
+    "main:acda6b9af84a8018": {
+      "V1": {
+        "score": "1",
+        "reason": "行为与设计规格 specs/002-ai-feedback-synthesis/spec.md 覆盖实时反馈、适应和模型质量；减少干预频率的触发与期望幅度未定义，难以判断适应行为是否满足要求。",
+        "evidence": [
+          "L40: intervention frequency decreases over time (adaptive model)",
+          "L160: System MUST reduce intervention frequency for users who consistently demonstrate high-quality communication (based on revision patterns, trust scores, positive pattern frequency)"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "检测精度和召回率虽然给出阈值，但未定义人工标注标准和测试集构成，主观谬误及炎症性语言判定无法可靠复核。",
+        "evidence": [
+          "L187: System MUST maintain >90% precision on fallacy detection (low false positive rate)",
+          "L188: System MUST maintain >75% recall on inflammatory language detection (catch most cases)",
+          "L189: System MUST re-evaluate model quality monthly using held-out test sets"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "谬误和语气反馈的故事、阈值、功能要求及模型组件建立了可导航的内部对应关系。",
+        "evidence": [
+          "L67: only high-confidence cases (>85%) trigger feedback, with specific reframing suggestions.",
+          "L114: System MUST apply confidence thresholds: 80% minimum for displaying feedback to users, 85% for tone/inflammatory feedback due to higher subjectivity",
+          "L235: **Tone Analyzer**    | Sentiment + emotion model         | <150ms"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "要求谬误说明链接学习资源并按保留测试集评估模型，但没有给出具体资源或测试集标识；相关目标均未检查，难以导航或核对。",
+        "evidence": [
+          "L127: System MUST provide fallacy-specific educational explanations with links to learning resources",
+          "L189: System MUST re-evaluate model quality monthly using held-out test sets"
+        ]
+      }
+    },
+    "main:25708dd009ff8df7": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格 specs/004-voice-reference-navigation/spec.md 的引用跳转、上一集返回及常见失败反馈都有可观察的输入与结果；未验证实际实现。",
+        "evidence": [
+          "L20: 1. **Given** the user is listening to an episode where the current transcript segment contains a reference link, **When** the user says \"play reference\" or \"jump to reference\", **Then** the referenced episode loads and begins playing from the start",
+          "L36: Episode A resumes at the position where they left off",
+          "L68: Provide audio feedback: \"Referenced episode not found\""
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "语音识别和电池耗电设有百分比，但安静环境、设备及背景耗电基线等条件未定义，结果无法一致比较。",
+        "evidence": [
+          "L129: Voice recognition MUST have accuracy of at least 90% for supported commands in quiet environments",
+          "L130: Battery impact of continuous listening MUST be under 5% per hour when app is in background"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "跳转、历史返回的故事与验收场景、命令要求和成功标准形成直接对应。",
+        "evidence": [
+          "L36: Episode A resumes at the position where they left off",
+          "L86: System MUST support voice command \"play previous\" to return to previous episode in playback history",
+          "L139: Users can return to previous episode via voice command with 100% success rate when previous episode exists in history"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确依赖 feature 003 的引用导航；该规格已在同一输入中审阅，其引用跳转与历史返回内容支持所述关系，其他平台与代码依赖未检查。",
+        "evidence": [
+          "L156: Requires existing reference navigation functionality (feature 003-reference-navigation)",
+          "L158: Requires existing playback history manager for \"play previous\" functionality"
+        ]
+      }
+    },
+    "main:6070596251971130": {
+      "V1": {
+        "score": "U",
+        "reason": "行为规格 specs/006-voice-commands-list/spec.md 要求两平台展示全部受支持命令，输入内 feature 004 可提供部分命令，但完整现有命令清单未提供，无法判断全部展示的满足条件。",
+        "evidence": [
+          "L40: Voice Commands section MUST list all currently supported voice commands",
+          "L97: Based on feature 004 (voice-reference-navigation), the initial list includes:"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "列出短语及不横向滚动可检查，但不截断目标依赖未定义的标准设备尺寸，用户测试成功率也未规定受试者和测试条件。",
+        "evidence": [
+          "L45: Voice commands list MUST be readable without requiring horizontal scrolling",
+          "L72: Each voice command entry is readable without truncation on standard device screen sizes",
+          "L74: User testing shows 90% of users can successfully find and read the voice commands list"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "设置中发现命令的故事、两平台要求和具体展示文案直接关联，可检查哪些短语及说明要呈现。",
+        "evidence": [
+          "L22: each command shows the voice phrase(s) to say and what action it performs",
+          "L43: Voice Commands section MUST include \"play reference\" / \"jump to reference\" command",
+          "L100: Description: \"Navigate to the episode referenced in the current transcript segment\""
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "初始列表明确指向 feature 004；已审阅同一输入中的该规格，其四个引用及返回短语支持此文本连接，但未检查实际平台命令实现。",
+        "evidence": [
+          "L97: Based on feature 004 (voice-reference-navigation), the initial list includes:",
+          "L99: **\"Play reference\"** or **\"Jump to reference\"**",
+          "L102: **\"Play previous\"** or **\"Jump to previous\"**"
+        ]
+      }
+    },
+    "main:6534533312c95f67": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格 specs/003-reference-navigation/spec.md 对 Android 转录链接的解析、播放、离线与返回给出可观察结果；本判断仅针对文本，不代表实现已验证。",
+        "evidence": [
+          "L20: the referenced episode loads and begins playing from the start",
+          "L52: Episode A resumes at the position where they left off",
+          "L63: Ignore non-episode links (leave as non-clickable text)"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "URL 形式和触摸目标尺寸明确，但三秒播放目标仅称正常网络条件，未定义网络及设备环境，无法稳定复现性能判定。",
+        "evidence": [
+          "L76: System MUST extract the episode ID from reference URLs in the format `https://released.strollcast.com/episodes/{episode-id}/{episode-id}.mp3` or `.m4a`",
+          "L84: minimum 48dp per Android guidelines",
+          "L114: begin playing within 3 seconds (assuming normal network conditions)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "点击链接、写入历史和离线播放的验收场景直接对应功能要求和成功标准。",
+        "evidence": [
+          "L22: the app plays the local copy instead of streaming",
+          "L81: System MUST prefer local downloaded copies of referenced episodes over streaming when available",
+          "L116: Users can navigate to referenced episodes offline when those episodes are pre-downloaded (100% success rate for downloaded content)"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指定转录界面、播放器视图模型和仓库为相关现有实现目标；这些代码目标未在输入外检查，不能确认实现或依赖是否存在。",
+        "evidence": [
+          "L130: Requires existing transcript display functionality in Android app (TranscriptScreen.kt)",
+          "L131: Requires existing playback controls (PlayerViewModel)",
+          "L132: Requires existing episode API integration (PodcastRepository)"
+        ]
+      }
+    }
+  }
+}

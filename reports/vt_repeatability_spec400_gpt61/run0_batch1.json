@@ -1,0 +1,224 @@
+{
+  "documents": {
+    "main:4be6405ebe10ba0e": {
+      "V1": {
+        "score": "1",
+        "reason": "行为规格兼设计与任务；全文覆盖表达式、迁移及后续 preset 修订。核心条件表达式一处要求 value 必填，另一处却以缺失 value 的表达式演示否定，导致该输入的可接受结果无法唯一判定。",
+        "evidence": ["L110: * `value` — обязателен. Подставляется когда condition satisfied.", "L420: * **Negation** — `else` покрывает: для \"NOT X = Y\" пиши `{\"#if\": {\"and\":[\"@x\"], \"else\": Y}}`"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "表达式输入的判断条件大体可测试，但谓词参数允许动态替换，而正则又要求加载时编译，未定义含运行时变量的正则在加载及替换后如何校验。该差异影响合法模板及错误时机的判定。",
+        "evidence": ["L198: Аргументы predicate'ов (literal в equality, элементы `#in`/`#notIn`, regex в", "L199: `#matches`) могут содержать `@var` placeholder'ы — walker substitute'ит их", "L726:     - `#matches` regex компилируется (`regexp.Compile` без ошибок)."]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "规格将 map 展开与数组替换规则明确关联至对应测试和验收矩阵，也说明后续 preset 阶段的范围。内部连接足以从行为导航至验证。",
+        "evidence": ["L376: Поведение:", "L800: 1. `TestIf_MapSpread_AndTrue_NoElse_Merges` — `and:[bool true]`, value есть, else", "L950: 8. **Phase 8 — preset substitute unification (post-Phase-7 amendment).**"]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档明确关联实现文件、测试文件、生命周期规格和需更新的参考文档，目标可识别。依据限制未检查目标，因此只确认文本链接而不确认目标支持关系或实现情况。",
+        "evidence": ["L359: «unknown var»). См. `core/template/vars_default.go`, `template_validate.go`.", "L561: ### Инвалидация кэшированного шаблона при апгрейде (SPEC 046)", "L794: ### `core/template/substitute_test.go` (EDIT)"]
+      }
+    },
+    "main:5689907791a77804": {
+      "V1": {
+        "score": "1",
+        "reason": "这是限定于订阅解析改进的提案兼任务说明，排除了 Clash YAML；全文中 VMess 非 JSON 路径要求经 ParsedNode 转换，但未说明示例各字段应形成哪些可观察输出。仅凭这里无法完整判定该输入的转换是否满足提议。",
+        "evidence": ["L5: Зафиксировать **узкий** набор улучшений для `core/config/subscription`: типичные варианты query и форматов `vmess://`, которые встречаются в подписках и должны корректно превращаться в outbound **sing-box**.", "L52: - **Смысл:** часть провайдеров кодирует в base64 не JSON, а строку вида `cipher:uuid@host:port` и опционально query.", "L54: - **Сделать:** после неудачного JSON — второй путь разбора → `ParsedNode` / `Query` → существующий `buildOutbound`."]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "VMess 的 h2 条目同时给出映射到 HTTP+TLS 和直接报错两种方案，未确定验收时应采用哪种行为。其余部分依赖未审阅的既有 023 及实现，故不能据此补足选择条件。",
+        "evidence": ["L71: - **Сделать (рекомендация):** маппить `net=h2` на **`transport.type: http`**", "L72: - **Альтернатива:** явный отказ с сообщением «net=h2: конвертируйте подписку или используйте узел вручную», пока нет тестового сервера.", "L7: Ориентир — официальная документация sing-box (ниже — сверка по пунктам) и уже принятая у нас логика"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各改进项把问题、期望转换和实施目标相连，实施顺序进一步按条目编号关联这些工作。就提案角色而言，内部导航充分。",
+        "evidence": ["L64: - **Сейчас:** в [`parseVMessJSON`](../../core/config/subscription/node_parser_vmess.go) `xhttp` сводится к `ws`", "L65: - **Сделать:** для `net` ∈ {`httpupgrade`, `xhttp`} собирать **`transport.type: httpupgrade`**", "L114: 3. **C:** п. 3.4–3.5 — VMess `httpupgrade`/`xhttp` и `h2` → `http` + TLS по §3.5."]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "提案把具体改进关联到既有 023、解析代码和 sing-box 文档。链接目标可识别但均未检查，不推断其内容或实现符合要求。",
+        "evidence": ["L7: Ориентир — официальная документация sing-box (ниже — сверка по пунктам) и уже принятая у нас логика [**023**](../023-F-C-SUBSCRIPTION_TRANSPORT_VLESS_TROJAN/SPEC.md)", "L38: - **Сейчас:** в [`uriTransportFromQuery`](../../core/config/subscription/node_parser_transport.go) нет ветки для строки `httpupgrade`.", "L36: - **Документация:** [V2Ray Transport — HTTPUpgrade](https://sing-box.sagernet.org/configuration/shared/v2ray-transport/)"]
+      }
+    },
+    "main:5aad91532dc1ac3e": {
+      "V1": {
+        "score": "2",
+        "reason": "全文是 Linux 可执行文件发现行为规格兼验收任务：PATH 优先、回退及安装目标均有可观察结果，其他平台明确不变。核心义务能够区分满足与违反。",
+        "evidence": ["L11: 1. **`exec.LookPath(\"sing-box\")`** — если в `PATH` найден исполняемый файл с таким именем, использовать **его полный путь**", "L12: 2. **Иначе** — текущее поведение: **`filepath.Join(ExecDir, \"bin\", sing-box)`**", "L27: - [x] Установка ядра средствами лаунчера по-прежнему нацелена на локальный `bin/`, системный бинарник из пакета не затирается неожиданно."]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "Linux 有无 PATH 命中、下载目标及不改变 Windows/macOS 的评估条件均有界定。未运行测试或检查其他平台的既有实现。",
+        "evidence": ["L14: Платформы **Windows и macOS** — без изменений логики (как сейчас).", "L18: - Порядок приоритета строго: сначала `LookPath`, при отсутствии — локальный `bin/`.", "L26: - [x] На Linux без `sing-box` в `PATH` поведение как раньше: ожидание файла в `<ExecDir>/bin/sing-box`."]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "问题、Linux 选择顺序与验收条目按对应行为相互连接。安装不能覆盖系统二进制也有直接验收检查。",
+        "evidence": ["L5: Пользователи ставят **sing-box из пакета дистрибутива**", "L18: - Порядок приоритета строго: сначала `LookPath`, при отсутствии — локальный `bin/`.", "L25: - [x] На Linux при установленном в `PATH` `sing-box` вкладка Core показывает версию и позволяет запуск без обязательной копии в `bin/` лаунчера."]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档将问题关联到 issue，并指定规范、发布说明和实现报告等相关产物。目标均未审阅，因此没有验证 issue 或产物内容。",
+        "evidence": ["L5: Лаунcher сейчас ожидает бинарник только в `<каталог_лаунчера>/bin/sing-box`", "L21: - Язык UI и кода — **SPECS/CONSTITUTION.md**.", "L30: - [x] Заполнен **IMPLEMENTATION_REPORT.md** в этой папке."]
+      }
+    },
+    "main:6020010ebd6366d3": {
+      "V1": {
+        "score": "U",
+        "reason": "全文是来源编辑器与全局 outbound 的行为规格和设计，主要排除及 expose 结果可观察，但局部 select 与 auto 的验收明确依赖未提供的 PLAN。该关联的完整预期结果未在所供材料中可充分核对，因此整体判断保留。",
+        "evidence": ["L40: | **Локальный select** | Маркер **`WIZARD:select`** или **`WIZARD:selector`**; тип обычно **`selector`**. Аналогично auto; связь auto–select по тегам — **PLAN.md**. |", "L64: - [x] Локальный select с локальным auto — `default` на auto, список outbounds селектора по SPEC/PLAN.", "L65: - [x] **`exclude_from_global`** исключает ноды источника из пула для **каждого** **`ParserConfig.outbounds`**"]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "过滤器测试依赖现有 `matchesFilter` 的完整语义，局部组细节也委托 PLAN 和 ParserConfig 文档；这些目标未获提供或审阅。虽然本文给出合成字段及 OR/AND 组合，不能据此确认所有影响验收的条件。",
+        "evidence": ["L56: 4. Локальные **auto/select** в JSON — как обычные элементы **`proxies[i].outbounds`**, формат согласовать с **ParserConfig.md**", "L120: 2. **Expose-кандидат** (тег локальной группы, напр. `1:auto`) перед добавлением в эффективный список", "L123:    - **`host`**, **`scheme`**, **`label`**, **`fragment`** — **пустые строки**"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "新字段的效果、过滤规则、UI 控件与验收条目明确互相引用，支持从需求导航到其验证和决定。",
+        "evidence": ["L27: | **`expose_group_tags_to_global`**", "L63: - [x] При **`expose_group_tags_to_global`** теги локальных групп — кандидаты", "L116: ### §5. `expose_group_tags_to_global` и `ParserConfig.outbounds[].filters`"]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档指定 PLAN、ParserConfig 文档及过滤代码作为实现和格式关联目标。目标未审阅，因此不声称目标已兑现这些关系。",
+        "evidence": ["L16: 3. Обновить **`docs/ParserConfig.md`** (и при необходимости шаблоны) — в **PLAN.md** перечень правок документации.", "L88: Детали кода — **PLAN.md**.", "L120: **`outbound_filter.go`**"]
+      }
+    },
+    "main:842c4b329f9fafca": {
+      "V1": {
+        "score": "2",
+        "reason": "全文是四类下载失败时统一人工下载对话框的行为及设计规格。对话框内容、资源对应链接与文件夹以及验收结果均可观察。",
+        "evidence": ["L9: Унифицированная подсистема: при любой неуспешной загрузке перечисленных ресурсов показывать однотипный диалог с:", "L27:    - **sing-box** — при ошибке `DownloadCore` (Core Dashboard): ссылка на https://github.com/SagerNet/sing-box/releases, папка `bin/`.", "L35: - [ ] При ошибке загрузки sing-box, wintun, шаблона или SRS показывается диалог с ссылкой (и кнопкой копирования ссылки), а также кнопкой открытия папки."]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "四类触发点及其下载 URL 和目标目录均已列出，验收明确要求链接、复制按钮和目录按钮。通用组件的可选参数不妨碍对这四类具体场景检查。",
+        "evidence": ["L23:    - опционально: гиперссылка «Open download page» (открывает URL в браузере) и справа от неё кнопка с иконкой копирования (копирует URL в буфер обмена);", "L29:    - **wizard_template.json** — при ошибке загрузки шаблона", "L30:    - **SRS (rule-set файлы)** — при ошибке `DownloadSRS` в визарде: ссылка на первый URL из правила, папка `bin/rule-sets/`."]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "目标、四类资源要求和共同验收条件清楚相连；组件参数也连接到显示行为。",
+        "evidence": ["L19: 1. **Единая точка отображения** — одна функция (например, `ShowDownloadFailedManual`), вызываемая из всех мест неуспешной загрузки.", "L35: - [ ] При ошибке загрузки sing-box, wintun, шаблона или SRS показывается диалог с ссылкой", "L42: - **ShowDownloadFailedManual**: параметры `window`, `title`, `downloadURL`, `targetDir`"]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "统一对话框被明确连接至 `internal/dialogs`、下载调用点和 URL 常量包，目标可定位。未审阅任何代码，文本关联不证明实际接入。",
+        "evidence": ["L31: 4. **Реализация** — диалог в `internal/dialogs`: функция `NewCustom`", "L27:    - **sing-box** — при ошибке `DownloadCore` (Core Dashboard)", "L44: - Константы URL: `internal/constants` (SingboxReleasesURL, WintunHomeURL)."]
+      }
+    },
+    "main:ace51e9829960c02": {
+      "V1": {
+        "score": "1",
+        "reason": "全文是 Diagnostics 三标签日志查看器的行为和设计规格；大部分数据源、刷新和上限可观察。Core 要显示每条日志的级别，却未给出核心日志行到级别的判定规则，不能可靠判断显示是否正确。",
+        "evidence": ["L20:   - **Core**: содержимое из файла `logs/sing-box.log` (tail), кнопка «Refresh», автообновление раз в 5 секунд при активной вкладке Core, визуальная индикация уровня по парсингу строки; фильтр по уровню не используется.", "L31: - Уровень критичности каждой записи виден (цвет, иконка или подпись)."]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "Core 日志的级别解析没有提供格式、映射或不能解析时的处理条件，故给定一条核心日志时无法确定正确标记。五秒刷新与 300 条限制则有明确评估条件。",
+        "evidence": ["L20:   - **Core**: содержимое из файла `logs/sing-box.log` (tail), кнопка «Refresh», автообновление раз в 5 секунд при активной вкладке Core, визуальная индикация уровня по парсингу строки; фильтр по уровню не используется.", "L39: - Ограничение: до 300 строк (событий) в отображении на каждой вкладке."]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "三个数据源与其标签、更新方式及验收条目逐项对应，架构决定进一步连接 Core 文件和定时器行为。",
+        "evidence": ["L18: - В окне логов — **три вкладки**:", "L30: - Пользователь открывает окно логов с вкладки Diagnostics.", "L38: - Обновление вкладки Core: по кнопке «Refresh» и автообновление по таймеру раз в 5 секунд при активной вкладке Core"]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确指出 Internal 和 API 的代码入口及 Core 的日志文件，足以识别相关实现或数据产物。目标未审阅，无法证实实际接口和格式。",
+        "evidence": ["L23:   - **Internal**: только перехват в `debuglog.Log()` (sink), в реальном времени при открытом окне.", "L24:   - **Core**: только файл `logs/sing-box.log`", "L25:   - **API**: только перехват в `api.writeLog()` (sink в месте генерации)"]
+      }
+    },
+    "main:e190579106133ef0": {
+      "V1": {
+        "score": "1",
+        "reason": "全文是 preset bundles 的行为、设计、迁移及后续 UI 修订规格；默认 ru-direct 的 GeoIP 值在定义中为 true，而默认展开示例却要求 false 和不输出。对同一默认输入无法唯一判定核心输出。",
+        "evidence": ["L384:     { \"name\": \"geoip_enabled\", \"type\": \"bool\", \"default\": \"true\",", "L445: State: `{kind: \"preset\", ref: \"ru-direct\", enabled: true, body: {vars: {}}}`.", "L453: geoip_enabled     = \"false\"  → if=[\"geoip_enabled\"] неактивен — geoip-ru НЕ эмитится"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "bundle DNS 本地标签的评估条件不一致：通用规则和示例使用冒号，但解析伪代码使用句点。对同一 preset 与本地标签无法确定应核对哪个 DNS 引用值。",
+        "evidence": ["L219: При build все локальные tag'и переименовываются `<preset_id>:<local_tag>`.", "L744:        resolved = \"<preset_id>.\" + varValue   // bundled → prefix", "L479:   \"server\":   \"ru-direct:yandex_udp\" }"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "结构、展开管线、具名示例和 golden 测试相连接；后附 UI 修订也明确连接统一顺序与验收。存在内容冲突不抹除这些可导航关系。",
+        "evidence": ["L339: Адаптация LxBox `ru-direct` preset'а в наш формат.", "L1023: | `core/build/preset_expand_test.go` | substitute с разными varsMap'ами, if/if_or filtering, tag prefixing, dns_servers filter, outbound sentinels |", "L1172: - [ ] `config.json::route.rules[]` эмитится в порядке `state.rules[]`"]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "依赖规格、迁移测试、展开测试和模板均有可识别目标并与相应工作连接。它们没有在本次评阅中打开，因此不确认实际支持关系。",
+        "evidence": ["L5: **Depends on:** SPEC 045 (state/config decoupling), SPEC 046 (pinned RequiredTemplateRef), SPEC 052 (connections redesign).", "L1028: | `core/state/migrate_v5_v6_test.go` | миграция: custom_rules → rules[], selectable_rule_states → preset-refs |", "L1152: 6. **Template** (`bin/wizard_template.json`):"]
+      }
+    },
+    "main:b0b0225f2231a3b6": {
+      "V1": {
+        "score": "1",
+        "reason": "全文是起重机远程优先、安全超时和持续发送的行为规格。远程命令停止或超时后何时恢复本地摇杆控制未定义，影响安全控制输出的验收。",
+        "evidence": ["L4: El sistema MUST priorizar las señales recibidas vía remota (web/UART) sobre las señales analógicas locales (Joysticks)", "L17: - **THEN** el Arduino Nano asume la desconexión del cliente web, establece el comando actual a `S` (Stop) y detiene los motores afectados", "L26: - **THEN** la interfaz web envía inmediatamente la petición GET `/cmd?c=S` una única vez"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "超时要求依据是否收到新的 web 命令，场景却以串口是否收到任何字符为条件；其他串口字符能否续期未明确。该差异会改变断连测试的输入条件及预期停机时刻。",
+        "evidence": ["L12: El Arduino Nano MUST detener cualquier movimiento instanciado de forma remota si no recibe un nuevo comando web en un plazo máximo establecido.", "L16: - **AND** transcurren 500 ms sin recibir ningún nuevo carácter por el puerto Serial", "L24: - **THEN** la interfaz web envía la petición GET `/cmd?c=F` cada 200 ms de forma ininterrumpida"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每项控制行为都紧邻具体 WHEN/THEN 场景，明确连接远程覆盖、失联停机及持续发送各自的检查。",
+        "evidence": ["L3: ### Requirement: Prioridad de Control", "L14: #### Scenario: Pérdida de conexión web", "L22: #### Scenario: Mantener botón pulsado en la web"]
+      },
+      "T2": {
+        "score": "0",
+        "reason": "此行为变更涉及 Arduino 和 ESP32 的控制及接口，但全文没有可定位的配套规格、源码或测试产物关联。设备和 HTTP 端点本身不是具体产物链接。",
+        "evidence": ["L9: - **THEN** el Arduino Nano ignora la entrada analógica y mueve el carro hacia atrás según el comando serial", "L20: Para mantener viva la orden de movimiento, la interfaz web del ESP32 MUST enviar la orden repetidamente mientras el usuario mantenga pulsado el botón.", "L24: - **THEN** la interfaz web envía la petición GET `/cmd?c=F` cada 200 ms de forma ininterrumpida"]
+      }
+    },
+    "main:1603a6f055b5a5ca": {
+      "V1": {
+        "score": "2",
+        "reason": "全文是计时设置、滑块、计时盘及统计显示的行为规格；保存值、显示、更新和统计结果均可观察。对不足十分钟的格式，具体示例明确采用 5:39。",
+        "evidence": ["L5: The input SHALL display the current duration in `MM:SS` format when not focused", "L10: - **THEN** each timer badge SHALL display the stored duration as `MM:SS` (e.g. 25:00 for 1500 s, 5:39 for 339 s)", "L20: - **THEN** the duration SHALL be saved as 339 seconds and the badge SHALL display `5:39`"]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "滑块要求四舍五入到最近整分钟，但没有定义恰好半分钟时的方向；统计场景标题提到 30 秒向上，却只给出 39 秒的示例。因而至少滑块的 5:30 验收条件不确定。",
+        "evidence": ["L54: The timer duration slider SHALL continue to operate at 1-minute granularity.", "L54: Editing the badge SHALL update the slider thumb to the nearest whole minute.", "L89: #### Scenario: Sub-minute remainder rounds up at 30 seconds"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各项要求下的具名场景直接连接输入与保存、显示或定时器结果，滑块和统计各有对应边界例子。",
+        "evidence": ["L17: #### Scenario: Entering a valid MM:SS value and pressing Enter saves it", "L61: #### Scenario: Entering a sub-minute value updates the slider to nearest minute", "L94: #### Scenario: Sub-minute remainder rounds down below 30 seconds"]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文档通过 `apply_settings` 和 `timer:reset` 隐含指向实现接口，但未给出包含它们的文件、配套规格或测试，相关产物难以直接定位。没有检查目标或其支持关系。",
+        "evidence": ["L73: When a timer duration setting is changed while the timer is idle (not running, no elapsed progress), the main window's timer dial SHALL update", "L73: This is achieved by emitting a `timer:reset` event with the updated snapshot after `apply_settings` is called."]
+      }
+    },
+    "main:29fa264a1c190495": {
+      "V1": {
+        "score": "U",
+        "reason": "全文是 WebSocket 计时事件的增量行为规格，新事件及无客户端场景有可观察消息。它还要求既有 `roundChange` 和 `state` 格式不变，但未提供或审阅原协议格式，无法完整判定兼容性义务。",
+        "evidence": ["L10: - **THEN** all connected WebSocket clients SHALL receive `{ \"type\": \"started\", \"payload\": { \"total_secs\": <n> } }`", "L52: - **THEN** all connected WebSocket clients SHALL receive `{ \"type\": \"reset\" }`", "L61: The `paused`, `resumed`, and `reset` message types SHALL be added to the existing protocol without altering the `roundChange` or `state` message formats."]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "新消息的触发条件和载荷明确，但兼容检查需要未提供的旧消息格式与既有客户端基线。没有审阅这些依赖，不能断言整体评估条件充分。",
+        "evidence": ["L23: - **WHEN** the user pauses a running timer", "L24: - **THEN** all connected WebSocket clients SHALL receive `{ \"type\": \"paused\", \"payload\": { \"elapsed_secs\": <n> } }`", "L66: - **THEN** connected clients SHALL still receive `{ \"type\": \"roundChange\", \"payload\": <TimerSnapshot> }` in the same format as before this change"]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每种事件义务直接关联对应触发场景及消息格式，reset 后获取状态和兼容性也各有场景。内部行为到验收的导航明确。",
+        "evidence": ["L31: ### Requirement: Server broadcasts resumed event when timer resumes", "L35: #### Scenario: Client receives resumed message on resume", "L54: #### Scenario: Client requests state after reset"]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "文档明确依赖既有 WebSocket 协议和 TimerSnapshot，却没有给出基线协议或测试的具体产物位置，跨产物连接仅可隐含恢复。相关目标未审阅，也无法验证其支持关系。",
+        "evidence": ["L61: The `paused`, `resumed`, and `reset` message types SHALL be added to the existing protocol without altering the `roundChange` or `state` message formats.", "L66: - **THEN** connected clients SHALL still receive `{ \"type\": \"roundChange\", \"payload\": <TimerSnapshot> }` in the same format as before this change"]
+      }
+    }
+  }
+}

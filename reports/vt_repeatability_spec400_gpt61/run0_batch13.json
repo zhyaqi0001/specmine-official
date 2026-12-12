@@ -1,0 +1,297 @@
+{
+  "documents": {
+    "main:0029754779fc4c6e": {
+      "V1": {
+        "score": "1",
+        "reason": "这份通知系统行为规格为持久化和推送等流程提供可观察结果，但要求支持的 32 种通知并非都定义了触发事件和接收者，无法区分这些类型是否正确触发。已通读全文，未推断实现正确性。",
+        "evidence": [
+          "L20: 1. **Given** any module has an event to notify about, **When** it calls `NotificationEmitter.emit({ userId, type, category, priority, title, message, actionUrl?, entityId?, entityType?, senderId?, senderName?, senderPhoto? })`, **Then** a `Notification` document is created in MongoDB with `isRead: false, isArchived: false, createdAt: now()`",
+          "L183: - **FR-004**: System MUST support 32 notification types across 7 categories: hackathon (8), duel (5), discussion (5), submission (4), canvas (3), achievement (4), system (3)",
+          "L196: - **FR-017**: System MUST integrate with hackathon scheduler to emit lifecycle notifications (starting, active, ended)"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "推送延迟有计时阈值，但从持久化还是从触发事件开始计时会改变验收结果，文中没有明确两者的适用关系。已通读全文，相关实现未检查。",
+        "evidence": [
+          "L21: 2. **Given** the target user is connected via WebSocket, **When** NotificationEmitter persists the notification, **Then** the notification payload is pushed to socket room `user:{userId}` via event `notification:new` within 500ms",
+          "L212: - **SC-001**: Notifications are delivered via WebSocket within 500ms of the triggering event (measured by timestamp diff between event creation and `notification:new` socket emission)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "通知行为规格把偏好设置、免打扰场景与对应功能要求和成功条件通过共同条件与结果实质连接，足以在文内追踪。已通读全文。",
+        "evidence": [
+          "L25: 6. **Given** current server time is within the user's configured quiet hours AND priority ≠ `critical`, **When** NotificationEmitter is called, **Then** the notification is persisted but NOT pushed via WebSocket — it appears on next page load",
+          "L192: - **FR-013**: System MUST suppress WebSocket push during quiet hours for non-critical notifications (persist only)",
+          "L218: - **SC-007**: Quiet hours correctly suppress WebSocket push but NOT persistence (100% of quiet-hour notifications appear on next page load)"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确将通知触发连接到可识别的现有队伍操作及其目标页面；这是文本层面的跨工件追踪，而非实现验证。已通读全文，目标方法和页面未检查。",
+        "evidence": [
+          "L86: 4. **Given** user joins a team via code or solo, **When** `joinTeamByCode` / `joinSolo` completes, **Then** team captain receives `hackathon_team_joined` notification (medium, actionUrl: `/hackathon/{id}/lobby`)",
+          "L197: - **FR-018**: System MUST integrate with hackathon team operations to emit team-joined/left notifications to captain"
+        ]
+      }
+    },
+    "main:1a444dbcb9f64266": {
+      "V1": {
+        "score": "2",
+        "reason": "排行榜行为规格给出可观察的胜率、当前用户排名和语言筛选结果，满足其核心结果检查需要。已通读全文，不以此断言实现正确。",
+        "evidence": [
+          "L27:    **Then** the player's row shows \"10\" wins, \"5\" losses, and \"66.7%\" Win Rate.",
+          "L85:    **Then** I see only players who have submitted code in Python during duels, ranked by",
+          "L113: - **FR-003**: The system MUST provide the currently logged-in user's global rank position."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "语言榜要求按使用该语言的对局胜率排名，却未说明同一对局存在多次或多语言提交时如何确定所用语言，无法稳定构造预期排名。已通读全文，现有提交和对局数据实现未检查。",
+        "evidence": [
+          "L85:    **Then** I see only players who have submitted code in Python during duels, ranked by",
+          "L86:    their winrate in duels where they used Python.",
+          "L153: - The duel language data can be derived from existing `Submission` records or from the"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各用户故事将目标与独立检查及具体验收场景相连，胜率公式又连接到功能要求和成功标准，能导航核心行为与验收。已通读全文。",
+        "evidence": [
+          "L27:    **Then** the player's row shows \"10\" wins, \"5\" losses, and \"66.7%\" Win Rate.",
+          "L111: - **FR-002**: Win Rate MUST be calculated as `(Won / (Won + Lost)) * 100`, displayed",
+          "L112:   with one decimal place (e.g., \"73.2%\"). When `Won + Lost = 0`, Win Rate MUST be \"0.0%\"."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格将当前排名卡的数据缺陷明确连接到可识别的现有 `/leaderboard/me` 接口，并指出需返回的资料；接口目标未检查，不能据此验证实现。已通读全文。",
+        "evidence": [
+          "L44: **Why this priority**: The current user card exists in the UI but receives incomplete data",
+          "L45: from the API (`/leaderboard/me` does not return username, profile image, or duel stats),",
+          "L49: and verify the \"Your Position\" card shows the correct rank, username, avatar, ELO, wins,"
+        ]
+      }
+    },
+    "main:4350a28e27f302ba": {
+      "V1": {
+        "score": "1",
+        "reason": "语音交互规格可以检查录音与播放状态，但核心语音输出要求的自然程度和转写是否可理解没有给出足以判定通过或失败的质量标准。已通读全文，未检查外部服务。",
+        "evidence": [
+          "L30: Après que l'IA a répondu textuellement dans le chat, un bouton lecture (▶) apparaît à côté de chaque message IA. En cliquant dessus, la réponse est lue à voix haute avec une voix naturelle. L'utilisateur peut aussi activer la lecture automatique dans les préférences pour que chaque nouvelle réponse IA soit lue automatiquement.",
+          "L95: - **FR-003**: Le système DOIT transcrire l'audio utilisateur en texte (Speech-to-Text) en supportant le français et l'anglais.",
+          "L117: - **SC-002**: 95% des transcriptions en français et anglais dans un environnement calme sont compréhensibles sans modification manuelle."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "95% 转写可理解率缺少样本选择、评判者及可理解性的判定程序，安静环境也未操作化，因此数字不足以复现验收。已通读全文，未检查语音提供商或测试数据。",
+        "evidence": [
+          "L117: - **SC-002**: 95% des transcriptions en français et anglais dans un environnement calme sont compréhensibles sans modification manuelle.",
+          "L127: - Le module `VoiceService` backend existant gère déjà les appels STT et TTS vers un provider cloud (Google Cloud Speech / TTS). La présente spécification ne modifie pas le provider."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "规格将可选预览故事直接连接到编辑、发送和重录的验收场景及功能要求，行为与验收关系可恢复。已通读全文。",
+        "evidence": [
+          "L62: Après la transcription d'un message vocal, le texte transcrit est montré à l'utilisateur avec les options \"Envoyer\" et \"Réenregistrer\". L'utilisateur peut aussi éditer le texte avant envoi.",
+          "L71: 2. **Given** l'utilisateur est en mode prévisualisation, **When** il modifie le texte et clique \"Envoyer\", **Then** le texte modifié est envoyé comme prompt à l'IA (pas le texte original).",
+          "L101: - **FR-009**: Le système DOIT proposer un mode prévisualisation optionnel permettant de voir le texte transcrit avant de l'envoyer, avec des actions \"Envoyer\", \"Modifier\" et \"Réenregistrer\"."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确把前端语音集成连接到已有 `VoiceService` 和两个可识别的后端接口。已通读全文，但未检查这些外部目标是否确实存在或支持该关系。",
+        "evidence": [
+          "L127: - Le module `VoiceService` backend existant gère déjà les appels STT et TTS vers un provider cloud (Google Cloud Speech / TTS). La présente spécification ne modifie pas le provider.",
+          "L128: - Les endpoints backend `POST /:id/voice` et `GET /:id/messages/:index/audio` existent déjà — la spécification concerne principalement l'intégration frontend (enregistrement, UI, états, lecture audio)."
+        ]
+      }
+    },
+    "main:485ba547c064db78": {
+      "V1": {
+        "score": "1",
+        "reason": "黑客松行为规格对赛程、提交和计分给出可观察场景，但结果页承诺展示获得的徽章与成就，除首杀示例外未定义获得条件，不能判断其他授予结果是否正确。已通读全文。",
+        "evidence": [
+          "L281: 4. **Given** participant submits to Problem A after 45 minutes with 2 prior wrong attempts, **When** it's accepted, **Then** penalty = 45 + (2 × 20) = 85 minutes.",
+          "L387: After a hackathon ends, participants can view: final rankings with reveal animation (if they missed it), their team's detailed statistics, per-problem analysis (time taken, attempts, comparison to median), and earned badges/achievements.",
+          "L397: 3. **Given** the team achieved first blood on Problem A, **When** viewing results, **Then** a \"First Blood\" badge is highlighted for that problem."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "查重以 AST 相似度超过 80% 触发标记，但未定义相似度计算或对照判定方式，使同一对提交的验收结果无法稳定复现。已通读全文，未检查外部查重实现。",
+        "evidence": [
+          "L188: After a hackathon ends, an admin can trigger an anti-plagiarism scan that compares all submissions per problem using AST-based similarity analysis. Flagged pairs (similarity > threshold) are shown in a review interface where the admin can view both solutions side-by-side.",
+          "L197: 2. **Given** a completed scan, **When** two teams' submissions have >80% AST similarity, **Then** they appear in the flagged pairs list with similarity percentage."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "规格把罚时澄清、参与者提交示例和排行榜排序规则连接起来，也为管理及参与者流程提供相应验收场景。已通读全文，包括全部功能组和澄清。",
+        "evidence": [
+          "L19: - Q: What penalty should wrong submissions incur? → A: +20 minutes per wrong attempt on a problem that is eventually solved (standard ICPC penalty).",
+          "L281: 4. **Given** participant submits to Problem A after 45 minutes with 2 prior wrong attempts, **When** it's accepted, **Then** penalty = 45 + (2 × 20) = 85 minutes.",
+          "L330: 1. **Given** 10 teams in a hackathon, **When** participant opens scoreboard, **Then** teams are ranked by (1) most solved, (2) least penalty, with rank numbers."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格把重判明确连接到可识别的 `judge-worker` 任务队列，并规定提交与任务的对应关系。已通读全文，未检查该外部组件或验证其实现。",
+        "evidence": [
+          "L139: When a problem's test cases are corrected, an admin can trigger a rejudge for that problem (re-evaluates all teams' submissions). The rejudge process: queues all relevant submissions to the judge-worker, waits for results, then atomically updates the scoreboard. Admin sees rejudge progress in real-time.",
+          "L147: 1. **Given** Problem C with 15 team submissions, **When** admin clicks \"Rejudge Problem C\", **Then** 15 judge-worker jobs are queued."
+        ]
+      }
+    },
+    "main:5b796b6d3bd7704d": {
+      "V1": {
+        "score": "2",
+        "reason": "工作区行为与设计规格给出了按顺序解锁、团队计时、防作弊和聊天的可观察结果，并明确延期范围。已通读全文，不将标称已实现视为实现证据。",
+        "evidence": [
+          "L73: 3. **Given** the team submits AC for Problem A, **When** the verdict WebSocket event arrives, **Then** the challenges list reloads within 500ms, Problem A shows ✓ (Solved), and Problem B becomes unlocked.",
+          "L124: 4. **Given** participant focuses the code editor, **When** they press Ctrl+V, **Then** the paste is prevented, a `paste_attempt` violation is recorded, and the warning overlay appears.",
+          "L154: 2. **Given** the WebSocket gateway receives `team_message`, **When** it processes the message, **Then** it persists it via `HackathonChatService.sendMessage()` and broadcasts `team:message` to all team members in `team:{teamId}` room."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "适用的核心检查定义了 AC 前置条件、团队计时起点、难度时限、防作弊例外和事件窗口，可构造验收输入和预期结果。已通读全文，外部实现未检查。",
+        "evidence": [
+          "L24: - Q1: Should the backend enforce sequential order on submit? → A: **YES** — the backend MUST validate that a team has solved all preceding problems before accepting a submission. `hackathon-submission.service.ts` checks the hackathon's `challengeIds` order and verifies all preceding challenges have an AC verdict.",
+          "L25: - Q2: Anti-cheat blur + tab_switch fire simultaneously on tab switch — should we deduplicate? → A: **YES** — a 500ms debounce window is applied: if a `blur` or `tab_switch` event fires within 500ms of the previous one, it is ignored. This prevents double-counting.",
+          "L28: - Q5: Should the problem timer be per-individual or team-wide? → A: **Team-wide** — the backend stores `problemStartTimes` (JSON) on the `HackathonTeam` model. When `getHackathonChallenges()` is called and the current problem has no start time, the backend auto-sets it. All team members see the same timer value (`startedAt` field in the response)."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文档以 Q1–Q7 明确连接修订澄清、文件级设计和最终决策，支持顺序校验等实质义务的内部追踪。已通读全文，包括修订与范围排除。",
+        "evidence": [
+          "L24: - Q1: Should the backend enforce sequential order on submit? → A: **YES** — the backend MUST validate that a team has solved all preceding problems before accepting a submission. `hackathon-submission.service.ts` checks the hackathon's `challengeIds` order and verifies all preceding challenges have an AC verdict.",
+          "L183: | `backend/src/hackathons/hackathon-submission.service.ts` | Added Q1 sequential enforcement + Q7 solved-problem re-submission blocking in `submitCode()` |",
+          "L264: 2. **Sequential lock is backend-enforced (both read + write)**: The `getHackathonChallenges()` endpoint strips content from locked problems server-side. Additionally, `submitCode()` validates that all preceding challenges are solved before accepting a submission (Q1)."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "技术设计将具体需求连接到明确的模式、服务、网关和前端文件及其职责。已通读全文，但这些文件未检查，因此仅确认文本追踪关系。",
+        "evidence": [
+          "L181: | `backend/prisma/schema.prisma` | Added `anticheatViolations Int` and `problemStartTimes Json?` fields to HackathonTeam |",
+          "L183: | `backend/src/hackathons/hackathon-submission.service.ts` | Added Q1 sequential enforcement + Q7 solved-problem re-submission blocking in `submitCode()` |",
+          "L188: | `frontend/src/pages/HackathonWorkspace.tsx` | Q2: debounce blur/tab_switch; Q3: load persisted violations; Q4: display username; Q5: use backend startedAt; Q7: read-only solved problems |"
+        ]
+      }
+    },
+    "main:6526349ec10dc061": {
+      "V1": {
+        "score": "U",
+        "reason": "全文是未填充的规格模板，功能名称和用户旅程均为空，缺少判断实际功能是否有可观察结果所需的义务。已通读模板，不能根据路径推断其功能。",
+        "evidence": [
+          "L1: # Feature Specification: [FEATURE NAME]",
+          "L25: [Describe this user journey in plain language]",
+          "L33: 1. **Given** [initial state], **When** [action], **Then** [expected outcome]"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "模板只有占位的需求和评估指标，没有实际功能的输入、环境或阈值，故无法判断其评估条件是否充分。已通读全文；示例不作为实际要求。",
+        "evidence": [
+          "L87: - **FR-001**: System MUST [specific capability, e.g., \"allow users to create accounts\"]",
+          "L112: - **SC-001**: [Measurable metric, e.g., \"Users can complete account creation in under 2 minutes\"]"
+        ]
+      },
+      "T1": {
+        "score": "U",
+        "reason": "模板提供故事与验收的框架，但具体义务和结果未填写，无法判断实际功能的相关关系或其适用性。已通读全文，不将示例标题当作实质链接。",
+        "evidence": [
+          "L23: ### User Story 1 - [Brief Title] (Priority: P1)",
+          "L29: **Independent Test**: [Describe how this can be tested independently - e.g., \"Can be fully tested by [specific action] and delivers [specific value]\"]",
+          "L33: 1. **Given** [initial state], **When** [action], **Then** [expected outcome]"
+        ]
+      },
+      "T2": {
+        "score": "U",
+        "reason": "未填模板没有确定的功能范围或真实依赖，无法判断应追踪哪些外部工件；示例用户资料 API 不是已声明的实际目标。已通读全文，未检查外部工件。",
+        "evidence": [
+          "L6: **Input**: User description: \"$ARGUMENTS\"",
+          "L128: - [Dependency on existing system/service, e.g., \"Requires access to the existing user profile API\"]"
+        ]
+      }
+    },
+    "main:81f89aec4067d1be": {
+      "V1": {
+        "score": "1",
+        "reason": "异步判题迁移规格对队列状态和资源限制提供可观察结果，但并发 100 个提交时的“无性能退化”没有界定什么结果构成退化，不能判定通过或失败。已通读全文。",
+        "evidence": [
+          "L30: 1. **Given** a logged-in user on a challenge page, **When** they click \"Submit\", **Then** the backend responds in under 200ms with a submission ID and status \"queued\".",
+          "L101: 3. **Given** user code that exceeds the memory limit (256 MB), **When** executed, **Then** the container is killed and the verdict is \"MLE\" (Memory Limit Exceeded).",
+          "L149: - **SC-004**: The system handles 100+ concurrent code submissions without degradation, with results delivered via WebSocket."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "缓存减少 70% 数据库查询和 100 次以上并发无退化的成功标准未规定比较基线、请求组合或负载持续时间，结果依赖未定义的测试条件。已通读全文，未检查部署环境。",
+        "evidence": [
+          "L149: - **SC-004**: The system handles 100+ concurrent code submissions without degradation, with results delivered via WebSocket.",
+          "L152: - **SC-007**: Cached data reduces database queries for profiles and challenges by at least 70%."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "异步提交故事把响应、状态事件和失败重试与相应功能要求及成功标准联系起来，支持文内行为与验收的导航。已通读全文。",
+        "evidence": [
+          "L30: 1. **Given** a logged-in user on a challenge page, **When** they click \"Submit\", **Then** the backend responds in under 200ms with a submission ID and status \"queued\".",
+          "L119: - **FR-001**: System MUST enqueue code submissions as asynchronous jobs instead of executing them synchronously within the API request lifecycle.",
+          "L146: - **SC-001**: Code submission HTTP responses return in under 200ms (non-blocking), compared to the current 2–10 second synchronous execution."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "迁移方案明确将工作进程容器管理与测试评估连接到可识别的现有 `SandboxService`，并指明将扩展已有 WebSocket 基础设施。已通读全文，但未检查这些目标或验证复用。",
+        "evidence": [
+          "L159: - The existing `SandboxService` logic (Docker container management, test evaluation) will be reused in the Judge Worker with minimal changes.",
+          "L163: - WebSocket infrastructure (Socket.IO) already exists in the project for duels and will be extended for submission status."
+        ]
+      }
+    },
+    "main:9deedada849357ee": {
+      "V1": {
+        "score": "1",
+        "reason": "论坛规格对投票、帖子和通知给出可观察结果，但承诺的 trending 排序没有定义预期排序结果，无法判断该模式输出是否正确。已通读全文。",
+        "evidence": [
+          "L22: Users land on the discussion page and see a list of real posts fetched from the database. They can search by keyword, filter by category or tag, sort by trending/newest/most-voted, and paginate through results. Forum statistics (total posts, active users, solved threads, posts this week) are calculated dynamically.",
+          "L66: 1. **Given** a post with 5 upvotes and 2 downvotes, **When** user views it, **Then** the displayed score is 3.",
+          "L174: - **FR-015**: System MUST support sorting posts by: newest, oldest, most-voted, most-commented, unsolved."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "trending 排序缺少热度计算规则或可用于判断的示例，而限流只规定每小时次数而未界定窗口，使边界情况下的期望结果无法稳定确定。已通读全文，现有页面和后端未检查。",
+        "evidence": [
+          "L22: Users land on the discussion page and see a list of real posts fetched from the database. They can search by keyword, filter by category or tag, sort by trending/newest/most-voted, and paginate through results. Forum statistics (total posts, active users, solved threads, posts this week) are calculated dynamically.",
+          "L183: - **FR-024**: System MUST enforce rate limits per user: max 5 posts/hour, 30 comments/hour, 60 votes/hour. Exceeding a limit rejects the action with a clear retry-after message."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "论坛行为规格把投票故事、具体切换场景与每人一票的功能要求直接关联，其他故事也有对应的验收场景。已通读全文。",
+        "evidence": [
+          "L58: Users can upvote or downvote any post (except their own). Each user gets exactly 1 vote per post. They can toggle their vote off or switch between up/down. The net score (upvotes − downvotes) is displayed.",
+          "L69: 4. **Given** a user who upvoted, **When** they click downvote, **Then** the upvote is removed and a downvote is added (net change: −2).",
+          "L165: - **FR-006**: System MUST allow 1 vote per user per post/comment (upvote, downvote, toggle off, or switch)."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格指出要连接现有 `/discussion` 页面并复用认证与实时通信，但未定位对应代码或其他可识别工件，相关实现关系主要是隐含的。已通读全文，目标未检查。",
+        "evidence": [
+          "L6: **Input**: User description: \"Implement full backend logic and connect the existing frontend of ByteBattle2's Discussion Forum. The frontend page already exists at /discussion with categories, popular tags, search bar, and NEW POST button. Modify the frontend as needed to connect everything.\"",
+          "L210: - The existing authentication system is reused for all write operations — only logged-in users can create, edit, delete, or vote.",
+          "L211: - The existing real-time communication infrastructure is reused for notification delivery."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "documents": {
+    "main:a466f230fe6d73b2": {
+      "V1": {
+        "score": "1",
+        "reason": "这份同行宠物市场行为规范的浏览、购物车及订单有可观察结果，但核心搜索要求只说返回相关结果，没有给出判断相关性的标准，无法稳定区分通过与失败。已通读全文，未检查实现或外部依赖。",
+        "evidence": [
+          "L35: the system returns relevant pet listings from both admin and seller inventory",
+          "L332: Search functionality returns relevant results within 500ms and surfaces desired pet within top 5 results 90% of the time"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "文档要求佣金计算准确并按期支付，但只给出10–15%的范围及每周或每月的备选周期，未定义确定适用费率和周期的规则，无法为具体交易确定预期金额和到期时间。支付处理商等依赖未审阅。",
+        "evidence": [
+          "L277: System MUST calculate and deduct platform commission (10-15%) from seller transactions",
+          "L279: System MUST process seller payouts on defined schedule (weekly/monthly) to verified bank accounts",
+          "L338: Seller payout calculations are accurate with ±$0 variance after commission deduction"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文内用户故事明确将市场行为、独立测试和验收情景组织在一起，需求和成功标准也可按功能连接；这足以导航本行为规范中的相关材料。已通读全文。",
+        "evidence": [
+          "L62: As a customer, I want to add pets and pet accessories to my cart, view cart contents, modify quantities, and remove items",
+          "L66: Can be fully tested by adding/removing items to cart, viewing cart totals, and validating cart persistence.",
+          "L70: 1. **Given** I'm viewing a pet listing, **When** I click \"Add to Cart\", **Then** the pet is added to my cart and a confirmation appears"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范标识了功能分支和支付处理商等关联目标，但未将具体需求连接到可定位的实现、测试或处理商接口，因此跨工件导航不完整。未检查分支或任何外部目标，不能验证其支持关系。",
+        "evidence": [
+          "L3: **Feature Branch**: `001-petstore-core`",
+          "L354: **SC-019**: At least 80% of code is covered by automated tests (unit, integration, E2E)",
+          "L367: Payment processing will be handled through established payment gateway (Stripe, PayPal) - integration complexity is abstract from this spec"
+        ]
+      }
+    },
+    "main:2edb82cb065ef206": {
+      "V1": {
+        "score": "1",
+        "reason": "这份工作区选择行为规范给出登录和切换的可观察结果，但在允许会话中随时切换的同时，将有未保存修改时的处理留为问题，无法判断该关键场景的切换结果是否正确。已通读全文，未检查后端或前端实现。",
+        "evidence": [
+          "L28: Users can view a list of all workspaces they have access to and switch between them at any time during their session",
+          "L37: 2. **Given** a user viewing the workspace selector, **When** the user clicks on a different workspace, **Then** the application switches to that workspace and updates all workspace-dependent content",
+          "L63: What happens when a user switches workspaces while there are unsaved changes in the current workspace?"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "自动加载成功率要求覆盖全部成功登录，但规范同时考虑无可用工作区及加载错误，没有定义这些情况下该指标的评估口径或适用例外，因此无法稳定评判该阈值。后端和认证依赖未审阅。",
+        "evidence": [
+          "L62: What happens when the workspace API endpoint returns an error during login?",
+          "L83: **FR-011**: System MUST display appropriate feedback when a user has no available workspaces",
+          "L98: **SC-003**: 100% of users who log in successfully have a workspace automatically loaded (either last selected or default)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文内自动加载用户故事直接关联其目的、独立测试和具体验收情景，手动切换及加载反馈也按相同结构组织，支持在行为与验收之间导航。已通读全文。",
+        "evidence": [
+          "L12: When a user successfully logs into the application, the system automatically loads their last selected workspace (if one exists) or their default workspace",
+          "L16: Can be fully tested by logging in as a user who has a previously selected workspace and verifying the workspace context is automatically loaded.",
+          "L22: 3. **Given** a user whose last selected workspace no longer exists, **When** the user logs in successfully, **Then** the application loads their default workspace and displays a notification that the previous workspace is unavailable"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范指出已有选择组件、后端工作区接口及认证依赖，并标识功能分支，但没有具体组件路径或接口文档地址，不能直接导航到相关工件。目标均未审阅，无法验证其实际关系。",
+        "evidence": [
+          "L3: **Feature Branch**: `002-workspace-selection`",
+          "L6: The backend endpoints are already implemented. There is a basic component for selecting workspaces",
+          "L121: **Backend Workspace API**: Requires functional endpoints for listing user workspaces, retrieving workspace details, and identifying default workspaces"
+        ]
+      }
+    },
+    "main:487134c364a693ff": {
+      "V1": {
+        "score": "1",
+        "reason": "这份认证行为规范提供注册、登录和退出等可观察情景，但联邦身份与现有账户何时应链接只写了“when appropriate”，没有判定条件，无法区分相关账号链接结果的正确与错误。已通读全文，未审阅身份提供商或实现。",
+        "evidence": [
+          "L68: 3. **Given** a user authenticates via a federated provider for the first time, **When** the authentication completes, **Then** a new account is automatically created for them using their provider profile information.",
+          "L70: 4. **Given** a user has previously linked a federated identity provider, **When** they authenticate via that provider, **Then** they are logged into their existing account.",
+          "L261: **FR-025**: System MUST link federated identity provider accounts to existing user accounts when appropriate."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "令牌刷新失败时的重试次数直接决定何时要求重新认证，但规范仅要求合理次数并将三次作为示例，没有可判定的次数或选择规则。刷新时间窗口虽已给出，也不能解决该失败场景的验收条件。",
+        "evidence": [
+          "L92: the system retries the refresh operation a reasonable number of times before prompting the user to re-authenticate.",
+          "L267: **FR-028**: System MUST retry failed token refresh operations a reasonable number of times (e.g., 3 attempts) before prompting user re-authentication.",
+          "L363: Access tokens are refreshed automatically when they have 5 minutes or less remaining before expiration."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "全文内注册、登录和会话等用户故事分别把目标、独立测试和验收情景明确组织在一起，支持从行为导航到对应检查。已通读全文。",
+        "evidence": [
+          "L12: A new user visits the application and creates an account using their email address and password.",
+          "L16: Can be fully tested by navigating to the registration page, filling out the form with valid data, submitting, and verifying that a new user account is created",
+          "L20: 1. **Given** a new user visits the registration page, **When** they enter valid email, password, and required profile information, **Then** their account is created successfully and they are redirected to the main application area with an active session."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范标识功能分支及Keycloak作为认证集成目标，但没有定位具体接口文档、实现或测试工件，跨工件连接不完整。分支和提供商目标均未审阅，不视为已验证。",
+        "evidence": [
+          "L3: **Feature Branch**: `001-user-auth-system`",
+          "L6: The frontend consumes Keycloak endpoints for all auth operations",
+          "L341: The system integrates with Keycloak as the identity and access management provider, with Keycloak handling token issuance, validation, and revocation operations."
+        ]
+      }
+    },
+    "main:da58104089c32cd1": {
+      "V1": {
+        "score": "1",
+        "reason": "这份Hero背景变更规范可检查背景覆盖与层叠，但鼠标响应是否足够微妙、动画是否平滑及输入延迟是否显著没有可操作的判断标准，无法可靠区分通过与失败。已通读全文，未检查组件实现。",
+        "evidence": [
+          "L8: the Aurora shader effect SHALL render across the full width and height of the Hero section background",
+          "L12: the Aurora shader perspective SHALL subtly respond to mouse coordinates, creating a parallax-like depth effect",
+          "L26: the shader SHALL maintain smooth movements (ideally 60 FPS) without causing significant input lag in the Video Generator UI"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "高DPI场景只把60 FPS称为理想值，也未界定显著输入延迟或测试设备及负载，无法确定性能验收的阈值和条件。组件和运行环境未审阅。",
+        "evidence": [
+          "L22: The shader SHALL use efficient rendering techniques to maintain high frame rates.",
+          "L25: - **WHEN** rendering on high-DPI displays",
+          "L26: - **THEN** the shader SHALL maintain smooth movements (ideally 60 FPS) without causing significant input lag in the Video Generator UI"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "背景组件、层叠和性能要求各自直接组织对应情景，将要求与触发条件和预期结果明确连接。已通读完整变更规范。",
+        "evidence": [
+          "L4: The Hero section SHALL implement the `AuroraBackground` component as the primary visual background layer.",
+          "L6: #### Scenario: Visual Rendering",
+          "L8: - **THEN** the Aurora shader effect SHALL render across the full width and height of the Hero section background"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范点名AuroraBackground组件和Video Generator界面作为实现及交互目标，但未给出其文件路径或对应测试，跨工件连接只能部分定位。未审阅这些目标，无法验证其实际关系。",
+        "evidence": [
+          "L4: The Hero section SHALL implement the `AuroraBackground` component as the primary visual background layer.",
+          "L18: - **WHEN** the Hero section content (Video Generator, text) is rendered",
+          "L26: the shader SHALL maintain smooth movements (ideally 60 FPS) without causing significant input lag in the Video Generator UI"
+        ]
+      }
+    }
+  }
+}

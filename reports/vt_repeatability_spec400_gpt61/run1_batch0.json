@@ -1,0 +1,534 @@
+{
+  "documents": {
+    "main:e492619f39855ca9": {
+      "V1": {
+        "score": "1",
+        "reason": "证据安全行为规范可观察引用与降级，但核心 claim 的支持强度缺少足以区分合格与不合格的判定标准；全文已审，未执行评测。",
+        "evidence": [
+          "L35: - 引用是否能够支持该 claim 的关键含义",
+          "L37: - 当前支持强度是否足以支撑最终表述",
+          "L41: - **THEN** validator 必须将该 claim 判为 weak 或 none，而不能直接视为已充分支撑"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "证据是否覆盖核心 claim 与是否充分影响最终决策，但文本未给出识别核心 claim 和判定支持充分性的可复现条件。",
+        "evidence": [
+          "L17: 系统 MUST 将最终回答中的关键结论显式结构化为 claims",
+          "L30: 系统 MUST 在最终返回前，对每个 core claim 做证据充分性校验",
+          "L54: - **THEN** 最终 decision 必须进入 revise、insufficient_evidence 或 conflict，而不能直接 pass"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "逐条校验、无支持时的决策和验收结果之间存在明确连接。",
+        "evidence": [
+          "L30: 系统 MUST 在最终返回前，对每个 core claim 做证据充分性校验",
+          "L54: - **THEN** 最终 decision 必须进入 revise、insufficient_evidence 或 conflict，而不能直接 pass",
+          "L113: - validator 能为每个 core claim 给出 supportStrength、decision 与原因说明"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规范提到在现有 Day7 结构上演化，但未定位具体伴随规格、代码或评测材料，跨工件关系只能笼统恢复；未检查外部目标。",
+        "evidence": [
+          "L103: - 该规范约束 planner、executor、validator、safe-response、eval 及其对外输出行为",
+          "L104: - 该项目优先在现有 Day7 结构上演化，不重写整套架构",
+          "L106: - 规范同时服务于 CLI、Web Demo 和 eval 流程"
+        ]
+      }
+    },
+    "main:027a73816ab2ce3c": {
+      "V1": {
+        "score": "2",
+        "reason": "运行时行为规范对模型加载、递归收集和别名生成给出可观察返回结果；全文已审，未运行实现。",
+        "evidence": [
+          "L50: `QueryUtils.getAllJoinsOfSelect(Select)` SHALL return a flat list of all Joins reachable from a Select, including nested joins.",
+          "L55: - **THEN** the result contains [A, B, C] in traversal order",
+          "L64: - **THEN** the results are `\"j01\"` and `\"j02\"`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "主要场景给出模型、文件 URI、计数器和调用方式，足以构造可用判断；未检查或执行代码。",
+        "evidence": [
+          "L35: - **GIVEN** a `.model` file at a known path and a ResourceSet from `QueryModelResourceSupport.createQueryResourceSet()`",
+          "L36: - **WHEN** `QueryModel.loadQueryModel(queryLoadArgumentsBuilder().resourceSet(rs).uri(fileUri).name(\"test\").build())` is called",
+          "L62: - **GIVEN** an AtomicInteger initialized to 0"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "运行时要求直接连接到给定输入、操作与预期结果，支持导航到相应检查场景。",
+        "evidence": [
+          "L48: ### Requirement: QueryUtils collects all joins recursively",
+          "L53: - **GIVEN** a Select with Join A, which has child Join B, which has child Join C",
+          "L55: - **THEN** the result contains [A, B, C] in traversal order"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范定位手写运行时目录和生成 API 目录，并分别说明它们与功能的关系；目标未检查，文本链接不证明实现。",
+        "evidence": [
+          "L5: These utilities complement the generated code in `model/src-gen/`.",
+          "L9: Hand-written classes in `model/src/main/java/hu/blackbelt/judo/meta/query/runtime/`:",
+          "L16: - **QueryModel** — fluent builder for loading/building models"
+        ]
+      }
+    },
+    "main:1b966d793264ef9b": {
+      "V1": {
+        "score": "2",
+        "reason": "元模型和代码生成规范将类型、引用、基数和具体方法结果转为可观察检查；全文已审，未执行生成器。",
+        "evidence": [
+          "L61: A Select SHALL contain at least one Target (lowerBound=1) and SHALL reference a `mainTarget`.",
+          "L70: Every Join SHALL have a `partner` (lowerBound=1) and SHALL provide `getBase()` to recursively resolve the root Node.",
+          "L115: - **THEN** all required attributes and references are settable via the fluent API"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "类型和导航示例条件具体，但正文引用模型和生成源而未列出完整枚举及全部必要约束；未审目标，无法判断全范围评价条件。",
+        "evidence": [
+          "L9: The metamodel is defined in `model/model/query.ecore` with namespace URI `http://blackbelt.hu/judo/meta/query`.",
+          "L41: Enumerations: `FunctionSignature` (118+ operations), `ParameterName` (31 entries), `ResultConstraint` (PRECISION, SCALE, MAX_LENGTH).",
+          "L106: The MWE2 workflow (`model/src/workflow/generateModel.mwe2`) SHALL generate from `query.genmodel` into `model/src-gen/`:"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "类层级的属性与约束、操作和对应场景相连，例如 Join 的 partner 和 getBase 链。",
+        "evidence": [
+          "L18:   - **Join** (abstract) — `partner : Node`, `getBase() : Node`",
+          "L70: Every Join SHALL have a `partner` (lowerBound=1) and SHALL provide `getBase()` to recursively resolve the root Node.",
+          "L75: - **THEN** the Select is returned"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "模型文件和 MWE2 工作流被明确指向并说明其定义和生成关系；目标未检查。",
+        "evidence": [
+          "L9: The metamodel is defined in `model/model/query.ecore` with namespace URI `http://blackbelt.hu/judo/meta/query`.",
+          "L106: The MWE2 workflow (`model/src/workflow/generateModel.mwe2`) SHALL generate from `query.genmodel` into `model/src-gen/`:"
+        ]
+      }
+    },
+    "main:a1a9bb0f108fb015": {
+      "V1": {
+        "score": "2",
+        "reason": "验证器规范对有效模型、意外错误、助手注入及缓存规定了可观察结果；全文已审，未检查实现。",
+        "evidence": [
+          "L23: `QueryEpsilonValidator.validateQuery(log, queryModel, scriptRoot)` SHALL execute all EVL rules from the `scriptRoot` URI against the provided `QueryModel` and throw `ScriptExecutionException` on unexpected errors.",
+          "L33: - **THEN** a `ScriptExecutionException` (or `EvlScriptExecutionException`) is thrown with details of unexpected errors",
+          "L77: - **THEN** the wrapped EMF model context uses caching"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "预期错误有示例，但同时接收 expectedWarnings 却未定义警告匹配、缺失或额外警告如何影响成功，无法确定该重要输入下的验收结果。",
+        "evidence": [
+          "L37: `validateQuery` SHALL accept `expectedErrors` and `expectedWarnings` collections. Validation SHALL succeed if all unexpected errors match expected errors, and no expected errors are missing.",
+          "L41: - **WHEN** `validateQuery` is called with `expectedErrors` containing that message",
+          "L42: - **THEN** no exception is thrown"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "执行、注入和 URI 解析的行为均有对应场景和结果，可从要求导航到检查。",
+        "evidence": [
+          "L44: ### Requirement: Validator injects QueryUtils as helper",
+          "L49: - **GIVEN** an EVL rule that calls `queryUtils.getAllJoinsOfSelect(self)`",
+          "L51: - **THEN** the utility method is available and returns the join list"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档指出验证器和 EVL 规则位置及其调用关系，并标识主规则是占位符；目标未检查。",
+        "evidence": [
+          "L9: - **QueryEpsilonValidator** (`model/src/main/java/.../runtime/QueryEpsilonValidator.java`) — static utility that orchestrates validation by:",
+          "L14: - **EVL rule files** in `model/src/main/epsilon/validations/`:",
+          "L15:   - `query.evl` — main model validation constraints (currently a TODO placeholder for JNG-4275)"
+        ]
+      }
+    },
+    "main:e36dc98715fa844f": {
+      "V1": {
+        "score": "2",
+        "reason": "OSGi 设计和行为规范定义服务注册、重复项拒绝及卸载清理等可观察结果；全文已审，未检查实现。",
+        "evidence": [
+          "L26: - **THEN** the `QueryRegisterCallback` loads the model from `model/query.model` and registers a `QueryModel` OSGi service",
+          "L46: - **AND** the duplicate is not registered",
+          "L55: - **THEN** `modelServiceRegistration.unregister()` is called"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "清单头、模型名称和容器版本等关键场景条件足以构造检查；测试是否实际执行未审。",
+        "evidence": [
+          "L24: - **GIVEN** a bundle with MANIFEST header `Query-Models: name=myQuery;file=model/query.model`",
+          "L43: - **GIVEN** a QueryModel \"myQuery\" is already registered",
+          "L63: - **GIVEN** the osgi bundle is provisioned into a Karaf 4.4.7 test container"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "组件职责与跟踪、注册、反注册要求及场景呼应，支持定位对应检查。",
+        "evidence": [
+          "L12:   - Tracks bundles with `Query-Models` manifest header",
+          "L21: `QueryModelBundleTracker` SHALL track bundles that have a `Query-Models` header in their MANIFEST.MF and load the referenced model files.",
+          "L26: - **THEN** the `QueryRegisterCallback` loads the model from `model/query.model` and registers a `QueryModel` OSGi service"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "跟踪器、模型 JAR 和 osgi-itest 工件的职责被明确指向；没有检查代码或测试目标。",
+        "evidence": [
+          "L9: - **osgi module** — Maven bundle packaging using `maven-bundle-plugin`. Exports all `hu.blackbelt.judo.meta.query.*` packages and embeds the model JAR.",
+          "L10: - **QueryModelBundleTracker** (`osgi/src/main/java/.../osgi/QueryModelBundleTracker.java`) — OSGi Declarative Services component",
+          "L15: - **osgi-itest module** — Integration tests using Pax Exam 4.13.5 with Karaf 4.4.7"
+        ]
+      }
+    },
+    "main:a4b5576a5fe24146": {
+      "V1": {
+        "score": "1",
+        "reason": "MVP 行为和验收规格中工件、溯源等可观察，但最佳模型推荐缺少可判定选择是否正确的结果标准；全文已审。",
+        "evidence": [
+          "L162: As an AI engineer, I want the system to recommend the best model per document/query while allowing user override and full trace visibility.",
+          "L169: 1. **Given** auto-select mode is enabled, **When** a query runs, **Then** the system selects a provider/model based on document profile, query intent, and budget policy.",
+          "L271: - **SC-011**: Auto model recommendation and user override behavior are both demonstrated and auditable."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "低置信度升级和五条分块规则是核心验收条件，但正文未列出分块规则，并指向未提供的挑战来源；未审依赖，无法判断评价条件是否已定义。",
+        "evidence": [
+          "L6: **Input**: `docs/TRP1 Challenge Week 3_ The Document Intelligence Refinery.md`",
+          "L109: 1. **Given** Strategy A is selected but page confidence falls below threshold, **When** extraction is evaluated, **Then** the system retries with Strategy B automatically.",
+          "L203: - **FR-013**: System MUST chunk extracted content into LDUs that enforce all five chunking constitution rules."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事把动机、独立检查和场景接到功能需求与量化成果，覆盖分类、提取、溯源和交互等主要组。",
+        "evidence": [
+          "L106: **Independent Test**: Execute extraction on mixed corpus documents and verify strategy routing, confidence score behavior, retries/escalations, and ledger logging per document.",
+          "L199: - **FR-009**: System MUST enforce escalation guard: low confidence in Strategy A/B triggers higher-tier strategy automatically.",
+          "L263: - **SC-003**: Escalation guard triggers automatically on low-confidence cases and is demonstrated in at least one run per applicable class."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范标识挑战来源、配置规则文件及运行工件，并说明它们的用途；来源和配置目标未检查。",
+        "evidence": [
+          "L6: **Input**: `docs/TRP1 Challenge Week 3_ The Document Intelligence Refinery.md`",
+          "L202: - **FR-012**: System MUST create extraction ledger entries in `.refinery/extraction_ledger.jsonl` for every processed document.",
+          "L212: - **FR-022**: System MUST externalize thresholds/rules in `rubric/extraction_rules.yaml` so onboarding new document types is configuration-led."
+        ]
+      }
+    },
+    "main:31f664ab9423ef44": {
+      "V1": {
+        "score": "2",
+        "reason": "文档型变更规范对矩阵文件、列、初始条目和只改文档的范围给出可观察检查；全文已审，未检查变更。",
+        "evidence": [
+          "L8: - **THEN** `docs/webui-parity-matrix.md` exists and describes its purpose as a planning reference for future parity work",
+          "L15: - **THEN** the matrix includes every required roadmap column with no omitted category",
+          "L43: - **THEN** changes are limited to documentation and OpenSpec artifacts"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规范列出必需列、初始高价值条目、风险备注和 diff 审阅条件，可据此核对该文档变更；未执行审阅。",
+        "evidence": [
+          "L11: The matrix SHALL include columns for WebUI or server capability, current plugin support, KOReader value, API feasibility, device risk, recommended priority, and notes or evidence.",
+          "L18: The matrix SHALL include the initial high-value rows identified by the roadmap, including source preferences, extension repositories, completed download history, saved searches, in-library browse filtering, duplicate add warning, category changes, chapter bookmarks, library latest updates, tracking, manga migration, server-side download queue, and WebUI reader behavior.",
+          "L29: - **THEN** the notes identify the uncertainty or required follow-up instead of presenting implementation readiness as guaranteed"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "矩阵的列、证据与范围限制均各自连接到相应验收场景。",
+        "evidence": [
+          "L24: ### Requirement: Feasibility Notes Are Evidence-Oriented",
+          "L25: Each matrix row SHALL include concise notes or evidence that identify known plugin support, known API feasibility, or follow-up validation needed before implementation.",
+          "L29: - **THEN** the notes identify the uncertainty or required follow-up instead of presenting implementation readiness as guaranteed"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范具体定位目标矩阵和路线图，并说明初始条目应对照路线图；两个目标未检查。",
+        "evidence": [
+          "L8: - **THEN** `docs/webui-parity-matrix.md` exists and describes its purpose as a planning reference for future parity work",
+          "L21: - **WHEN** the matrix is reviewed against `docs/superpowers/specs/2026-05-22-plugin-roadmap.md`",
+          "L22: - **THEN** each initial high-value row from Priority 2 is represented with a recommended priority"
+        ]
+      }
+    },
+    "main:06fea95cb761181e": {
+      "V1": {
+        "score": "2",
+        "reason": "Servers 分享 URI 的行为规范对菜单、支持类型、WireGuard 和错误给出可观察结果，并有回解析验收；全文已审，未运行实现。",
+        "evidence": [
+          "L38: - Вторая строка: Copy link — асинхронно сборка URI, буфер обмена; ошибки — диалог / локализованный текст для ErrShareURINotSupported.",
+          "L43: - Для WireGuard в endpoints: **ShareURIFromWireGuardEndpoint**, один peer; несколько peers — ErrShareURINotSupported.",
+          "L54: - Для поддерживаемого outbound ссылка валидна и снова разбирается ParseNode (где покрыто тестами)."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "URI 编码要求以 ParseNode/buildOutbound 的镜像为依据，但正文未给出各协议编码语义；未检查相关实现及关联规格，无法评价完整输入条件。",
+        "evidence": [
+          "L42: - Зеркало к ParseNode / buildOutbound: из map outbound (как в JSON) собрать URI для vless, vmess, trojan, shadowsocks, socks, hysteria2, ssh, wireguard.",
+          "L54: - Для поддерживаемого outbound ссылка валидна и снова разбирается ParseNode (где покрыто тестами).",
+          "L63: - WIREGUARD_URI: SPECS/009-F-C-WIREGUARD_URI"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "问题、右键及解析要求和菜单、URI、错误验收相互对应。",
+        "evidence": [
+          "L19: - По **ПКМ** на строке списка открывать меню.",
+          "L35: - Область ПКМ — вся строка списка: строка оборачивается виджетом, перехватывающим secondary tap.",
+          "L53: - ПКМ по строке открывает меню с типом и Copy link."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "正文定位实现计划与报告、相关 WireGuard/传输规格及文档更新目标，并说明各自关联；未检查目标。",
+        "evidence": [
+          "L5: **Статус:** закрыта (реализовано). Детали реализации — **PLAN.md**, **IMPLEMENTATION_REPORT.md**.",
+          "L63: - WIREGUARD_URI: SPECS/009-F-C-WIREGUARD_URI",
+          "L64: - Транспорты подписки: SPECS/023-F-C-SUBSCRIPTION_TRANSPORT_VLESS_TROJAN"
+        ]
+      }
+    },
+    "main:0a782220678ddbf4": {
+      "V1": {
+        "score": "2",
+        "reason": "macOS 存储变更的提案兼行为规范规定用户数据存放、其他平台不变和 Bundle ID 一致性，均可通过文件与 plist 观察；全文已审。",
+        "evidence": [
+          "L26:   - хранить **пользовательские данные** (как минимум: `bin/` с `config.json`, шаблонами, скачанным ядром, rule-sets, `settings.json`) в каталоге в духе **`~/Library/Application Support/<идентификатор>/`**;",
+          "L31: - **Windows и Linux:** поведение **без изменений** — по-прежнему portable layout относительно `ExecDir`",
+          "L76: - Bundle ID по умолчанию `com.singbox-launcher`; смена идентификатора через согласованный механизм сборки даёт согласованные plist и пути."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "在 .app 模式下的实际识别准则及日志位置明确交由 PLAN 决定；未提供该计划，因此无法完整判定环境条件和可接受路径。",
+        "evidence": [
+          "L45: - Логика «системные каталоги» включается **только на macOS** и **только** когда приложение запущено как **собранный `.app`** (критерий — см. `PLAN.md`",
+          "L51: - Логи — в `~/Library/Logs/<идентификатор>/` **или** согласованное решение в `PLAN.md` с обоснованием"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "丢失数据的动机、存储路径要求与覆盖替换 .app 的验收直接对应。",
+        "evidence": [
+          "L11:   - полная замена `.app` (ошибочная или намеренная) **стирает пользовательские данные**;",
+          "L26:   - хранить **пользовательские данные** (как минимум: `bin/` с `config.json`, шаблонами, скачанным ядром, rule-sets, `settings.json`) в каталоге в духе **`~/Library/Application Support/<идентификатор>/`**;",
+          "L74: - На macOS из установленного `.app` файлы пользователя **не** зависят от перезаписи бинарника в `Contents/MacOS/`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档将具体待决项交给 PLAN，并定位现有路径服务与构建脚本；未检查这些目标，不能验证其内容。",
+        "evidence": [
+          "L45: - Логика «системные каталоги» включается **только на macOS** и **только** когда приложение запущено как **собранный `.app`** (критерий — см. `PLAN.md`",
+          "L83: - Текущие пути: `internal/platform/platform_common.go`, `core/services/file_service.go`.",
+          "L84: - Сборка macOS: `build/build_darwin.sh` (`CFBundleIdentifier`)."
+        ]
+      }
+    },
+    "main:2ba48fdb020ae954": {
+      "V1": {
+        "score": "1",
+        "reason": "遥测提案对 opt-in、事件存储和发送有检查，但承诺的错误限流仅以未确定的 N 表达，无法判断具体错误频率是否合格；全文已审。",
+        "evidence": [
+          "L68: **Важно:** Только коды из allowlist, rate limiting (N ошибок одного типа в час)",
+          "L142: - Rate limiting ошибок: N одного типа в час на client_id",
+          "L182: 3. Rate limiting параметры?"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "错误发送的频率上限 N 尚待决定，影响该已描述功能的验证；不能仅凭 12 小时 heartbeat 推出限流条件。",
+        "evidence": [
+          "L68: **Важно:** Только коды из allowlist, rate limiting (N ошибок одного типа в час)",
+          "L136: - Интервал: раз в 12 часов",
+          "L182: 3. Rate limiting параметры?"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "目标指标、事件字段、允许列表及本地积累和发送验收存在具体连接。",
+        "evidence": [
+          "L54: **Цель:** DAU/WAU/MAU, частота использования, retention",
+          "L103: Relay пропускает только следующие поля. Всё остальное отбрасывается.",
+          "L173: 5. **Allowlist** — только разрешённые поля проходят через relay"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提案明确指出本地遥测数据工件，但未定位实现 relay 或指标聚合的伴随规格、代码或测试，相关跨工件导航不完整；未检查目标。",
+        "evidence": [
+          "L103: Relay пропускает только следующие поля. Всё остальное отбрасывается.",
+          "L126: - `bin/telemetry.json` — метаданные (`client_id`, настройки)",
+          "L127: - `bin/telemetry-events.jsonl` — накопленные события (JSONL)"
+        ]
+      }
+    },
+    "main:2bc9fccf29bba2e2": {
+      "V1": {
+        "score": "2",
+        "reason": "远端 Clash API 行为与设计规范给出连接、切换、并发和冷启动的可观察结果以及手工矩阵；全文已审，未执行。",
+        "evidence": [
+          "L67: - **Connect** — валидация → 3-секундный reachability probe `GET /version` → на failure модал «Endpoint unreachable. Connect anyway? [Yes/No]»",
+          "L286: 6. **Remote стал unreachable после Connect.** Next refresh свалится → red status `ApiStatusLabel` + error toast.",
+          "L325: | Connect → Refresh → Connect другой endpoint в первые 100ms | Refresh старого endpoint'а не пишет в UI (generation-guard) |"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "主机规范化、端口、探测超时和本地/远端状态的矩阵均指定了复现条件；未对外部 Clash API 或实现进行测试。",
+        "evidence": [
+          "L61: - **Host** — hostname или IP. Нормализация в `NormalizeHost`: strip `http://`/`https://` префикса, trim whitespace и trailing `/`, reject `/` и `:` в результате",
+          "L62: - **Port** — `1..65535`, парсится как int.",
+          "L313: | Local не запущен, Set override on `127.0.0.1:9091` (mock mihomo) | Tab enabled, badge 🌐 127.0.0.1:9091, proxy list загружается с mock'а |"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "远端选择、解析器和 generation guard 与对应阶段、单元及手工验收矩阵有直接连接。",
+        "evidence": [
+          "L190: 6. **Generation guard** во всех refresh goroutine'ах",
+          "L246: Главная race-точка: timer-based refresh goroutine'ы вкладки",
+          "L325: | Connect → Refresh → Connect другой endpoint в первые 100ms | Refresh старого endpoint'а не пишет в UI (generation-guard) |"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "文档定位 resolver、调用点和具体单测文件，并说明修改关系；这些代码及测试目标均未检查。",
+        "evidence": [
+          "L110: ### `ui/clash_remote.go` (NEW, ~110 LOC)",
+          "L183: ### `ui/clash_api_tab.go` (EDIT, ~+200 / -25 LOC)",
+          "L229: - `ui/clash_remote_test.go` — unit tests:"
+        ]
+      }
+    },
+    "main:2f9aaeb591090f0d": {
+      "V1": {
+        "score": "1",
+        "reason": "XHTTP 解析、生成和回写均有可见检查，但完整 header 无损回写被列为范围，回写字段表却未包括 headers，验收无法确定何种结果合格；全文已审。",
+        "evidence": [
+          "L14: Цель — после миграции на `sing-box-lx` (SPEC 072) **сквозно** поддержать XHTTP",
+          "L36: - Извлечение и проброс XHTTP-полей в transport-map: `mode`, `host`, `path`, `headers`, `x_padding_bytes`, `no_grpc_header`.",
+          "L146: Deliverable: в `shareuri_helpers.go` исправить `case \"httpupgrade\"` (стр. 149-150) — он должен ставить `type=httpupgrade`, не `xhttp`; добавить `case \"xhttp\":` ставящий `type=xhttp` + `mode`/`path`/`host`/`x_padding_bytes`/`no_grpc_header`."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "正文提供 URI 参数和模式矩阵，但保留 stock 核心时是否降级或拒绝的决策给维护者，无法对该输入环境确定评价预期；SPEC 072 未检查。",
+        "evidence": [
+          "L103: **URI-параметры (что читаем из подписки):** `type=xhttp`, `mode=auto|packet-up|stream-up|stream-one`, `path`, `host`, `xPaddingBytes` / `x_padding_bytes`, `noGRPCHeader` / `no_grpc_header`.",
+          "L156: - Матрица режимов: `mode ∈ {auto, packet-up, stream-up, stream-one}` парсится и эмитится дословно.",
+          "L161: 1. **Реальное решение мейнтейнера: что делать со стоковым ядром.**"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "当前退化问题连接到解析和生成目标，各阶段给出验证步骤，并与核心迁移顺序关联。",
+        "evidence": [
+          "L20: 1. **VLESS / Trojan:** `core/config/subscription/node_parser_transport.go:121-130`",
+          "L123: Verify: unit-тест на VLESS-URI с `type=xhttp&mode=stream-one&path=/x&host=h&xPaddingBytes=100-1000` → `Outbound[\"transport\"]` содержит все поля с `type==xhttp`.",
+          "L179: 2. **SPEC 071 (XHTTP, эта) — ПОСЛЕ 072.**"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范明确指出阻塞依赖 SPEC 072、相关代码和回归测试目标；依赖及代码均未检查，不能验证其实现或契约。",
+        "evidence": [
+          "L5: **Depends on:** **SPEC 072** (миграция ядра на `sing-box-lx` v1.13.13-lx.1) — **обязательная** зависимость.",
+          "L57: | `core/config/subscription/node_parser_transport.go` (стр. 121-130) | `uriTransportFromQuery`: разделить `case \"xhttp\", \"httpupgrade\"`",
+          "L153: - Unit: парсер VLESS/Trojan/VMess (фазы 1-2), эмиттер (фаза 3), round-trip (фаза 4)."
+        ]
+      }
+    },
+    "main:3723dd605b8a9b0d": {
+      "V1": {
+        "score": "1",
+        "reason": "实时流、录制和阈值有可观察验收，但关闭窗口是否停止 live capture 与后台捕获继续并存，导致关闭后的核心采集结果无法确定；全文已审。",
+        "evidence": [
+          "L36: - Закрытие окна = stop live capture (см. §\"Lifecycle\"), не зависит от закрытия app'а.",
+          "L565: **Profiler не останавливается** на window close — singleton TrafficProfiler работает all-app-lifetime; rolling buffer + active session continue в background.",
+          "L604: - **Юзер закрывает окно (X)** → `SetOnClosed` → live/per-process Stop (unsubscribe) → `win = nil`."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "虽然容量及 DNS 推断窗口明确，但声明的 DNS timeout 接受任意 exchange failed 的 reason，未定义哪些失败属于 timeout，影响告警判定。",
+        "evidence": [
+          "L188: | `inferred` | 〽 | TCP без `find_process`-match, но к IP, который был resolved через DNS query, attribute'нутый к этому target'у (10s window) |",
+          "L201: | **DNS timeout** | sing-box лог `dns: exchange failed for <host>: <reason>` (context deadline exceeded и пр.) | Network-level problem, DNS server недоступен |",
+          "L637: 7. Connection issues (DnsTimeout, TcpRstEarly) детектируются и помечаются ⚠ + tooltip."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "需求、数据源、归因和内存限制在设计、生命周期、验收及实施阶段中有具体对应。",
+        "evidence": [
+          "L173: Profiler service always holds rolling buffer 60s × ~3000 events",
+          "L273:     rollingBufferWindow = 60 * time.Second",
+          "L639: 9. Pre-session backfill: 60s rolling buffer событий target process'а копируется в session на START."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "具体服务、UI、平台代码、日志样本测试及移动版来源均有功能关系；这些目标未检查，引用不代表实现已验证。",
+        "evidence": [
+          "L215: ### Сервис `TrafficProfiler` (`internal/traffic/profiler.go`)",
+          "L455: Tail `bin/logs/sing-box.log`. Парсим regex'ами в `internal/traffic/parser.go` (`parser_test.go` — zoo of log samples):",
+          "L696:    - `docs/TRAFFIC_PROFILER.md` user guide"
+        ]
+      }
+    },
+    "main:39a1ee998d179551": {
+      "V1": {
+        "score": "2",
+        "reason": "自定义 SRS 规范对按钮状态、文件位置、配置回退和下载失败给出可观察结果；全文已审，未运行实现。",
+        "evidence": [
+          "L51: | SRS отсутствует | `⬇` | Локального файла `{ExecDir}/bin/rule-sets/{tag}.srs` нет **хотя бы для одного** tag правила. Клик → запуск скачивания недостающих SRS. |",
+          "L53: | Скачано | `✔️` | Для **всех** tag правила SRS присутствуют локально. Клик → принудительная перезагрузка (обновление) всех SRS этого правила. |",
+          "L85:     - при ошибке — правило переводится в состояние «выключено», кнопка `⬇`, показывается диалог ошибки."
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "按钮和本地/远程切换条件具体，但错误对话框的准确文本及内置规则的继承行为依赖未提供的规格 005 和 004，无法完整评价这些条件。",
+        "evidence": [
+          "L55: - Логика определения состояния (`⬇/🔄/✔️`) и поведения на клик должна быть **максимально переиспользована** с реализованной в задаче `004-F-C-SRS_LOCAL_DOWNLOAD`",
+          "L91:   - использовать уже существующий диалог из `SPECS/005-F-C-DOWNLOAD_FAILED_MANUAL` (тот же стиль и тексты);",
+          "L94:   - при отмене/ошибке частичный файл не должен использоваться (логика такая же, как для встроенных SRS)."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "下载状态、生成配置以及首次打开行为分别连接到对应的验收条件。",
+        "evidence": [
+          "L71:   - при наличии локального файла для tag:",
+          "L72:     - `type: \"local\"`, `format: \"binary\"`, `path: \"<локальный путь>\"` (как для встроенных);",
+          "L108:    - при наличии локальных файлов соответствующие rule_set имеют `type: \"local\"` и `path` (remote URL больше не используется в конфиге);"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规范明确指向内置 SRS 下载、用户规则模型及错误对话框的相关规格，并描述各自关系；这些目标未检查。",
+        "evidence": [
+          "L121: - Локальное скачивание SRS для встроенных правил: `SPECS/004-F-C-SRS_LOCAL_DOWNLOAD`.",
+          "L122: - Тип пользовательского правила «SRS»: `SPECS/014-F-C-RULE_TYPE_SRS_URL`.",
+          "L124: - Обработка ошибок скачивания SRS: `SPECS/005-F-C-DOWNLOAD_FAILED_MANUAL`."
+        ]
+      }
+    }
+  }
+}

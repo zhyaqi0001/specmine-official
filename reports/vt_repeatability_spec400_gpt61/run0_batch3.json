@@ -1,0 +1,304 @@
+{
+  "documents": {
+    "main:64947947422ad3ef": {
+      "V1": {
+        "score": "1",
+        "reason": "头脑风暴与情绪板行为规格有可观察的分享和转换结果，但核心设计目标“不能让简单用例感到不知所措”没有定义可判定的结果。已通读全文，未检查实现。",
+        "evidence": [
+          "L125: **The system must NOT overwhelm simple use cases!**",
+          "L793: - [ ] User can generate shareable link to moodboard (unique URL)",
+          "L772: - [ ] Moodboard references link to original idea"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "画布在 50–200 多个项目下须运行流畅，但没有规定流畅度的判定标准；快速捕获快于截图也未定义比较条件。其他流程有明确场景，但不足以弥补这些核心体验的评估条件。",
+        "evidence": [
+          "L46:   - Smooth performance with 50-200+ items",
+          "L174: - Must be faster than taking a screenshot",
+          "L742: **Acceptance Criteria**:"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行为规格明确把转换规则连接到数据处理和用户故事验收，并把共享需求连接到 OAuth 验收场景。内部关系可沿主题导航，无需另设编号映射。",
+        "evidence": [
+          "L342: - **Moodboard**: Shared canvas - both Idea and Project point to the same moodboard nodes",
+          "L772: - [ ] Moodboard references link to original idea",
+          "L795: - [ ] Viewers must use OAuth (Google, GitHub, etc.) to leave comments - no account signup required"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确指出任务功能与情绪板项目的关联，并指定 Svelte Flow 作为画布技术及其用途。目标可识别，但未检查外部文档、库或实现，不能据此确认其实现关系。",
+        "evidence": [
+          "L989: - **Feature 001**: Tasks (link moodboard items to specific build tasks)",
+          "L990: - **Feature 003**: Modern Task UI (visual reference integration)",
+          "L858: **Library Choice**: [@xyflow/svelte](https://svelteflow.dev/) - Node-based UI library for Svelte"
+        ]
+      }
+    },
+    "main:87580e4bbcc359f0": {
+      "V1": {
+        "score": "2",
+        "reason": "测试基础设施规格的核心结果可观察：关键流程通过、覆盖率达到要求、失败阻止合并，隔离和超时也有具体检查对象。已通读全文；没有执行测试或检查实现。",
+        "evidence": [
+          "L126: - **FR-001**: System MUST provide E2E tests for all five critical user journeys identified in Constitution (authentication, project lifecycle, task management, team creation, resource management)",
+          "L144: - **FR-016**: System MUST achieve minimum 80% code coverage for components and stores",
+          "L170: - **FR-036**: System MUST block merges when tests fail"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "虽然测试环境和超时条件明确，视觉回归 95% 准确率没有规定变更样本、真值或准确率计算方法，因此无法可靠判断是否达标。外部宪章及项目评估未检查。",
+        "evidence": [
+          "L127: - **FR-002**: System MUST execute E2E tests against a persistent shared staging environment (single long-running deployment used by all test runs, not ephemeral per-run deployments or production)",
+          "L136: - **FR-011**: E2E tests MUST have a timeout of 2 minutes per individual test with warnings issued at 96 seconds (80% threshold)",
+          "L210: - **SC-008**: Visual regression tests catch UI changes with 95%+ accuracy across all 60+ components and critical pages"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事明确将端到端旅程与验收场景、需求和成功指标连接；数据层及 CI 故事也给出相应场景和要求。文内关系可按功能组追踪。",
+        "evidence": [
+          "L22: ### User Story 1 - Critical User Journey E2E Tests (Priority: P1)",
+          "L126: - **FR-001**: System MUST provide E2E tests for all five critical user journeys identified in Constitution (authentication, project lifecycle, task management, team creation, resource management)",
+          "L203: - **SC-001**: All five critical user journeys have passing E2E tests with 100% scenario coverage"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格将测试优先义务指向宪章具体原则和范围矩阵，也将 E2E 缺口指向项目状态评估的具体阻塞项。目标可识别但未检查，引用不证明目标内容或实现。",
+        "evidence": [
+          "L8: This feature directly supports Constitution Principle IV (MVP First, Test-Driven Development - NON-NEGOTIABLE)",
+          "L270: - This addresses Project Status Review Critical Blocker #3 (No E2E Tests - HIGH severity)"
+        ]
+      }
+    },
+    "main:9e3b8b6df2809f8a": {
+      "V1": {
+        "score": "1",
+        "reason": "任务管理规格能检查阶段持久化和团队可见性，但 P1 卡片的“现代”外观和视觉质量缺少足以区分合格与不合格的结果标准。已通读全文，未检查实现。",
+        "evidence": [
+          "L30: 1. **Given** I view a task, **When** I move it to the \"Done\" or \"Completed\" stage, **Then** the task's stage updates and persists after page refresh",
+          "L57: As a user, I want task cards that follow modern task management design patterns, so that I can quickly scan and understand task information at a glance.",
+          "L61: **Independent Test**: View tasks in kanban/list view, verify cards display all information clearly with modern styling, proper spacing, and visual hierarchy. Compare with industry-standard task management tools (Linear, Asana, Trello)."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "看板要求 50 个任务时平滑滚动，却没有定义设备、操作或流畅度判断阈值；卡片外观比较也缺少评价程序。持久化及团队隔离场景提供了条件，但不能覆盖这些体验要求。",
+        "evidence": [
+          "L78: **Independent Test**: Add 20+ tasks to a kanban stage, verify columns scroll independently without affecting other columns or the page layout. Verify smooth scrolling and preserved drag-and-drop functionality.",
+          "L170: - **SC-004**: Kanban columns support at least 50 tasks per column with smooth, independent scrolling",
+          "L61: Compare with industry-standard task management tools (Linear, Asana, Trello)."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "任务完成和可见性故事分别连接了操作场景、持久化及 RLS 需求，阶段配置也连接到完成状态定义。文内可按义务追踪场景与要求。",
+        "evidence": [
+          "L30: 1. **Given** I view a task, **When** I move it to the \"Done\" or \"Completed\" stage, **Then** the task's stage updates and persists after page refresh",
+          "L135: - **FR-001**: System MUST properly persist task stage changes when moved - stage changes must save to database and persist in UI without resetting (completion is achieved by moving to a completion stage)",
+          "L141: - **FR-004**: System MUST enforce RLS policies that filter tasks by team membership for all CRUD operations"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格将独立任务隔离指向 tasks 表的 team_id 迁移，并将自定义阶段指向任务服务 API 更新。目标以表和接口名称识别，但相关代码和迁移未检查。",
+        "evidence": [
+          "L191: - Requires tasks table migration to add team_id column for standalone task scoping",
+          "L193: - Task service API must be updated to handle custom stages"
+        ]
+      }
+    },
+    "main:b2030767ca427351": {
+      "V1": {
+        "score": "2",
+        "reason": "这份现有功能行为规格的核心结果可观察，包括主题保存、预算汇总、事件与状态路由过滤。已通读全文；没有检查现有实现。",
+        "evidence": [
+          "L121: - **FR-002**: System MUST save custom themes to localStorage",
+          "L141: - **FR-016**: System MUST calculate total budget across all team projects",
+          "L157: - **FR-026**: System MUST filter /archived route to show only archived projects"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "时间线无日期时允许隐藏或使用“合理默认值”，但未给出判断默认值合理性的规则；这会改变该场景的验收结果。其他功能有明确输入和预期，不消除这一评估条件缺口。",
+        "evidence": [
+          "L111: - **Timeline with no dates**: When projects have no start/end dates, the system must either hide them or use reasonable defaults",
+          "L178: - **SC-006**: Budget calculations match manual sum of project budgets with 100% accuracy"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "规格按主题、事件、预算等功能将用户场景连接至对应需求和成功条件，例如主题本地保存与跨会话持久化。内部关系可从主题内容直接恢复。",
+        "evidence": [
+          "L32: 2. **Given** a user creates a theme, **When** they click Save, **Then** the theme must be stored and available in theme selection",
+          "L121: - **FR-002**: System MUST save custom themes to localStorage",
+          "L174: - **SC-002**: Saved themes persist across browser sessions with 100% reliability"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格列出相关服务和 store，但没有明确说明各项义务分别依赖哪些接口或实现位置，跨工件关系主要靠功能名称推断。列出的目标未检查。",
+        "evidence": [
+          "L194: 1. **Existing Services**: projectService, photoshootService, taskService",
+          "L195: 2. **Stores**: theme store, teams store",
+          "L141: - **FR-016**: System MUST calculate total budget across all team projects"
+        ]
+      }
+    },
+    "main:f6f3a6a0cbd2671b": {
+      "V1": {
+        "score": "2",
+        "reason": "MVP 重设计规格为核心想法转换、项目进度、团队权限等规定了可观察结果，包括具体的进度计算。已通读全文；没有检查实现。",
+        "evidence": [
+          "L49: 3. **Given** a user views an idea detail page, **When** they click \"Start Planning\", **Then** a new project is created with the idea's data pre-filled and the idea is marked as converted",
+          "L229:   - Overall project progress = average of project-level task completion % and overall resource completion %",
+          "L289:   - **Viewer**: Read-only access to all team content with ability to add comments on projects, resources, tools, and photoshoots but CANNOT create, edit, delete, or archive any items"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "日历和并发用户性能要求使用“没有性能下降”，但没有给出基线或可接受下降幅度，无法判定是否达标。规格提供了其他响应时间阈值，但不足以界定这些条件。",
+        "evidence": [
+          "L376: - **SC-006**: Calendar view displays 50+ projects and photoshoots without performance degradation",
+          "L386: - **SC-016**: System supports 10 concurrent users per team without performance degradation",
+          "L374: - **SC-004**: Project progress percentage updates automatically within 2 seconds when resource status changes"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文内将用户故事场景连接到详细功能需求及成功标准，例如想法转换和进度计算。实体关系也为这些功能提供了可追踪的结构。",
+        "evidence": [
+          "L49: 3. **Given** a user views an idea detail page, **When** they click \"Start Planning\", **Then** a new project is created with the idea's data pre-filled and the idea is marked as converted",
+          "L220: - **FR-004**: System MUST allow users to convert an idea to a project, pre-filling project fields with idea data and marking the idea as converted",
+          "L372: - **SC-002**: Users can convert an idea to an active project in under 30 seconds with pre-filled data"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格将界面重设计明确指向 React 参考目录和具体卡片、编辑器及侧栏组件，可据此导航相关设计材料。该目录和组件未检查，不代表已验证参考内容或转换实现。",
+        "evidence": [
+          "L405: 15. **React Design Reference**: Assumes React components in `cosplay-tracker-react/` folder accurately represent desired UI/UX and can be converted to Svelte equivalently",
+          "L441: - Reference designs from `cosplay-tracker-react/` including:",
+          "L442:   - `ProjectCard`, `IdeaCard`, `ResourceCard`, `PhotoshootCard`"
+        ]
+      }
+    },
+    "main:4a4a5c42681e4dac": {
+      "V1": {
+        "score": "2",
+        "reason": "出勤管理前端行为规格给出可观察的页面、请求、提示及确认结果。已通读全文，未检查页面或接口实现。",
+        "evidence": [
+          "L16: A summary bar SHALL show totals and a \"Guardar\" button SHALL persist changes.",
+          "L24: - **THEN** POST/PUT requests SHALL be sent for each changed row and a success toast SHALL appear",
+          "L50: - **THEN** `PUT /api/v1/attendances/:id/justify` is called and a success toast appears"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "选课、保存、选学生及确认理由均指定触发动作及应观察的结果和接口；警告文案也明确给出。RN-07 原文未检查，但本规格已明确该场景要求的文案。",
+        "evidence": [
+          "L20: - **THEN** the grid SHALL load students via `GET /api/v1/students?course_id=X` and existing attendance via `GET /api/v1/attendances?course_id=X&date=YYYY-MM-DD`",
+          "L49: - **WHEN** preceptor clicks \"Justificar\" and confirms the irreversible dialog",
+          "L54: - **THEN** it SHALL display \"Esta acción es irreversible. ¿Está seguro?\" with explicit wording based on RN-07"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各页面需求直接关联具名场景，例如出勤保存、加载、空状态及理由确认。场景提供可导航的行为与预期对应关系。",
+        "evidence": [
+          "L15: ### Requirement: AttendanceRegisterPage (`/preceptor/attendance/register`)",
+          "L22: #### Scenario: Register page saves attendance",
+          "L24: - **THEN** POST/PUT requests SHALL be sent for each changed row and a success toast SHALL appear"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格将页面行为明确连接到具体 API 端点，并把不可逆警告关联到 RN-07；原单体组件也被识别为拆分目标。接口、规则原文及组件未检查，不能声称已验证。",
+        "evidence": [
+          "L4: Separación del monolito `PreceptorDashboard.jsx` en 3 páginas independientes por ruta más layout base con sidebar teal. Incluye registro de asistencia, historial, y justificación con certificados.",
+          "L20: - **THEN** the grid SHALL load students via `GET /api/v1/students?course_id=X` and existing attendance via `GET /api/v1/attendances?course_id=X&date=YYYY-MM-DD`",
+          "L54: - **THEN** it SHALL display \"Esta acción es irreversible. ¿Está seguro?\" with explicit wording based on RN-07"
+        ]
+      }
+    },
+    "main:735df9a11373b773": {
+      "V1": {
+        "score": "2",
+        "reason": "主题规格的核心 token、字体、阴影、玻璃面板和动画均有可观察的配置或呈现结果。已通读全文，没有检查主题实现。",
+        "evidence": [
+          "L28: - **THEN** the value SHALL resolve to `#0052b1`",
+          "L49: The system SHALL set `radii.card` to `32px`, `radii.button` to `full` (pill style), and `radii.input` to `12px`.",
+          "L70: The system SHALL define a `@keyframes gradientShift` animation via Chakra keyframes that transitions 3 gradient stops over 8 seconds, and a `useToken`-compatible style for the LoginPage background."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "颜色映射、半径、透明度、动画时长及使用场景提供了检查条件；未指定的具体渐变颜色不妨碍检查已声明的三色停和时长。未检查 Chakra 配置或实际渲染环境。",
+        "evidence": [
+          "L27: - **WHEN** any component uses `colorScheme=\"primary\"` or accesses `theme.colors.primary`",
+          "L63: The system SHALL define a `.glass-panel` style via Chakra `styles.global` with `backdrop-filter: blur(12px)`, `background: rgba(255,255,255,0.6)`, and `border: 1px solid rgba(255,255,255,0.3)`.",
+          "L70: The system SHALL define a `@keyframes gradientShift` animation via Chakra keyframes that transitions 3 gradient stops over 8 seconds, and a `useToken`-compatible style for the LoginPage background."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各主题要求与紧随其后的使用场景直接对应，例如主色访问和卡片圆角。颜色映射表进一步把设计 token 与主题值相连接。",
+        "evidence": [
+          "L16: | primary: #0052b1 | colors.primary | Botones, links, acentos principales |",
+          "L26: #### Scenario: Colors are accessible via Chakra theme",
+          "L51: #### Scenario: Cards have 32px border radius"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格明确把集中颜色定义定位到主题文件，并指出字体包和登录页的具体用途。目标可识别但未检查，不据此判断实现是否满足要求。",
+        "evidence": [
+          "L7: The system SHALL define all color tokens in `frontend/src/theme.js` using `extendTheme` with a `colors` object.",
+          "L38: The system SHALL set `fonts.heading` to Montserrat (700 weight) and `fonts.body` to Inter (400/500/600 weight) via `@fontsource/montserrat` and `@fontsource/inter`.",
+          "L70: The system SHALL define a `@keyframes gradientShift` animation via Chakra keyframes that transitions 3 gradient stops over 8 seconds, and a `useToken`-compatible style for the LoginPage background."
+        ]
+      }
+    },
+    "main:7837e6ce98c4aa10": {
+      "V1": {
+        "score": "2",
+        "reason": "共享组件变更规格规定了渲染错误的回退内容和操作、不同状态的错误文案及 429 日志，均可观察。已通读全文；未检查或运行组件。",
+        "evidence": [
+          "L4: The system SHALL provide an `<ErrorBoundary>` component using React error boundary pattern (componentDidCatch). It SHALL catch render errors and display a fallback UI with \"Algo salió mal\" message, \"Reintentar\" button (that calls `window.location.reload()`), and \"Volver al inicio\" button (that navigates to a configurable `homePath` prop, defaulting to `/admin`).",
+          "L20: - 429: \"Demasiadas solicitudes. Espere un momento e intente nuevamente.\"",
+          "L23: The api.js interceptor SHALL log a console.warn for 429 responses."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "组件的触发条件、状态码输入、布局位置以及回退操作均已明确，足以检查本次修改中声明的义务。未检查原有共享组件规格或实现，也不假定其补充其他行为。",
+        "evidence": [
+          "L6: The ErrorBoundary SHALL be integrated in `<AdminLayout>` wrapping the `<DashboardLayout>` component.",
+          "L9: - **WHEN** a child component throws during render",
+          "L30: - **WHEN** `<ErrorAlert error={{ status: 429, message: \"Rate limit exceeded\" }} />` renders"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "错误边界与错误提示各自连接了组件要求和具名场景，场景将具体输入连接到预期呈现。关系在本次修改范围内可直接追踪。",
+        "evidence": [
+          "L3: ### Requirement: ErrorBoundary component",
+          "L8: #### Scenario: ErrorBoundary catches error",
+          "L29: #### Scenario: ErrorAlert shows 429 message"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格将错误边界明确连接到 AdminLayout 和 DashboardLayout，并将 429 日志要求定位到 api.js 拦截器。目标名称可识别，但相关代码未检查。",
+        "evidence": [
+          "L6: The ErrorBoundary SHALL be integrated in `<AdminLayout>` wrapping the `<DashboardLayout>` component.",
+          "L23: The api.js interceptor SHALL log a console.warn for 429 responses."
+        ]
+      }
+    }
+  }
+}

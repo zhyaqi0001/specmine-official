@@ -1,0 +1,1275 @@
+{
+  "documents": {
+    "main:91a015bee056c45c": {
+      "V1": {
+        "score": "2",
+        "reason": "Campaign 状态、备注及 UI 的行为有可观察响应、展示和持久化结果。",
+        "evidence": [
+          "L29: - **Then** the response includes `status: 'on-hold'` and the document is persisted",
+          "L113: - **Then** the campaign card includes a DM Notes section with a truncated snippet and a link to edit",
+          "L165: The system SHALL treat any Campaign document missing a `status` or `notes` field as if it were `status: 'active'` and `notes: ''` respectively. This normalisation MUST be applied at the storage layer (on read) so that all downstream consumers — dashboard filtering, list rendering, PATCH handler, and API responses — see a fully-populated Campaign object."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "备注长度、状态及摘要行数给出可用边界。",
+        "evidence": [
+          "L50: - **When** PATCH `/api/campaigns/[id]` with a `notes` value of 10,001 characters",
+          "L51: - **Then** the response is 400 with an error message about notes length",
+          "L107: The system SHALL display the first 3–4 lines of DM notes in the dashboard campaign card when notes are non-empty."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "状态要求直接关联有效和无效输入的结果，其他要求也对应场景。",
+        "evidence": [
+          "L11: The system SHALL accept and persist a `status` field on Campaign with values `planning`, `active`, `on-hold`, or `completed`.",
+          "L34: - **When** PATCH `/api/campaigns/[id]` with `{ status: 'running' }`",
+          "L35: - **Then** the response is 400 with an error message indicating invalid status"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "状态和备注义务定位到具体 API 端点，目标未检查。",
+        "evidence": [
+          "L16: - **When** POST `/api/campaigns` with `{ status: 'planning' }`",
+          "L28: - **When** PATCH `/api/campaigns/[id]` with `{ status: 'on-hold' }`"
+        ]
+      }
+    },
+    "main:96c0c3345ce3e24d": {
+      "V1": {
+        "score": "2",
+        "reason": "上下文聚合、角色过滤和并发调用均有可观察结果。",
+        "evidence": [
+          "L19: - **Then** `context.parties` has length 3 and `context.allMembers` has length 9 (all members merged)",
+          "L58: - **Then** `context.characters` does not include the soft-deleted character",
+          "L68: - **Then** all three fetch calls are initiated before any awaited result is consumed (verified via `Promise.all` ordering in test)"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "场景限定输入、并发顺序和请求故障，设计未检查。",
+        "evidence": [
+          "L17: - **Given** three `Party` records all have `campaignId === \"camp-1\"`, with 2, 3, and 4 members respectively",
+          "L68: - **Then** all three fetch calls are initiated before any awaited result is consumed (verified via `Promise.all` ordering in test)",
+          "L109: - **Given** the `/api/parties` fetch returns a non-OK response"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "并发和失败要求连接到具名场景与结果。",
+        "evidence": [
+          "L60: ### Requirement: ADDED fetches execute in parallel",
+          "L68: - **Then** all three fetch calls are initiated before any awaited result is consumed (verified via `Promise.all` ordering in test)",
+          "L107: #### Scenario: Fetch failure surfaces as error state"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计决策、类型文件和任务组与要求有明确映射，目标未检查。",
+        "evidence": [
+          "L90: - Design decision: Decision 1 (pure function + hook) → Requirement: interfaces exported from `lib/types.ts`",
+          "L93: - Requirements → Tasks: Task group A in `tasks.md`"
+        ]
+      }
+    },
+    "main:9b851be34eb4d260": {
+      "V1": {
+        "score": "2",
+        "reason": "会话打开、日志保留和并发更新可通过响应和数据库状态观察。",
+        "evidence": [
+          "L33: - **And** `GET /api/campaigns/:id` shows `activeSessionId` matching the returned `SessionLog.id`",
+          "L117: The system SHALL NOT delete the `SessionLog` document when `activeSessionId` is cleared.",
+          "L186: - **Then** only `activeSessionId` and `updatedAt` are modified; all other campaign fields retain their values"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "给出时间容差、强制清除和并发条件，设计未检查。",
+        "evidence": [
+          "L32: - **And** the response body is the new `SessionLog` with `datePlayed` approximately equal to `Date.now()` (within 5 seconds)",
+          "L91: The system SHALL unconditionally clear `activeSessionId` when `?force=true` is passed to `DELETE`, bypassing the \"no active session\" 404 guard.",
+          "L184: - **Given** `setActiveCampaignSession` is called concurrently with another field update on the same campaign document"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "追踪段将状态及冲突设计连接到对应场景。",
+        "evidence": [
+          "L161: - Design Decision 1 (null over $unset) → Scenarios: \"Field is null after session closed\", \"Force-reset\" scenarios",
+          "L165: - Design Decision 5 (409 guard) → Scenario: \"Conflict — session already active\""
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计和任务文件可识别且映射至相关行为，目标未检查。",
+        "evidence": [
+          "L162: - Design Decision 2 (atomic updateOne) → Testability notes in design.md",
+          "L166: - Requirements → Tasks: all in tasks.md"
+        ]
+      }
+    },
+    "main:aacbe9d524945f72": {
+      "V1": {
+        "score": "2",
+        "reason": "测试模式的清理、进程隔离和同步方式均有可观察结果。",
+        "evidence": [
+          "L8: - **THEN** the current worker's isolated test-data namespace has been reset so all user, character, party, monster, encounter, and combat records created by prior tests in that namespace are removed",
+          "L13: - **THEN** cleanup performed by worker A does not remove or corrupt records created by worker B",
+          "L27: - **THEN** no unconditional fixed-delay wait is used as the primary synchronization mechanism for navigation, form submission, or UI readiness"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "限定清理失败、并行运行和快速就绪的检查条件。",
+        "evidence": [
+          "L9: - **AND** if the cleanup step throws, the test fails immediately with the underlying error",
+          "L12: - **WHEN** two Playwright workers run tests concurrently",
+          "L30: - **WHEN** the application becomes ready before the configured timeout"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "各要求关联具体测试和审计场景。",
+        "evidence": [
+          "L3: ### Requirement: Per-test database cleanup in Playwright specs",
+          "L11: #### Scenario: Parallel workers do not delete each other's data",
+          "L22: ### Requirement: Regression helpers avoid fixed delay waits"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "仅泛指回归测试及辅助程序，没有定位相关文件。",
+        "evidence": [
+          "L4: Each Playwright worker SHALL operate on an isolated test-data namespace so the regression suite can run with more than one worker without cross-worker deletion. Within that isolated namespace, each Playwright test SHALL start with a clean state. Cleanup utilities SHALL clear only the current worker's namespace or an equivalent isolated scope, and browser auth state SHALL still be reset before each test.",
+          "L23: Playwright regression helpers and specs SHALL NOT rely on arbitrary fixed sleeps to make tests pass. They SHALL wait on explicit UI conditions, URL changes, or other deterministic application signals."
+        ]
+      }
+    },
+    "main:aaf7573e1f27b7c4": {
+      "V1": {
+        "score": "2",
+        "reason": "网格列数及编辑器弹窗的开启关闭均可观察。",
+        "evidence": [
+          "L12: - **THEN** monster cards in both sections SHALL be arranged in two columns",
+          "L32: - **THEN** a modal overlay SHALL appear containing the editor pre-populated with that monster's data",
+          "L44: - **THEN** the modal SHALL close without saving"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "视口断点和交互条件明确。",
+        "evidence": [
+          "L7: - **WHEN** the viewport width is less than 768px",
+          "L11: - **WHEN** the viewport width is 768px or wider but less than 1024px",
+          "L15: - **WHEN** the viewport width is 1024px or wider"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "网格及弹窗要求分别连接到对应场景。",
+        "evidence": [
+          "L3: ### Requirement: Monster cards display in a responsive multi-column grid",
+          "L22: ### Requirement: Monster editor opens as a modal overlay",
+          "L46: #### Scenario: Clicking inside the form does not close the modal"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出编辑器组件，但没有定位组件文件或关联测试。",
+        "evidence": [
+          "L27: - **THEN** a modal overlay with a dark backdrop SHALL appear containing the `MonsterTemplateEditor` form"
+        ]
+      }
+    },
+    "main:aefcd820a60e5df6": {
+      "V1": {
+        "score": "2",
+        "reason": "流端点的响应、访问控制和断连清理可观察。",
+        "evidence": [
+          "L15: - **And** `Content-Type: text/event-stream`",
+          "L35: - **Then** the response has status `404` (per `assertCampaignAccess` not-found behavior)",
+          "L51: - **And** the subscriber is removed from the registry"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "约 25 秒的心跳未给出容差，另一场景要求首个心跳在 25 秒内，边界判定不足。",
+        "evidence": [
+          "L41: - **When** approximately 25 seconds elapse with no other events",
+          "L118: - **And** the first heartbeat arrives within 25s"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "心跳和清理意图明确关联本文件场景。",
+        "evidence": [
+          "L88: - Proposal: Heartbeat/keepalive → Scenario: heartbeat emitted at interval",
+          "L89: - Proposal: Clean teardown on disconnect → Scenario: connection closes cleanly on client disconnect"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计决策与端点和中间件实现路径有映射，目标未检查。",
+        "evidence": [
+          "L91: - Design D5 → Requirement: ADDED withStreamAndParams",
+          "L93: - Requirement: ADDED GET /api/campaigns/[id]/stream → Task: implement app/api/campaigns/[id]/stream/route.ts",
+          "L94: - Requirement: ADDED withStreamAndParams → Task: update lib/middleware.ts"
+        ]
+      }
+    },
+    "main:af15095ed68e002f": {
+      "V1": {
+        "score": "1",
+        "reason": "同步和单来源去重可观察，但组合上传时未规定重复记录保留哪一项。",
+        "evidence": [
+          "L20: - **Then** \"Goblin\" from open5e SHALL be skipped (exists with different source)",
+          "L32: - **When** they select both file upload and open5e sync",
+          "L34: - **And** dedupe SHALL apply across both sources"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "跨来源去重缺少冲突优先规则，旧上传行为及设计未检查。",
+        "evidence": [
+          "L27: - **Then** the system SHALL process as before (existing behavior preserved)",
+          "L34: - **And** dedupe SHALL apply across both sources"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "同步要求直接连接新记录及已有模板场景。",
+        "evidence": [
+          "L7: The system SHALL allow syncing monsters from open5e API via admin import.",
+          "L14: - **And** net-new monsters SHALL be added to monsterTemplates collection",
+          "L20: - **Then** \"Goblin\" from open5e SHALL be skipped (exists with different source)"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "API 和设计文件可识别，但任务仍待定，目标未检查。",
+        "evidence": [
+          "L13: - **Then** the system SHALL call POST /api/import/open5e with { type: \"monsters\" }",
+          "L40: - Design decision: Enhanced import UI, transformMonster.ts",
+          "L42: - Task(s): TBD in tasks.md"
+        ]
+      }
+    },
+    "main:b4c762c515bc4ae3": {
+      "V1": {
+        "score": "2",
+        "reason": "密码重置的通用响应、会话失效及令牌拒绝均可观察。",
+        "evidence": [
+          "L13: - **Then** the response is 200 with the generic message \"If an account with that email exists, a password reset link has been sent.\"",
+          "L55: - **Then** subsequent requests using the old JWT are rejected with 401",
+          "L73: - **Then** the response is 400"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "密码强度和限流阈值依赖未检查的验证器及设计，无法判断安全输入边界。",
+        "evidence": [
+          "L3: This document details changes to requirements and is additive to `openspec/changes/add-password-reset-ability/design.md`.",
+          "L29: - **Given** the caller has exceeded the forgot-endpoint rate limit for their IP or email",
+          "L85: - **Then** the response is 400 with validation details from `validatePassword`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "追踪段将反枚举和原子重置连接具体场景。",
+        "evidence": [
+          "L103: - Anti-enumeration (D4 + D7) → same-response scenarios for known/unknown email",
+          "L104: - Atomic reset (D5 + D6) → session invalidation + old-password-fails scenarios"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计文档路径及决策与场景的映射明确，目标未检查。",
+        "evidence": [
+          "L3: This document details changes to requirements and is additive to `openspec/changes/add-password-reset-ability/design.md`.",
+          "L105: - Rate limiting (D4) → 429 scenarios"
+        ]
+      }
+    },
+    "main:b61d078ed2ce1f9c": {
+      "V1": {
+        "score": "2",
+        "reason": "先攻优势、加值和显示结果均有可观察输出。",
+        "evidence": [
+          "L25: - **THEN** two d20s are rolled and the higher value is used as the `roll` in `InitiativeRoll`",
+          "L63: - **THEN** the initiative total equals 12 plus DEX modifier plus 2",
+          "L97: - **THEN** the display shows the winning d20, the dropped d20, and the notation that advantage was used (e.g., \"d20: 15↑ (dropped: 7)\")"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "给出默认值和不同输入方式的计算条件。",
+        "evidence": [
+          "L8: - **THEN** `initiativeAdvantage` is treated as `false` and `initiativeFlatBonus` is treated as `0`",
+          "L66: - **WHEN** a combatant has `initiativeFlatBonus: 3` and the user enters a total of 15",
+          "L67: - **THEN** the initiative total equals 15 plus 3"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "加值要求关联手动骰值和总值输入场景。",
+        "evidence": [
+          "L54: ### Requirement: Flat bonus is applied on top of the DEX modifier",
+          "L61: #### Scenario: Flat bonus included in manual dice entry",
+          "L65: #### Scenario: Flat bonus included in total entry"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提到状态类型和组件，但没有定位实现文件或测试。",
+        "evidence": [
+          "L4: The system SHALL persist per-combatant initiative modifier settings — advantage toggle and flat bonus — on `CombatantState` for the full duration of the combat session.",
+          "L110: The system SHALL compute the DEX initiative modifier from `combatant.abilityScores.dexterity` in the `InitiativeEntry` component, not return a hardcoded zero."
+        ]
+      }
+    },
+    "main:bc8f0069ca86e5d6": {
+      "V1": {
+        "score": "2",
+        "reason": "CI 门禁及分支保护通过通过、失败和阻断结果观察。",
+        "evidence": [
+          "L19: - **Then** `ci-gate` completes with `success`",
+          "L25: - **Then** `ci-gate` fails, blocking merge",
+          "L49: - **Then** GitHub blocks the merge due to the Codacy Quality required check"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "上游任务、失败判定及运行时间上限明确。",
+        "evidence": [
+          "L11: - **Given** a non-docs pull request where all upstream jobs (`lint`, `build`, `unit-tests`, `integration-tests`, `regression-tests`, `upload-and-finalize-coverage`, `check-codacy-coverage`) complete with `success`",
+          "L24: - **When** the `ci-gate` job evaluates upstream results using `contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')`",
+          "L83: - **Then** the job completes within 30 seconds (shell conditional only, no installs or network calls)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "门禁及保护要求连接具体成功失败场景。",
+        "evidence": [
+          "L5: ### Requirement: ADDED ci-gate umbrella job",
+          "L21: #### Scenario: Any upstream job fails — gate fails",
+          "L35: ### Requirement: MODIFIED Branch protection required checks"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计文档和工作流任务可定位，目标未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the `../../changes/archive/2026-06-13-issue-405-doc-only-ci-skip/design.md` document, not a replacement.",
+          "L64: - Requirement: ci-gate umbrella job → Task: Add ci-gate job to build-test.yml"
+        ]
+      }
+    },
+    "main:bd272aef1fc8f039": {
+      "V1": {
+        "score": "2",
+        "reason": "会话上下文、提示文本和加载标签均有可观察结果。",
+        "evidence": [
+          "L15: - **Then** the returned `CampaignContext` includes a `recentSessions` array containing the 3 most recent sessions (descending by `sessionNumber`)",
+          "L58: - **Then** the returned string contains a \"Recent sessions:\" heading followed by one line per session in the format `- Session {N} ({date}): {title or \"Untitled Session\"}`",
+          "L94: - **Then** the `LoadingState` component renders with label `\"Loading campaign and session history...\"`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "生成会话行要求日期但未规定日期格式，无法唯一判断日期文本是否合格。",
+        "evidence": [
+          "L58: - **Then** the returned string contains a \"Recent sessions:\" heading followed by one line per session in the format `- Session {N} ({date}): {title or \"Untitled Session\"}`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "追踪段将字段和生成函数连接到相应要求。",
+        "evidence": [
+          "L129: - `CampaignContext.recentSessions` field → Requirement: Session context in CampaignContext",
+          "L131: - `buildSystemPrompt()` session block → Requirement: Recent sessions block in generated prompts"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "行为关联具体会话端点和认证中间件，目标未检查。",
+        "evidence": [
+          "L34: The system SHALL fetch `GET /api/campaigns/[id]/sessions?limit=3` in the same `Promise.all` as the campaign, parties, and characters fetches.",
+          "L123: - **Then** the endpoint returns only session logs belonging to that user's campaign, enforced by `withAuthAndParams` middleware"
+        ]
+      }
+    },
+    "main:bd4a57f691414605": {
+      "V1": {
+        "score": "2",
+        "reason": "帮助按钮、工单创建和限流均有可观察结果。",
+        "evidence": [
+          "L19: - **Then** no `?` button is present in the DOM",
+          "L91: - **Then** a GitHub issue is created with label `bug`, title from the form, and a body containing the description and auto-attached context (username, email, page URL, user-agent)",
+          "L129: - **Then** the API returns HTTP 429 with a rate limit error message"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "表单长度及每小时限流的输入条件明确，设计未检查。",
+        "evidence": [
+          "L78: - **When** the user types more than 2000 characters in the description field",
+          "L127: - **Given** an IP address has submitted 12 times in the current hour",
+          "L128: - **When** `POST /api/feedback` is called a 13th time"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "追踪段将工单、限流和标签意图映射至本文件要求。",
+        "evidence": [
+          "L180: - Proposal: Server-side GitHub API call → Requirement: ADDED POST /api/feedback",
+          "L181: - Proposal: IP rate limit 12/hr → Requirement: ADDED IP rate limiting",
+          "L188: - Design Decision 6 (label mapping) → Requirement: ADDED POST /api/feedback (bug/feature scenarios)"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "列出设计文件和任务文件的关系，目标未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-28-add-feedback-help-menu/design.md) document, not a replacement.",
+          "L189: - Requirements → Tasks: all requirements map to tasks in `tasks.md`"
+        ]
+      }
+    },
+    "main:c2efc70c95d12cec": {
+      "V1": {
+        "score": "2",
+        "reason": "集成测试认证、断言和超时错误均可通过测试内容观察。",
+        "evidence": [
+          "L8: - **THEN** the request includes a valid session cookie obtained from a prior registration call",
+          "L27: - **THEN** the test asserts `response.status === 201` exactly",
+          "L50: - **THEN** `waitForServer` throws an error containing the URL, attempt count, and the last network error received"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "区分认证条件，并规定删除重复文件前迁移独有用例。",
+        "evidence": [
+          "L19: - **THEN** the test sends the request without a session cookie and asserts `401`",
+          "L39: `tests/integration/monsters-copy.test.ts` SHALL be deleted if it contains no unique test cases not already covered by `tests/integration/monsters.integration.test.ts`. If it does contain unique tests, those SHALL be migrated to the canonical file before deletion."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "认证与断言要求连接具名场景。",
+        "evidence": [
+          "L3: ### Requirement: Integration tests authenticate before calling protected endpoints",
+          "L17: #### Scenario: 401 is only asserted when explicitly testing unauthenticated access",
+          "L30: #### Scenario: Duplicate email test asserts 409 only"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指出重复测试及规范测试文件之间的迁移关系，目标未检查。",
+        "evidence": [
+          "L39: `tests/integration/monsters-copy.test.ts` SHALL be deleted if it contains no unique test cases not already covered by `tests/integration/monsters.integration.test.ts`. If it does contain unique tests, those SHALL be migrated to the canonical file before deletion."
+        ]
+      }
+    },
+    "main:c3536f84dd98e355": {
+      "V1": {
+        "score": "2",
+        "reason": "依赖升级、容器测试和安全审计有可观察结果。",
+        "evidence": [
+          "L9: The system SHALL use `@testcontainers/mongodb` ^12.0.1 and `ts-jest` ^29.4.11 to resolve known HIGH/CRITICAL CVEs in outdated test infrastructure dependencies.",
+          "L21: - **Then** the tests using `MongoDBContainer` successfully boot the container, execute tests, and tear down without regressions.",
+          "L43: - **Then** the command exits with code 0, confirming zero HIGH or CRITICAL vulnerabilities are present in the dependency tree."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "给出版本、命令及审计退出码，不代表实际执行。",
+        "evidence": [
+          "L14: - **When** `npm install` is executed to apply package.json updates",
+          "L42: - **When** `npm audit --audit-level=high` is executed",
+          "L43: - **Then** the command exits with code 0, confirming zero HIGH or CRITICAL vulnerabilities are present in the dependency tree."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "升级要求与回归场景及动机连接。",
+        "evidence": [
+          "L7: ### Requirement: MODIFIED Test Dependency Baseline",
+          "L17: #### Scenario: Existing integration test suite passes",
+          "L29: - Proposal element -> Requirement: Upgrade testcontainers and ts-jest -> MODIFIED Test Dependency Baseline"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计、包清单和锁文件任务可识别，目标未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the [`design.md`](../../design.md) document, not a replacement.",
+          "L31: - Requirement -> Task(s): Update package.json, regenerate package-lock.json, verify test suite, verify audit."
+        ]
+      }
+    },
+    "main:caf46eb773f5fb73": {
+      "V1": {
+        "score": "U",
+        "reason": "转换结果依赖未检查的怪物和法术模式，怪物场景所列字段需结合模式判断。",
+        "evidence": [
+          "L41: - **Then** the output SHALL match MonsterTemplate schema",
+          "L42: - **And** required fields (name, level, concentration, school) SHALL be present",
+          "L48: - **Then** the output SHALL match SpellTemplate schema"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "增量设计及目标模式未提供，无法判断转换的全部评价条件。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.",
+          "L41: - **Then** the output SHALL match MonsterTemplate schema",
+          "L48: - **Then** the output SHALL match SpellTemplate schema"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分页、限流和转换均连接具体场景。",
+        "evidence": [
+          "L9: #### Scenario: Fetch paginated monsters",
+          "L23: #### Scenario: Handle rate limiting",
+          "L44: #### Scenario: Transform spell data"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "实现文件已命名但任务仍待定，目标未检查。",
+        "evidence": [
+          "L55: - Design decision: lib/import/open5eAdapter.ts, transformMonster.ts, transformSpell.ts",
+          "L57: - Task(s): TBD in tasks.md"
+        ]
+      }
+    },
+    "main:ccad6b38ff2d92ee": {
+      "V1": {
+        "score": "2",
+        "reason": "角色类型创建、筛选和旧记录兼容均有可观察结果。",
+        "evidence": [
+          "L13: - **Then** the response body includes `characterType: 'character'`",
+          "L60: - **Then** the response contains exactly the NPC character",
+          "L179: - **Then** the response includes `characterType: 'character'`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "性能场景依赖未给出的现有延迟预算，设计未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.",
+          "L195: - **Given** a user with up to 50 characters of mixed types",
+          "L197: - **Then** the response is returned within the existing latency budget for list endpoints (no regression)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "追踪段将筛选和兼容设计映射至要求及场景。",
+        "evidence": [
+          "L160: - Proposal element \"API filter ?characterType=...\" → Requirement: ADDED GET /api/characters supports characterType filter",
+          "L167: - Design Decision 4 → Non-Functional Reliability scenario (backward-compat)"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "页面路径和任务步骤可识别，目标未检查。",
+        "evidence": [
+          "L83: The system SHALL render the characters list (`app/characters/page.tsx`) with one section per `characterType`. Sections with no members SHALL be hidden.",
+          "L169: - All ADDED requirements → tasks.md Step 1–6"
+        ]
+      }
+    },
+    "main:d2a6ac481fe20a5c": {
+      "V1": {
+        "score": "2",
+        "reason": "网格列数及编辑器弹窗的开启关闭均可观察。",
+        "evidence": [
+          "L12: - **THEN** monster cards in both sections SHALL be arranged in two columns",
+          "L32: - **THEN** a modal overlay SHALL appear containing the editor pre-populated with that monster's data",
+          "L44: - **THEN** the modal SHALL close without saving"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "视口断点和交互条件明确。",
+        "evidence": [
+          "L7: - **WHEN** the viewport width is less than 768px",
+          "L11: - **WHEN** the viewport width is 768px or wider but less than 1024px",
+          "L15: - **WHEN** the viewport width is 1024px or wider"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "网格及弹窗要求分别连接到对应场景。",
+        "evidence": [
+          "L3: ### Requirement: Monster cards display in a responsive multi-column grid",
+          "L22: ### Requirement: Monster editor opens as a modal overlay",
+          "L46: #### Scenario: Clicking inside the form does not close the modal"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出编辑器组件，但没有定位组件文件或关联测试。",
+        "evidence": [
+          "L27: - **THEN** a modal overlay with a dark backdrop SHALL appear containing the `MonsterTemplateEditor` form"
+        ]
+      }
+    },
+    "main:d55bee234e237f82": {
+      "V1": {
+        "score": "2",
+        "reason": "共享角色接口的角色分支、删除过滤和拒绝访问均可观察。",
+        "evidence": [
+          "L21: - **Then** the response is HTTP 200 with a JSON array of two `SharedCharacterEntry` objects, each containing both the share record and the character's `id`, `name`, `characterType`, `userId`, and `deletedAt` fields",
+          "L33: - **Then** the response does not include character X",
+          "L45: - **Then** the response is HTTP 403"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "玩家响应依赖既有裸共享格式，增量设计及原格式未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the `design.md` document, not a replacement.",
+          "L39: - **Then** the response contains only P1's shares (characters A and B), in the existing bare-share format (not `SharedCharacterEntry`)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "角色分支要求关联 DM 和玩家场景。",
+        "evidence": [
+          "L5: ### Requirement: MODIFIED `GET /api/campaigns/[id]/characters` — role-aware response",
+          "L23: #### Scenario: DM receives only active-member shares",
+          "L35: #### Scenario: Player receives own shares only (unchanged)"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "端点要求映射到设计决策和任务，目标未检查。",
+        "evidence": [
+          "L56: - Design decision 1 (enriched DM GET) → Requirement: MODIFIED GET route",
+          "L59: - Requirement → Task: \"Extend GET /api/campaigns/[id]/characters for DM role\""
+        ]
+      }
+    },
+    "main:d6d81578e8b11d92": {
+      "V1": {
+        "score": "2",
+        "reason": "组件 DOM、恢复回调和下一回合回调均可观察。",
+        "evidence": [
+          "L19: - **Then** no \"Restore All\" button is present in the DOM",
+          "L45: - **Then** `onUpdate` is called with each lair action's `usesRemaining` incremented by 1",
+          "L57: - **Then** `onNextTurn` is called"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "恢复所有次数的场景仅规定每项加一，未给出低剩余次数或上限时的判定规则。",
+        "evidence": [
+          "L39: The system SHALL call `onUpdate` with all lair action charges restored when \"Restore All\" is clicked.",
+          "L43: - **Given** a combatant with `isActive: true` and a lair action with `usesRemaining: 2`",
+          "L45: - **Then** `onUpdate` is called with each lair action's `usesRemaining` incremented by 1"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "激活状态连接具体场景，下一回合测试被明确推迟。",
+        "evidence": [
+          "L23: The system SHALL render the full lair action panel with spend and restore controls when `isActive` is true.",
+          "L51: > **Note:** Test coverage for this scenario was deferred from this change (T2 covers render and restore only). A future change should add the corresponding test case."
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计文档与测试任务 T2 可识别，目标未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the base design document ([design.md](../../changes/archive/2026-05-28-standalone-components-coverage/design.md)), not a replacement.",
+          "L72: - Requirements → Task T2 (LairActionsSlot tests)"
+        ]
+      }
+    },
+    "main:d72db5f09b45cee2": {
+      "V1": {
+        "score": "U",
+        "reason": "归一化行为保持依赖未检查的原实现和既有测试，不能判断核心输出。",
+        "evidence": [
+          "L13: - **Then** it returns an `AbilityScores` object with the same values as the original implementation (behavior unchanged)",
+          "L19: - **Then** it returns the same HP value as the original implementation",
+          "L48: - **When** all existing unit and integration tests for `dndBeyondCharacterImport` are run via `npm test`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "原始算法、有效输入及测试基准未检查，评价条件无法完整判定。",
+        "evidence": [
+          "L12: - **When** `normalizeAbilityScores` is imported and called with valid DnD Beyond character data",
+          "L41: - **Given** `lib/dndBeyondCharacterImport.ts` is inspected after extraction",
+          "L49: - **Then** all tests pass with zero new failures"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "提取和委托要求连接无重复定义与端到端保持场景。",
+        "evidence": [
+          "L5: ### Requirement: ADDED Ability score and HP normalizers module",
+          "L35: ### Requirement: MODIFIED Original file delegates ability score and HP logic",
+          "L45: #### Scenario: Existing character import behavior is preserved end-to-end"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "新旧模块、依赖文件及任务均明确定位，目标未检查。",
+        "evidence": [
+          "L31: - **Then** `getAbilityModifier` is imported from `lib/import/utils.ts` and `sumModifierBonusesBySubtype`, `ABILITY_ID_MAP`, `indexStatValues`, `resolveAbilityScore` are imported from `lib/import/dndBeyond-utils.ts`",
+          "L62: - Requirement -> Task: Create `lib/import/dndBeyond-ability-scores.ts`; update imports in `lib/dndBeyondCharacterImport.ts`; run full test suite"
+        ]
+      }
+    },
+    "main:d8f31009e7a9c27b": {
+      "V1": {
+        "score": "2",
+        "reason": "队伍卡片分组、字段及网络请求均有可观察结果。",
+        "evidence": [
+          "L13: - **Then** three labelled sections are visible: \"Player Characters\" (2 cards), \"Travelling NPCs\" (1 card), and \"Companions\" (1 card)",
+          "L31: - **Then** all six fields are visible within that member's mini-summary card",
+          "L78: - **Then** no additional `fetch` or HTTP requests are made"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "人数、缺省类型和数据已加载等前提明确。",
+        "evidence": [
+          "L11: - **Given** a party whose members include 2 characters with `characterType=\"character\"`, 1 with `characterType=\"npc\"`, and 1 with `characterType=\"companion\"`",
+          "L41: - **Given** a party member character with `characterType` undefined",
+          "L76: - **Given** the parties page has loaded all character and party data"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分组和替换旧列表的要求与相应场景直接关联。",
+        "evidence": [
+          "L5: ### Requirement: ADDED Party card groups members by characterType",
+          "L47: ### Requirement: MODIFIED Party card member display replaces comma list",
+          "L55: - **Then** no comma-joined name string appears; members appear only in grouped `CharacterMiniSummary` cards"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "要求连接设计决策及页面渲染任务，目标未检查。",
+        "evidence": [
+          "L65: - Design decision 5 → Requirement: ADDED Party card groups members by characterType",
+          "L67: - Requirement: ADDED Party card groups members → Task: Update party list card rendering"
+        ]
+      }
+    },
+    "main:dc5a4b053679aa78": {
+      "V1": {
+        "score": "2",
+        "reason": "覆盖率计划增量可通过 Codacy 客户端覆盖和 LCOV 基线记录观察。",
+        "evidence": [
+          "L10: - **THEN** client-side JS executed during E2E tests is credited as covered in Codacy",
+          "L11: - **AND** those surfaces are reported as client-side coverage only — server-side execution is not implied",
+          "L15: - **THEN** the plan records that `coverage-e2e/lcov.info` is a new LCOV input to Codacy"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规定回归 CI 完成及基线审计条件，未执行 CI。",
+        "evidence": [
+          "L9: - **WHEN** the `regression-tests` CI job completes",
+          "L14: - **WHEN** maintainers audit the repository coverage baseline after this change",
+          "L16: - **AND** the baseline is updated to reflect the new combined total"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "覆盖率义务连接 CI 计入与基线更新场景。",
+        "evidence": [
+          "L5: ### Requirement: Existing Playwright-exercised client flows are eligible coverage contributors",
+          "L8: #### Scenario: Existing E2E routes are credited through browser coverage",
+          "L13: #### Scenario: Coverage baseline reflects E2E contribution"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确关联 CI 作业、LCOV 文件和 Codacy，目标未检查。",
+        "evidence": [
+          "L9: - **WHEN** the `regression-tests` CI job completes",
+          "L15: - **THEN** the plan records that `coverage-e2e/lcov.info` is a new LCOV input to Codacy"
+        ]
+      }
+    },
+    "main:ecedfd1f78922c17": {
+      "V1": {
+        "score": "2",
+        "reason": "删除、加载器 UUID 和延期的全局删除范围均明确。",
+        "evidence": [
+          "L18: - **And** a subsequent GET /api/monsters does not include the deleted template",
+          "L31: Note: Full validation of admin global template deletion is tracked in #126 (the route passes `auth.userId` instead of `GLOBAL_USER_ID` to `deleteMonsterTemplate`, a separate bug). This requirement covers only the loader id-ordering fix.",
+          "L37: - **Then** each returned template has `id` equal to the UUID stored in the document"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "删除者身份、数据条件及返回结果足以检查声明范围。",
+        "evidence": [
+          "L16: - **When** a DELETE request is sent to /api/monsters/[id] with a valid auth token",
+          "L35: - **Given** global monster templates exist in the database with a UUID `id` field",
+          "L58: - **When** User A sends a DELETE request for User B's template ID"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文档解释旧错误原因并将修复映射至要求。",
+        "evidence": [
+          "L11: Previously the deletion silently failed because `loadMonsterTemplates` returned entities with `id` set to the MongoDB ObjectId string instead of the stored UUID. The corrected loader returns the UUID, making `deleteOne({ id, userId })` match correctly.",
+          "L46: - Proposal element (fix `loadMonsterTemplates` id ordering) → Requirement: MODIFIED User monster template deletion"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "任务、存储代码和另案编号可识别，目标未检查。",
+        "evidence": [
+          "L31: Note: Full validation of admin global template deletion is tracked in #126 (the route passes `auth.userId` instead of `GLOBAL_USER_ID` to `deleteMonsterTemplate`, a separate bug). This requirement covers only the loader id-ordering fix.",
+          "L49: - Requirements → Tasks: `tasks.md` — Fix loadMonsterTemplates and loadGlobalMonsterTemplates in lib/storage.ts"
+        ]
+      }
+    },
+    "main:f3519f348728d84b": {
+      "V1": {
+        "score": "2",
+        "reason": "fixture 字段、领域覆盖及参数化测试生成可观察。",
+        "evidence": [
+          "L8: - **THEN** it is a non-empty JSON array where each element has `name`, `class`, `race`, and `alignment` string fields",
+          "L21: - **THEN** at least 3 distinct values appear in the `class` field",
+          "L37: - **THEN** a new test named after the entry's `name` field appears in the Playwright report"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "合法职业和种族的枚举来自未检查的类型文件。",
+        "evidence": [
+          "L17: `characters.json` SHALL include entries covering at least 3 distinct D&D class/race combinations sourced from `VALID_CLASSES` and `VALID_RACES` in `lib/types.ts`. `parties.json` SHALL include at least one entry with an empty description string to verify optional field handling.",
+          "L23: - **AND** all `class` values are members of `VALID_CLASSES`",
+          "L24: - **AND** all `race` values are members of `VALID_RACES`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "数据变化和参数化执行分别连接具体场景。",
+        "evidence": [
+          "L16: ### Requirement: Fixture data covers meaningful domain variations",
+          "L26: #### Scenario: party fixtures include an empty description entry",
+          "L31: ### Requirement: Fixture files can be extended without touching spec code"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "fixture 文件和枚举来源可识别，目标未检查。",
+        "evidence": [
+          "L4: `tests/e2e/fixtures/characters.json` and `tests/e2e/fixtures/parties.json` SHALL exist as standalone JSON files importable via `import fixtures from './fixtures/characters.json'`. Each file SHALL be a JSON array of objects whose fields match the fixture usage in the corresponding spec file. Fixture files SHALL NOT contain test logic, assertions, or Playwright API calls.",
+          "L17: `characters.json` SHALL include entries covering at least 3 distinct D&D class/race combinations sourced from `VALID_CLASSES` and `VALID_RACES` in `lib/types.ts`. `parties.json` SHALL include at least one entry with an empty description string to verify optional field handling."
+        ]
+      }
+    },
+    "main:f4098e0651ce5d26": {
+      "V1": {
+        "score": "2",
+        "reason": "骰点 API 的持久化、可见性和失败行为均可观察。",
+        "evidence": [
+          "L51: - **Then** the response is `201` with the full `CampaignRoll` object including `sessionId` matching `campaign.activeSessionId`",
+          "L115: - **Then** the response is `200` with only the `group` roll (the `dm-only` roll is excluded)",
+          "L212: - **Then** the response is `500` with a structured error; no partial data is emitted via SSE"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "仅规定按创建时间降序且未定义同时间戳的次序或游标规则，无法可靠判定跨页结果。",
+        "evidence": [
+          "L109: - **Then** the response is `200` with all rolls (both `group` and `dm-only`) in descending `createdAt` order",
+          "L139: - **Then** the response includes `nextCursor` and exactly 2 rolls; a subsequent request with `before=<nextCursor>` returns the next page"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "追踪段把可见性和分页决策连接要求及场景。",
+        "evidence": [
+          "L177: - Proposal: Visibility filtering identical for GET and SSE → Requirement: ADDED `canSeeRoll()` + GET scenarios",
+          "L183: - Design Decision 6 (cursor pagination) → Scenario: GET cursor pagination"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计、类型工具和任务文件均可识别，目标未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the [`design.md`](../../design.md) document, not a replacement.",
+          "L17: The system SHALL expose `canSeeRoll(roll: CampaignRoll, userId: string, members: CampaignMember[]): boolean` in `lib/utils/campaignRolls.ts`.",
+          "L184: - Requirements → Tasks: All functional requirements map to tasks in `tasks.md`"
+        ]
+      }
+    },
+    "main:fa3178d6621d237d": {
+      "V1": {
+        "score": "2",
+        "reason": "队伍选择、战斗角色及重置均有可观察结果。",
+        "evidence": [
+          "L14: - **AND** the default selection is \"No party (all characters)\"",
+          "L42: - **THEN** only the characters belonging to that party are added as combatants",
+          "L80: - **THEN** the party selector resets to the default \"No party (all characters)\" state"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "空队伍、重复和 ID 子串检测条件明确。",
+        "evidence": [
+          "L47: - **WHEN** the user selects a party that has no characters and starts combat",
+          "L62: - **THEN** that character appears in combat exactly once",
+          "L98: - **AND** some party characters have IDs that appear as substrings in setupCombatants IDs"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "去重要求连接具体场景和工具函数。",
+        "evidence": [
+          "L53: ### Requirement: Party characters are silently deduplicated against setupCombatants",
+          "L57: #### Scenario: Character already in setup — skipped silently",
+          "L95: #### Scenario: findDuplicatePartyCharacters detects existing combatants"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "展开与去重逻辑定位到具体工具文件，目标未检查。",
+        "evidence": [
+          "L87: The logic for expanding a party to characters and detecting duplicates SHALL live in `lib/utils/partySelection.ts`, decoupled from the combat page component."
+        ]
+      }
+    },
+    "main:fe20d34c7ea18e42": {
+      "V1": {
+        "score": "2",
+        "reason": "目录排序、搜索及网络行为均可观察。",
+        "evidence": [
+          "L13: - **Then** the response array is ordered: `[\"Baldur's Gate\", \"Curse of Strahd\", \"Rime of the Frostmaiden\"]`",
+          "L29: - **Then** only \"Rime of the Frostmaiden\" is rendered in the template grid",
+          "L69: - **Then** the filtered list updates without a network request (no additional API calls observed)"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "数据库排序规则和大小写不敏感搜索条件明确。",
+        "evidence": [
+          "L7: The system SHALL return global campaign templates sorted ascending by name using `.sort({ name: 1 }).collation({ locale: 'en', strength: 2 })` for true case-insensitive alphabetical ordering at the DB level.",
+          "L23: The system SHALL provide a text input in the catalog section that filters the displayed templates to only those whose name contains the search string (case-insensitive)."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "排序与搜索意图分别映射到要求。",
+        "evidence": [
+          "L54: - Proposal element \"Alphabetize catalog list\" → Requirement: MODIFIED Campaign catalog list is alphabetically sorted",
+          "L55: - Proposal element \"Add search/filter to catalog UI\" → Requirement: MODIFIED Campaign catalog UI supports name search"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "设计及复制安全规格可识别，目标未检查。",
+        "evidence": [
+          "L3: This document details *changes* to requirements and is additive to the [`design.md`](../../changes/archive/2026-06-14-fix-campaign-catalog-copy/design.md) document, not a replacement.",
+          "L73: > See functional scenarios above — all catalog access is unauthenticated read (public catalog); no access-control scenarios are needed here. The copy action security is covered in `specs/campaign-catalog-copy/spec.md`."
+        ]
+      }
+    },
+    "main:fe2d07bf0fe677b2": {
+      "V1": {
+        "score": "2",
+        "reason": "检测器返回值、监听回调和卸载后的监听状态可观察。",
+        "evidence": [
+          "L8: - **THEN** `NetworkDetector.isOnline()` returns `true`",
+          "L23: - **THEN** the listener is called with `false`",
+          "L46: - **THEN** no memory leaks or dangling event listeners remain"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "非浏览器环境、事件和取消订阅的条件明确。",
+        "evidence": [
+          "L15: - **WHEN** `NetworkDetector.isOnline()` is called in an environment without `window`",
+          "L22: - **WHEN** a listener is registered and the browser fires an `offline` event",
+          "L30: - **WHEN** the unsubscribe function returned by `subscribe()` is called"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "检测器与 hook 义务分别关联对应场景。",
+        "evidence": [
+          "L18: ### Requirement: NetworkDetector notifies listeners on status change",
+          "L29: #### Scenario: Listener removed via returned unsubscribe function",
+          "L33: ### Requirement: useNetworkStatus hook reflects live online status"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名检测器与 hook，但未定位实现文件或相关测试。",
+        "evidence": [
+          "L4: NetworkDetector SHALL expose a `isOnline()` function that returns the current browser online status.",
+          "L34: The `useNetworkStatus` React hook SHALL return the current network status and update on change."
+        ]
+      }
+    },
+    "main:a1f772e25331148c": {
+      "V1": {
+        "score": "1",
+        "reason": "要求输出延迟分位数，但未说明如何由所述采样数据得到分位结果。",
+        "evidence": [
+          "L5: The system SHALL periodically read `performance_schema.events_statements_summary_by_digest` and compute the delta versus the previous read for each `(SCHEMA_NAME, DIGEST)` pair, producing per‑interval samples that include `exec_count_delta`, `sum_timer_wait_delta`, `sum_lock_time_delta`, `sum_rows_examined_delta`, `sum_rows_sent_delta`, `sum_no_index_used_delta`, `sum_created_tmp_disk_tables_delta`, and `sum_sort_merge_passes_delta`.",
+          "L58: The system SHALL aggregate per‑digest samples over a caller‑specified window (default: the full in‑memory window) and SHALL expose ranking by Average Active Sessions (AAS), executions per second, p50/p95/p99 latency, total rows examined, and rows‑examined‑to‑rows‑sent ratio. AAS for a digest SHALL be computed as `Σ sum_timer_wait_delta / Σ wall_seconds` over the window."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "分位数采样来源和计算规则缺失，AAS 公式不能补足该评价条件。",
+        "evidence": [
+          "L58: The system SHALL aggregate per‑digest samples over a caller‑specified window (default: the full in‑memory window) and SHALL expose ranking by Average Active Sessions (AAS), executions per second, p50/p95/p99 latency, total rows examined, and rows‑examined‑to‑rows‑sent ratio. AAS for a digest SHALL be computed as `Σ sum_timer_wait_delta / Σ wall_seconds` over the window."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "采样重置和排名要求对应具名场景。",
+        "evidence": [
+          "L20: ### Requirement: Counter‑reset handling",
+          "L24: #### Scenario: Server restart between polls",
+          "L60: #### Scenario: Top‑by‑AAS"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "采样输入和仪器配置明确定位数据库表，未检查外部系统。",
+        "evidence": [
+          "L5: The system SHALL periodically read `performance_schema.events_statements_summary_by_digest` and compute the delta versus the previous read for each `(SCHEMA_NAME, DIGEST)` pair, producing per‑interval samples that include `exec_count_delta`, `sum_timer_wait_delta`, `sum_lock_time_delta`, `sum_rows_examined_delta`, `sum_rows_sent_delta`, `sum_no_index_used_delta`, `sum_created_tmp_disk_tables_delta`, and `sum_sort_merge_passes_delta`.",
+          "L72: - **WHEN** `setup_consumers.NAME = 'statements_digest'` is `NO` at startup"
+        ]
+      }
+    },
+    "main:cd30b8b6c17841c3": {
+      "V1": {
+        "score": "1",
+        "reason": "健康结论有三个级别，但只给出 CPU 的 PAGE 阈值，其他指标的等级不可判断。",
+        "evidence": [
+          "L5: A single verdict line at the top of the Overview body SHALL summarise server health using a verdict word (`[HEALTHY]` / `[WARN]` / `[PAGE]`) paired with a colour, plus key gauges. The line SHALL include the existing MySQL-side gauges (`AAS`, `Threads_running` / `max_connections`, `bp_hit`, `HLL`, replica lag, deadlock count) AND, when CloudWatch metrics are available, the leftmost gauge cluster SHALL include host CPU%, free memory %, and read/write IOPS — so the operator sees the host-level signal first.",
+          "L23: - **WHEN** CloudWatch reports `CPUUtilization > 95`",
+          "L24: - **THEN** the verdict word SHALL be `[PAGE]`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "未规定其他仪表的 WARN 和 PAGE 门槛及组合规则，无法判定同一输入应有的结论。",
+        "evidence": [
+          "L5: A single verdict line at the top of the Overview body SHALL summarise server health using a verdict word (`[HEALTHY]` / `[WARN]` / `[PAGE]`) paired with a colour, plus key gauges. The line SHALL include the existing MySQL-side gauges (`AAS`, `Threads_running` / `max_connections`, `bp_hit`, `HLL`, replica lag, deadlock count) AND, when CloudWatch metrics are available, the leftmost gauge cluster SHALL include host CPU%, free memory %, and read/write IOPS — so the operator sees the host-level signal first.",
+          "L23: - **WHEN** CloudWatch reports `CPUUtilization > 95`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "布局、滚动窗口和按键操作分别连接具体场景。",
+        "evidence": [
+          "L29: The Overview body SHALL be organised into four strips, top to bottom:",
+          "L48: ### Requirement: 60-second window for top-N panels",
+          "L72: #### Scenario: Drill into Top SQL filtered by user"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提及采集器和 Top SQL 标签，但未定位相关工件或测试。",
+        "evidence": [
+          "L18: - **AND** the CloudWatch collector has produced at least one successful sample",
+          "L50: The three top-N panels (queries, users, tables) on the Overview SHALL aggregate over the most recent 60 seconds of sample data. Operators wanting longer windows SHALL use the dedicated Top SQL tab (`t`)."
+        ]
+      }
+    },
+    "main:3ef6771424d4b930": {
+      "V1": {
+        "score": "2",
+        "reason": "授权命中、拒绝及上游失败提供可观察结果。",
+        "evidence": [
+          "L20: - **THEN** 宿主拒绝该调用",
+          "L36: - **AND** path 必须在归一化后按前缀匹配，`/api`只匹配`/api`与`/api/...`，不匹配`/api-v2`",
+          "L57: - **THEN** 宿主向插件返回结构化失败结果"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "路径授权依赖归一化但未规定归一化方法，编码或点段 URL 的预期结果不足以判定。",
+        "evidence": [
+          "L32: - **THEN** 宿主必须至少同时校验 scheme、host、可选 port 和 path 前缀",
+          "L36: - **AND** path 必须在归一化后按前缀匹配，`/api`只匹配`/api`与`/api/...`，不匹配`/api-v2`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "授权要求连接多维匹配和默认拒绝场景。",
+        "evidence": [
+          "L6: ### Requirement: 动态插件通过宿主确认授权的 URL 模式发起出站 HTTP 请求",
+          "L29: #### Scenario: URL 模式按多维规则判定是否命中",
+          "L44: #### Scenario: URL 模式未命中时默认拒绝"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "关联插件清单和网络服务，但没有定位清单模式或实现工件。",
+        "evidence": [
+          "L25: - **WHEN** 开发者在插件清单中声明类似`http://*.example.com/api`的 URL 模式",
+          "L50: ### Requirement: 宿主网络服务在简化声明模型下保持失败隔离"
+        ]
+      }
+    },
+    "main:4d288950d681137a": {
+      "V1": {
+        "score": "2",
+        "reason": "定时任务类型与主从节点执行结果可观察。",
+        "evidence": [
+          "L8: - **THEN** 该任务仅在主节点执行",
+          "L12: - **THEN** 该任务在所有节点执行",
+          "L23: - **THEN** 任务立即返回，不执行任何业务逻辑"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "节点角色及具名任务分类提供可用条件。",
+        "evidence": [
+          "L18: - **WHEN** Master-Only 任务触发且当前节点是主节点",
+          "L22: - **WHEN** Master-Only 任务触发且当前节点是从节点",
+          "L34: - **THEN** 系统将其标记为 All-Node 类型"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "主节点检查和已有任务分类均连接具体场景。",
+        "evidence": [
+          "L14: ### Requirement: Master-Only 任务主节点检查",
+          "L21: #### Scenario: 从节点跳过 Master-Only 任务",
+          "L32: #### Scenario: Server Monitor Collector 分类为 All-Node"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出既有任务名称但未定位代码或注册文件。",
+        "evidence": [
+          "L28: #### Scenario: Session Cleanup 分类为 Master-Only",
+          "L36: #### Scenario: Server Monitor Cleanup 分类为 Master-Only"
+        ]
+      }
+    },
+    "main:500b84343501b997": {
+      "V1": {
+        "score": "2",
+        "reason": "用户 CRUD、软删除和导入结果均可通过响应或数据库观察。",
+        "evidence": [
+          "L8: - **THEN** 返回用户列表和总数，格式为 `{list: [...], total: number}`",
+          "L53: - **THEN** 用户被软删除（设置 deleted_at），不做物理删除",
+          "L162: - **THEN** 解析并批量创建用户，返回导入结果 `{success: number, fail: number, failList: [{row, reason}]}`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "创建时间范围未确定端点是否包含边界，边界记录的期望结果不确定。",
+        "evidence": [
+          "L126: - **WHEN** 查询时传入筛选参数（`username`、`nickname`、`status`、`phone`、`beginTime`、`endTime`）",
+          "L130: - **THEN** `beginTime` 和 `endTime` 筛选 `created_at` 在该时间范围内的用户"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "列表要求和导入义务连接具体场景。",
+        "evidence": [
+          "L113: ### Requirement: 用户列表查询",
+          "L116: #### Scenario: 用户列表支持字段排序",
+          "L160: #### Scenario: 导入 API"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "用户 API 和数据库表提供可定位实现目标，目标未检查。",
+        "evidence": [
+          "L7: - **WHEN** 调用 `GET /api/v1/user` 并传入分页参数 `pageNum` 和 `pageSize`",
+          "L105: - **THEN** 表包含：id、username、password、nickname、email、phone、status、remark、created_at、updated_at、deleted_at",
+          "L161: - **WHEN** 调用 `POST /api/v1/user/import` 并上传 Excel 文件"
+        ]
+      }
+    },
+    "main:5f9c1028b9e038ed": {
+      "V1": {
+        "score": "2",
+        "reason": "插件发现、菜单删除及失败回滚均有可观察状态。",
+        "evidence": [
+          "L34: - **AND** 宿主将上传产物写入 `plugin.dynamic.storagePath/<plugin-id>.wasm`",
+          "L108: - **THEN** 宿主在插件卸载 SQL 成功执行后，依据 manifest `menus` 元数据删除对应的 `sys_role_menu` 关联与 `sys_menu`",
+          "L123: - **AND** 宿主恢复注册表指针到上一个稳定 release"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "部分安装失败可标为失败或待人工介入，但未规定选择条件。",
+        "evidence": [
+          "L163: #### Scenario: 安装过程部分失败",
+          "L165: - **WHEN** 插件在迁移、资源注册或产物准备过程中任一步骤失败",
+          "L166: - **THEN** 宿主将插件状态标记为失败或待人工介入"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "菜单治理及迁移要求分别关联具名场景。",
+        "evidence": [
+          "L88: ### Requirement: 插件菜单通过清单元数据治理",
+          "L99: #### Scenario: 安装动态插件注册菜单",
+          "L142: #### Scenario: 执行插件迁移"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "插件目录、清单及宿主菜单表的关系明确，目标未检查。",
+        "evidence": [
+          "L5: 系统 SHALL 为所有插件提供统一的目录结构与清单契约。源码插件 MUST 放置在 `apps/lina-plugins/<plugin-id>/` 目录下；当前 `dynamic` 动态 `wasm` 插件 MUST 能从 `plugin.dynamic.storagePath` 中被发现，并解析出与源码插件等价的 manifest 信息。",
+          "L95: - **THEN** 宿主依据该插件 `menus` 元数据幂等写入或更新对应的 `sys_menu`"
+        ]
+      }
+    },
+    "main:697ce2380fdb51ab": {
+      "V1": {
+        "score": "2",
+        "reason": "菜单树、级联删除及路由访问均有可观察结果。",
+        "evidence": [
+          "L11: - **AND** 子菜单嵌套在父菜单的 children 字段中",
+          "L95: - **AND** 用户确认后，删除该菜单及其所有子菜单",
+          "L125: - **AND** 通过URL直接访问该菜单路由时，前端应拒绝访问"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "名称搜索要求保持树形结构但未规定不匹配祖先如何处理，嵌套结果无法唯一判定。",
+        "evidence": [
+          "L15: - **THEN** 系统返回名称包含关键字的菜单列表（模糊匹配）",
+          "L16: - **AND** 返回结果仍保持树形结构"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "创建类型及级联删除要求连接具体场景。",
+        "evidence": [
+          "L30: ### Requirement: 创建菜单",
+          "L45: #### Scenario: 创建按钮类型菜单",
+          "L92: #### Scenario: 删除有子菜单的菜单"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出角色菜单关联表但未定位具体实现或相关角色规格。",
+        "evidence": [
+          "L90: - **AND** 同步删除 sys_role_menu 中该菜单的关联记录",
+          "L100: 系统必须提供菜单下拉树接口，用于角色分配菜单时的选择。"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,996 @@
+{
+  "documents": {
+    "main:c86d7e125c98e674": {
+      "V1": {
+        "score": "2",
+        "reason": "行为规格涵盖分类、自愈、告警和日志，均有可观察结果。",
+        "evidence": [
+          "L11: classify the failure as `testdir_mismatch`",
+          "L49: the gate SHALL return `pass`",
+          "L138: Emit a `warn`-level GateResult"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "候选目录平局时仅规定偏好 tests/e2e，其他路径间的并列选择未确定，影响配置重写验收。",
+        "evidence": [
+          "L42: the directory containing the most spec files, with a tiebreaker preferring `tests/e2e/` over `e2e/` and other paths",
+          "L43: Rewrite `playwright.config.ts` atomically"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分类、自愈和 canary 分别关联明确场景和日志输出。",
+        "evidence": [
+          "L61: Scenario: Stale main config + correct spec layout triggers self-heal and recovers",
+          "L79: SHALL emit INFO log `e2e_testdir_self_heal_resynced_and_rerun`",
+          "L146: Scenario: Drift detected at PR time → warn (not fail)"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指向 gate、verifier 和日志工具；目标未检查，文本链接不证明实现。",
+        "evidence": [
+          "L11: `execute_e2e_gate` in `modules/web/set_project_web/gates.py`",
+          "L133: `run_verify_gate` in `modules/web/set_project_web/verifier.py`",
+          "L210: `set-run-logs <run-id> --gate e2e --change <name>`"
+        ]
+      }
+    },
+    "main:c9405bea803e32c2": {
+      "V1": {
+        "score": "2",
+        "reason": "分解提示规则通过依赖输出及提示文本规定可检查结果。",
+        "evidence": [
+          "L12: the feature changes list the cleanup in their `depends_on`",
+          "L27: preserve these as `depends_on` entries in the output JSON"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "提示需包含约 10 行规则，但未规定约数允许范围，边界情况下难以判断是否合格。",
+        "evidence": [
+          "L34: The prompt text in `set-orchestrate` SHALL include ordering heuristic rules.",
+          "L38: it includes ~10 lines of ordering heuristic rules after the existing dependency rule"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "变更类型和依赖提示连接具体排序场景及输出字段。",
+        "evidence": [
+          "L10: Scenario: Cleanup-before ordering",
+          "L12: the feature changes list the cleanup in their `depends_on`",
+          "L25: Scenario: Spec contains dependency annotations"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "提示规则指向 set-orchestrate 和输入规格依赖标注；目标未检查。",
+        "evidence": [
+          "L23: preserve dependency annotations from the input spec",
+          "L34: The prompt text in `set-orchestrate` SHALL include ordering heuristic rules."
+        ]
+      }
+    },
+    "main:cf2d05acd67062ba": {
+      "V1": {
+        "score": "2",
+        "reason": "时间线 API 增量规定空列表、字段、边界及异常回退等可观察结果。",
+        "evidence": [
+          "L10: `sub_spans: []` (an empty list, not `null` and not omitted)",
+          "L16: every entry SHALL have the keys `category`, `start`, `end`, `duration_ms`, `trigger_tool`, and `trigger_detail`",
+          "L47: that change's `implementing` spans SHALL still receive `sub_spans: []`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "分类结果依赖既有 sub-phase classifier，但文内无完整映射；依赖未查阅，无法判断所有输入的预期分类。",
+        "evidence": [
+          "L17: `category` SHALL be one of `spec`, `code`, `test`, `build`, `subagent`, `other`",
+          "L34: calling the sub-phase classifier on the same drilldown sub-span data",
+          "L56: `category = \"agent:tool:edit\"`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "响应字段、来源数据、缓存和触发元数据通过场景连接。",
+        "evidence": [
+          "L34: SHALL share the per-change cache",
+          "L41: reused for both the existing aggregates and the new sub-phase classification",
+          "L52: fields drawn from the first contributing drilldown sub-span"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指向既有 enrichment 块及 classifier，但分类器缺少具体工件标识；目标未检查。",
+        "evidence": [
+          "L34: the existing `implementing`-span enrichment block",
+          "L40: `_build_sub_spans_for_change` SHALL be called at most once"
+        ]
+      }
+    },
+    "main:d3cef03320241cf4": {
+      "V1": {
+        "score": "2",
+        "reason": "评审规格给出 prompt 组成、升级和严重性判定等可观察输出。",
+        "evidence": [
+          "L12: Return empty string if no digest, no requirements, or empty requirements[]",
+          "L19: On failure: escalate from configured model to opus, then skip",
+          "L28: render as `- [ ] <item>` checkboxes"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "失败时从配置模型转 opus，但未说明配置模型已是 opus 时的处理，影响失败路径判断。",
+        "evidence": [
+          "L18: Run via run_claude with configurable model",
+          "L19: On failure: escalate from configured model to opus, then skip"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "需求覆盖检查与 acceptance criteria 的呈现和回退明确关联。",
+        "evidence": [
+          "L11: Append \"Requirement Coverage Check\" instruction block",
+          "L28: When requirements have `acceptance_criteria`, render as `- [ ] <item>` checkboxes",
+          "L31: Coarse-grained check retained as fallback when no AC items present"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确命名输入 digest、设计快照和评审模板；未查阅目标内容。",
+        "evidence": [
+          "L9: Look up titles from digest requirements.json",
+          "L17: Build review prompt via set-orch-core template review",
+          "L24: Build design compliance section from design-snapshot.md if available"
+        ]
+      }
+    },
+    "main:d5b6be69fe1e9f19": {
+      "V1": {
+        "score": "2",
+        "reason": "模型抽取规格规定 section、缺文件跳过和字段及种子名称输出，可据结果检查。",
+        "evidence": [
+          "L14: output SHALL include a \"## Design Data Model\" section containing the interface definition",
+          "L19: no \"## Design Data Model\" section SHALL be appended",
+          "L37: SHALL list these names"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "要求从数组提取实体名称但未定义哪些属性是名称，多名称实体下无法稳定确定预期清单。",
+        "evidence": [
+          "L33: extract entity names from the data",
+          "L36: `{ name: \"Wireless Earbuds Pro\" }, { name: \"USB-C Hub 7-in-1\" }, ...`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "抽取结果连接到规划字段和种子数据场景。",
+        "evidence": [
+          "L10: gives the planner concrete field names and types",
+          "L22: embed entity field names from the design interfaces in each change scope",
+          "L33: Seed data MUST use these exact entity names"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "标识 Figma 源文件模式及具体样例，连接输入工件和规划输出；源文件未检查。",
+        "evidence": [
+          "L10: Figma source files (matching `*mockData*`, `*data*`, `*types*`, `*models*` patterns)",
+          "L13: `sources/src__app__data__mockData.ts`"
+        ]
+      }
+    },
+    "main:ddfa65ab79daab3e": {
+      "V1": {
+        "score": "1",
+        "reason": "IKP 有无时提示段落可检查，但模型升级只要求执行而未定义可观察的升级次序或终止结果。",
+        "evidence": [
+          "L4: run LLM review with model escalation",
+          "L9: the review prompt SHALL include an IKP testing section",
+          "L14: the review prompt SHALL be unchanged from existing behavior"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "无 IKP 时要求保持既有行为，但现有行为基线未在本增量中完整给出，无法检查等价性。",
+        "evidence": [
+          "L12: Scenario: Review without IKP",
+          "L14: the review prompt SHALL be unchanged from existing behavior"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "IKP 需求关联有包、无包场景及对应提示内容。",
+        "evidence": [
+          "L4: When the change has IKP packs",
+          "L7: `ikp_packs: [\"billingo\"]`",
+          "L10: sandbox setup instructions, recommended mock strategies, and edge cases to check"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖既有评审行为和 IKP L4 内容，但未标识具体基线或包文件；依赖未查阅。",
+        "evidence": [
+          "L4: include L4 (testing) context",
+          "L14: unchanged from existing behavior"
+        ]
+      }
+    },
+    "main:df798260f00a9fb2": {
+      "V1": {
+        "score": "2",
+        "reason": "测试分层指导规格明确模板内容和部署路径，可检查文字及部署结果。",
+        "evidence": [
+          "L22: A web-specific planning rule template SHALL exist",
+          "L26: `.claude/rules/e2e-test-layering.md` SHALL exist",
+          "L48: MUST exercise the full UI interaction chain"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "按项目类型部署、前后端职责及功能测试操作均有具体条件与判断准则。",
+        "evidence": [
+          "L28: Scenario: Rule does not deploy to non-web projects",
+          "L34: server-side logic MUST be tested independently",
+          "L48: click/type → wait for result → verify rendered output"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "三层策略连接部署、前后端分离和功能测试场景。",
+        "evidence": [
+          "L22: three levels",
+          "L36: Scenario: Change with backend and frontend",
+          "L50: Scenario: Functional E2E test for chat feature"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确链接规则模板及消费者部署目标；未检查目标或部署结果。",
+        "evidence": [
+          "L22: `modules/web/templates/rules/e2e-test-layering.md`",
+          "L26: `.claude/rules/e2e-test-layering.md`"
+        ]
+      }
+    },
+    "main:e0b0bf85514b1f1a": {
+      "V1": {
+        "score": "1",
+        "reason": "迁移规格列出动作返回值和参数，但未把任务及归档状态映射到各动作，无法区分某些错误检测结果。",
+        "evidence": [
+          "L9: Return values: `ff:<change-name>`, `apply:<change-name>`, `done`, `none`",
+          "L10: Check: does tasks.md exist? All tasks complete? Change archived?"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "迁移涉及原 shell 行为和上下文大小限制，文内未给出原逻辑或限制值；原文件未检查。",
+        "evidence": [
+          "L3: Migrate `lib/loop/prompt.sh` (305 LOC) to `lib/set_orch/loop_prompt.py`",
+          "L24: Respect context size limits (truncate if needed)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "动作检测和提示组装明确对应各自的单元测试目标。",
+        "evidence": [
+          "L7: PROMPT-01: Change Action Detection",
+          "L27: Test action detection with mock worktree structures",
+          "L28: Test prompt assembly output format"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "迁移源、目标及上下文文件均明确命名；文件未检查。",
+        "evidence": [
+          "L3: `lib/loop/prompt.sh` (305 LOC) to `lib/set_orch/loop_prompt.py`",
+          "L22: Inject design.md and proposal.md for context"
+        ]
+      }
+    },
+    "main:e2ddc593b061baae": {
+      "V1": {
+        "score": "2",
+        "reason": "设计 profile 增量规定调用目标、非 web 回退及删除硬编码，可观察调用和输出。",
+        "evidence": [
+          "L23: `profile.build_per_change_design(change_name, scope, wt_path)` is called",
+          "L29: `profile.build_per_change_design()` returns False",
+          "L72: hardcoded references to \"src/app/globals.css\", \"next.config.js\", \"postcss.config.mjs\" are removed from core"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "多处要求输出与当前行为相同，而现有 bridge 输出基线未提供且未检查，无法充分判断等价性。",
+        "evidence": [
+          "L25: the resulting design.md is identical to current output",
+          "L46: the returned compliance text is injected into the review prompt identically",
+          "L60: the returned data model text is appended to design context identically"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分发、评审和数据模型要求分别连接 web 与非 web 情况。",
+        "evidence": [
+          "L18: Requirement: Profile-driven design dispatch",
+          "L21: Scenario: Web project with design-brief.md",
+          "L27: Scenario: Non-web project with no design"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确命名 bridge.sh 函数和 profile 方法作为迁移关联；目标未检查。",
+        "evidence": [
+          "L24: bridge.sh `design_brief_for_dispatch()` and `design_context_for_dispatch()`",
+          "L45: bridge.sh `build_design_review_section()`",
+          "L71: `profile.get_comparison_template_files()`"
+        ]
+      }
+    },
+    "main:e3b0b5282b530e9c": {
+      "V1": {
+        "score": "2",
+        "reason": "hook 部署规格列出配置、升级、禁用和文档的可观察结果。",
+        "evidence": [
+          "L9: settings.json SHALL contain all 5 memory hooks",
+          "L32: SHALL create a backup before modification",
+          "L45: SHALL NOT contain any `wt-hook-memory-*` hooks"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "事件、matcher、超时及已有配置的具体前置条件足以构造检查。",
+        "evidence": [
+          "L4: `wt-hook-memory-pretool` (PreToolUse matcher \"Bash\", timeout 5)",
+          "L29: settings.json already contains `wt-hook-memory-recall` and `wt-hook-memory-save`",
+          "L36: settings.json already contains all 5 memory hooks"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "默认部署、升级和禁用均有对应场景及配置结果。",
+        "evidence": [
+          "L6: Scenario: Fresh deploy includes all memory hooks",
+          "L27: Scenario: Existing config without new hooks gets upgraded",
+          "L42: Scenario: Deploy without memory hooks"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "脚本、配置和文档目标均明确；未检查这些外部工件。",
+        "evidence": [
+          "L4: The `wt-deploy-hooks` script",
+          "L8: no `.claude/settings.json` exists",
+          "L51: `docs/developer-memory.md`"
+        ]
+      }
+    },
+    "main:e8c9627a3a4003c9": {
+      "V1": {
+        "score": "2",
+        "reason": "API 可选字段和损坏 sidecar 的响应、日志均有可观察结果。",
+        "evidence": [
+          "L4: These fields SHALL be omitted when the underlying data is absent.",
+          "L14: include `\"verdict_source\": \"classifier_confirmed\"` and `\"verdict_summary\": \"0 critical findings\"`",
+          "L23: A WARNING SHALL be logged identifying the unreadable sidecar path."
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "文内给出 sidecar 字段、缺失及损坏输入，足以检查规定范围。",
+        "evidence": [
+          "L12: sidecar with `source=\"classifier_confirmed\"` and `summary=\"0 critical findings\"`",
+          "L17: no `terminal_reason`, no sidecar",
+          "L26: sidecar contains malformed JSON"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "字段来源及异常行为分别映射到 API 场景。",
+        "evidence": [
+          "L4: `terminal_reason` (string copied from `GateResult.terminal_reason`)",
+          "L6: Scenario: Verifier gate timeout surfaces terminal_reason",
+          "L25: Scenario: Corrupt sidecar logged but ignored"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "关联 GateResult 和具名 verdict sidecar；这些源工件未检查。",
+        "evidence": [
+          "L4: copied from `GateResult.terminal_reason`",
+          "L12: `<session_id>.verdict.json` sidecar"
+        ]
+      }
+    },
+    "main:ea3b689eaf1b0711": {
+      "V1": {
+        "score": "2",
+        "reason": "生命周期 API 与 UI 规格提供 HTTP 状态、进程动作、事件和按钮等可观察结果。",
+        "evidence": [
+          "L34: returns HTTP 409 with message \"Sentinel already running\"",
+          "L57: waits up to 10 seconds, then sends SIGKILL",
+          "L118: running changes show a \"Pause\" button and paused changes show a \"Resume\" button"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "SIGTERM 时要求完成当前迭代，括号又以当前工具调用完成解释，未确定迭代还有后续调用时何时结束。",
+        "evidence": [
+          "L45: finish its current iteration (allow the active Claude session to complete its current tool call)",
+          "L49: allows the current iteration to complete"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "启动、关闭和暂停恢复各自连接具体状态和端点场景。",
+        "evidence": [
+          "L21: Requirement: Start endpoint spawns sentinel",
+          "L24: Scenario: Start from shutdown state",
+          "L77: Scenario: Pause a running change"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确关联 sentinel 命令、状态文件及 engine.py；未检查这些目标。",
+        "evidence": [
+          "L26: `set-sentinel --spec <spec-path>`",
+          "L37: `orchestration-state.json`",
+          "L72: engine.py cleanup sets status to \"stopped\""
+        ]
+      }
+    },
+    "main:f06a8b0d0b28e4d2": {
+      "V1": {
+        "score": "1",
+        "reason": "文档变更要求呈现统计和教训，但 E2E 运行数及测试数无具体期望值或取值规则，无法判断数值是否满足要求。",
+        "evidence": [
+          "L23: E2E runs completed, and test count",
+          "L51: each lesson has: what happened, what was learned, and what was fixed"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "统计值未指定采样时点或统计口径，随仓库变化时无法重现验收条件。",
+        "evidence": [
+          "L6: Development statistics showcase (commits, LOC, specs, runs)",
+          "L23: total commits (1,287), capability specs (363), Python LOC (44K), TypeScript LOC (12K)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "统计、架构演进、benchmark 和经验连接到各自呈现条件。",
+        "evidence": [
+          "L17: Requirement: Development statistics showcase",
+          "L21: Scenario: Stats section shows key numbers",
+          "L37: Scenario: Minishop benchmark featured"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 git 历史和 E2E benchmark 报告，但未定位具体报告或历史版本；引用目标未检查。",
+        "evidence": [
+          "L7: Key milestones timeline extracted from git history",
+          "L8: Lessons learned section from E2E benchmark reports",
+          "L39: minishop-run4 results are shown"
+        ]
+      }
+    },
+    "main:08861c7fb0803a1b": {
+      "V1": {
+        "score": "2",
+        "reason": "补全规格规定六字段成功、审核 artifact、锁定跳过和区域报告，可检查输出和写入。",
+        "evidence": [
+          "L20: 父、母、父父、父母、母父、母母六项非空文本",
+          "L42: 要求提供已审核 dry-run artifact 和显式确认参数",
+          "L65: 系统 SHALL 跳过该字段"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "直接写入取决于来源和地区可信，但未定义可信判定标准；同一候选可能被判为可写或仅候选。",
+        "evidence": [
+          "L51: 唯一高可信命中可写入未锁定草稿字段",
+          "L54: 主 `TermEntry` 能唯一匹配到外部马，并且来源和地区可信"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "dry-run、确认写入、候选分流和失败报告互相连接。",
+        "evidence": [
+          "L33: 必须先输出可审核 dry-run artifact",
+          "L43: 只写入该 artifact 覆盖的马匹和字段",
+          "L128: 原因 SHALL 区分 `no_external_match`、`ambiguous_match`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确关联 HorseProfile、HorseRaceRecord 和外部 KeibaScraper 调研目标；目标均未检查。",
+        "evidence": [
+          "L33: 真实写入 `HorseProfile`、`HorseRaceRecord`",
+          "L106: 调研 `new-village/KeibaScraper` 作为参考实现或可选依赖"
+        ]
+      }
+    },
+    "main:1b99727f18e3cd23": {
+      "V1": {
+        "score": "1",
+        "reason": "术语导入和等级映射有可观察样例，但回归场景要求达到自动候选阈值而未给阈值定义，无法独立判断。",
+        "evidence": [
+          "L61: `decision_reason.signals.race_grade` 为 `G1`",
+          "L103: 自动评分总分达到自动候选阈值"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "自动候选阈值及 P0 加分规则属于既有评分依赖，文本未给数值且依赖未检查，阻碍评估回归验收。",
+        "evidence": [
+          "L61: 并按 P0 赛事规则增加价值分",
+          "L103: 自动评分总分达到自动候选阈值"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "术语命中、等级、优先级及文章 3961 的回归验收建立明确链路。",
+        "evidence": [
+          "L57: 将比赛等级、派生优先级和来源写入自动决策原因",
+          "L99: 提供覆盖文章 `3961` 关键特征的自动化测试",
+          "L103: 翻译链路命中 `キタサンブラック`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提及历史 PRD 和版本化数据文件但未给出具体路径或版本，难以导航；相关工件未检查。",
+        "evidence": [
+          "L4: 仓库内版本化正式术语数据文件",
+          "L19: 历史 PRD 已确认的 `キタサンブラック → 北部玄驹`"
+        ]
+      }
+    },
+    "main:4bbe266f9acf4bbb": {
+      "V1": {
+        "score": "1",
+        "reason": "生产窗口和上限有可观察输出，但地区公平选择同时要求优先高分与重要赛事，未给冲突时的选择判据。",
+        "evidence": [
+          "L103: 去重并评分后只自动发布最高优先级的 5 篇",
+          "L153: 优先保留高分和重要赛事文章，并记录地区公平选择原因"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "近期地区指标要求有限窗口但未规定窗口长度，导致相同数据可产生不同统计结果。",
+        "evidence": [
+          "L50: 系统计算地区生产概览",
+          "L52: 近期指标 SHALL 使用明确的有限时间窗口",
+          "L57: 展示每个地区近期 QQ 交付的成功、等待、跳过和失败数量"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "只读审计、灰度、窗口选文及榜单唤醒均连接到各自结果和决策记录。",
+        "evidence": [
+          "L7: 生产只读审计能力",
+          "L19: 系统 SHALL NOT 创建新的 `CrawlJob`",
+          "L127: 保留文章是否因榜单唤醒进入候选池"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指向模型和外部 importer 作为约束目标；这些目标未检查。",
+        "evidence": [
+          "L19: `CrawlJob`、`NewsArticle`、`QQPushDelivery`、`ExternalDataImportRun`",
+          "L70: `import_external_horse_data_task`、HKJC importer"
+        ]
+      }
+    },
+    "main:68999eb1cb258f03": {
+      "V1": {
+        "score": "2",
+        "reason": "马匹资料规格涵盖可观察的发布状态、血统、关联和关注结果。",
+        "evidence": [
+          "L27: 系统 SHALL 返回未找到或等价非公开响应",
+          "L83: 返回 A 的直接子代和孙代",
+          "L153: 数据库 SHALL 只保存不可反推的 `token_hash`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "自动关联要求标题命中且不是短歧义词，但未规定短词或歧义判定，影响自动公开关联的验收。",
+        "evidence": [
+          "L115: 标题命中已发布马匹主术语或 active alias，且匹配非短歧义词",
+          "L120: 短英文、歧义英文或低置信实体识别"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "资料公开、血统关系、新闻链接和匿名关注通过状态与具体场景相连。",
+        "evidence": [
+          "L23: 只有 `published` 马匹能在公开索引、详情页、新闻 tag 和关注流中出现",
+          "L112: 前台和关注流 MUST 只消费 `auto` 和 `manual` 关联",
+          "L147: 是否包含下溯 2 代后代相关新闻"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确连接 TermEntry、HorseRaceRecord 等目标模型与 URL；目标未检查。",
+        "evidence": [
+          "L9: `TermEntry(term_type=horse)` 幂等生成 `HorseProfile`",
+          "L92: 使用 `HorseRaceRecord` 记录马匹参加过的比赛事实",
+          "L40: `/horses/` 和详情页 `/horses/<id>/`"
+        ]
+      }
+    },
+    "main:a8cce483b8699efc": {
+      "V1": {
+        "score": "2",
+        "reason": "窗口观测增量规定持久字段、并发领取、预览与通知等可见结果。",
+        "evidence": [
+          "L8: 记录窗口开始时间、结束时间、模式、候选数",
+          "L19: 只允许一个 worker 成功领取并执行该窗口",
+          "L52: 展示候选文章、硬门禁原因、去重输赢、分数和预计发布列表"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "异常冷却只说 30 分钟内避免重复刷屏，未定义同一异常的识别键，难以判断重复是否正确抑制。",
+        "evidence": [
+          "L65: Scenario: 异常通知冷却",
+          "L66: 同一地区同一异常在 30 分钟内重复出现",
+          "L67: 系统 SHALL 避免重复刷屏通知"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "窗口结果、决策、运营界面和重跑场景建立直接联系。",
+        "evidence": [
+          "L6: Scenario: 发布窗口保存结果",
+          "L25: Requirement: 窗口决策原因持久化",
+          "L43: Scenario: 从生产中心进入重跑"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "涉及抓取、发布选择和 QQ 推送，但未定位具体调度器或相关规格，跨工件连接仅靠概念；目标未检查。",
+        "evidence": [
+          "L4: 为抓取、发布选择和 QQ 推送保存结构化窗口运行结果",
+          "L59: 通过内部运营 QQ 群和邮件发送每日摘要"
+        ]
+      }
+    },
+    "main:d0e185ba94f3647a": {
+      "V1": {
+        "score": "2",
+        "reason": "受控导入与 spike 规格规定表写入边界、报告和成功失败输出。",
+        "evidence": [
+          "L12: 不得写入 `ExternalRace`、`ExternalRaceEntry`、`ExternalRaceResult`、`ExternalHorse` 或 `ExternalHorseAlias`",
+          "L45: 拒绝本次导入并返回明确的超限错误",
+          "L123: 给出 `ready_for_formal_import`、`needs_more_spike`、`not_recommended`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "网络小样本准入以字段稳定和低频小批量为条件，但未给稳定性评估或限定低频的判据，影响是否允许 commit。",
+        "evidence": [
+          "L59: 准入验证必须确认入口 URL 或 API、请求参数、限速设置、字段映射",
+          "L67: 真实网络 dry-run 已确认字段稳定",
+          "L68: 只允许低频、小批量、单来源互斥地写入样本数据"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "dry-run、commit、安全闸门及 spike 报告通过各自前后条件连接。",
+        "evidence": [
+          "L7: 每类样本在写入正式外部缓存表前必须先执行 dry-run",
+          "L15: 确认 dry-run 结果后使用同一赛日 payload 执行 `--commit`",
+          "L110: 报告必须记录请求边界、字段覆盖、失败情况"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "指定外部缓存模型、配置示例和运维 runbook；这些目标未检查。",
+        "evidence": [
+          "L12: `ExternalRace`、`ExternalRaceEntry`、`ExternalRaceResult`、`ExternalHorse` 或 `ExternalHorseAlias`",
+          "L74: `.env.example` 和运维 runbook"
+        ]
+      }
+    },
+    "main:d7c4b154ade0d9b7": {
+      "V1": {
+        "score": "2",
+        "reason": "导入增量提供范围、落库、限速、断点和统计等可观察结果。",
+        "evidence": [
+          "L8: 生成近 24 个月月份范围",
+          "L71: 系统拒绝执行真实外部请求",
+          "L94: 不创建重复比赛、出走、赛果或赔率记录"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "马名索引以可信马名为前提，但未定义可信判断依据，无法稳定验收是否应建立索引。",
+        "evidence": [
+          "L21: 如果命令提供可信 `horse_name` 或外部返回中包含可信主马名",
+          "L22: 如果没有可信马名，系统不得凭空创建马名索引"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "抓取、马名索引、限速、续跑与验收查询在场景中有直接关联。",
+        "evidence": [
+          "L48: 从导入的出走表、赛果和马匹数据中派生本地马名索引",
+          "L96: Scenario: 中断后继续导入",
+          "L130: Scenario: 验证样本马名"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "虽指向外部来源和本地数据库，未具体标识 adapter、模型或配套规格以导航继承规则；未检查外部目标。",
+        "evidence": [
+          "L25: 将外部来源返回的比赛、出走表、赛果、赔率、马匹血统和马匹履历数据保存到本地数据库",
+          "L119: Requirement: 提供 dry-run 和验收查询"
+        ]
+      }
+    },
+    "main:e92c4d0123fb7f0f": {
+      "V1": {
+        "score": "1",
+        "reason": "交付资格同时规定群可配置 all_public 与只自动推高价值文章；非高价值公开文章是否可推缺少明确裁决。",
+        "evidence": [
+          "L34: 目标群配置允许中国香港地区并设置 `push_scope=all_public`",
+          "L36: 允许该文章进入该群的自动推送交付",
+          "L332: 系统 SHALL 只自动推送高价值文章"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "高价值推送依赖重点策略，但该规格未定义全部策略下文章的高价值判定，难以验证窗口筛选边界。",
+        "evidence": [
+          "L40: `push_scope=high_value_only`、`importance_strategy=ranked`",
+          "L41: 使用该群的重点策略判断文章是否为该群可推送的重点新闻",
+          "L325: 最多自动推送 3 篇高价值文章"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "群级策略、交付去重、失败重试与 OneBot 状态分别连接可观察场景。",
+        "evidence": [
+          "L26: 以该 `PushTarget` 的允许地区、推送范围和重点策略为准",
+          "L87: 以“文章 x QQ 群”为粒度维护自动推送交付记录",
+          "L299: 调用 OneBot `/send_group_msg` 前检查 OneBot 当前是否在线可发送"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确引用 OneBot 接口、发布门禁结构和交付模型；相关目标未检查。",
+        "evidence": [
+          "L177: OneBot HTTP `/send_group_msg` 接口",
+          "L188: 复用现有 `NewsArticle.gate_blockers`",
+          "L212: `sent` 状态的 `QQPushDelivery`"
+        ]
+      }
+    },
+    "main:f2242d0f6db5d20c": {
+      "V1": {
+        "score": "2",
+        "reason": "国际覆盖规格以来源、语言、缓存和 spike 输出定义可观察行为。",
+        "evidence": [
+          "L15: 明确声明地区、原文语言和来源类型",
+          "L42: SHALL NOT 抓取 `Jour de Galop`、`Paris Turf` 或其他法语正文进入新闻审核流",
+          "L132: 系统 SHALL NOT 创建正式外部比赛、出马、赛果、马匹或马名索引记录"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "HKJC 导入明确继承外部导入的限速、断点及 dry-run 规则，但本规格未详述这些条件，所指依赖未检查。",
+        "evidence": [
+          "L82: 沿用外部数据导入的限速、抖动、批量上限、单来源互斥、幂等 upsert、断点续跑、失败隔离和 dry-run 规则",
+          "L110: payload 中比赛数量超过 `max_races` 或马匹数量超过 `max_horses`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "分地区来源与语言约束、HKJC 导入和只读 spike 均有具体场景支撑。",
+        "evidence": [
+          "L21: Requirement: 一期国际新闻源必须限定清单和语言",
+          "L39: Scenario: 法国只接入英文新闻",
+          "L130: Scenario: spike 不写正式数据表"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用外部数据导入规则及多个来源，但未标明承载继承规则的具体规格位置；未检查引用目标。",
+        "evidence": [
+          "L82: 沿用外部数据导入的限速、抖动、批量上限",
+          "L122: 英国 `Sporting Life + BHA` 数据源 spike"
+        ]
+      }
+    },
+    "main:6f3c56b6e9a50726": {
+      "V1": {
+        "score": "2",
+        "reason": "命令规格对输入、发布参数、权限拒绝和成功确认给出可观察结果。",
+        "evidence": [
+          "L20: topic `weather.warning`, body `big storm`, and dedupe key `key1`",
+          "L47: returns an argument error and does not publish",
+          "L64: receives a confirmation that the message was published to that topic"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "调用示例、可选 dedupe 和权限条件足以检查声明的命令行为。",
+        "evidence": [
+          "L13: `<topic> \"<message>\" [dedupeKey]`",
+          "L35: `/topic publish weather.warning \"test\"` with no dedupe key",
+          "L51: a non-admin user attempts `/topic publish weather.warning \"test\"`"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "命令语法与带空格、可选键、拒绝及确认场景直接连接。",
+        "evidence": [
+          "L11: `/topic` command SHALL provide a `publish` subcommand",
+          "L22: Scenario: Message may contain spaces",
+          "L49: Scenario: Non-admin cannot publish"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "依赖现有 publisher 入口、权限和默认去重，但没有具体工件或符号可定位；这些依赖未检查。",
+        "evidence": [
+          "L12: submits it to the notification publisher via the existing",
+          "L31: the publisher's default duplicate handling in effect.",
+          "L42: admin permission already enforced on the parent `/topic` command."
+        ]
+      }
+    },
+    "main:63d14feea57fe967": {
+      "V1": {
+        "score": "1",
+        "reason": "worker API 多数方法有可观察结果，但表单验证器同时要求直接同步 fs 和不得直接使用 fs，无法为同一操作确定合格结果。",
+        "evidence": [
+          "L453: MUST 直接使用 `fs.statSync` 等同步 API",
+          "L494: MUST 使用异步验证器（返回 `Promise<ValidationErrors | null>`）",
+          "L496: MUST NOT 直接使用 `fs.statSync` 等同步 API"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "目录哈希要求按文件名排序并包含路径和内容，却未定义字节拼接及路径编码；相同目录可产生不同哈希。",
+        "evidence": [
+          "L172: MUST 按文件名排序",
+          "L173: MUST 计算包含文件路径和内容的 SHA1 哈希",
+          "L174: MUST 返回哈希值（前 10 位）"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "职责分离、API 命名空间、通信和各方法场景在文中直接关联。",
+        "evidence": [
+          "L26: 将 WorkerHandler 拆分为多个文件，通过 `MessageRoute.callback` 路由",
+          "L75: 支持的命名空间：fs、zip、crypto、db、process、shell、icon、update、path",
+          "L504: Scenario: WorkerHandler 通信"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指向处理器文件、worker.ts 和共享实体目录；目标未检查。",
+        "evidence": [
+          "L32: `worker-fs-handler.ts` - 文件系统",
+          "L44: 在 `worker.ts` 中初始化 Handler",
+          "L411: MUST 放在 `src/shared/database/` 目录"
+        ]
+      }
+    },
+    "main:8431f4878894e8f1": {
+      "V1": {
+        "score": "2",
+        "reason": "游戏动态规格给出本地记录、查询合并与时间线展示的可观察结果。",
+        "evidence": [
+          "L12: 记录必须持久化存储到本地 SQLite 数据库",
+          "L34: 结果必须按时间倒序排列",
+          "L85: 时间线上显示 \"存档上传失败：{失败原因}\""
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "登录状态、备份及上传结果、查询来源和排序条件明确，支持构造检查。",
+        "evidence": [
+          "L9: 用户未登录且存档备份成功",
+          "L16: 用户已登录且存档备份成功并上传至云存储",
+          "L32: 从 GameActivity 查询存档备份成功、存档备份并上传成功、存档上传失败记录"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "动态事件、实体字段和时间线展示按类型直接对应。",
+        "evidence": [
+          "L23: 存档上传失败",
+          "L25: 记录必须包含：游戏ID、动态类型、失败原因、创建时间",
+          "L85: 时间线上显示 \"存档上传失败：{失败原因}\""
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确标识查询模型及组件模板实施目标；目标未检查，行号也未验证。",
+        "evidence": [
+          "L33: 从 GameHistoryDB 查询游戏时长记录",
+          "L35: 查询结果必须在 game-home.component.html 第 51 行标记位置渲染时间线组件"
+        ]
+      }
+    },
+    "main:ee2efedd1687d3b0": {
+      "V1": {
+        "score": "2",
+        "reason": "错误处理规格将手动与自动操作映射到通知、IPC 和错误属性，可观察调用及显示结果。",
+        "evidence": [
+          "L81: 必须调用 `ErrorHandlingUtil.handleManualError()`",
+          "L121: 必须通过 IPC 调用 `show-system-notification` 显示系统通知",
+          "L132: 不显示系统通知"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "最小化自动错误场景无平台条件却要求 Windows 通知，另处规定非 Windows 不发系统通知，影响跨平台验收。",
+        "evidence": [
+          "L98: 场景：应用最小化时的自动操作错误提示",
+          "L102: 系统必须显示 Windows 系统通知",
+          "L130: 当前平台非 Windows（如 macOS、Linux）"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "调用入口分类、工具类和通知机制通过相同方法及 IPC 名称连接。",
+        "evidence": [
+          "L91: 必须调用 `ErrorHandlingUtil.handleAutoError()` 处理错误",
+          "L118: 调用 `ErrorHandlingUtil.handleAutoError(err: Error, title?: string)`",
+          "L152: 渲染进程通过 IPC 调用 `show-system-notification`"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "规格指向现有错误类型、全局处理服务和通知接口；这些目标未检查。",
+        "evidence": [
+          "L138: `BaseError` 或其子类（`UserError`、`ServerError`、`NetError`）",
+          "L187: 错误不应该传播到全局 `ErrorHandlerService`",
+          "L153: 主进程必须使用 Electron `Notification` API 显示通知"
+        ]
+      }
+    },
+    "main:3157c22b028bd40f": {
+      "V1": {
+        "score": "2",
+        "reason": "日期选择器规格以列表长度、排序、标签及发送值定义可观察结果。",
+        "evidence": [
+          "L14: exactly 7 dates starting with tomorrow and ordered by ascending date",
+          "L21: the label includes the date and the weekday name for that date",
+          "L28: the selected value equals the weekday token for that date"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "以当前本地日期加一天定义起点，并以选择器打开和选中日期作为检查条件。",
+        "evidence": [
+          "L10: tomorrow (current local date + 1) and continuing for the next six days",
+          "L13: the overtime day selector is opened",
+          "L24: weekday token (`mon` to `sun`) as the option value for API requests"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "七日范围、标签和 API 值各有相应场景，关系可直接定位。",
+        "evidence": [
+          "L9: Requirement: Provide rolling 7-day options",
+          "L12: Scenario: Initial list generation",
+          "L23: Requirement: Option value uses weekday token"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "规格说明值用于 API 请求，但未标识相关端点或接口工件，跨工件定位不完整；目标未检查。",
+        "evidence": [
+          "L24: use the weekday token (`mon` to `sun`) as the option value for API requests",
+          "L27: a user selects a date option"
+        ]
+      }
+    }
+  }
+}

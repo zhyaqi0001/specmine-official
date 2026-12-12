@@ -1,0 +1,987 @@
+{
+  "documents": {
+    "main:abbda397430efe91": {
+      "V1": {
+        "score": "2",
+        "reason": "构建上下文行为规范：可检查隔离、缺失依赖及释放后的执行结果；已通读，未核验实现。",
+        "evidence": [
+          "L23: - **THEN** builds performed with that context SHALL resolve `../question-flow`",
+          "L54: - **THEN** program construction SHALL fail with a library-load diagnostic for the missing",
+          "L76: - **THEN** evaluation of the resulting `ProgramArtifact` SHALL still succeed"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "可见性、依赖闭包和工作区优先级给出具体输入及判定条件；未检查外部定义。",
+        "evidence": [
+          "L29: - **AND** a `ProgramBuildContext` is created that exposes `../widgets` but not `../ui` as a direct",
+          "L34: - **AND** SHALL include the loaded `../ui` snapshot from the underlying registry as part of the",
+          "L98: - **WHEN** a workspace module import resolves to a submitted workspace module identity"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "要求连接相应场景，闭包选择和依赖缺失诊断相互衔接。",
+        "evidence": [
+          "L26: #### Scenario: Build context selects the transitive closure of a visible library",
+          "L58: #### Scenario: Program build reports an incomplete loaded dependency closure"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名注册表和构建产物等相关接口，但未定位配套规范或代码；目标未检查。",
+        "evidence": [
+          "L9: The system SHALL expose a reusable `ProgramBuildContext` created from a `LibraryRegistry`.",
+          "L38: The system SHALL build imported source into a `ProgramArtifact` using a caller-supplied"
+        ]
+      }
+    },
+    "main:ad2e0a38c223ac76": {
+      "V1": {
+        "score": "2",
+        "reason": "内容属性行为规范：声明、继承、绑定及冲突可通过解析和诊断结果检查；已通读。",
+        "evidence": [
+          "L45: - **THEN** analysis SHALL reject the declaration because a single declaration cannot expose more",
+          "L72: - **THEN** constructing `Foo` SHALL bind `label` to `\"label text\"`",
+          "L103: - **THEN** analysis SHALL reject the invocation because `Collect` has no declared content property"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "正文绑定沿用其他元素内容的标量或序列归一化规则，但该规则未提供或检查，无法完整判定评价条件。",
+        "evidence": [
+          "L66: declared content property. The binding SHALL use the same scalar-or-sequence normalization applied",
+          "L67: to other element body content."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "要求均关联源码示例及预期结果，分支校验明确连接可达路径。",
+        "evidence": [
+          "L120: ### Requirement: Property-list fragments participate in content-property binding rules",
+          "L133: - **AND** a call site contains `<Panel if compact { body=<span /> }><Badge /></Panel>`",
+          "L134: - **THEN** type checking SHALL reject the invocation because `body` can be supplied by both a named"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "正文归一化依赖其他元素语义，但没有可定位的规范目标；外部依赖未检查。",
+        "evidence": [
+          "L66: declared content property. The binding SHALL use the same scalar-or-sequence normalization applied",
+          "L67: to other element body content."
+        ]
+      }
+    },
+    "main:ae3e9a02fe0a05dc": {
+      "V1": {
+        "score": "2",
+        "reason": "组件语法行为规范：解析树、事件与状态分组均有可观察结果；已通读。",
+        "evidence": [
+          "L7: - **WHEN** a file contains `component <Button text:string /> = { <button>{text}</button> }`",
+          "L8: - **THEN** the parser SHALL produce a COMPONENT_DEFINITION node with name `Button`, one PROPERTY_DEFINITION for `text`, and a COMPONENT_BODY containing the rendered element"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "源码输入、分组位置与预期节点均已指定，支持所述正向解析判定。",
+        "evidence": [
+          "L15: A component signature SHALL support an optional `emits` group after its props. The `emits` group SHALL contain one or more emitted action definitions, and each emitted action definition SHALL use a name plus a record-style field list.",
+          "L26: A component body SHALL support an optional `state` group before the rendered body expression. The `state` group SHALL use record-style property definitions."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "声明和分组要求分别连接具体输入与预期语法树。",
+        "evidence": [
+          "L17: #### Scenario: Component with multiple emitted actions",
+          "L19: - **THEN** the parser SHALL produce an EMITS_GROUP with two EMIT_DEFINITION entries named `ValueChanged` and `SearchRequested`"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "解析器与节点名标识了实施目标，但未定位具体代码或关联规范；外部目标未检查。",
+        "evidence": [
+          "L4: The parser SHALL support top-level component declarations introduced by the `component` keyword. A component declaration SHALL use an element-shaped signature and a block body introduced by `=`.",
+          "L8: - **THEN** the parser SHALL produce a COMPONENT_DEFINITION node with name `Button`, one PROPERTY_DEFINITION for `text`, and a COMPONENT_BODY containing the rendered element"
+        ]
+      }
+    },
+    "main:cdc76ab61e20d70d": {
+      "V1": {
+        "score": "2",
+        "reason": "生命周期绑定变更规范：初始化和分发的 JSON 字段与快照可观察；已通读。",
+        "evidence": [
+          "L11: - **THEN** initialization SHALL return a UTF-8 JSON object containing `rendered` and",
+          "L13: - **AND** `state_snapshot` SHALL be a base64 string that preserves the opaque snapshot bytes",
+          "L19: - **AND** SHALL return a UTF-8 JSON object containing `effects` and `state_snapshot`"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "MessagePack 分支依赖既有结果载荷，其契约未在提供材料中定位或核验。",
+        "evidence": [
+          "L22: #### Scenario: Component MessagePack output remains available",
+          "L24: - **THEN** the runtime SHALL return the existing MessagePack result payload for that call"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "初始化、分发及兼容分支分别连接调用条件和期望载荷。",
+        "evidence": [
+          "L9: #### Scenario: Component initialization returns JSON with an opaque snapshot",
+          "L15: #### Scenario: Component dispatch returns JSON while consuming the saved raw snapshot",
+          "L22: #### Scenario: Component MessagePack output remains available"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有 MessagePack 结果，但未提供其规范或代码位置；目标未检查。",
+        "evidence": [
+          "L24: - **THEN** the runtime SHALL return the existing MessagePack result payload for that call"
+        ]
+      }
+    },
+    "main:cf76e296c870f2ab": {
+      "V1": {
+        "score": "2",
+        "reason": "原生运行时变更规范：成功结果和诊断格式可观察；已通读，未验证实现。",
+        "evidence": [
+          "L10: - **THEN** the runtime SHALL return the UTF-8 JSON payload `42`",
+          "L16: - **THEN** the runtime SHALL return a UTF-8 JSON diagnostics array for that failed call"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "MessagePack 分支依赖既有规范化载荷，原契约未提供，无法完整判断评价条件。",
+        "evidence": [
+          "L19: #### Scenario: MessagePack output remains available",
+          "L22: - **THEN** the runtime SHALL return the existing canonical MessagePack payload for that call"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "按调用格式和成功或诊断结果组织的场景明确细化主要要求。",
+        "evidence": [
+          "L4: The public NX native runtime SHALL allow hosts to request either MessagePack or JSON from",
+          "L13: #### Scenario: Program-artifact evaluation returns JSON diagnostics directly"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "对既有 MessagePack 载荷有实质依赖，但没有可导航目标；外部材料未检查。",
+        "evidence": [
+          "L22: - **THEN** the runtime SHALL return the existing canonical MessagePack payload for that call"
+        ]
+      }
+    },
+    "main:e3b0adb9828e8e3f": {
+      "V1": {
+        "score": "2",
+        "reason": "语言服务器行为规范：初始化、诊断、查询与启动失败均有可观察响应；已通读。",
+        "evidence": [
+          "L15: - **WHEN** an LSP client sends `initialize` to `nx-lsp`",
+          "L33: - **AND** it SHALL publish an empty diagnostics list for that document URI",
+          "L90: - **THEN** the extension SHALL report the failure in an output channel or user-visible diagnostic"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "LSP 请求、文档状态及应转发结果均有判定条件；防抖时长并未承诺为性能阈值。",
+        "evidence": [
+          "L21: The language server SHALL maintain an in-memory snapshot of open NX documents from",
+          "L52: The language server SHALL implement document symbol, hover, and completion requests by delegating",
+          "L56: - **WHEN** an LSP client requests `textDocument/documentSymbol` for an open NX document"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "同步、查询及扩展启动要求分别有对应场景和结果。",
+        "evidence": [
+          "L20: ### Requirement: Language server synchronizes open NX documents",
+          "L30: #### Scenario: Changed document replaces diagnostics",
+          "L67: ### Requirement: VS Code extension starts the Rust language server"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "标识服务器、编辑器扩展和语言服务，但未定位外部实现或规范；目标未检查。",
+        "evidence": [
+          "L9: The repository SHALL provide a standalone Rust `nx-lsp` server that speaks Language Server Protocol",
+          "L52: The language server SHALL implement document symbol, hover, and completion requests by delegating"
+        ]
+      }
+    },
+    "main:f54bb128835bdf11": {
+      "V1": {
+        "score": "2",
+        "reason": "绑定变更规范：公开泛型类型和枚举字符串序列化结果可检查；已通读。",
+        "evidence": [
+          "L12: - **THEN** `NxLang.Runtime` SHALL expose public `INxEnumWireFormat<TEnum>`",
+          "L21: - **THEN** the managed binding SHALL use the shared enum helper infrastructure to emit and parse the",
+          "L22:   plain member string `\"warning\"`"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "明确区分 JSON 与 MessagePack，并提供类型名和枚举映射示例。",
+        "evidence": [
+          "L6: typed DTO serialization path for `System.Text.Json` and MessagePack. The helper contract SHALL use",
+          "L16:   `DealStage.PendingReview` to `\"pending_review\"` explicitly"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "类型暴露及既有枚举的使用场景均连接共享辅助设施要求。",
+        "evidence": [
+          "L10: #### Scenario: Runtime exposes shared helper types for generated enums",
+          "L18: #### Scenario: Managed binding enum uses the shared helper path"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名程序集、命名空间和类型，可推知实现目标，但未给文件或测试链接；目标未检查。",
+        "evidence": [
+          "L4: `NxLang.Runtime` SHALL expose public generic enum serialization helpers in",
+          "L5: `NxLang.Nx.Serialization` so generated C# enums and hand-written managed enums can share the same"
+        ]
+      }
+    },
+    "main:921379712d46fdd1": {
+      "V1": {
+        "score": "1",
+        "reason": "CRUD 和界面规范大部分可观察，但通知堆叠同时要求新项居顶和第三项位于第二项下方，结果不能唯一判定；已通读。",
+        "evidence": [
+          "L197: - Slide in from the right edge, stacked vertically (newer on top)",
+          "L230: - THEN third appears below second, first is still visible, container has max-height"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "PATCH 接受可选且可为 null 的字段，却未规定对必填字段清空、忽略还是拒绝，影响更新判定。",
+        "evidence": [
+          "L125: The system MUST expose `PATCH /users/:id` to partially update username, email, role, active flag, and Person fields.",
+          "L130:   \"username\": \"string | null\",",
+          "L133:   \"active\": \"boolean | null\","
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "需求、场景和验收标准逐项连接，例如删除 API、确认流程和 AC-4。",
+        "evidence": [
+          "L174: The system MUST expose `DELETE /users/:id` to soft-delete a user (set `active = false`).",
+          "L333: - Confirm → `DELETE /users/:id` → success toast → close dialog → refresh table",
+          "L362: | AC-4 | `DELETE /users/:id` returns 204 and sets active=false |"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出 API 路由及 React 组件实施目标，但没有具体代码或测试文件链接；未检查外部材料。",
+        "evidence": [
+          "L13: The system MUST expose `GET /users` with server-side pagination, sorting, and search.",
+          "L313: The frontend MUST provide a `UserListPage` integrating DataTable + CRUD modals."
+        ]
+      }
+    },
+    "main:14742e9540cf2684": {
+      "V1": {
+        "score": "1",
+        "reason": "发票代理变更规范可检查创建和更新，但详情只要求适合显示的规范化数据，无法判断字段是否合格；已通读。",
+        "evidence": [
+          "L31: JB2026 MUST provide a backend billing endpoint that returns normalized invoice detail for the shared billing invoice dialog.",
+          "L36: - **AND** the backend returns normalized invoice metadata, line items, and totals suitable for dialog display"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "无效行项目的判定规则和稳定错误的契约未定义，影响有效请求和错误结果的测试。",
+        "evidence": [
+          "L13: - **WHEN** the user attempts to save an invoice with missing client selection, missing invoice date, or invalid line-item values",
+          "L14: - **THEN** the backend rejects the request with a stable validation error"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "创建、草稿更新、状态变更拒绝和详情读取均有对应场景。",
+        "evidence": [
+          "L3: ### Requirement: Manual billing invoices can be created through the backend Invoice Ninja proxy",
+          "L6: #### Scenario: create manual invoice successfully",
+          "L25: #### Scenario: draft becomes non-draft before save"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指向发票对话框、后端和 Invoice Ninja，但未给可定位的配套契约或实现；目标未检查。",
+        "evidence": [
+          "L4: JB2026 MUST allow users to create a billing invoice directly from the Billing Invoices dialog by submitting a normalized invoice payload to backend billing endpoints that create the invoice in Invoice Ninja."
+        ]
+      }
+    },
+    "main:1af17781d05e76e8": {
+      "V1": {
+        "score": "2",
+        "reason": "统计页面行为规范：导航、数据筛选、透视字段及布局可通过页面与数据检查；已通读。",
+        "evidence": [
+          "L15: - **THEN** the page requests the current JB2026 billing invoice summary list, which is backed by Invoice Ninja, and uses current-year `Sent` invoices from that response as the source dataset when no date range is set",
+          "L40: - **THEN** the pivot defaults to rows `CustomerName`, columns `Year` and `Month`, and summed `InvoiceAmount` values"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "日期范围是否包含起止边界未定义，影响边界发票是否进入统计。",
+        "evidence": [
+          "L18: - **WHEN** the user sets a start date, an end date, or both and runs search",
+          "L19: - **THEN** the page uses `Sent` invoices whose invoice date falls within the selected date range as the source dataset"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "源数据、日期派生字段和透视布局通过同一数据链明确关联。",
+        "evidence": [
+          "L22: The system SHALL map billing invoice summaries into the fields `CustomerName`, `InvoiceNumber`, `InvoiceDate`, `InvoiceAmount`, `Year`, and `Month`, where `Year` and `Month` are derived from `InvoiceDate`.",
+          "L36: The system SHALL initialize the billing invoice-stat view with rows `CustomerName`, columns `Year` and `Month`, and values `InvoiceAmount` aggregated by `SUM`."
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用既有账单 API 和旧统计页面，但未给具体文档或代码位置；外部目标未检查。",
+        "evidence": [
+          "L11: The system SHALL populate the billing invoice-stats page from Invoice Ninja-backed billing invoice summaries exposed by the existing JB2026 billing API, default to current-year invoices in `Sent` status when no date filters are supplied, and SHALL NOT require a new backend aggregation endpoint for the initial implementation.",
+          "L50: The system SHALL introduce the billing invoice-stat page as an additional surface and SHALL NOT change the current Job Order > SML > Invoice Stats route, filters, or layout."
+        ]
+      }
+    },
+    "main:33b368544b038723": {
+      "V1": {
+        "score": "1",
+        "reason": "解决方案脚手架规范可观察构建是否成功，但未列明五个目标项目及其正确引用，无法判断集合正确性；已通读。",
+        "evidence": [
+          "L4: The JB2026 solution SHALL contain all five target projects with correct references and build cleanly with no errors.",
+          "L8: - **THEN** all five projects SHALL compile with zero errors and zero warnings treated as errors"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "构建命令明确，但目标项目清单及预期引用未提供，无法完整确定验收条件。",
+        "evidence": [
+          "L4: The JB2026 solution SHALL contain all five target projects with correct references and build cleanly with no errors.",
+          "L7: - **WHEN** `dotnet build JB2026.sln` is run on a clean checkout"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "清洁检出构建场景直接连接解决方案构建要求；项目集合本身仍未列出。",
+        "evidence": [
+          "L3: ### Requirement: Solution Must Contain All Target Projects",
+          "L6: #### Scenario: Solution builds from clean checkout"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指定解决方案文件作为构建目标，文本可导航至该工件；目标未检查。",
+        "evidence": [
+          "L7: - **WHEN** `dotnet build JB2026.sln` is run on a clean checkout"
+        ]
+      }
+    },
+    "main:347e13c4b3804998": {
+      "V1": {
+        "score": "2",
+        "reason": "打印行为规范给出 PDF 内容、排序、错误和多语言输出，可据此检查；已通读。",
+        "evidence": [
+          "L9: - **THEN** the server SHALL respond with `application/pdf` content for that product",
+          "L12: The generated PDF MUST include product identity fields (stock number, product code, product name), production info, remarks, MQ and balance summary values, and a movement-history table with row number, date, reference, quantity, running balance, modified-on, and modified-by columns.",
+          "L37: The PDF renderer MUST correctly render multilingual text used in product fields (including CJK characters) without replacing characters with missing-glyph placeholders."
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "声称排序确定，但两条记录的两个时间戳均相同时没有最后排序键，无法确定其顺序和行号。",
+        "evidence": [
+          "L19: ### Requirement: Movement rows MUST be ordered and numbered deterministically",
+          "L20: The report generator MUST sort movement rows by in/out date-time descending and then modified-on date-time descending, and MUST assign row numbers starting at 1 after sorting."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "打印、布局、排序和错误要求分别连接具体行为场景。",
+        "evidence": [
+          "L19: ### Requirement: Movement rows MUST be ordered and numbered deterministically",
+          "L22: #### Scenario: Equal movement dates still produce stable order",
+          "L24: - **THEN** the row with later modified-on SHALL appear first"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提及产品记录对话框及打印端点，但没有目标路径或可导航的相关契约；外部目标未检查。",
+        "evidence": [
+          "L4: The system MUST provide a print operation from the Product Record dialog that generates a PDF for the selected product record and returns it as a binary response with a PDF content type."
+        ]
+      }
+    },
+    "main:3cddd2050f50014b": {
+      "V1": {
+        "score": "2",
+        "reason": "RTF 子表规范对列、行归属及空状态提供可观察结果；已通读。",
+        "evidence": [
+          "L12: - **THEN** the following columns are visible with appropriate headers: Line Number, Product Code, Product Description, Price, Quantity, Amount",
+          "L42: - **THEN** all displayed line items are from that header's `items` array (already loaded in memory)",
+          "L53: - **THEN** an empty state message is displayed (e.g., \\\"No line items found\\\")"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "数值要求按用户地区采用适当小数位，但没有币种或数量精度规则，无法判断取舍和显示是否合格。",
+        "evidence": [
+          "L14: #### Scenario: Numeric values are formatted correctly",
+          "L16: - **THEN** price, quantity, and amount values are formatted with appropriate decimal places and thousands separators based on user locale"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "行归属、空状态和 API 数据准确性分别由相邻场景具体化。",
+        "evidence": [
+          "L37: ### Requirement: Child table inherits master row context",
+          "L44: #### Scenario: Empty child table for RTF headers with no line items",
+          "L58: #### Scenario: Quantity matches returned value"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "指出后端响应和主记录 items，但未定位 API 契约或代码；外部目标未检查。",
+        "evidence": [
+          "L42: - **THEN** all displayed line items are from that header's `items` array (already loaded in memory)",
+          "L56: Line items displayed in the child table SHALL match the actual data returned by the backend for that RTF invoice."
+        ]
+      }
+    },
+    "main:3dfc5b5f64ba75cf": {
+      "V1": {
+        "score": "2",
+        "reason": "阶段准备规范可通过审查包及第二阶段任务清单观察交付与排除项；已通读。",
+        "evidence": [
+          "L8: - **THEN** the review package SHALL include current architecture notes, operational runbooks, and a migration decision log",
+          "L15: - **THEN** excluded features such as Google GData SHALL not appear in spike tasks unless a new approved change explicitly reintroduces them"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "阶段退出审查、第二阶段范围审查及正式重引入例外明确，适合此阶段门角色。",
+        "evidence": [
+          "L7: - **WHEN** Phase 1 exit review is performed",
+          "L11: Features excluded from migration SHALL be reaffirmed during Phase 1 baseline readiness and SHALL not appear in Phase 2 spike scope unless formally reintroduced."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "文档基线和排除范围各自连接阶段审查场景。",
+        "evidence": [
+          "L3: ### Requirement: Architecture and Operations Documentation Baseline Must Exist Before Phase 2",
+          "L6: #### Scenario: Documentation baseline exists at phase exit",
+          "L13: #### Scenario: Excluded feature remains out of spike scope"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名审查包、运行手册和阶段任务作为相关工件，但未给具体位置；目标未检查。",
+        "evidence": [
+          "L8: - **THEN** the review package SHALL include current architecture notes, operational runbooks, and a migration decision log",
+          "L15: - **THEN** excluded features such as Google GData SHALL not appear in spike tasks unless a new approved change explicitly reintroduces them"
+        ]
+      }
+    },
+    "main:51f9883e41cee8c1": {
+      "V1": {
+        "score": "2",
+        "reason": "阶段交付规范通过经批准的过渡手册及主题可观察地验收；已通读。",
+        "evidence": [
+          "L4: Phase 3 SHALL produce a transition playbook that defines coexistence boundaries, rollback dependencies, phase handoffs, and fallback procedures before Phase 4 begins.",
+          "L8: - **THEN** an approved transition playbook SHALL exist with coexistence boundaries, rollback dependencies, and handoff checkpoints"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "以第三阶段退出审查和第四阶段进入前为时间条件，并规定手册涵盖的主题。",
+        "evidence": [
+          "L4: Phase 3 SHALL produce a transition playbook that defines coexistence boundaries, rollback dependencies, phase handoffs, and fallback procedures before Phase 4 begins.",
+          "L7: - **WHEN** Phase 3 exit review is performed"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "手册交付要求直接连接阶段退出审批场景。",
+        "evidence": [
+          "L3: ### Requirement: Transition Playbook Must Define Coexistence, Rollback, and Handoffs",
+          "L6: #### Scenario: Transition playbook approved before Phase 4 entry"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "需要过渡手册和阶段交接，但没有指定目标文档位置；外部工件未检查。",
+        "evidence": [
+          "L4: Phase 3 SHALL produce a transition playbook that defines coexistence boundaries, rollback dependencies, phase handoffs, and fallback procedures before Phase 4 begins."
+        ]
+      }
+    },
+    "main:8a4ccee78dc4378e": {
+      "V1": {
+        "score": "2",
+        "reason": "数据迁移规范规定同数据集查询结果等价与零旧依赖，可检查迁移结果；已通读。",
+        "evidence": [
+          "L8: - **THEN** the result set SHALL match the EF6 equivalent query on the same dataset",
+          "L12: - **THEN** zero references to EntityFramework 6 packages or .edmx files SHALL exist"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "查询比对和依赖扫描可执行，但等价实体映射未定义需比较的维度或覆盖范围，无法判定全部通过。",
+        "evidence": [
+          "L4: Every EF6 DbContext and EDMX model in the legacy data layer MUST be replaced by a corresponding EF Core 8 DbContext with equivalent entity mappings.",
+          "L7: - **WHEN** a query is executed against the EF Core 8 context for a migrated entity"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "映射迁移要求与结果比较、旧依赖清理两个场景有直接关联。",
+        "evidence": [
+          "L3: ### Requirement: All EF6 Contexts Must Be Replaced by EF Core 8 Contexts",
+          "L6: #### Scenario: EF Core context returns same entities as EF6 context",
+          "L10: #### Scenario: No EF6 or EDMX references remain in target projects"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "识别旧上下文、EDMX 和目标项目等工件类别，但没有具体清单或路径；外部目标未检查。",
+        "evidence": [
+          "L4: Every EF6 DbContext and EDMX model in the legacy data layer MUST be replaced by a corresponding EF Core 8 DbContext with equivalent entity mappings."
+        ]
+      }
+    },
+    "main:af763f0506e9c008": {
+      "V1": {
+        "score": "2",
+        "reason": "发票下载 UI 规范提供选择状态、服务调用、下载与失败反馈的可观察结果；已通读。",
+        "evidence": [
+          "L23: - **THEN** the Download button becomes enabled (:disabled=false)",
+          "L33: - **THEN** the system calls the `downloadInvoicePdf()` service function with the selected invoice ID",
+          "L45: - **THEN** the frontend displays an error message in the existing alert banner"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "零、一个或多个选择及两种下载操作均有条件和预期；可选提示明确不属初始验收。",
+        "evidence": [
+          "L16: #### Scenario: Download button is disabled when multiple invoices selected",
+          "L21: #### Scenario: Download button is enabled when exactly one invoice selected",
+          "L72: - **AND** this is a future enhancement, not required for initial release"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "按钮要求细化为选择、菜单、服务调用和失败场景。",
+        "evidence": [
+          "L3: ### Requirement: Billing invoices toolbar with action buttons",
+          "L26: #### Scenario: Download menu appears on button click",
+          "L43: #### Scenario: Download fails with error message"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "具体命名两个下载服务函数，但没有文件、测试或服务契约位置；目标未检查。",
+        "evidence": [
+          "L33: - **THEN** the system calls the `downloadInvoicePdf()` service function with the selected invoice ID",
+          "L39: - **THEN** the system calls the `downloadDeliveryNote()` service function with the selected invoice ID"
+        ]
+      }
+    },
+    "main:b828c79b210f1d6c": {
+      "V1": {
+        "score": "1",
+        "reason": "主题变更规范规定对比度和变量来源，但要求与初始阶段视觉一致而不定义参照图或判定标准；已通读。",
+        "evidence": [
+          "L9: - **AND** all text-to-background color pairs MUST meet WCAG AA minimum contrast ratio of 4.5:1 for normal text and 3:1 for large text",
+          "L24: - **AND** visual appearance MUST be consistent with the initial phase refactored views"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "一致性依赖初始阶段重构视图作为基准，但其具体目标和基准未提供或检查，无法完整评定视觉回归条件。",
+        "evidence": [
+          "L19: The system SHALL verify all follow-up UI routes in both Light and Dark themes to confirm readability and visual consistency after color standardization changes.",
+          "L24: - **AND** visual appearance MUST be consistent with the initial phase refactored views"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "视图范围、主题切换和双主题回归场景彼此明确关联。",
+        "evidence": [
+          "L3: ### Requirement: Theme-aware color rendering for remaining list views",
+          "L6: #### Scenario: List view header color adaptation on theme switch",
+          "L21: #### Scenario: Dual-theme regression pass for follow-up views"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "列出具体视图并引用初始阶段重构视图，但未给文件或基准位置；外部目标未检查。",
+        "evidence": [
+          "L4: The system SHALL render visible UI colors for all remaining list views (`JobListView`, `OrderListView`, `SmlInvoiceListView`, `SmlRtfListView`, `SchedulePackingView`, `ScheduleCompletedView`, `SchedulePendingView`, `StockView`, `AdminWorkflowView`, `AdminWorkflowFormsView`, `AdminCustomerView`, `AdminSupplierView`, `AdminUserView`, `AdminQuotationItemGroupView`, `AdminQuotationItemView`, `ExceptionalReportView`) using Vuetify theme CSS variables so Light and Dark mode switches apply consistently.",
+          "L24: - **AND** visual appearance MUST be consistent with the initial phase refactored views"
+        ]
+      }
+    },
+    "main:bc5c1b085b97cbb7": {
+      "V1": {
+        "score": "2",
+        "reason": "超关怀运行规范的值班确认、退出门槛和监控指标均可观察；已通读。",
+        "evidence": [
+          "L8: - **THEN** the on-call engineer SHALL acknowledge the alert within 15 minutes",
+          "L15: - **THEN** the incident log SHALL show zero P1/P2 incidents in the prior 5 business days before sign-off is granted",
+          "L22: - **THEN** the monitoring dashboard SHALL be displaying live error rate, p95 latency, and active user metrics"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "规定切换至正式关闭的期间、15 分钟和连续五个工作日等关键评价条件；实现未核验。",
+        "evidence": [
+          "L4: A dedicated on-call rotation with a ≤ 15-minute acknowledgement SLA MUST be active from the moment of production cutover until hypercare is formally closed.",
+          "L11: The hypercare period MUST remain open until 5 consecutive business days have elapsed with zero P1 or P2 production incidents."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "每项运行承诺均关联报警、退出审核或上线时的场景。",
+        "evidence": [
+          "L6: #### Scenario: On-call alert is acknowledged within 15 minutes",
+          "L13: #### Scenario: Hypercare exit criteria are checked before sign-off",
+          "L20: #### Scenario: Monitoring dashboard is live at cutover"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "提及事件日志、仪表板和值班轮换，但没有其具体位置或工件链接；目标未检查。",
+        "evidence": [
+          "L15: - **THEN** the incident log SHALL show zero P1/P2 incidents in the prior 5 business days before sign-off is granted",
+          "L18: A monitoring dashboard MUST be active from the moment of cutover, tracking error rate, p95 latency, and active user count in real time."
+        ]
+      }
+    },
+    "main:d70dc17ca83d93be": {
+      "V1": {
+        "score": "2",
+        "reason": "库存交易规范规定弹窗、校验、持久化和余额结果，均可观察；已通读。",
+        "evidence": [
+          "L8: - **THEN** the system SHALL open the Stock In/Out dialog pre-filled with that row's stock number and product identity",
+          "L34: - **THEN** the system SHALL create the stock movement transaction with date, reference, qty, audit fields, and update product balance with `newBalance = oldBalance + qty`"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "要求旧系统同等校验，但只说明库存号及数量，日期和参考号等是否需要校验无法据此判定。",
+        "evidence": [
+          "L15: The Stock In/Out form SHALL capture stock number, date, reference, and quantity (+/-), and SHALL enforce parity-level validations before allowing save.",
+          "L21: #### Scenario: Reject invalid quantity"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "两个入口、字段校验、保存与取消场景均连接各自行为要求。",
+        "evidence": [
+          "L3: ### Requirement: System SHALL Open Stock In/Out Entry From Stock Context Actions",
+          "L10: #### Scenario: Launch from ProductRecordDialog",
+          "L40: #### Scenario: Cancelled confirmation performs no mutation"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名库存列表与产品弹窗，但未定位旧系统规则或代码；外部目标未检查。",
+        "evidence": [
+          "L7: - **WHEN** a user selects a product row in StockView and triggers the Stock In/Out action",
+          "L15: The Stock In/Out form SHALL capture stock number, date, reference, and quantity (+/-), and SHALL enforce parity-level validations before allowing save."
+        ]
+      }
+    },
+    "main:d96d0b36e677a1eb": {
+      "V1": {
+        "score": "2",
+        "reason": "发票列表展开规范通过图标、子表、过滤和刷新结果可检查；已通读。",
+        "evidence": [
+          "L8: - **THEN** the row expands to display a child table with line items",
+          "L34: - **THEN** expanded rows remain expanded if they still appear in the filtered results",
+          "L41: - **THEN** all rows are collapsed after the data reloads"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "给出行状态、点击、搜索与刷新条件及预期，足以验证所述展开行为。",
+        "evidence": [
+          "L14: #### Scenario: Multiple rows can be expanded simultaneously",
+          "L30: The system SHALL preserve expanded row state when applying filters that do not change the underlying data.",
+          "L37: The system SHALL clear all expanded rows when the user refreshes the data."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "展开状态与图标、过滤及刷新场景形成明确内部对应关系。",
+        "evidence": [
+          "L3: ### Requirement: Invoice list supports expandable rows",
+          "L21: #### Scenario: Expand icon shows correct state",
+          "L32: #### Scenario: Expand state preserved during search"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "明确影响发票列表及行明细，但没有具体页面文件或配套规范链接；外部目标未检查。",
+        "evidence": [
+          "L4: The invoice list page SHALL support expandable/collapsible rows that reveal line item details when expanded."
+        ]
+      }
+    },
+    "main:e52c98424f4662fe": {
+      "V1": {
+        "score": "2",
+        "reason": "刷新令牌规范的签发、交换、撤销、轮换及配置均有可观察结果；已通读。",
+        "evidence": [
+          "L8: - **THEN** the response includes both `accessToken` and `refreshToken`",
+          "L30: - **THEN** the system returns HTTP 401 Unauthorized",
+          "L53: - **THEN** the system returns HTTP 204 No Content (idempotent)"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "明确请求字段、过期和复用条件、HTTP 结果及可配置期限，支持所述行为检查。",
+        "evidence": [
+          "L21: - **THEN** request body contains `refreshToken` as a string field",
+          "L35: - **WHEN** client sends a refresh token that was already exchanged",
+          "L68: - **THEN** refresh tokens expire after 30 days"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "交换场景与轮换规则互相指明旧令牌失效和新令牌签发。",
+        "evidence": [
+          "L23: #### Scenario: Successful refresh",
+          "L26: - **AND** the old refresh token is invalidated",
+          "L55: ### Requirement: Refresh token rotation"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "具体给出 HTTP 路由和配置键作为集成目标，但没有代码或配套 API 文件；目标未检查。",
+        "evidence": [
+          "L17: The system SHALL provide an endpoint `POST /api/v2/auth/refresh` to exchange a valid refresh token for a new access token and a new refresh token.",
+          "L64: The system SHALL read the refresh token expiration period from configuration with a default of 30 days."
+        ]
+      }
+    },
+    "main:34c52775fb360732": {
+      "V1": {
+        "score": "1",
+        "reason": "聊天面板规范大量行为可测，但上下文更新分别要求 300ms 防抖和 100ms 内更新，影响交互判定；已通读。",
+        "evidence": [
+          "L90: - **How does Chat handle rapid scope changes before message is sent?** Composer debounces context updates (300ms), always uses latest scope when Enter is pressed",
+          "L159: - **FR-042**: When user changes selected page/section while Chat is open, context chip MUST update within 100ms (constitutional sync requirement)"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "百条消息无性能退化、流畅且无卡顿未定义帧率、设备或判定流程，无法一致评价该成功标准。",
+        "evidence": [
+          "L213: - **SC-003**: Users can navigate 100+ messages in chat history without performance degradation (smooth scrolling, no lag)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事、独立测试、功能要求和成功标准对同一聊天与上下文行为形成明确链条。",
+        "evidence": [
+          "L16: **Independent Test**: Can be fully tested by clicking Chat icon, verifying panel opens with correct layout (header, message list, composer), typing a message, sending it, and receiving a mock AI response. Delivers value by establishing the core communication channel between user and AI.",
+          "L158: - **FR-041**: Chat panel MUST display contextual chip in composer showing current target (e.g., \"Target: Home / Hero\") synced with shell selectedPageId and selectedSectionId",
+          "L214: - **SC-004**: Users can change selected section and see context chip update in composer within 100ms (meeting sync requirement)"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "明确依赖仪表板 shell 和其状态字段，但没有给 shell 规范路径；本批 shell 文档已阅读，文中未直接定位它。",
+        "evidence": [
+          "L6: **Input**: User description: \"Create the AI Chat Panel & Command Center inside the existing PMC Engine dashboard shell for user-AI interaction, scoped commands, and operation logging\"",
+          "L158: - **FR-041**: Chat panel MUST display contextual chip in composer showing current target (e.g., \"Target: Home / Hero\") synced with shell selectedPageId and selectedSectionId"
+        ]
+      }
+    },
+    "main:831169fc102284b7": {
+      "V1": {
+        "score": "1",
+        "reason": "仪表板规范规定预览时隐藏外壳，又要求包括预览在内的模式布局不变，影响预览模式是否通过；已通读。",
+        "evidence": [
+          "L135: - **FR-006**: Shell layout MUST remain consistent when switching between wizard, edit, preview, and settings modes (same top bar, left rail, canvas, inspector positions)",
+          "L137: - **FR-008**: Preview mode MUST hide all shell UI (top bar, left rail, sidebars, inspector) showing only canvas in full-screen"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "九成用户可无帮助使用控件的测试未指定参与者、任务或抽样流程，无法稳定判定成功标准。",
+        "evidence": [
+          "L190: - **SC-010**: 90% of users can locate and use preview toggle, save status, and help icon without assistance during usability testing"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "用户故事、同步功能要求与 100ms 成功标准明确指向同一交互。",
+        "evidence": [
+          "L41: 3. **Given** user views expanded page, **When** they click a section name, **Then** canvas scrolls to that section and highlights it with outline",
+          "L144: - **FR-012**: Selecting a section in page sidebar MUST scroll canvas to that section, highlight it with 2px accent-color outline, and update inspector to show section-specific fields",
+          "L183: - **SC-003**: Canvas, inspector, and page sidebar synchronization completes within 100ms of user selection action (clicking page/section)"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "引用 constitution、全局状态和 Chat 面板，但没有明确可导航位置；本批聊天规范已阅读，constitution 未检查。",
+        "evidence": [
+          "L150: - **FR-015**: All shell regions MUST use constitution-defined spacing (8px base unit), typography (Inter font stack, defined hierarchy), and color palette (#FFFFFF background, #F5F5F5 secondary, #EA2724 accent)",
+          "L164: - **FR-023**: Shell MUST support undo/redo operations that affect canvas, inspector, and page sidebar states consistently"
+        ]
+      }
+    },
+    "main:e551fc0cd6b567b2": {
+      "V1": {
+        "score": "1",
+        "reason": "AI 编码规范可检查 diff 与接受拒绝，但无效或破坏性代码未定义到足以判定所有验证结果；已通读。",
+        "evidence": [
+          "L113:   - System validates code before showing the diff preview. If validation fails, the operation log shows an error and does not present the change for acceptance.",
+          "L144: - **FR-014**: System MUST validate generated code before presenting it to users (no invalid/breaking code)"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "准确预测结果以接受率衡量，但未规定任务集、用户群或预测正确性的比较方法，无法形成可重复评价。",
+        "evidence": [
+          "L171: - **SC-006**: Users can accurately predict the outcome of a code change by reviewing the diff preview (measured by acceptance rate > 80%)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "故事、验收场景、功能要求和同步时限对应接受代码变更的流程。",
+        "evidence": [
+          "L38: 3. **Given** a diff preview is shown, **When** I click \"Accept\", **Then** the code is applied, the Canvas updates to reflect the change, and the Inspector shows updated properties",
+          "L140: - **FR-010**: System MUST apply accepted code changes to the underlying page data",
+          "L169: - **SC-004**: Canvas, Inspector, and Code Panel remain synchronized within 200ms after any code change is applied"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确命名依赖 002-chat-panel；本批含对应聊天规范且已阅读，AI 服务及面板 API 未检查。",
+        "evidence": [
+          "L180: - Users have access to a Chat panel as part of the existing Dashboard interface (per feature 002-chat-panel)",
+          "L203: - Feature 002-chat-panel must be completed (Chat interface for sending AI requests)"
+        ]
+      }
+    },
+    "main:5bec3c2657bbe7ac": {
+      "V1": {
+        "score": "2",
+        "reason": "资源回收规范规定状态分类、保护、回调、关闭及返回计数，可观察或通过插桩检查；已通读。",
+        "evidence": [
+          "L7: - An **active codec** is a codec that has made progress on the `[[codec work queue]]` in the past 10 seconds",
+          "L58: - **AND** the `DOMException.name` SHALL be `\"QuotaExceededError\"`",
+          "L176: - **AND** the method SHALL return the count of reclaimed codecs"
+        ]
+      },
+      "V2": {
+        "score": "1",
+        "reason": "活跃后台解码器没有同上下文活跃编码器且无音频保护时未列明回收资格，导致查询结果无法判定。",
+        "evidence": [
+          "L70: 3. Active background decoders when an active encoder exists in the same global context (transcoding protection)",
+          "L73: **Eligible for reclamation:**",
+          "L74: - Inactive codecs (regardless of foreground/background status)"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "活动定义、保护规则、可回收查询与显式回收过程有明确内部连接。",
+        "evidence": [
+          "L63: ### Requirement: Reclamation Protection Rules",
+          "L160: - **THEN** it SHALL return only codecs that are eligible for reclamation per the protection rules",
+          "L173: - **WHEN** `ResourceManager.reclaimInactive()` is called"
+        ]
+      },
+      "T2": {
+        "score": "1",
+        "reason": "命名资源管理方法及编解码器类别，但没有可定位实现或配套测试；目标未检查。",
+        "evidence": [
+          "L113: The system SHALL provide a singleton `ResourceManager` to track and manage codec resource reclamation.",
+          "L129: - **THEN** it SHALL call `ResourceManager.register(this, codecType, errorCallback)`"
+        ]
+      }
+    },
+    "main:8d4441fd7f67ffb1": {
+      "V1": {
+        "score": "2",
+        "reason": "内存模型规范通过引用共享、关闭和转移前后状态定义可检查结果；已通读。",
+        "evidence": [
+          "L18: - **THEN** a new object is returned whose [[resource reference]] points to the same media resource as the original",
+          "L39: - **THEN** the source object becomes closed",
+          "L55: - **AND** both can access the same underlying media data"
+        ]
+      },
+      "V2": {
+        "score": "2",
+        "reason": "克隆、转移和 structuredClone 的操作及预期资源引用关系均已定义，可用插桩观察内部引用。",
+        "evidence": [
+          "L17: - **WHEN** clone() is called on a VideoFrame or AudioData",
+          "L38: - **WHEN** a VideoFrame or AudioData is transferred via postMessage with transfer list",
+          "L53: - **WHEN** a VideoFrame or AudioData is serialized via structuredClone without transfer"
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "共享引用定义分别连接克隆、转移和序列化场景。",
+        "evidence": [
+          "L12: - A media resource MUST remain alive as long as it is referenced by any [[resource reference]]",
+          "L32: - Transfer MUST move the [[resource reference]] from source to destination object",
+          "L47: - Serialization MUST create a new [[resource reference]] pointing to the same media resource"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确指出 W3C WebCodecs 第 9.1 节作为外部依据；目标可识别但未检查，不能断言与其一致。",
+        "evidence": [
+          "L3: Defines the memory management model for raw media data (VideoFrame and AudioData), including reference counting, transfer, and serialization semantics per W3C WebCodecs spec section 9.1."
+        ]
+      }
+    },
+    "main:d9c09fb777d2550e": {
+      "V1": {
+        "score": "2",
+        "reason": "VideoDecoder 规范给出状态、错误、队列及输出结果，核心路径可检查；已通读但未执行实现。",
+        "evidence": [
+          "L51: - **AND** the value MUST be one of: `\"unconfigured\"`, `\"configured\"`, or `\"closed\"`",
+          "L146: - **THEN** a DataError DOMException MUST be thrown",
+          "L389: - **THEN** output VideoFrames MUST be delivered to `[[output callback]]` in presentation order"
+        ]
+      },
+      "V2": {
+        "score": "U",
+        "reason": "构造器要求遵循 W3C 的全部内部槽初始化，另有本地参考文件，但两者未提供或检查，无法确认完整评价条件。",
+        "evidence": [
+          "L5: Reference: `docs/specs/4-videodecoder-interface/TOC.md`",
+          "L11: The `VideoDecoder` constructor SHALL initialize all internal slots as specified by the W3C WebCodecs specification when invoked with a valid `VideoDecoderInit` dictionary."
+        ]
+      },
+      "T1": {
+        "score": "2",
+        "reason": "解码、刷新和关闭场景与事件调度、输出及重置算法通过名称和内部槽明确相连。",
+        "evidence": [
+          "L189: - **AND** the Output VideoFrames algorithm MUST be run with any decoded outputs",
+          "L207: - **AND** the Schedule Dequeue Event algorithm MUST be run if queue size was reduced",
+          "L225: - **THEN** the Reset VideoDecoder algorithm MUST be run with AbortError"
+        ]
+      },
+      "T2": {
+        "score": "2",
+        "reason": "明确给出 VideoDecoder 参考文件和 W3C 规范；仅检查本文，未打开目标或验证关系。",
+        "evidence": [
+          "L3: W3C WebCodecs VideoDecoder interface specification requirements.",
+          "L5: Reference: `docs/specs/4-videodecoder-interface/TOC.md`"
+        ]
+      }
+    }
+  }
+}
