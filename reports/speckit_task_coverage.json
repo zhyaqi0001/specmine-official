@@ -1,0 +1,11 @@
+{
+  "source": "data/spec_files.parquet",
+  "tool_filter": "speckit",
+  "unit": "specification record",
+  "specification_records": 54640,
+  "repositories": 10619,
+  "has_tasks_1": 43830,
+  "has_tasks_0": 10810,
+  "has_tasks_other_or_missing": 0,
+  "share_flagged_has_tasks_percent": 80.21595900439239
+}
