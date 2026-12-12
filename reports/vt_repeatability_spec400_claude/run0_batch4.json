@@ -1,0 +1,127 @@
+{"documents": {
+"main:a3f3d3c798d4ea1f": {
+"V1": {"score": "2", "reason": "Behavioral spec for DB config; each requirement has WHEN/THEN scenarios checkable by inspecting config/database.js and env handling.", "evidence": ["L11-12: DATABASE_URL used when set", "L37: pool max 5, min 0"]},
+"V2": {"score": "2", "reason": "Inputs (env vars), defaults and expected values are explicitly stated, so conditions for checking are sufficient.", "evidence": ["L20: defaults localhost/5432/proyecto_escuela/postgres", "L27: .env values"]},
+"T1": {"score": "2", "reason": "Each requirement is paired with scenarios that restate and verify it.", "evidence": ["L22-27: requirement then scenario"]},
+"T2": {"score": "2", "reason": "Names concrete implementation targets (config/database.js, backend/.env); targets not inspected.", "evidence": ["L8: config/database.js", "L23: backend/.env"]}},
+"main:577cb93f412f9019": {
+"V1": {"score": "2", "reason": "Delta spec for arc add; accept/reject outcomes and error output are observable per scenario.", "evidence": ["L11-13: missing notes rejected, edge not added", "L16-18: blank notes rejected"]},
+"V2": {"score": "2", "reason": "Concrete commands and inputs are given for each condition; error message text is only described but outcome is checkable.", "evidence": ["L21: cycle case with existing n1->n2", "L25: n999 missing node"]},
+"T1": {"score": "2", "reason": "Requirement statement is backed by scenarios for each clause (notes required, non-empty, cycle, missing node, uninitialized).", "evidence": ["L4: non-empty notes requirement", "L10-18"]},
+"T2": {"score": "2", "reason": "MODIFIED header ties it to the base requirement of the same name; base not inspected, and it points to `openargos init`.", "evidence": ["L1: MODIFIED Requirements", "L30: openargos init"]}},
+"main:8f31ee86aa3896a6": {
+"V1": {"score": "1", "reason": "Obligation is that a reference document contains certain content; existence of topics is checkable but 'detailed', 'specific strategies' lack criteria for sufficiency.", "evidence": ["L4: 详细的搜索技巧参考", "L15: 提供具体的语言匹配策略"]},
+"V2": {"score": "1", "reason": "No judgment procedure or minimum content defined for what counts as adequate coverage of each platform/tool.", "evidence": ["L33: 提供各平台的搜索入口和高级搜索方法"]},
+"T1": {"score": "2", "reason": "Each requirement has a scenario describing when the agent consults it.", "evidence": ["L3-8", "L28-33"]},
+"T2": {"score": "1", "reason": "Targets references/search-guide.md but no link to the investigation skill/SKILL.md that consumes it; target not inspected.", "evidence": ["L4: references/search-guide.md"]}},
+"main:95cf0a208a377e74": {
+"V1": {"score": "1", "reason": "Removal delta; observable check (file no longer maintained, content merged into SKILL.md) is implied but not stated as a verifiable outcome.", "evidence": ["L5: merge into SKILL.md", "L17: no longer maintain references/search-guide.md"]},
+"V2": {"score": "1", "reason": "Migration 'high-level principles' and 'necessary entries' are undefined so completeness of migration cannot be judged.", "evidence": ["L9: 高层多语言调查原则", "L13: 必要的 fact-checking 入口"]},
+"T1": {"score": "2", "reason": "Each removed requirement has its own Reason and Migration.", "evidence": ["L3-5", "L15-17"]},
+"T2": {"score": "2", "reason": "Migration points to SKILL.md and the coding CLI defaults; targets not inspected.", "evidence": ["L5: SKILL.md"]}},
+"main:e8176c9e17390e8d": {
+"V1": {"score": "2", "reason": "Behavioral spec for arc add/edit/delete with observable accept/reject outcomes.", "evidence": ["L36-37: edit updates notes", "L51-52: delete missing edge errors"]},
+"V2": {"score": "2", "reason": "Concrete commands and preconditions given for each scenario.", "evidence": ["L21: cycle detection setup", "L40: edit nonexistent edge"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios consistently.", "evidence": ["L32-41", "L43-52"]},
+"T2": {"score": "NA", "reason": "Stand-alone command contract with no companion artifact references; no cross-artifact relationship asserted."}},
+"main:0da3a89fe67d3c93": {
+"V1": {"score": "2", "reason": "Bug-fix spec; launch without AttributeError, settings.ini creation, fallback on malformed file are observable.", "evidence": ["L20-22: window appears, settings.ini created", "L38: fallback and log error"]},
+"V2": {"score": "1", "reason": "Evaluation conditions partly vague: 'ideally notify the user', in-memory fallback, '100% startup success rate' without sample/environment, 1 second creation time unspecified environment.", "evidence": ["L28: ideally notify or log", "L48: 100% success rate", "L49: within 1 second"]},
+"T1": {"score": "1", "reason": "Story, FRs, edge cases and SCs overlap but are not explicitly cross-referenced; FR-003 ties to scenario 3 only implicitly.", "evidence": ["L35-38", "L48-50"]},
+"T2": {"score": "NA", "reason": "No companion artifacts relevant beyond the named load_settings function."}},
+"main:7bc79516147dd354": {
+"V1": {"score": "1", "reason": "Crash/zombie checks are observable but 'gracefully cancelled', 'consistent state' and 'prevent or gracefully handle' are not distinguished into checkable outcomes.", "evidence": ["L35: prevent or gracefully handle", "L38: consistent state"]},
+"V2": {"score": "1", "reason": "50-game random-interaction test lacks seed/interaction distribution; 'heavy load' and responsiveness have no threshold; FR-005 uses 'should'.", "evidence": ["L51: 50 games random", "L53: heavy load"]},
+"T1": {"score": "1", "reason": "Edge cases, FRs and SCs correspond only implicitly (e.g., FR-005 to SC-002).", "evidence": ["L27-29", "L39", "L52"]},
+"T2": {"score": "NA", "reason": "Names code entities (Api, SimpleEngine) but no companion artifact relationship is claimed."}},
+"main:02cb599a2f253146": {
+"V1": {"score": "1", "reason": "Outcomes like 'clear instructions' and 'commands execute without errors' are loosely observable; 'each principle has testable criteria' is itself not defined.", "evidence": ["L24: working development environment", "L69-70: clear, testable criteria", "L92: execute without errors"]},
+"V2": {"score": "1", "reason": "15-minute onboarding and 10-minute reading tests lack defined participants, environment and pass procedure; '100% of documented commands match' has no checking method.", "evidence": ["L18-19: no prior knowledge, 15 min", "L109: 100% match"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs are loosely aligned but no explicit mapping; user story 3 vs FR-001 link implicit.", "evidence": ["L85-93", "L106-110"]},
+"T2": {"score": "1", "reason": "References speckit templates, constitution and README as artifacts but targets are not inspected or precisely located.", "evidence": ["L90: speckit memory directory", "L116: .specify/templates/"]}},
+"main:2542c61141ae7d49": {
+"V1": {"score": "2", "reason": "Capture/run CLI outcomes (SpanShot output, exit codes, no output on no match) are observable.", "evidence": ["L20: SpanShot with up to 5s windows", "L22: non-zero exit on bad regex"]},
+"V2": {"score": "1", "reason": "Some thresholds underspecified: 'at least 80% of available context' vs 'up to 5 seconds', 'first retry' success, 100MB 'memory issues' undefined, 'transient errors' backoff intervals not given.", "evidence": ["L94: 80% of available context", "L95: without memory issues", "L79: up to 3 attempts with backoff"]},
+"T1": {"score": "1", "reason": "Clarifications are tied to FRs (FR-009, FR-010) but stories to FRs/SCs are only implicit.", "evidence": ["L99-105", "L78-79"]},
+"T2": {"score": "NA", "reason": "No companion artifact relationships beyond named types; none asserted."}},
+"main:5f5445550e6240e2": {
+"V1": {"score": "2", "reason": "Session, wrap, status, show and exit-code passthrough have observable outcomes with concrete commands.", "evidence": ["L40: exit code 1 passthrough", "L108: echo $? matching"]},
+"V2": {"score": "1", "reason": "Several conditions undefined: 'timeout' for newline-less output, 'brief descriptions', 100% capture with no silent drops lacks test corpus, 1 second save timing environment.", "evidence": ["L63: buffer until newline or timeout", "L106: within 1 second", "L107: 100% captured"]},
+"T1": {"score": "1", "reason": "Clarifications connect to FR-011/012/013 but stories, FRs and SCs are not explicitly mapped; edge-case rule 'then start their own capture' vs capture limit implicit.", "evidence": ["L92-98", "L62"]},
+"T2": {"score": "1", "reason": "Refers to existing `run` command, `.spanshot.yaml` config and earlier work without identifying the companion spec; targets not inspected.", "evidence": ["L49: run command exists", "L97: .spanshot.yaml"]}},
+"main:a3adfa06202b9a21": {
+"V1": {"score": "2", "reason": "Formulas, worked values, output schema, validation table and checklist allow distinguishing correct results; spec for a calculation tool.", "evidence": ["L105-134: cost formulas", "L559-570: validation criteria", "L511-553: result format"]},
+"V2": {"score": "1", "reason": "Some conditions underspecified or inconsistent for evaluation: Floating-Point-tolerant has no tolerance, config example areas (62.5 etc.) differ from 2.3 areas, outlier rule 'vs average', HKVE example uses x placeholders.", "evidence": ["L567: Floating-Point-tolerant", "L452: flaeche_m2 62.5 vs L79 50,40", "L564: >200% of average"]},
+"T1": {"score": "2", "reason": "Sections explicitly cross-reference (section 9, section 2.3, Spec 002), the checklist ties phases to modules and open questions point to implementations.", "evidence": ["L49: -> Spec 002", "L609: Plausibilitaetspruefungen aus Abschnitt 9", "L642-648"]},
+"T2": {"score": "2", "reason": "Explicit links to Spec 002, legal provisions, named modules and inputs (immocloud, Thermomess); targets not inspected.", "evidence": ["L49", "L596: build_periods()", "L15-26: HeizkostenV paragraphs"]}},
+"main:d4f49290edbb6723": {
+"V1": {"score": "2", "reason": "Formula, reference table, worked example with numbers and checkable outputs (row counts, factor != ?) make correct vs incorrect results distinguishable.", "evidence": ["L21: HKE_korrigiert formula", "L223: 215.0 x 1.167 = 250.91", "L107-108: row count check"]},
+"V2": {"score": "1", "reason": "Key steps are manual/AI-assisted with no deterministic procedure; plausibility range given (0.3-3.0) but 'unplausible' otherwise judged manually; 1.0 fallback only warned.", "evidence": ["L76: no ready script", "L88: <0.3 or >3.0", "L123-124: factor 1.0 fallback"]},
+"T1": {"score": "2", "reason": "Workflow steps, reference table, implementation and outputs are explicitly cross-referenced (Abschnitt 4, Schritt 3/4, config path).", "evidence": ["L87: Referenztabelle Abschnitt 4", "L248: gegen Abschnitt 4 pruefen"]},
+"T2": {"score": "2", "reason": "Links to heizkosten_calc.py, config yaml, export files and Thermomess portal; code snippets quoted but targets not inspected.", "evidence": ["L115: heizkosten_config.yaml", "L191-203: CsvData code", "L49 of Spec 001 context via heizkosten_calc.py L122"]}},
+"main:699e4793e3a1012d": {
+"V1": {"score": "2", "reason": "Theme selection, persistence and detection outcomes are observable via data-theme attribute and displayed theme.", "evidence": ["L5: data-theme on root", "L68: CSS variables reflect theme"]},
+"V2": {"score": "2", "reason": "Mechanism (localStorage, document::eval, matchMedia) and platforms are specified; 'immediately' is loose but outcome is binary per toggle.", "evidence": ["L26: localStorage", "L89: matchMedia prefers-color-scheme"]},
+"T1": {"score": "2", "reason": "Requirements are matched by scenarios and platform-specific scenarios reflect statements in the requirement text.", "evidence": ["L24-41", "L61-83"]},
+"T2": {"score": "1", "reason": "Names apply_theme_to_document and the server feature cfg as implementation targets; no links to companion specs; not inspected.", "evidence": ["L63: apply_theme_to_document, cfg(not(feature = server))"]}},
+"main:732b3c4acad867c0": {
+"V1": {"score": "2", "reason": "Theme selection and persistence outcomes are observable at the UI level.", "evidence": ["L9-15: Light and Dark display", "L28-36: restore on web and desktop"]},
+"V2": {"score": "1", "reason": "Storage mechanism left open with 'e.g.' and 'light/dark' criteria not defined; control placement only 'e.g. header or nav'.", "evidence": ["L36: e.g. from config or platform prefs", "L42: e.g. toggle or dropdown"]},
+"T1": {"score": "2", "reason": "Each requirement is followed by scenarios covering it.", "evidence": ["L3-20", "L24-36"]},
+"T2": {"score": "NA", "reason": "Initial change spec with no companion artifact relationships asserted."}},
+"main:9a56a6d9ec8d527e": {
+"V1": {"score": "2", "reason": "Cross-platform theme apply/persist/detect outcomes are observable via data-theme and CSS variable state.", "evidence": ["L51-52: data-theme set at desktop launch", "L75-76: system dark detected"]},
+"V2": {"score": "2", "reason": "Mechanisms (localStorage, document::eval, matchMedia) and platform conditions are defined.", "evidence": ["L5: localStorage via document::eval", "L71: matchMedia"]},
+"T1": {"score": "2", "reason": "MODIFIED and ADDED requirements each carry scenarios, with the platform extension consistent with revised text.", "evidence": ["L1-41", "L43-81"]},
+"T2": {"score": "2", "reason": "MODIFIED header matches base theme-preference requirement names and names apply_theme_to_document; base not inspected.", "evidence": ["L1: MODIFIED Requirements", "L47: apply_theme_to_document"]}},
+"main:7d7f7640d55fa2b8": {
+"V1": {"score": "2", "reason": "Checklist acceptance criteria give observable outcomes (formats, positions, pagination, export) with examples.", "evidence": ["L16-18: SRT/VTT/JSON formats", "L30: load 50 at a time", "L64: latency <1s"]},
+"V2": {"score": "1", "reason": "Latency and 'virtualized' performance have no hardware/model/measure conditions; date grouping lists 'This Week' but code adds 'This Month' differing from criteria; 'search shows context' undefined.", "evidence": ["L64: <1s additional", "L33 vs L145: This Month", "L76: surrounding entries"]},
+"T1": {"score": "1", "reason": "User stories, technical notes and file structure are related only implicitly; no mapping from criteria to files or tests.", "evidence": ["L150-170: file structure", "L102-107: NLLB notes"]},
+"T2": {"score": "1", "reason": "References earlier phase components (Settings, History panel, Whisper) and external models implicitly; no explicit links to companion specs.", "evidence": ["L1: Phase 3", "L56: facebook/nllb-200-distilled-600M"]}},
+"main:a1b8ec9aceb694c0": {
+"V1": {"score": "2", "reason": "Criteria are mostly directly checkable (cargo test, CI steps, toast count/time, files present) plus a testing checklist.", "evidence": ["L20: all tests pass with cargo test", "L47: stack max 3", "L106-111: testing checklist"]},
+"V2": {"score": "1", "reason": "80% line coverage lacks tool and 'critical modules' scope beyond listed ones; whisper mock approach loose; 'clear error messages' judgement undefined.", "evidence": ["L21: minimum 80% line coverage", "L38-39: clear error messages", "L65: mock audio sine waves"]},
+"T1": {"score": "1", "reason": "Stories, technical notes, file structure and checklist are co-located but not explicitly cross-linked.", "evidence": ["L84-104: file structure", "L106-111"]},
+"T2": {"score": "1", "reason": "Names concrete targets (ci.yml, AGENTS.md, README.md) and existing speckit prompts but not inspected.", "evidence": ["L29: .github/workflows/ci.yml", "L55: AGENTS.md"]}},
+"main:be5c7788af83dc08": {
+"V1": {"score": "1", "reason": "Many criteria observable but some subjective ('readable against any background', 'high contrast', 'changes apply immediately').", "evidence": ["L30: readable against any background", "L86: changes apply immediately"]},
+"V2": {"score": "1", "reason": "500ms latency has no model/hardware conditions; tests are listed by area but with no pass thresholds; E2E manual steps loosely defined.", "evidence": ["L26: within 500ms of speech ending", "L246-263: testing strategy"]},
+"T1": {"score": "1", "reason": "Stories, architecture, data flow, file structure and IPC table coexist but stories are not explicitly mapped to commands/modules.", "evidence": ["L229-244: IPC table", "L166-227: file structure"]},
+"T2": {"score": "NA", "reason": "Single foundational feature spec; no companion artifacts referenced."}},
+"main:4c4dc706023dd0c6": {
+"V1": {"score": "2", "reason": "Command effects, messages, score deltas and map contents are observable; seeded run reproducibility defined.", "evidence": ["L25-27: move scoring -1", "L145-150: map accuracy, reproducible seed"]},
+"V2": {"score": "2", "reason": "Fixed-seed procedures, explicit messages and zero-cost verification by comparing score before/after provide sufficient conditions; the 5-minute test lacks participant definition but is secondary.", "evidence": ["L19-21: fixed seed sequence", "L147-148: score before/after"]},
+"T1": {"score": "1", "reason": "Stories, FRs, edge cases and SCs correspond only implicitly; 'sense' command appears in FRs and assumptions but not in stories.", "evidence": ["L111-114", "L143-144"]},
+"T2": {"score": "1", "reason": "Ties to WumpusWorldEnv and existing CLI --human flag; targets not inspected; no link to companion spec ids.", "evidence": ["L129: WumpusWorldEnv", "L154: --human"]}},
+"main:51b9070f1a310f96": {
+"V1": {"score": "2", "reason": "CLI flag behavior, output labels, metrics and reproducibility are observable; A* vs BFS path length verifiable.", "evidence": ["L20-23: labels and invalid algorithm error", "L89: identical results with same seed"]},
+"V2": {"score": "2", "reason": "Seeds, tests across 50 seeds, heuristic and defaults are defined; byte-for-byte identity is checkable by regression tests.", "evidence": ["L91: at least 50 distinct seeds", "L70: byte-for-byte identical"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs align implicitly; FR-006 and assumptions repeat _find_path constraint but without explicit ID mapping.", "evidence": ["L73", "L96"]},
+"T2": {"score": "2", "reason": "References existing agent implementation, _find_path, get_percepts/step interface and the existing tests; targets not inspected.", "evidence": ["L72: get_percepts / step", "L92: all current tests pass"]}},
+"main:648448846ac3ae48": {
+"V1": {"score": "2", "reason": "Shooting conditions, SHOOT score delta (-11), debug log entries and win-rate improvements are observable.", "evidence": ["L37: SHOOT with -11 and Scream", "L91: zero false-positive shots"]},
+"V2": {"score": "1", "reason": "Baseline win rate '~29%' approximate; seed set for the 100 seeds undefined; FR-002 'or can be' positioned/facing ambiguity affects when shot is evaluated.", "evidence": ["L90: baseline ~29%, 100 seeds", "L72: positioned and facing toward that cell (or can be)"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs align implicitly; assumption of candidate rule underlies FR-002 but no explicit link.", "evidence": ["L100: candidate rule", "L71-78"]},
+"T2": {"score": "2", "reason": "Explicit references to feature 003 comparison, project constitution scoring rules and human mode; targets not inspected.", "evidence": ["L47: feature 003", "L98: project constitution", "L105: human-player mode"]}},
+"main:bb2b5d9d1ceb8334": {
+"V1": {"score": "2", "reason": "Episode summary fields, step record counts and comparison table are observable with exact N-record check.", "evidence": ["L52-55: exactly N step records", "L135-138: 100% steps recorded"]},
+"V2": {"score": "1", "reason": "Timing thresholds (<1s, <2s) lack environment; 'cause of death' format and sort tie-breaking undefined; 'incomplete' record criteria loose.", "evidence": ["L129: under 1 second", "L90-91: incomplete", "L82: ordered by score descending"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs correspond only implicitly.", "evidence": ["L99-114", "L135-138"]},
+"T2": {"score": "NA", "reason": "References only the existing CLI entry point; no companion artifact relationship is asserted."}},
+"main:058551a125ae95e9": {
+"V1": {"score": "2", "reason": "Scenarios specify observable outcomes for conversation creation, history, pagination, submission and absent controls.", "evidence": ["L30: create conversation then select", "L68: page size 30", "L110: no action to removed routes"]},
+"V2": {"score": "1", "reason": "History page bound and title bound unspecified; 'stable pending state', 'predictable focus order' lack criteria; line 124 refers to 'opens the canonical route' which conflicts with removed routes.", "evidence": ["L30: bounded conversation title", "L49: bounded page", "L124: canonical route"]},
+"T1": {"score": "2", "reason": "Requirements each paired with scenarios and referencing related requirements (stale request handling, workspace scope).", "evidence": ["L6-23", "L59-61"]},
+"T2": {"score": "1", "reason": "Refers to backend message-page contract, existing authenticated action, removed routes and Assistant UI without link targets; Purpose says TBD.", "evidence": ["L4: Purpose TBD", "L64: backend message-page contract", "L87: existing authenticated market conversation action"]}},
+"main:0afd13134c795b93": {
+"V1": {"score": "1", "reason": "Some outcomes are observable (popup opens, grouped marker count, keyboard control) but 'noticeable', 'prominent', 'compact' marker qualities are subjective.", "evidence": ["L8: noticeable event dot", "L20: prominent without overwhelming", "L40: popup opens on click"]},
+"V2": {"score": "1", "reason": "No thresholds for narrow screen, prominence, or priority; 'high-priority event' undefined.", "evidence": ["L23: high-priority event", "L57-59: narrow screen"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios with consistent terminology (marker, popup, fallback, accessible controls).", "evidence": ["L35-52", "L65-74"]},
+"T2": {"score": "1", "reason": "Refers to backend annotations, event detail link and chart implicitly without identifying companion specs; not inspected.", "evidence": ["L7: backend annotations", "L44: event detail link"]}},
+"main:0f62f422cc396d4d": {
+"V1": {"score": "2", "reason": "Checks are code-observable (no p-0/gap-0, no showCloseButton false, layout-only overrides) and behavior unchanged scenarios per workflow.", "evidence": ["L8-9: no reset padding or gap", "L22: no shadow, ring, border classes"]},
+"V2": {"score": "1", "reason": "'Unchanged' behavior baselines and 'necessary/minimal layout overrides' lack a defined judging procedure or test.", "evidence": ["L35: only necessary list layout overrides", "L40: minimal layout overrides"]},
+"T1": {"score": "2", "reason": "Requirements link style rules with allowed overrides and per-workflow preservation scenarios.", "evidence": ["L16-27", "L29-50"]},
+"T2": {"score": "2", "reason": "Names the shared component (@/components/ui/dialog) and concrete affected workflows; not inspected.", "evidence": ["L4: @/components/ui/dialog", "L32-50: provider model, workspace, role permission"]}}
+}}

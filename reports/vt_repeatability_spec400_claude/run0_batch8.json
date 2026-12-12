@@ -1,0 +1,177 @@
+{"documents": {
+"main:91a015bee056c45c": {
+"V1": {"score": "2", "reason": "Behavioral spec; each requirement has Given/When/Then with concrete status codes, field values and badge classes.", "evidence": ["L35: response is 400 with an error message", "L100: planning -> bg-slate-600"]},
+"V2": {"score": "1", "reason": "The notes snippet is defined as the first 3-4 lines, a range with no truncation rule, so pass/fail of the snippet cannot be decided.", "evidence": ["L107: first 3-4 lines of DM notes", "L113: truncated snippet"]},
+"T1": {"score": "1", "reason": "No explicit traceability section; scenarios sit under their requirements and the Purpose names the themes, so links are implicit.", "evidence": ["L5: Purpose lists status, notes, removal of active"]},
+"T2": {"score": "1", "reason": "No links to design, tasks, tests or code beyond endpoint and component names.", "evidence": ["L135: onSave", "L151: maxLength={10000}"]}},
+"main:96c0c3345ce3e24d": {
+"V1": {"score": "2", "reason": "Delta spec with checkable outcomes for merged members, chapter resolution, soft-delete exclusion, error state.", "evidence": ["L19: allMembers has length 9", "L111: error non-null, context null"]},
+"V2": {"score": "2", "reason": "Inputs are concrete (counts, ids) and the parallelism check method is stated (Promise.all ordering in a test).", "evidence": ["L68: verified via Promise.all ordering in test", "L101: 2 parties and 10 characters"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section maps proposal and design decisions to requirements.", "evidence": ["L88: Proposal element -> Requirement", "L91: Decision 2 -> parallel fetch"]},
+"T2": {"score": "2", "reason": "Links to design decisions and Task group A in tasks.md are explicit; targets were not inspected, so this is textual traceability only.", "evidence": ["L3: additive to design.md", "L93: Task group A in tasks.md"]}},
+"main:9b851be34eb4d260": {
+"V1": {"score": "2", "reason": "Status codes and bodies are specified for open, close, force-reset, conflict, auth failures.", "evidence": ["L40: body is error A session is already active", "L66: body is sessionId"]},
+"V2": {"score": "2", "reason": "Tolerance (5 seconds) and concrete request forms given; concurrency scenario states exactly which fields change.", "evidence": ["L32: within 5 seconds", "L186: only activeSessionId and updatedAt modified"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal items and design decisions to requirements and scenarios.", "evidence": ["L155-L165: mappings"]},
+"T2": {"score": "2", "reason": "Explicit references to design decisions and tasks.md; targets not inspected.", "evidence": ["L162: Testability notes in design.md", "L166: Requirements -> Tasks: all in tasks.md"]}},
+"main:aacbe9d524945f72": {
+"V1": {"score": "2", "reason": "Cleanup outcomes (namespace reset, immediate failure on throw, clearCookies call) are observable.", "evidence": ["L9: test fails immediately with the underlying error", "L18: page.context().clearCookies() is called"]},
+"V2": {"score": "1", "reason": "The no-fixed-sleep audit has no procedure, and the fast-path scenario gives no threshold for padded delay or the configured timeout.", "evidence": ["L26: helpers and regression specs are audited", "L31: without waiting additional padded delay time"]},
+"T1": {"score": "1", "reason": "No traceability section; the isolation rationale and scenarios connect only implicitly.", "evidence": ["L4: isolated test-data namespace"]},
+"T2": {"score": "1", "reason": "A MODIFIED requirement is stated without identifying the base spec or companion design/tasks.", "evidence": ["L1: MODIFIED Requirements"]}},
+"main:aaf7573e1f27b7c4": {
+"V1": {"score": "2", "reason": "Column counts and modal open/close behaviors are directly observable.", "evidence": ["L8: single column", "L44: Escape closes without saving"]},
+"V2": {"score": "2", "reason": "Breakpoints are explicit (768px, 1024px).", "evidence": ["L12: 768px or wider but less than 1024px"]},
+"T1": {"score": "1", "reason": "No traceability section; relations implicit via requirement/scenario nesting.", "evidence": ["L20: same content as before"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or tests; references component name only.", "evidence": ["L27: MonsterTemplateEditor"]}},
+"main:aefcd820a60e5df6": {
+"V1": {"score": "2", "reason": "Status codes, content type, heartbeat payload and teardown effects are observable.", "evidence": ["L15: Content-Type text/event-stream", "L43: heartbeat data shape"]},
+"V2": {"score": "2", "reason": "Heartbeat interval is given as about 25s with first heartbeat within 25s; tolerance for approximately is loose but a usable check exists.", "evidence": ["L41: approximately 25 seconds", "L118: first heartbeat within 25s"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal items, design decisions and scenarios.", "evidence": ["L87-L92"]},
+"T2": {"score": "2", "reason": "Links to design D1/D2/D5 and to implementation tasks by file; targets not inspected.", "evidence": ["L93: Task: implement route.ts", "L94: Task: update lib/middleware.ts"]}},
+"main:af15095ed68e002f": {
+"V1": {"score": "1", "reason": "Dedupe outcome is unclear: a Goblin with a different source is skipped, but the identity rule for duplicates is undefined, so skip versus add cannot be decided.", "evidence": ["L20: skipped (exists with different source)", "L34: dedupe SHALL apply across both sources"]},
+"V2": {"score": "1", "reason": "No definition of what counts as net-new or duplicate, nor an input/environment for the open5e call.", "evidence": ["L14: net-new monsters"]},
+"T1": {"score": "1", "reason": "Traceability section exists but tasks are TBD and mapping is one requirement only.", "evidence": ["L42: Task(s): TBD in tasks.md"]},
+"T2": {"score": "1", "reason": "Design and tasks referenced generically; tasks unresolved.", "evidence": ["L40: transformMonster.ts", "L42: TBD"]}},
+"main:b4c762c515bc4ae3": {
+"V1": {"score": "2", "reason": "Responses, messages and token states are specified per scenario.", "evidence": ["L13: generic message", "L55: old JWT rejected with 401"]},
+"V2": {"score": "1", "reason": "Rate limit thresholds/windows, token expiry and password strength rules are not defined here, so the 429/400 triggers cannot be evaluated from this doc.", "evidence": ["L29: exceeded the forgot-endpoint rate limit", "L83: fails strength validation"]},
+"T1": {"score": "2", "reason": "Traceability section maps design decisions to scenario groups.", "evidence": ["L103-L106"]},
+"T2": {"score": "1", "reason": "Design link points to a path from a different change name and no tasks mapping is given; targets not inspected.", "evidence": ["L3: add-password-reset-ability/design.md"]}},
+"main:b61d078ed2ce1f9c": {
+"V1": {"score": "2", "reason": "Field values, roll counts and displayed breakdowns are observable.", "evidence": ["L25: higher value used as roll", "L97: d20: 15 (dropped: 7)"]},
+"V2": {"score": "2", "reason": "Concrete numeric examples (DEX 16 -> +3, flat bonus 5) define totals.", "evidence": ["L59: d20 + DEX + 5", "L113-L114"]},
+"T1": {"score": "1", "reason": "No traceability section; links implicit through structure.", "evidence": ["L1: ADDED Requirements"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or code beyond type names.", "evidence": ["L110: InitiativeEntry component"]}},
+"main:bc8f0069ca86e5d6": {
+"V1": {"score": "2", "reason": "Gate success/failure under pass, skip, fail, cancel is explicit with an expression.", "evidence": ["L24: contains(needs.*.result, failure)", "L31: only ci-gate required"]},
+"V2": {"score": "2", "reason": "Job list, expression and 30 second bound are given.", "evidence": ["L11: upstream job names", "L83: within 30 seconds"]},
+"T1": {"score": "2", "reason": "Traceability maps proposal elements and design decision 5 to requirements.", "evidence": ["L61-L63"]},
+"T2": {"score": "2", "reason": "Explicit task references (build-test.yml, branch protection) and design link; not inspected.", "evidence": ["L64: Task: Add ci-gate job", "L3: design.md"]}},
+"main:bd272aef1fc8f039": {
+"V1": {"score": "2", "reason": "Output format, limit, error fallback and label text are checkable.", "evidence": ["L58: line format", "L46: URL called is ...?limit=3"]},
+"V2": {"score": "2", "reason": "Ordering, limit and exact strings defined; parallelism criterion defined.", "evidence": ["L15: descending by sessionNumber", "L115: bounded by slowest request"]},
+"T1": {"score": "2", "reason": "Traceability section maps fields and behaviors to requirements.", "evidence": ["L129-L132"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or tests; only code symbol names.", "evidence": ["L123: withAuthAndParams middleware"]}},
+"main:bd4a57f691414605": {
+"V1": {"score": "2", "reason": "HTTP statuses, labels, body content and rate-limit behavior are observable.", "evidence": ["L99: label enhancement", "L129: 429 with no GitHub issue"]},
+"V2": {"score": "2", "reason": "Limits (12/hour, 2000 chars), TTL index definition and bundle inspection check are specified.", "evidence": ["L117: 12 submissions", "L227: expireAfterSeconds: 0"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal and design decisions to requirements.", "evidence": ["L178-L189"]},
+"T2": {"score": "2", "reason": "Links to design.md and tasks.md given; not inspected.", "evidence": ["L3: design.md link", "L189: tasks.md"]}},
+"main:c2efc70c95d12cec": {
+"V1": {"score": "2", "reason": "Test-authoring rules yield checkable outcomes (exact status asserted, one monsters file).", "evidence": ["L9: asserts 201", "L43: exactly one file"]},
+"V2": {"score": "1", "reason": "waitForServer requires bounded retries but gives no attempt count or interval.", "evidence": ["L46: bounded retries", "L49: allowed attempts"]},
+"T1": {"score": "1", "reason": "No traceability section; relations implicit.", "evidence": ["L1: ADDED Requirements"]},
+"T2": {"score": "1", "reason": "Names concrete test files and routes but no links to design/tasks.", "evidence": ["L39: tests/integration/monsters-copy.test.ts"]}},
+"main:c3536f84dd98e355": {
+"V1": {"score": "2", "reason": "Dependency versions, clean install, test pass and audit exit code are checkable.", "evidence": ["L9: versions", "L43: exits with code 0"]},
+"V2": {"score": "2", "reason": "Commands and versions are explicit.", "evidence": ["L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Traceability section ties proposal, design and requirement.", "evidence": ["L29-L31"]},
+"T2": {"score": "2", "reason": "Design link and task list named; not inspected.", "evidence": ["L3: design.md", "L31: Task(s)"]}},
+"main:caf46eb773f5fb73": {
+"V1": {"score": "1", "reason": "Monster transform scenario requires fields name, level, concentration, school, which are spell fields, so the pass condition is ambiguous; backoff timing is also unspecified.", "evidence": ["L42: required fields (name, level, concentration, school)", "L27: exponential backoff"]},
+"V2": {"score": "1", "reason": "Backoff parameters, page handling bounds and schema validation procedure are not defined.", "evidence": ["L27-L28"]},
+"T1": {"score": "1", "reason": "Traceability exists but one requirement maps to everything; tasks TBD.", "evidence": ["L57: Task(s): TBD"]},
+"T2": {"score": "1", "reason": "Design files named but tasks unresolved.", "evidence": ["L55: lib/import/open5eAdapter.ts"]}},
+"main:ccad6b38ff2d92ee": {
+"V1": {"score": "2", "reason": "API responses, UI sections and defaults are observable.", "evidence": ["L33: status 400", "L89: three sections visible"]},
+"V2": {"score": "1", "reason": "The performance scenario relies on an unspecified existing latency budget.", "evidence": ["L197: within the existing latency budget"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal and design decisions.", "evidence": ["L159-L169"]},
+"T2": {"score": "2", "reason": "References design decisions and tasks.md Step 1-6; not inspected.", "evidence": ["L169: tasks.md Step 1-6"]}},
+"main:d2a6ac481fe20a5c": {
+"V1": {"score": "2", "reason": "Column counts and modal behaviors are observable.", "evidence": ["L8", "L44"]},
+"V2": {"score": "2", "reason": "Breakpoints explicit.", "evidence": ["L12: 768px ... 1024px"]},
+"T1": {"score": "1", "reason": "No traceability section; implicit.", "evidence": ["L20"]},
+"T2": {"score": "1", "reason": "No links to companions.", "evidence": ["L27: MonsterTemplateEditor"]}},
+"main:d55bee234e237f82": {
+"V1": {"score": "2", "reason": "Role-dependent responses and 403 cases are observable.", "evidence": ["L21: array of two SharedCharacterEntry", "L45: HTTP 403"]},
+"V2": {"score": "2", "reason": "Type shape and membership states are defined.", "evidence": ["L11-L14", "L49: status invited"]},
+"T1": {"score": "2", "reason": "Traceability maps design decisions and task.", "evidence": ["L55-L59"]},
+"T2": {"score": "2", "reason": "Explicit design and task references; not inspected.", "evidence": ["L59: Task: Extend GET"]}},
+"main:d6d81578e8b11d92": {
+"V1": {"score": "1", "reason": "Restore All is described as restoring all charges but verified as incrementing usesRemaining by 1; next-turn control is undefined.", "evidence": ["L39: all lair action charges restored", "L45: incremented by 1", "L56: next-turn control"]},
+"V2": {"score": "1", "reason": "Init 5 or equivalent and unspecified control leave evaluation conditions open; test deferral noted.", "evidence": ["L13: Init 5 (or equivalent)", "L51: coverage deferred"]},
+"T1": {"score": "2", "reason": "Traceability maps design decisions and T2 to scenarios.", "evidence": ["L69-L72"]},
+"T2": {"score": "2", "reason": "Design link and task T2 referenced; not inspected.", "evidence": ["L3: design.md link", "L72: Task T2"]}},
+"main:d72db5f09b45cee2": {
+"V1": {"score": "2", "reason": "Exports, import sources, no duplicate definitions, tsc and test results are checkable.", "evidence": ["L43: none defined in original", "L72: exits with code 0"]},
+"V2": {"score": "2", "reason": "Behavior-unchanged baseline is the original implementation, checkable via existing tests and commands.", "evidence": ["L48: npm test", "L71: tsc --noEmit"]},
+"T1": {"score": "2", "reason": "Traceability maps proposal, design decisions and tasks.", "evidence": ["L59-L62"]},
+"T2": {"score": "2", "reason": "Explicit file and task references; not inspected.", "evidence": ["L62: Task: Create lib/import/dndBeyond-ability-scores.ts"]}},
+"main:d8f31009e7a9c27b": {
+"V1": {"score": "2", "reason": "Grouped sections, hidden empty groups and field display are observable.", "evidence": ["L13: three labelled sections", "L31: all six fields"]},
+"V2": {"score": "2", "reason": "Concrete member counts and fields; no extra request check is observable.", "evidence": ["L77: no additional fetch"]},
+"T1": {"score": "2", "reason": "Traceability section is explicit.", "evidence": ["L63-L68"]},
+"T2": {"score": "2", "reason": "Design decision 5 and tasks referenced; not inspected.", "evidence": ["L67: Task: Update party list card rendering"]}},
+"main:dc5a4b053679aa78": {
+"V1": {"score": "1", "reason": "Credited in Codacy and baseline updated are outcomes without thresholds or how credit is observed.", "evidence": ["L10: credited as covered in Codacy", "L16: baseline updated"]},
+"V2": {"score": "1", "reason": "No numbers, report source or procedure for the baseline audit.", "evidence": ["L15: maintainers audit"]},
+"T1": {"score": "1", "reason": "No traceability section; only prose link between requirement and tool.", "evidence": ["L6"]},
+"T2": {"score": "1", "reason": "Refers to coverage-e2e/lcov.info and CI job but no links to the base plan or tasks.", "evidence": ["L15: coverage-e2e/lcov.info"]}},
+"main:ecedfd1f78922c17": {
+"V1": {"score": "2", "reason": "HTTP statuses and subsequent GET results are observable.", "evidence": ["L17-L18", "L37: id equals stored UUID"]},
+"V2": {"score": "2", "reason": "Inputs and expected ids defined.", "evidence": ["L36"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal and design.", "evidence": ["L46-L49"]},
+"T2": {"score": "2", "reason": "References issue #126, design and tasks; not inspected.", "evidence": ["L31: tracked in #126", "L49: tasks.md"]}},
+"main:f3519f348728d84b": {
+"V1": {"score": "2", "reason": "Fixture shape and uniqueness checks are objective.", "evidence": ["L8", "L22: at least 3 distinct class values"]},
+"V2": {"score": "2", "reason": "Numeric minimums and source sets are specified; run command given.", "evidence": ["L36: npm run test:regression"]},
+"T1": {"score": "1", "reason": "No traceability section; requirements connect implicitly.", "evidence": ["L29"]},
+"T2": {"score": "1", "reason": "Names fixture files, lib/types.ts sets and parameterized tests but no companion links.", "evidence": ["L17: VALID_CLASSES, VALID_RACES"]}},
+"main:f4098e0651ce5d26": {
+"V1": {"score": "2", "reason": "Statuses, payloads, visibility and pagination outcomes are observable.", "evidence": ["L63: 409 No active session", "L139: nextCursor and exactly 2 rolls"]},
+"V2": {"score": "2", "reason": "Concrete payloads, index definition and explain check; default page limit not stated but not material to scenarios.", "evidence": ["L149: index definition", "L194: explain()"]},
+"T1": {"score": "2", "reason": "Traceability maps proposal and design decisions to scenarios.", "evidence": ["L175-L184"]},
+"T2": {"score": "2", "reason": "Design link and tasks.md reference; not inspected.", "evidence": ["L3: design.md", "L184: tasks.md"]}},
+"main:fa3178d6621d237d": {
+"V1": {"score": "2", "reason": "Dropdown contents, character inclusion and dedupe outcomes are observable.", "evidence": ["L41-L43", "L62: appears exactly once"]},
+"V2": {"score": "2", "reason": "Inputs and utility function behaviors defined; duplicate detection via ID substring is explicit.", "evidence": ["L98: IDs appear as substrings"]},
+"T1": {"score": "1", "reason": "No traceability section; Purpose is a TBD placeholder.", "evidence": ["L4: TBD"]},
+"T2": {"score": "1", "reason": "Utility file named but no link to design/tasks.", "evidence": ["L87: lib/utils/partySelection.ts"]}},
+"main:fe20d34c7ea18e42": {
+"V1": {"score": "2", "reason": "Sort order, search filtering and empty state are observable.", "evidence": ["L13: expected order", "L29: only Rime rendered"]},
+"V2": {"score": "2", "reason": "Collation, examples and no-request check specified.", "evidence": ["L7: collation locale en strength 2", "L69"]},
+"T1": {"score": "2", "reason": "Traceability section is explicit.", "evidence": ["L54-L59"]},
+"T2": {"score": "2", "reason": "Design link, tasks and sibling spec referenced; not inspected.", "evidence": ["L3: design.md", "L73: campaign-catalog-copy/spec.md"]}},
+"main:fe2d07bf0fe677b2": {
+"V1": {"score": "2", "reason": "isOnline return values, listener calls and unsubscribe are checkable.", "evidence": ["L8", "L31"]},
+"V2": {"score": "1", "reason": "No memory leaks has no measurement procedure.", "evidence": ["L46: no memory leaks"]},
+"T1": {"score": "1", "reason": "No traceability section.", "evidence": ["L1"]},
+"T2": {"score": "1", "reason": "No links to companions.", "evidence": ["L34: useNetworkStatus hook"]}},
+"main:a1f772e25331148c": {
+"V1": {"score": "2", "reason": "Delta emission, reset handling, cap eviction and warning behaviors are observable.", "evidence": ["L12: no samples on first poll", "L39"]},
+"V2": {"score": "1", "reason": "Percentile computation method is not defined, and reset detection says any counter in the requirement but every counter in a scenario.", "evidence": ["L22: any monotonic counter decreasing", "L26: every monotonic counter", "L58: p50/p95/p99"]},
+"T1": {"score": "1", "reason": "No traceability section; relations implicit.", "evidence": ["L48: explain-on-demand"]},
+"T2": {"score": "1", "reason": "References explain-on-demand capability without link or target.", "evidence": ["L48"]}},
+"main:cd30b8b6c17841c3": {
+"V1": {"score": "1", "reason": "The verdict word must be HEALTHY/WARN/PAGE but only the CPU PAGE condition is defined; WARN and other PAGE triggers are not.", "evidence": ["L5: verdict word", "L22: CPUUtilization > 95"]},
+"V2": {"score": "1", "reason": "Layout checks have widths and windows (60s, 120 columns) but verdict thresholds are missing.", "evidence": ["L37: 120 columns", "L50: 60 seconds"]},
+"T1": {"score": "1", "reason": "Removal includes reason and migration linking old and new behavior; no traceability section.", "evidence": ["L82-L84"]},
+"T2": {"score": "1", "reason": "References Top SQL tab and Probe() but no links to companions.", "evidence": ["L50: Top SQL tab (t)", "L44: Probe()"]}},
+"main:3ef6771424d4b930": {
+"V1": {"score": "2", "reason": "Authorization decisions follow concrete matching rules for scheme, host, port, path.", "evidence": ["L36: /api matches /api and /api/..., not /api-v2", "L47"]},
+"V2": {"score": "1", "reason": "Upstream failure, oversize response limits and the protected header set are not defined.", "evidence": ["L56: 返回超限响应", "L15: 最小必要的协议安全保护"]},
+"T1": {"score": "1", "reason": "No traceability section; Purpose is TBD; scenarios connect implicitly.", "evidence": ["L4: TBD"]},
+"T2": {"score": "1", "reason": "References the plugin manifest URL patterns without links to the manifest spec or other artifacts.", "evidence": ["L25: 插件清单中声明"]}},
+"main:4d288950d681137a": {
+"V1": {"score": "2", "reason": "Master vs all-node execution and classification of three named jobs are observable.", "evidence": ["L23: 任务立即返回", "L29-L38"]},
+"V2": {"score": "1", "reason": "How master status is determined or locked is not defined here, so the check lacks the environment condition.", "evidence": ["L15: 检查当前节点是否为主节点"]},
+"T1": {"score": "1", "reason": "No traceability section; implicit.", "evidence": ["L25"]},
+"T2": {"score": "1", "reason": "Distributed-locker change implied by path only; no links.", "evidence": ["L33: Server Monitor Collector"]}},
+"main:500b84343501b997": {
+"V1": {"score": "2", "reason": "Endpoints, response shapes, soft delete and constraints are checkable.", "evidence": ["L8: list and total", "L162: import result shape"]},
+"V2": {"score": "2", "reason": "Fields, sort keys, match types and test data count (100) are given.", "evidence": ["L119: sortable fields", "L173: 100 test users"]},
+"T1": {"score": "1", "reason": "No traceability section; MODIFIED duplicates ADDED requirement name without explicit mapping.", "evidence": ["L113: MODIFIED 用户列表查询"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or tests.", "evidence": ["L100: sys_user table"]}},
+"main:5f9c1028b9e038ed": {
+"V1": {"score": "2", "reason": "Discovery, install, lifecycle, rollback and menu sync outcomes are described with observable effects.", "evidence": ["L34: stores to storagePath/plugin-id.wasm", "L123: failed release marked failed"]},
+"V2": {"score": "1", "reason": "Several conditions are loose: failed or pending manual state, and active-release reload criteria lack defined triggers.", "evidence": ["L166: 失败或待人工介入", "L117: 回滚到上一个可用 release"]},
+"T1": {"score": "1", "reason": "No traceability section; internal connections implicit through scenarios.", "evidence": ["L88: Requirement menus metadata"]},
+"T2": {"score": "1", "reason": "No explicit links to design, tasks or other specs.", "evidence": ["L5: apps/lina-plugins/<plugin-id>/"]}},
+"main:697ce2380fdb51ab": {
+"V1": {"score": "2", "reason": "Menu CRUD, tree results, error messages and visibility outcomes are observable.", "evidence": ["L28: 菜单不存在", "L105: filters type B"]},
+"V2": {"score": "2", "reason": "Fields, type codes and conditions are concrete.", "evidence": ["L36: type D", "L47: type B"]},
+"T1": {"score": "1", "reason": "No traceability section; implicit.", "evidence": ["L1"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or related role spec.", "evidence": ["L100: 角色分配菜单"]}}
+}}

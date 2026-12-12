@@ -1,0 +1,170 @@
+{"documents": {
+"main:71e995d2b4b6db78": {
+"V1": {"score": "2", "reason": "Behavioral spec; each tool maps to an exact set-memory command and return, and routing/fallback outcomes are observable.", "evidence": ["L33: execute echo <content> | set-memory remember", "L137: route through the daemon client", "L156: saved memory SHALL be findable via MCP recall"]},
+"V2": {"score": "1", "reason": "Branch boosting and 'identical' behavior are asserted without defining the comparison procedure, and the Purpose is TBD; most command checks are otherwise clear.", "evidence": ["L5: TBD Purpose", "L165: dual-query: branch-filtered + unfiltered", "L143: function identically to the CLI-only path"]},
+"T1": {"score": "1", "reason": "Requirements relate through shared set-memory/daemon paths but there are no explicit cross-references or rationale; connections are implicit.", "evidence": ["L133: daemon-first list of operations", "L151: hooks and MCP share the same path"]},
+"T2": {"score": "1", "reason": "Names concrete targets (mcp-server/set_mcp_server.py, set-memory CLI, set-memoryd, hooks) but gives no links to companion specs; targets not inspected.", "evidence": ["L10: mcp-server/set_mcp_server.py", "L154: Stop hook saves via set-memory remember"]}
+},
+"main:724b4aa624d38810": {
+"V1": {"score": "2", "reason": "Delta spec for plan generation; each scenario states observable outputs (plan JSON fields, cache file, worktree actions, fallback).", "evidence": ["L18: include phase_detected and reasoning fields", "L42: cached in .claude/spec-summary-cache.json keyed by SHA-256", "L33: fall back to the existing API-based planning"]},
+"V2": {"score": "1", "reason": "The summarization threshold is approximate and the agent-failure conditions (timeout) have no defined limit.", "evidence": ["L16: exceeds ~8000 tokens", "L32: failure (timeout, invalid JSON, validation error)"]},
+"T1": {"score": "1", "reason": "Scenarios are grouped under one requirement and metadata scenarios tie to both methods, but no explicit cross-links or rationale.", "evidence": ["L47: plan_phase and plan_method", "L51: backward-compatible defaults"]},
+"T2": {"score": "1", "reason": "References wt-new, /wt:decompose, orchestration-plan.json and project-brief.md, but no links to companion specs; MODIFIED delta without base reference.", "evidence": ["L23: wt-new wt-planning-v{N}", "L24: /wt:decompose skill"]}
+},
+"main:79efbc2acfa5601e": {
+"V1": {"score": "2", "reason": "Concrete retry_context sections, headings and line contents are specified with worked examples (L12 marker, lines 921-1000).", "evidence": ["L24: heading ## Stdout/stderr tail (last 80 lines)", "L50: L12: Error: webServer failed to start on port 3000", "L57: Crash markers section SHALL NOT appear"]},
+"V2": {"score": "2", "reason": "Inputs, N default, override key, marker list and case-insensitive substring matching are defined; test setups are explicit.", "evidence": ["L16: N defaults to 80, override failure_tail_lines", "L42: case-insensitive substring match", "L36: failure_tail_lines: 200"]},
+"T1": {"score": "2", "reason": "IN SCOPE items map to requirements, and the orientation requirement explicitly relates to the new sections' ordering.", "evidence": ["L3: Crash-marker line extraction", "L42: ABOVE the tail", "L68: sections appear after a blank line below it"]},
+"T2": {"score": "1", "reason": "References the existing gate function _extract_e2e_failure_ids and gate_overrides but no links to companion specs or tests; targets not inspected.", "evidence": ["L16: _extract_e2e_failure_ids(e2e_output)", "L8: Changing the gate's classification logic"]}
+},
+"main:808a0270abe5c973": {
+"V1": {"score": "2", "reason": "Each ranking and ambiguity case has observable returned path, WARNING emission and exit status.", "evidence": ["L14: SHALL return the -2 variant", "L41: caller's exit status SHALL be 0", "L50: SHALL NOT match substring false-positives"]},
+"V2": {"score": "1", "reason": "Mixed-convention preference relies on 'as configured or detected' without defining detection; WARNING format is unspecified.", "evidence": ["L27: as configured or detected, falling back to the bash convention", "L15: emit a WARNING listing all candidate paths"]},
+"T1": {"score": "1", "reason": "The Python requirement says it follows 'the same rule as the bash helper', linking the two, but no rationale or other explicit connections.", "evidence": ["L52: recognised by same rule as bash helper"]},
+"T2": {"score": "1", "reason": "Names concrete code targets (bin/set-common.sh, lib/set_orch/dispatcher.py) but no links to companion artifacts; not inspected.", "evidence": ["L5: bin/set-common.sh", "L45: lib/set_orch/dispatcher.py"]}
+},
+"main:81074e3028d0a342": {
+"V1": {"score": "1", "reason": "Migration spec lists bullet behaviors and output headers, but several outcomes (frustration severity, recall aggressiveness, rule matching) have no observable pass criteria.", "evidence": ["L36: save frustration memory with severity level", "L37: Adjust recall aggressiveness", "L22: Match rules.yaml patterns against prompt"]},
+"V2": {"score": "1", "reason": "Frustration signals are vague ('specific patterns') and thresholds/levels undefined; only cheat-sheet limit 5 is concrete; test inputs are not specified.", "evidence": ["L35: exclamation marks, specific patterns", "L15: tag cheat-sheet, limit: 5", "L40: mock input files"]},
+"T1": {"score": "1", "reason": "Numbered EVENTS-xx IDs and a unit-test item list mirror handlers, but links are implicit.", "evidence": ["L39: EVENTS-06 Unit Tests", "L9: Route to handle_session_start() etc."]},
+"T2": {"score": "1", "reason": "Identifies the source file lib/hooks/events.sh and target events.py, a clear migration link, but no companion specs; not inspected.", "evidence": ["L3: Migrate lib/hooks/events.sh to lib/set_hooks/events.py"]}
+},
+"main:8ac1cfc51f3967a5": {
+"V1": {"score": "2", "reason": "Zero hardcoded literals outside an explicit allowlist is checkable by search; scenarios state which role resolve_model is called with.", "evidence": ["L5: SHALL contain zero hardcoded short-model-name string literals", "L23: consults resolve_model(\"digest\")", "L81: the result is \"sonnet\""]},
+"V2": {"score": "2", "reason": "Scope directories, literal list, exemptions and inputs for each call site are enumerated.", "evidence": ["L5: lib/set_orch/, modules/web/set_project_web/, bin/", "L7: exemption list", "L76: model_routing=complexity, complexity=S, change_type != feature"]},
+"T1": {"score": "2", "reason": "General rule maps to per-call-site scenarios and to agent_small default requirement, with explicit role names.", "evidence": ["L15: call resolve_model(role)", "L73: default of agent_small in DIRECTIVE_DEFAULTS"]},
+"T2": {"score": "2", "reason": "Explicit code targets (config.py::DIRECTIVE_DEFAULTS, model_config.py, subprocess_utils.py::_MODEL_MAP, cost.py::_RATES) are named; targets not inspected.", "evidence": ["L7: config.py::DIRECTIVE_DEFAULTS", "L9: subprocess_utils.py::_MODEL_MAP"]}
+},
+"main:8ed29f20e84d1544": {
+"V1": {"score": "2", "reason": "Auto-detect behavior has observable outcomes: detected change-id, error message, and explicit-id precedence.", "evidence": ["L11: detects change-id from directory name pattern <project>-wt-<change-id>", "L16: shows error \"Not in a worktree or change-id not specified\"", "L22: does NOT use pwd detection"]},
+"V2": {"score": "2", "reason": "Detection rule (directory name pattern) and error text are defined; scenarios are clear enough to test.", "evidence": ["L11: directory name pattern", "L16: error text"]},
+"T1": {"score": "1", "reason": "Second requirement generalizes the first to other commands, but there are no explicit references; Purpose is TBD.", "evidence": ["L25: all set-loop commands support change-id auto-detection consistently", "L4: TBD purpose"]},
+"T2": {"score": "1", "reason": "Mentions the originating change (mcp-server-documentation) only in a placeholder; no links to code or companions.", "evidence": ["L4: created by archiving change mcp-server-documentation"]}
+},
+"main:914887622069cfa0": {
+"V1": {"score": "2", "reason": "Fires only for Read and Bash; query extraction, limit 2 and 0.3 threshold have concrete worked examples.", "evidence": ["L18: SHALL NOT fire (Edit not in scope)", "L37: query SHALL be \"cnc/contour.py\"", "L54: scores [0.8, 0.2, 0.1] -> only 0.8"]},
+"V2": {"score": "2", "reason": "Thresholds (0.3, limit 2, 200 chars) and tool scope are specified with examples.", "evidence": ["L41: first 200 characters", "L51: below 0.3 filtered out"]},
+"T1": {"score": "2", "reason": "REMOVED requirements give reasons and migration, linking to the retained behavior (PostToolUseFailure, transcript filter).", "evidence": ["L60: Reason: noise", "L64: Error patterns better captured by raw transcript filter"]},
+"T2": {"score": "1", "reason": "References set-memory proactive, bin/wt-hook-memory and PostToolUseFailure without links to companion specs; not inspected.", "evidence": ["L4: set-memory proactive", "L65: PostToolUseFailure continues to handle error recall"]}
+},
+"main:9192d67fb3895f4e": {
+"V1": {"score": "2", "reason": "Most outcomes are observable (prompt texts, warning strings, section headings, phase/required), though some are procedural.", "evidence": ["L100: warning \"Spec has auth requirements but no test credentials defined\"", "L35: required=True and phase=6", "L120: SHALL return an empty list"]},
+"V2": {"score": "1", "reason": "Detection triggers like 'external services' and 'auth-related' lack complete detection rules, and the phase ordering ('alongside' phase 6 vs after phase 5) and E2E run validation lack pass criteria.", "evidence": ["L58: spec mentions external services", "L44: after pages_routes (phase 5) and alongside auth_roles (phase 6)", "L182: specific items (not generic)"]},
+"T1": {"score": "2", "reason": "IN SCOPE items map to requirements; stories link to test-plan.json and requirement chain runs through decompose, dispatch and review.", "evidence": ["L81: test plan entries SHALL reference their source story", "L3: IN SCOPE list", "L162: JSONL -> checklist -> dispatcher injection -> review gate prefix"]},
+"T2": {"score": "1", "reason": "Names concrete targets (profile_types.py, build_decomposition_context, docs/guide/writing-specs.md) and defers to e2e-test-enforcement, but no inspected links.", "evidence": ["L17: covered by e2e-test-enforcement", "L151: docs/guide/writing-specs.md"]}
+},
+"main:9569316882c410cb": {
+"V1": {"score": "2", "reason": "Fallback chain, files written and matching outcomes are observable, with a worked page-matching example.", "evidence": ["L8: Fallback chain", "L17: combined design.md file is written to the change directory", "L37: AdminProducts is NOT matched"]},
+"V2": {"score": "1", "reason": "Alias list/matching rules are only exemplified, and the example is inconsistent in naming (Home vs ProductCatalog not listed in brief), so the judging procedure is underdefined.", "evidence": ["L28: phrase-level aliases (e.g., \"hero banner\")", "L34: brief contains Home and AdminProducts", "L36: ProductCatalog matched"]},
+"T1": {"score": "1", "reason": "REQ-IDs organize the delta and NEW/CHANGED markers relate to base behavior, but no cross-links between requirements.", "evidence": ["L5: REQ-DISPATCH-FALLBACK", "L25: REQ-DISPATCH-PAGE-MATCH"]},
+"T2": {"score": "1", "reason": "Names bridge.sh function and doc files but links to the base spec are implicit; not inspected.", "evidence": ["L6: design_context_for_dispatch() in bridge.sh"]}
+},
+"main:9595d514c716081e": {
+"V1": {"score": "2", "reason": "Per-profile gate modes, helper return values, resolution layers and event fields are exact and testable.", "evidence": ["L12: should_run True for run, warn, soft", "L23: infrastructure profile values", "L118: gates_skipped containing at least build, test, e2e, smoke"]},
+"V2": {"score": "2", "reason": "Inputs, ordering of resolution layers and expected GateConfig values are enumerated for each case.", "evidence": ["L50: 4 layers, later override earlier", "L73: gate_overrides directive example"]},
+"T1": {"score": "2", "reason": "Requirements build on each other explicitly (resolution chain references built-ins, plugin hook, directive, event), with consistent scenario ties.", "evidence": ["L50: built-in, plugin, hints, directives", "L89: resolve_gate_config SHALL apply those overrides"]},
+"T2": {"score": "1", "reason": "Names NullProfile, ProjectType ABC in set-project-base, orchestration.yaml and VERIFY_GATE event; no links to companion specs; not inspected.", "evidence": ["L81: ProjectType ABC in set-project-base", "L114: VERIFY_GATE event"]}
+},
+"main:96ff3294fcef39a2": {
+"V1": {"score": "2", "reason": "Aggregation outputs and numeric examples (0.2, 0.8, samples_n) are checkable.", "evidence": ["L36: category_frequency.auth SHALL be 0.2", "L73: agreement_rate SHALL be 0.8", "L40: by_change_type SHALL NOT contain a schema key"]},
+"V2": {"score": "1", "reason": "The LLM summary wording and 'rarely involves' threshold are undefined, and the Sonnet prompt check is subjective; the 50% rule is clear.", "evidence": ["L60: a line like \"This project's prior changes rarely involve...\"", "L28: >= 50 %"]},
+"T1": {"score": "2", "reason": "Requirements link aggregator output to resolver consumption, telemetry and uncovered register via named fields (signals.insights_layer, samples_n).", "evidence": ["L43: resolver reads project-insights.json", "L49: signals.insights_layer"]},
+"T2": {"score": "1", "reason": "References category-classifications.jsonl, change-category-resolver, set-harvest but no links; Purpose placeholder only names source change.", "evidence": ["L4: created by archiving change dynamic-category-injection", "L82: set-harvest"]}
+},
+"main:9ab50eced494323e": {
+"V1": {"score": "2", "reason": "Exact error messages, log entries, file rewrites and rerun outcomes with Given/When/Then examples make satisfaction observable.", "evidence": ["L46: Error message starts with [global-setup] DATABASE_URL/schema provider mismatch", "L89: GateResult e2e pass with [self-heal...] first line", "L91: verify_retry_count SHALL remain unchanged"]},
+"V2": {"score": "2", "reason": "Provider prefixes, trigger signatures, single-attempt flag and ordering are specified.", "evidence": ["L11: provider expected URL prefixes", "L61: three match signatures", "L76: AT MOST ONCE per gate invocation"]},
+"T1": {"score": "2", "reason": "Template-side and gate-side requirements are explicitly connected (L63 signature from template failure; L80 consumer lagging template), and forensics requirement references events.", "evidence": ["L63: template self-heal could not recover", "L76: _self_heal_missing_module skip", "L133: alongside existing e2e_self_heal_* events"]},
+"T2": {"score": "1", "reason": "Names precise file targets (global-setup.ts, gates.py, set-run-logs) but no links to companion specs; not inspected.", "evidence": ["L7: modules/web/set_project_web/templates/nextjs/", "L59: execute_e2e_gate in gates.py"]}
+},
+"main:9c05e3fc91b42484": {
+"V1": {"score": "2", "reason": "Progress events, idle timeout recovery and MONITOR_STALL notification are observable.", "evidence": ["L8: update last_progress_ts", "L12: retry merge queue, check orphaned done changes, log warning", "L16: emit MONITOR_STALL and send sentinel notification"]},
+"V2": {"score": "1", "reason": "Timeout default is 300s, but 'orphaned done changes' and 'meaningful progress' / recovery success are not precisely defined.", "evidence": ["L4: no meaningful progress within MONITOR_IDLE_TIMEOUT (default 300)", "L12: orphaned done changes"]},
+"T1": {"score": "1", "reason": "Scenarios form a sequence (progress, recovery, notification) but relations are implicit.", "evidence": ["L15: recovery attempt does not produce progress AND another period elapses"]},
+"T2": {"score": "1", "reason": "Little reference to other artifacts besides monitor loop, merge queue and sentinel; no links.", "evidence": ["L12: merge queue", "L16: sentinel notification"]}
+},
+"main:9cb551457e97b7ae": {
+"V1": {"score": "2", "reason": "Observable outcomes: PID tracking, restart count limit, notification, CLI outputs, restart within 5 seconds.", "evidence": ["L39: 6th crash -> auto-restart stops, critical notification", "L65: systemd restarts within 5 seconds", "L69: status shows health, uptime, PIDs"]},
+"V2": {"score": "1", "reason": "Exponential backoff parameters and health check tick interval are undefined, and 'gracefully killed' lacks timeout.", "evidence": ["L32: exponential backoff (max 5 restarts)", "L21: every tick", "L29: gracefully killed"]},
+"T1": {"score": "2", "reason": "IN SCOPE items map to named requirements, and out-of-scope orchestrator no-restart is echoed in requirement and scenario.", "evidence": ["L15: Orchestrator auto-restart out of scope", "L43: SHALL NOT auto-restart orchestrations", "L51: no auto-restart happens"]},
+"T2": {"score": "1", "reason": "References set-orchestrate and set-manager commands, but no links to companion specs; not inspected.", "evidence": ["L43: existing set-orchestrate command"]}
+},
+"main:a529cd46746ec6af": {
+"V1": {"score": "2", "reason": "Threading, signals, dialogs and cache behavior are observable via described outcomes.", "evidence": ["L14: ChromeScanWorker thread started after a 2-second delay", "L33: second request SHALL be ignored", "L48: use the cached org name without an API call"]},
+"V2": {"score": "1", "reason": "'GUI remains responsive' lacks a measurable criterion, and Purpose is TBD.", "evidence": ["L15: GUI SHALL remain responsive during the scan", "L5: TBD Purpose"]},
+"T1": {"score": "1", "reason": "Two requirements are related through scan modes (auto/manual) in scenarios, but connections are implicit.", "evidence": ["L46: auto-scan uses cached org_name", "L51: manual scan re-fetches"]},
+"T2": {"score": "1", "reason": "Names ChromeScanWorker, pycookiecheat, Claude API, but no links to companion artifacts; not inspected.", "evidence": ["L14: ChromeScanWorker"]}
+},
+"main:a6fadfccb75f2c1b": {
+"V1": {"score": "2", "reason": "Skill file read path, fallback, API body and 404 for removed endpoints are observable.", "evidence": ["L28: passes content to claude -p --max-turns 500", "L32: falls back to SENTINEL_PROMPT and logs a warning", "L56: server returns 404"]},
+"V2": {"score": "1", "reason": "The tab inactive check mixes 'active: false' with 60 seconds, and for a delta spec the existing behavior baseline is not stated; mostly clear otherwise.", "evidence": ["L18: active: false or last_event_at older than 60 seconds", "L10: process management on manager project detail page"]},
+"T1": {"score": "1", "reason": "Requirements are linked implicitly (spec parameter to skill argument), though the MODIFIED/regular sections are mixed.", "evidence": ["L36: appends Arguments: --spec docs/", "L10: start/stop/restart on manager page"]},
+"T2": {"score": "1", "reason": "References manager project detail page, .claude/commands/set/sentinel.md and API endpoints without links to the companion spec.", "evidence": ["L24: .claude/commands/set/sentinel.md", "L10: manager project detail page"]}
+},
+"main:a7b33617d2073cf6": {
+"V1": {"score": "2", "reason": "Prompt contents, fallback strings and function interface are observable.", "evidence": ["L8: pass context as --append-system-prompt", "L30: includes \"State fájl olvashatatlan\"", "L51: build_chat_context(project_path: Path) -> str"]},
+"V2": {"score": "1", "reason": "A 500-token limit is stated, but what content counts as 'compact' summary and 'key directives' is undefined; no check procedure for the Hungarian response.", "evidence": ["L26: under 500 tokens", "L37: condensed config summary with key directives"]},
+"T1": {"score": "2", "reason": "Requirements build the system prompt consistently and the context builder requirement ties the interface to the other sections.", "evidence": ["L4: dynamic system prompt", "L55: returns a complete system prompt string"]},
+"T2": {"score": "1", "reason": "Names lib/set_orch/chat_context.py, chat.py and commands, but no links to companion specs; not inspected.", "evidence": ["L51: lib/set_orch/chat_context.py", "L48: set-orch-core state query"]}
+},
+"main:a7f935bc8da4b53e": {
+"V1": {"score": "2", "reason": "UI outcomes (tab, sections, empty messages, rendering) are described with observable states.", "evidence": ["L27: Learnings tab always visible", "L46: shows \"No agent reflections yet\"", "L102: failed node highlighted in red"]},
+"V2": {"score": "1", "reason": "Data sources/API fields are loosely defined; 'truncated preview' has no length and timeline detail lacks inputs.", "evidence": ["L38: truncated preview of the first bullet point", "L57: severity badge (CRITICAL/HIGH/MEDIUM)"]},
+"T1": {"score": "2", "reason": "In-scope list maps to requirements, and out-of-scope items are explicit; per-change timeline linked to Changes tab.", "evidence": ["L8: In scope list", "L94: timeline sub-view from Changes tab"]},
+"T2": {"score": "1", "reason": "References existing sentinel endpoint and Worktrees page but without explicit links to companion specs; not inspected.", "evidence": ["L79: reusing the data from the existing sentinel endpoint"]}
+},
+"main:a83bed70b859bad6": {
+"V1": {"score": "2", "reason": "Guide contents, subagent outputs, commands run and commit message format are observable.", "evidence": ["L15: git log {prev_commit}..HEAD --oneline", "L34: run tests/e2e/run.sh and start set-sentinel", "L63: commit message e2e: {project} run #{N} results"]},
+"V2": {"score": "1", "reason": "The 30-line target is soft ('target'), and 'appropriate spec file' and how to parse the project directory are unspecified.", "evidence": ["L11: target: under 30 lines", "L38: appropriate spec file", "L34: parse its output for the project directory path"]},
+"T1": {"score": "2", "reason": "Four phases are linked: prep summary drives monitor 'Watch for', wrap-up uses guide path and findings.", "evidence": ["L45: monitor uses prep summary", "L49: reference known bug number"]},
+"T2": {"score": "2", "reason": "Explicit references to E2E-GUIDE.md sections, test scaffold scripts, wt-e2e-report and findings.md are named; targets not inspected.", "evidence": ["L53: existing E2E-GUIDE.md sections", "L61: wt-e2e-report --update-guide"]}
+},
+"main:a872aa3e526b351f": {
+"V1": {"score": "2", "reason": "Route, API response shape, UI strings and behaviors are observable.", "evidence": ["L58: response contains {docs: [...]}", "L86: shows \"Running — 3/5 merged, 1.2M tokens\"", "L38: error message project not found"]},
+"V2": {"score": "1", "reason": "Autocomplete matching rules, docs tree depth and token formatting are loosely specified; Purpose is TBD.", "evidence": ["L74: autocomplete suggests docs/catalog/", "L86: 1.2M tokens"]},
+"T1": {"score": "2", "reason": "In-scope list maps to requirements; sentinel control ties to docs API and start endpoint.", "evidence": ["L8: In scope list", "L70: calls POST /api/projects/{name}/sentinel/start"]},
+"T2": {"score": "1", "reason": "References the sentinel start endpoint and the existing issues page but no companion links; not inspected.", "evidence": ["L12: link to existing issues page"]}
+},
+"main:abc739240cf37926": {
+"V1": {"score": "2", "reason": "Memory saves with specific type, tags, limits and fields are observable; most scenarios are exact.", "evidence": ["L6: tags source:orchestrator,{extra_tags}", "L102: record gate_test_ms etc.", "L343: orch_remember type Context tags source:orchestrator,type:gate-stats"]},
+"V2": {"score": "1", "reason": "The document contains overlapping duplicate requirement blocks with different limits/tag filters (e.g. phase tags vs no tag filter), leaving the applicable evaluation conditions unclear.", "evidence": ["L72: recall for each Next item (limit 2, no tag filter)", "L333: dispatch recall uses phase:execution tag filter", "L94: dispatch recall no tag filter"]},
+"T1": {"score": "1", "reason": "Repeated requirement titles appear in multiple sections without precedence, so relationships between them are ambiguous.", "evidence": ["L67: Per-roadmap-item recall during planning", "L190: Per-roadmap-item recall during planning (again)", "L118: ## Requirements mid-document"]},
+"T2": {"score": "1", "reason": "Names functions, files and line numbers in engine.py/merger.py, but no companion links; line numbers may be stale; not inspected.", "evidence": ["L338: lines 345, 875, 894...", "L364: merger.py:591"]}
+},
+"main:b55eb1aeebeab77d": {
+"V1": {"score": "2", "reason": "Canonical vs over-provisioned configs have observable resulting settings.json content and exit codes.", "evidence": ["L10: exit 0 without modification", "L17: PreToolUse SHALL contain only the Skill/activity-track.sh entry", "L18: PostToolUse only Read and Bash entries"]},
+"V2": {"score": "1", "reason": "Behavior between canonical and over-provisioned (e.g. partially over-provisioned or custom hooks) is undefined; only two specific input states are given.", "evidence": ["L4: more wt-hook-memory matchers than the canonical set", "L14: entries for Read, Edit, Write, Bash, Task, Grep"]},
+"T1": {"score": "1", "reason": "The requirement statement links to the canonical set and scenarios, but connections are implicit.", "evidence": ["L4: matches the canonical hook set"]},
+"T2": {"score": "1", "reason": "References wt-deploy-hooks, wt-hook-memory and activity-track.sh, but no links to companion specs; not inspected.", "evidence": ["L4: wt-deploy-hooks script"]}
+},
+"main:bc04777cf649a4d0": {
+"V1": {"score": "2", "reason": "Return dict keys, file existence, section injection and non-blocking warnings are observable with examples.", "evidence": ["L29: returns {helper_files: [], fixture_dirs: [], patterns_detected: []}", "L55: input.md SHALL NOT contain section", "L80: warning logged but SHALL NOT block the merge"]},
+"V2": {"score": "1", "reason": "Detection of 'inline helper duplicating a pattern' and pattern strings ('mentioning WebSocket mock pattern') lack defined criteria.", "evidence": ["L37: a string mentioning WebSocket mock pattern", "L79: function definition matching an existing helper pattern"]},
+"T1": {"score": "2", "reason": "IN SCOPE items map to TEST-INFRA-* requirement IDs, and descriptive IDs tie profile, dispatch, rule, scaffold and advisory.", "evidence": ["L8: In scope list", "L46: dispatcher calls profile.get_test_infra_summary"]},
+"T2": {"score": "1", "reason": "Names concrete target files and templates (templates/core/rules/e2e-infra-evolution.md, set-project init) but no links to companion specs; not inspected.", "evidence": ["L59: templates/core/rules/e2e-infra-evolution.md"]}
+},
+"main:bf6af698e40bb2de": {
+"V1": {"score": "2", "reason": "Section id rules, per-section JSON, reuse log message, byte-identical reducer output and failure behavior are observable.", "evidence": ["L27: id lowercased, non-alphanumeric replaced with -, suffix -2", "L55: output bytes SHALL be identical", "L64: SHALL NOT produce partial output files"]},
+"V2": {"score": "2", "reason": "Hash normalization, file schema, dedup key (requirement_id, reason), and paths are defined.", "evidence": ["L34: sha256 over normalized text", "L59: deduplicated by (requirement_id, reason)"]},
+"T1": {"score": "2", "reason": "Requirements chain section identification, hashing, reducer, edit re-digest and storage, with explicit cross-use.", "evidence": ["L18: section ids priority", "L78: only auth section triggers call", "L80: reducer re-merges all sections"]},
+"T2": {"score": "1", "reason": "References set-spec-capture, existing digest outputs and global cache, with out-of-scope list; no explicit companion links; not inspected.", "evidence": ["L18: set-spec-capture segmentation", "L83: ~/.cache/set-orch/digest-cache/"]}
+},
+"main:bfd1b8ab147763cb": {
+"V1": {"score": "2", "reason": "Per-change fields, call order, parsed response schema, status values and byte equivalence are observable.", "evidence": ["L24: change SHALL have unresolved_ambiguities", "L47: response parsed as [{id, resolution, resolution_note}]", "L56: status awaiting_clarification"]},
+"V2": {"score": "1", "reason": "'Before the agent's first tool call' timing and 'smaller/cheaper model' are not testably defined; max 2k tokens is clear.", "evidence": ["L40: before the implementing agent's first tool call", "L73: smaller/cheaper model than models.decompose_*"]},
+"T1": {"score": "2", "reason": "In-scope list maps to requirements; the triage.md invariance and replan decoupling tie back to modes.", "evidence": ["L4: IN SCOPE list", "L60: AMBs do not trigger replan in JIT mode"]},
+"T2": {"score": "1", "reason": "References digest, triage.md, dispatcher.dispatch_change and directive models.amb_clarify, but no links to companion specs; not inspected.", "evidence": ["L44: dispatcher.dispatch_change()", "L73: models.amb_clarify"]}
+},
+"main:c25baabf61cac10d": {
+"V1": {"score": "1", "reason": "Unit-test and prompt outcomes are checkable, but the real-run validation requires 'any pipeline gaps found SHALL be documented and fixed' with no observable pass criterion.", "evidence": ["L10: treat violations of high-count CRITICAL learnings as [CRITICAL]", "L24: any pipeline gaps found SHALL be documented and fixed"]},
+"V2": {"score": "1", "reason": "'High-count' threshold and 'relevant' learnings are undefined.", "evidence": ["L9: list relevant persistent learnings", "L10: high-count CRITICAL learnings"]},
+"T1": {"score": "1", "reason": "Scenarios relate to the pipeline but links between prompt scenario and validation scenarios are implicit.", "evidence": ["L26: Unit tests guard pipeline wiring"]},
+"T2": {"score": "1", "reason": "Names _execute_review_gate, prompt_prefix, review-learnings.jsonl, _build_input_content; no companion links; not inspected.", "evidence": ["L20: set/orchestration/review-learnings.jsonl"]}
+},
+"main:c6fcfffd18240705": {
+"V1": {"score": "2", "reason": "Gate actions and exact skip output strings, test counts and pkill behavior are observable.", "evidence": ["L29: skip with warning \"E2E skipped: dev server not ready after {timeout}s\"", "L65: output SHALL be \"e2e_command not configured\"", "L84: SHALL NOT run pkill"]},
+"V2": {"score": "1", "reason": "Detecting a webServer block is not defined (textual vs parsed), and some skip outputs use e.g. examples; default 30s timeout is clear.", "evidence": ["L10: checking for a webServer block", "L41: default 30 seconds", "L73: e.g., \"no e2e test files found (searched: ...)\""]},
+"T1": {"score": "2", "reason": "Requirements share the webServer determination and cleanup requirement explicitly matches startup mode.", "evidence": ["L80: cleanup matches startup mode", "L10: Playwright-managed vs manual"]},
+"T2": {"score": "1", "reason": "References _count_e2e_tests, GateResult and playwright.config; no companion links; Purpose TBD.", "evidence": ["L44: _count_e2e_tests()"]}
+}
+}}

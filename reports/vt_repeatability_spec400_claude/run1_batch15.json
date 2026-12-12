@@ -1,0 +1,172 @@
+{"documents": {
+"main:6d3983674743d903": {
+"V1": {"score": "2", "reason": "Behavioral spec with Given/When/Then scenarios and FRs whose outcomes (jump to timestamp, pause, list sorted by completion) are observable.", "evidence": ["L21: playback jumps to that timestamp", "L55: sorted by most recently completed"]},
+"V2": {"score": "1", "reason": "Success metrics lack evaluation procedure: how 95% voice accuracy, discovery rate, and complaint reduction are measured is undefined.", "evidence": ["L142: SC-004 95% accuracy", "L141: SC-003 90% discover within first week"]},
+"T1": {"score": "1", "reason": "Stories, FRs, and SCs are not explicitly cross-referenced; links are implicit by topic.", "evidence": ["L91: FR-001 without story reference"]},
+"T2": {"score": "1", "reason": "Refers to iOS app, PodcastRepository, Room, PlaybackService only in assumptions; no identifiable linked artifacts.", "evidence": ["L149-152: Assumptions"]}},
+"main:d5f77561f91a8434": {
+"V1": {"score": "2", "reason": "Label text, icon-only Settings, navigation and screen reader announcements are directly observable.", "evidence": ["L59: FR-001 Strolls label", "L66: FR-008 announce Settings"]},
+"V2": {"score": "1", "reason": "SC-001 fit comfortably without truncation on all supported device sizes lacks a device list and criteria; also story text mentions a shortened label like Gear alongside icon-only.", "evidence": ["L92: SC-001", "L31: or a shortened label like Gear"]},
+"T1": {"score": "1", "reason": "Stories and FRs map by topic but without explicit references; rationale is given in priorities.", "evidence": ["L16: Why this priority"]},
+"T2": {"score": "1", "reason": "Names internal classes in scope notes but no explicit links to other artifacts.", "evidence": ["L55: PodcastViewModel, PodcastRepository"]}},
+"main:8b0d0e852084a9fb": {
+"V1": {"score": "1", "reason": "Login and token outcomes are observable, but all endpoints return success and functioning properly lack per-endpoint criteria or an endpoint list.", "evidence": ["L35: all endpoints return success", "L68: FR-004 all main functional endpoints"]},
+"V2": {"score": "1", "reason": "Thresholds exist but conditions are undefined: which endpoints form the denominator for 95%, how the Facebook account/environment is provided in tests.", "evidence": ["L83: SC-002 95%", "L84: SC-003 5 minutes"]},
+"T1": {"score": "1", "reason": "Stories and FRs align by topic without explicit mapping.", "evidence": ["L65-70: FR-001..006"]},
+"T2": {"score": "1", "reason": "Mentions env vars and API endpoints but gives no identifiable target artifacts.", "evidence": ["L59: FACEBOOK_KEY"]}},
+"main:a7a0bdcbd071350d": {
+"V1": {"score": "1", "reason": "Scenarios are observable, but SC-004 zero security vulnerabilities and FR-004/FR-007 requirements lack observable pass criteria.", "evidence": ["L103: zero security vulnerabilities", "L74: validate all input data"]},
+"V2": {"score": "1", "reason": "Performance and rate thresholds lack load conditions or measurement procedure.", "evidence": ["L101: normal load conditions", "L100: 99% success rate"]},
+"T1": {"score": "1", "reason": "Stories relate to FRs and SCs only by topic.", "evidence": ["L71-80: FRs"]},
+"T2": {"score": "1", "reason": "Dependencies on existing auth and database are stated generically without identifiable targets.", "evidence": ["L84-85: Dependency"]}},
+"main:0035b75a529b4109": {
+"V1": {"score": "1", "reason": "Many requirements are checkable (schema, tests), but R6 design quality items such as consistent color scheme and hover effects lack observable criteria.", "evidence": ["L40: Consistent color scheme", "L46: hover effects"]},
+"V2": {"score": "1", "reason": "Test environment details exist but some conditions are loose, e.g. 6+ products and realistic prices.", "evidence": ["L15: 6+ products", "L57: fresh database via fixtures"]},
+"T1": {"score": "1", "reason": "Change ordering has explicit depends, but requirements R1-R7 relate to each other only implicitly.", "evidence": ["L20-24: depends"]},
+"T2": {"score": "2", "reason": "Explicitly references named artifacts (v1-minishop.md, tests/e2e/run.sh, set-project-web, wt-e2e-report); targets not inspected.", "evidence": ["L17: v1-minishop.md", "L34: tests/e2e/run.sh", "L37: wt-e2e-report"]}},
+"main:09bd7b1614bb171e": {
+"V1": {"score": "2", "reason": "Gate registration and skipped result are observable with specific outputs.", "evidence": ["L30: status skipped and output skipped-no-design-source"]},
+"V2": {"score": "2", "reason": "Conditions defined by has_design_pipeline return values, directive value and file presence.", "evidence": ["L18-22: design_pipeline none scenario"]},
+"T1": {"score": "2", "reason": "Second requirement explicitly ties to the first as defense-in-depth.", "evidence": ["L24: Runtime skip preserved as defense-in-depth"]},
+"T2": {"score": "2", "reason": "Names specific functions and call sites (register_gates, execute_design_fidelity_gate, gate_overrides).", "evidence": ["L6", "L25"]}},
+"main:0d5f55b6b1adc5c0": {
+"V1": {"score": "2", "reason": "Each function has defined outputs (dataclasses, file names, validation error list), and DIGEST-11 lists tests.", "evidence": ["L42: Return list of validation errors", "L68-73: unit tests"]},
+"V2": {"score": "1", "reason": "Content similarity >80% match is not defined (metric), and mock fixtures are unspecified.", "evidence": ["L33: >80% match"]},
+"T1": {"score": "1", "reason": "Numbered DIGEST requirements but connections between them (e.g. DIGEST-11 tests to specific IDs) are implicit.", "evidence": ["L68: DIGEST-11"]},
+"T2": {"score": "2", "reason": "Ties to the original digest.sh, target module, cli.py, orchestration.yaml and coverage state.", "evidence": ["L3: digest.sh to digest.py", "L66: cli.py"]}},
+"main:120fc476bd54c83c": {
+"V1": {"score": "2", "reason": "Endpoint response shape, gate counts, retry policy values, and log emissions are observable.", "evidence": ["L20: all 8 universal and 5 web gates", "L30: HTTP 200 with empty gates and warning"]},
+"V2": {"score": "2", "reason": "Scenarios specify profile type, failure state and exact expected values.", "evidence": ["L37-39: gate_retry_policy e2e cached"]},
+"T1": {"score": "2", "reason": "IN SCOPE/OUT OF SCOPE tie to requirements and scenarios.", "evidence": ["L2-5", "L16"]},
+"T2": {"score": "2", "reason": "Names functions and related endpoints (_get_universal_gates, register_gates, /changes/{name}).", "evidence": ["L9", "L16"]}},
+"main:13da937d144cd68b": {
+"V1": {"score": "2", "reason": "File deployment paths with and without set- prefix are observable.", "evidence": ["L32: set-security-patterns.md", "L36: no prefix"]},
+"V2": {"score": "2", "reason": "Inputs and paths are concrete per scenario.", "evidence": ["L42-43: manifest core list"]},
+"T1": {"score": "2", "reason": "In/out of scope map to requirements and scenarios; consistent path mapping.", "evidence": ["L8-11"]},
+"T2": {"score": "2", "reason": "References deploy.py, manifest.yaml, set-project init and the web plugin.", "evidence": ["L28", "L39"]}},
+"main:154601def939eec7": {
+"V1": {"score": "1", "reason": "bar_time colors are checkable, but the requirement that every profile defines all semantic keys including text_secondary/text_primary has no scenario or values.", "evidence": ["L4: define all semantic color keys", "L7-20: bar_time only"]},
+"V2": {"score": "2", "reason": "Hex values per profile are given.", "evidence": ["L8: #d1d5db", "L20: #888888"]},
+"T1": {"score": "1", "reason": "Requirement text mentions text_secondary/text_primary but scenarios cover only bar_time; link between them is incomplete.", "evidence": ["L4"]},
+"T2": {"score": "1", "reason": "Delta spec modifies an existing requirement but gives no link to the base spec or code.", "evidence": ["L1: MODIFIED Requirements"]}},
+"main:24033dfd8539d09f": {
+"V1": {"score": "2", "reason": "Observable stop_reason codes, return values, API fields and banner text.", "evidence": ["L14: stop_reason permanent_error:spec_not_found", "L72: permanent_error JSON"]},
+"V2": {"score": "2", "reason": "Pattern catalog and stderr inputs are explicit, though last N lines is unspecified; minor.", "evidence": ["L35-53: catalog", "L30: last N lines"]},
+"T1": {"score": "2", "reason": "Rationale incident, catalog, API and unit test requirement are interlinked.", "evidence": ["L8: observed incident", "L81: every entry has unit test"]},
+"T2": {"score": "2", "reason": "Names files and endpoints (anomaly.py, test_supervisor_anomaly.py, /sentinel/status).", "evidence": ["L30", "L81"]}},
+"main:2aba6839b0a1f80b": {
+"V1": {"score": "2", "reason": "Parsing outputs, state storage, coverage formula and gap lists are observable.", "evidence": ["L65: coverage_pct formula", "L38: empty TestCoverage"]},
+"V2": {"score": "2", "reason": "Matching rule and formats defined (case-insensitive, whitespace-tolerant; plan header format).", "evidence": ["L54", "L22"]},
+"T1": {"score": "2", "reason": "In/out scope maps to requirements; REQ IDs link plan and results.", "evidence": ["L3-15", "L63-66"]},
+"T2": {"score": "2", "reason": "References JOURNEY-TEST-PLAN.md, profile parse_test_results, state.extras and digest.", "evidence": ["L21", "L44", "L59"]}},
+"main:2b3154f486313550": {
+"V1": {"score": "2", "reason": "Log record level, exc_info, raised errors and return values are observable.", "evidence": ["L23: raises RuntimeError naming playwright-smoke"]},
+"V2": {"score": "2", "reason": "Concrete prefix set and inputs per scenario.", "evidence": ["L19: universal set"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios tied directly, with defaults.", "evidence": ["L17-35"]},
+"T2": {"score": "2", "reason": "Names modules/functions (templates.py, planner.py, decompose-test-bundling capability).", "evidence": ["L5", "L23"]}},
+"main:30b0f6ca531759a3": {
+"V1": {"score": "2", "reason": "Resolution chain outcomes and --model flags are observable.", "evidence": ["L38: effective model haiku", "L57: --model sonnet"]},
+"V2": {"score": "2", "reason": "Inputs and precedence order defined with concrete cases.", "evidence": ["L29-34"]},
+"T1": {"score": "2", "reason": "Scenarios tie to requirements and precedence.", "evidence": ["L36-50"]},
+"T2": {"score": "2", "reason": "References init_state, dispatch_change, set-loop start and named docs.", "evidence": ["L11", "L53", "L64"]}},
+"main:33ee6846a3e079b3": {
+"V1": {"score": "2", "reason": "Patch shape, rejection reasons, events and state transitions are observable.", "evidence": ["L36: PATCH_REJECTED", "L53: PLAN_PATCHED"]},
+"V2": {"score": "2", "reason": "Validation conditions and thresholds are explicit.", "evidence": ["L30", "L88: threshold 2"]},
+"T1": {"score": "2", "reason": "Scope comment, requirements and fallback link explicitly.", "evidence": ["L61-66"]},
+"T2": {"score": "2", "reason": "References _handle_auto_replan, _auto_replan_cycle and directives.", "evidence": ["L21", "L66"]}},
+"main:3491bb5b7ec4adf8": {
+"V1": {"score": "2", "reason": "Install triggers, log events, markers and retry counts are observable.", "evidence": ["L24: e2e_deps_drift_detected", "L76: marker prefix"]},
+"V2": {"score": "2", "reason": "Marker files, 120s timeout, regex and package-name rules specified.", "evidence": ["L18", "L60"]},
+"T1": {"score": "2", "reason": "Pre-gate and self-heal scenarios cross-reference each other, with forensics linking markers.", "evidence": ["L99-104", "L113"]},
+"T2": {"score": "2", "reason": "References execute_e2e_gate, profile methods, set-run-logs, other existing functions.", "evidence": ["L10", "L117"]}},
+"main:361b68a1136f0be6": {
+"V1": {"score": "2", "reason": "Status transitions, events and log messages are observable.", "evidence": ["L15: log Checkpoint auto-approved", "L30: CHECKPOINT_TIMEOUT"]},
+"V2": {"score": "2", "reason": "Ordered decision sources and conditions defined.", "evidence": ["L4-7"]},
+"T1": {"score": "2", "reason": "Second requirement ties to the first checkpoint scenario.", "evidence": ["L39-40", "L42"]},
+"T2": {"score": "1", "reason": "Refers to monitor loop, directive and API approval without identifiable targets.", "evidence": ["L4"]}},
+"main:3e5ec5620e53c8f3": {
+"V1": {"score": "1", "reason": "Agent behaviors like recognizing a learning, saving, citing are partly observable, but worthy of future recall is subjective and the threshold is judgment based.", "evidence": ["L35: valuable to recall in a FUTURE session", "L31: SHALL cite"]},
+"V2": {"score": "1", "reason": "No procedure for deciding save vs skip beyond examples; conversation context for evaluation is undefined.", "evidence": ["L41-43"]},
+"T1": {"score": "2", "reason": "Scenarios illustrate each requirement and the save threshold links to the confirmation format.", "evidence": ["L45-50"]},
+"T2": {"score": "1", "reason": "Refers to CLAUDE.md, hooks and skills like /opsx:apply without identifiable links.", "evidence": ["L26"]}},
+"main:3ff5019cab2e0569": {
+"V1": {"score": "NA", "reason": "Blank template with placeholders, no obligations to verify.", "evidence": ["L11-16: placeholders"]},
+"V2": {"score": "NA", "reason": "Template has no evaluation obligations.", "evidence": ["L1-16"]},
+"T1": {"score": "NA", "reason": "Template has no content to trace.", "evidence": ["L1-16"]},
+"T2": {"score": "NA", "reason": "Template has no related artifacts to link.", "evidence": ["L1-16"]}},
+"main:4076fd9bf0262c21": {
+"V1": {"score": "2", "reason": "Camera icon, gallery, JSON arrays and path rejection are observable.", "evidence": ["L32: smoke and e2e arrays", "L37: paths rejected"]},
+"V2": {"score": "1", "reason": "Static mount and error response for rejected paths are not specified; Purpose is TBD.", "evidence": ["L35-37"]},
+"T1": {"score": "1", "reason": "Requirements and scenarios align but links to the dashboard location are loose.", "evidence": ["L20"]},
+"T2": {"score": "1", "reason": "References smoke_screenshot_count fields and endpoint without identifiable companion artifacts.", "evidence": ["L13"]}},
+"main:463d9ccf3a580ae6": {
+"V1": {"score": "2", "reason": "Classification categories and merge outputs are observable.", "evidence": ["L30: spec", "L99: single code entry"]},
+"V2": {"score": "2", "reason": "Regexes, 30s tolerance and paths are explicitly defined.", "evidence": ["L39", "L75"]},
+"T1": {"score": "2", "reason": "Taxonomy, merge, coverage and frontend requirements connect via scope comment.", "evidence": ["L4-21"]},
+"T2": {"score": "2", "reason": "References activity_detail.py, drilldown categories and localStorage.", "evidence": ["L25", "L136"]}},
+"main:4666d410d1b8778e": {
+"V1": {"score": "1", "reason": "Hook firing and 10 s timeout are checkable but injecting relevant memories is not defined for observation.", "evidence": ["L8: inject relevant memories", "L16: timeout 10 seconds"]},
+"V2": {"score": "1", "reason": "Relevance criteria and context input format are undefined.", "evidence": ["L23"]},
+"T1": {"score": "1", "reason": "Two requirements relate to each other by topic only.", "evidence": ["L3", "L18"]},
+"T2": {"score": "1", "reason": "References wt-hook-memory and subagent types without identifiable links.", "evidence": ["L4"]}},
+"main:4d59c89a448ef12c": {
+"V1": {"score": "2", "reason": "Routing, log format, plan_method values and event tags are observable.", "evidence": ["L46: log format", "L97: plan_method serial"]},
+"V2": {"score": "2", "reason": "Threshold, divisor and files read are specified.", "evidence": ["L34: 120 000", "L59: divide by 3.5"]},
+"T1": {"score": "2", "reason": "Scope comment, directive and decision rule connect consistently.", "evidence": ["L18", "L34"]},
+"T2": {"score": "2", "reason": "References planner.py lines, functions and other specs (model_config, orch-plan-python).", "evidence": ["L9", "L12-14"]}},
+"main:4dde26938a6d3ca5": {
+"V1": {"score": "2", "reason": "Parsing outputs, defaults and warnings are observable.", "evidence": ["L56: warning and default", "L72: SHA-256"]},
+"V2": {"score": "2", "reason": "Directive formats, defaults and regex defined.", "evidence": ["L41-47", "L68"]},
+"T1": {"score": "2", "reason": "Parsing requirements correspond to defined sections.", "evidence": ["L58-72"]},
+"T2": {"score": "1", "reason": "Mentions project.md fallback but no other identifiable artifact links.", "evidence": ["L9"]}},
+"main:5343533be5801602": {
+"V1": {"score": "2", "reason": "File writes, overwrites, no-ops, and logs are observable.", "evidence": ["L13: INFO log text", "L51: byte-identical"]},
+"V2": {"score": "2", "reason": "Inputs, config flags and precedence defined.", "evidence": ["L61", "L78"]},
+"T1": {"score": "2", "reason": "CLI flag and config opt-out explicitly interlinked.", "evidence": ["L78: flag takes precedence"]},
+"T2": {"score": "2", "reason": "Explicitly references design-fidelity-gate spec delta, set-design-import, orchestration.yaml.", "evidence": ["L61"]}},
+"main:54f366aefe5424f5": {
+"V1": {"score": "2", "reason": "Documentation presence is checkable via named sections, tables and command lists.", "evidence": ["L80: CLI completeness list", "L44: table columns"]},
+"V2": {"score": "1", "reason": "Some criteria are subjective (comprehensive, realistic shell commands).", "evidence": ["L7", "L21"]},
+"T1": {"score": "2", "reason": "Requirements cross-reference README, guide and mandatory list.", "evidence": ["L153-157"]},
+"T2": {"score": "2", "reason": "References docs/developer-memory.md, README, readme-guide.md and commands.", "evidence": ["L7", "L153"]}},
+"main:6056c7eaf6fb9a40": {
+"V1": {"score": "2", "reason": "loop-state.json values, detect return values are observable.", "evidence": ["L14", "L26: ff:smoke-config"]},
+"V2": {"score": "2", "reason": "Conditions and inputs are concrete.", "evidence": ["L29", "L33"]},
+"T1": {"score": "2", "reason": "Requirements reference one another (flag, detection, orchestrator passing).", "evidence": ["L48-53"]},
+"T2": {"score": "2", "reason": "Names functions and scripts (detect_next_change_action, dispatch_change, set-loop).", "evidence": ["L21", "L49"]}},
+"main:619bcf1a526affc8": {
+"V1": {"score": "2", "reason": "File creation, ff_attempts reset and log message are observable.", "evidence": ["L12: warning message", "L20: not overwritten"]},
+"V2": {"score": "1", "reason": "Fallback tasks.md content, a single task referencing the proposal, is not specified.", "evidence": ["L10"]},
+"T1": {"score": "1", "reason": "Single requirement with scenarios; the stall behavior is by reference to existing behavior.", "evidence": ["L25"]},
+"T2": {"score": "1", "reason": "References ff retry logic and files without explicit linked specs.", "evidence": ["L7-8"]}},
+"main:63ffd8ec47042d35": {
+"V1": {"score": "2", "reason": "Chained apply invocation, iteration record and counters are observable.", "evidence": ["L17-19", "L40"]},
+"V2": {"score": "2", "reason": "Conditions defined by tasks.md presence and detection return values.", "evidence": ["L14-15"]},
+"T1": {"score": "2", "reason": "Scenarios cover chaining, failure and counters coherently.", "evidence": ["L27-41"]},
+"T2": {"score": "1", "reason": "References opsx commands and detect function without explicit links.", "evidence": ["L14-15"]}},
+"main:64cbc172f05b063c": {
+"V1": {"score": "2", "reason": "Code map block firing and presence of instruction paragraph are observable.", "evidence": ["L14", "L29"]},
+"V2": {"score": "2", "reason": "Marker variables and template files named.", "evidence": ["L18", "L25"]},
+"T1": {"score": "2", "reason": "Scenarios tie to requirements and markers.", "evidence": ["L16-22"]},
+"T2": {"score": "2", "reason": "References set-hook-memory-save and with-memory.md.", "evidence": ["L10", "L25"]}},
+"main:6803fb3358d5953c": {
+"V1": {"score": "2", "reason": "Flag parsing, resolve_model results and argparse errors are observable.", "evidence": ["L25", "L51-52"]},
+"V2": {"score": "1", "reason": "The validation regex and set of valid model names are referenced but not defined here.", "evidence": ["L21: validation regex", "L33: choices= or custom validator"]},
+"T1": {"score": "2", "reason": "Flags, presets and ENV vars are mapped per role.", "evidence": ["L7-19", "L60"]},
+"T2": {"score": "2", "reason": "References resolve_model, DIRECTIVE_DEFAULTS and models block.", "evidence": ["L5", "L25"]}},
+"main:6a345412ab8d264b": {
+"V1": {"score": "2", "reason": "Posting with spoiler flag and message content are observable.", "evidence": ["L24-25"]},
+"V2": {"score": "2", "reason": "Trigger status and directory conditions defined.", "evidence": ["L22-23"]},
+"T1": {"score": "1", "reason": "Single requirement with scope lists; connections modest.", "evidence": ["L7-14"]},
+"T2": {"score": "1", "reason": "References SetRuntime and existing notification without explicit links.", "evidence": ["L23", "L30"]}},
+"main:6deff2bdc3ffe37c": {
+"V1": {"score": "2", "reason": "Commands run, timeouts, skip conditions are observable.", "evidence": ["L8-10", "L34"]},
+"V2": {"score": "2", "reason": "Conditions and timeouts (60s, 120s) defined.", "evidence": ["L9", "L22"]},
+"T1": {"score": "2", "reason": "Ordering requirement ties the other two steps.", "evidence": ["L29-35"]},
+"T2": {"score": "1", "reason": "References bootstrap_worktree and package files without explicit links.", "evidence": ["L4"]}},
+"main:6ed02d06bc48cc35": {
+"V1": {"score": "2", "reason": "Cache hit/miss, return value, log lines, and no subprocess are observable.", "evidence": ["L15-18", "L23"]},
+"V2": {"score": "2", "reason": "Cache key, location, flags and retry count defined.", "evidence": ["L10: sha256(prompt + model)", "L21: max_retries=3"]},
+"T1": {"score": "2", "reason": "Scenarios map consistently to the single modified requirement.", "evidence": ["L6-29"]},
+"T2": {"score": "2", "reason": "Cross-references capability digest-determinism-cache, subprocess_utils.run_claude and events.jsonl.", "evidence": ["L4", "L17"]}}
+}}

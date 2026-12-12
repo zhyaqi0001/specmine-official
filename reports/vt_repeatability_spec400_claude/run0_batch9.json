@@ -1,0 +1,102 @@
+{"documents": {
+"main:7d80baf0981184ba": {
+"V1": {"score": "2", "reason": "Behavioral spec; scenarios give WHEN/THEN outcomes such as login still succeeding on hook failure, unsupported modes rejected at registration, unknown slots rejected and logged.", "evidence": ["L29: WHEN plugin times out THEN login still returns success", "L64: unsupported execution mode rejected at registration", "L206: unknown slot declaration rejected or skipped"]},
+"V2": {"score": "1", "reason": "Timeout for hooks, failure recording format, and the default ordering rule are not defined, so failure isolation checks lack evaluation conditions.", "evidence": ["L26: isolation of timeout, exception, errors with no timeout value", "L188: manifest priority or unified default ordering unspecified"]},
+"T1": {"score": "2", "reason": "Requirements group scenarios; catalog items, type-constant rule and documentation requirement cross-reference each other consistently.", "evidence": ["L57: code, scheduler and docs reference same constants", "L130: each slot must state position, ordering, degradation"]},
+"T2": {"score": "2", "reason": "Names concrete targets (README, lina-plugins.go, pluginbridge package) though targets were not inspected; Purpose is TBD.", "evidence": ["L78: apps/lina-plugins/lina-plugins.go", "L215: apps/lina-plugins/README.md", "L271: apps/lina-core/pkg/pluginbridge"]}},
+"main:844970894ed30718": {
+"V1": {"score": "1", "reason": "Delta spec on boundary governance; outcomes like prefer adapter layer or prove generality have no observable pass/fail criterion.", "evidence": ["L13: must prove it serves framework-level capability", "L21: interface docs and DTO comments must mark workbench-adapter semantics"]},
+"V2": {"score": "1", "reason": "No criteria for what counts as proof of generality or who judges it, and no review procedure.", "evidence": ["L13: 能够证明 without proof standard", "L14: otherwise fall back to adapter"]},
+"T1": {"score": "1", "reason": "Requirements and scenarios are paired, but the classification requirement links to unnamed related specs.", "evidence": ["L21: 相关规范 unspecified"]},
+"T2": {"score": "1", "reason": "Refers to lina-core and unnamed relevant specs without identifiable targets.", "evidence": ["L4: apps/lina-core", "L21: 相关规范"]}},
+"main:a06f4ec0ee8b10c0": {
+"V1": {"score": "2", "reason": "Setup behavior spec with checkable outcomes: builds succeed, port listened, DB auto-created, proxy forwarding, make dev/stop.", "evidence": ["L14: go build succeeds", "L36: SQLite file created and init SQL run", "L47: /api/v1 proxied to localhost:8080"]},
+"V2": {"score": "2", "reason": "Commands, directories, default ports and the MySQL-compatibility check are specified sufficiently.", "evidence": ["L13: run in apps/lina-core go build or make build", "L40: no SQLite-specific syntax, runs on MySQL"]},
+"T1": {"score": "1", "reason": "Each requirement has scenarios, but there are no links among requirements or to rationale beyond the Purpose.", "evidence": ["L5: Purpose paragraph only"]},
+"T2": {"score": "1", "reason": "Names directories and commands only; no references to companion specs or tests.", "evidence": ["L13: apps/lina-core/", "L24: apps/lina-vben/"]}},
+"main:aff693296046c1b5": {
+"V1": {"score": "2", "reason": "Scenarios state observable results: authorizations retained on disable, restored on re-enable, business data kept on uninstall.", "evidence": ["L26: authorization relationships not deleted", "L31: no reassignment needed", "L48: business tables and data retained"]},
+"V2": {"score": "1", "reason": "Data permission scope and consistency with current auth state are not defined, so context checks are underspecified.", "evidence": ["L38: data permission scope", "L39: consistent with host auth state"]},
+"T1": {"score": "1", "reason": "Requirements link by namespace and menu_key mentions but no explicit internal cross-references.", "evidence": ["L17: menu_key locates sys_menu records"]},
+"T2": {"score": "1", "reason": "References sys_menu and sys_role_menu tables and Lina modules; Purpose TBD.", "evidence": ["L4: TBD purpose", "L17: sys_menu, sys_role_menu"]}},
+"main:d899237c541e0241": {
+"V1": {"score": "2", "reason": "Feature spec with Given/When/Then and FRs; success and failure messages by distinct failure mode are distinguishable.", "evidence": ["L37: specific message for non-Suno link", "L101: five distinct messages", "L123: credentials never in output"]},
+"V2": {"score": "1", "reason": "Some conditions vague: within a few seconds, stale credentials definition, and ambiguity handling for multiple tabs.", "evidence": ["L117: within a few seconds", "L68: stale credentials not defined"]},
+"T1": {"score": "2", "reason": "User stories, FRs, edge cases, SCs and assumptions explicitly cross-referenced.", "evidence": ["L54: precedence in Assumptions", "L104: FR-014 planning surfacing", "L83: Covered by US3"]},
+"T2": {"score": "1", "reason": "Refers to existing popup views and an earlier popup design without identifying files.", "evidence": ["L133: earlier popup design", "L140: existing popup loaded-song presentation"]}},
+"main:064c5670cc299ed7": {
+"V1": {"score": "2", "reason": "Implementation spec with concrete checks: analyze and test commands, widget render per 10 screens, unit proof of type-level enforcement.", "evidence": ["L39: flutter analyze 0 warning 0 info", "L45: 10 screens widget test", "L51: 5 states x gate feature test"]},
+"V2": {"score": "2", "reason": "Commands, thresholds (90% line coverage), exclusions and environments are defined.", "evidence": ["L41: 90%+ line coverage excluding generated/stub", "L43: scripts/ci scripts"]},
+"T1": {"score": "2", "reason": "Scope, success criteria and risks map to each other and to named contracts.", "evidence": ["L48: visibility contract to sealed class", "L91: sealed class types"]},
+"T2": {"score": "2", "reason": "Explicit references to spec 013 contracts and other specs, with files named.", "evidence": ["L3: spec 013 link", "L76: five contracts named", "L78: specs 008-020"]}},
+"main:55bcdd9a73d122f2": {
+"V1": {"score": "2", "reason": "Design spec with acceptance scenarios on screens, states and entry transitions; reviewers can check mappings.", "evidence": ["L32: grace/expired/revoked behaviors", "L126: zero screens showing incomplete result"]},
+"V2": {"score": "1", "reason": "Success is time-boxed review by unspecified reviewers (10 minutes) and 0 interpretation divergence without procedure.", "evidence": ["L123: reviewers map within 10 minutes", "L125: zero interpretation drift"]},
+"T1": {"score": "2", "reason": "FRs, user stories, clarifications and entities connect; screen-to-source navigation required by FR-016.", "evidence": ["L108: FR-016 screen-to-source-of-truth", "L12: clarification decisions"]},
+"T2": {"score": "2", "reason": "Cites specs 008, 009, 010, 011, 012 and domain docs by path as authorities.", "evidence": ["L82: domain doc paths", "L133: 008 authority", "L135: 012 authority"]}},
+"main:7da5af2a11aaa022": {
+"V1": {"score": "1", "reason": "Architecture design whose checks are reviewer explainability; no observable artifact criteria for boundary assignment.", "evidence": ["L94: reviewers map each responsibility to one boundary", "L97: zero contradictions"]},
+"V2": {"score": "1", "reason": "Review procedure and sample of flows undefined; 10 minutes and 100% claims without definitions.", "evidence": ["L95: 100% of major flows", "L96: 100% define"]},
+"T1": {"score": "1", "reason": "FR-008 requires requirement-to-boundary assignment but the spec itself offers only implicit links between stories and FRs.", "evidence": ["L79: FR-008"]},
+"T2": {"score": "2", "reason": "Names domain docs and constitution as authorities.", "evidence": ["L61: domain doc paths", "L102: constitution alignment"]}},
+"main:b936def69f2cc579": {
+"V1": {"score": "2", "reason": "Command outcomes are observable: accepted, reused-existing, idempotency-conflict, dispatch-failed, no completed payload.", "evidence": ["L99: dispatch-failed and no accepted", "L95: idempotency-conflict no write", "L100: no completed payload"]},
+"V2": {"score": "2", "reason": "Normalization rule, default for startExplanation, and replay key semantics are defined; stub allowed with preserved contract.", "evidence": ["L93: canonical text rule", "L91: default true", "L101: stubs allowed"]},
+"T1": {"score": "2", "reason": "Clarifications, stories, FRs and edge cases consistently cross-refer.", "evidence": ["L12: clarification to FR-010", "L103: FR-014 dependencies"]},
+"T2": {"score": "2", "reason": "Explicit authority specs 007, 011, 012, 015, 016 named per concern.", "evidence": ["L131: 007 and 011", "L133: 015", "L134: 016"]}},
+"main:d37e3976a10250a6": {
+"V1": {"score": "2", "reason": "Outcomes state transitions and visibility; failure mapping defined for success, retry, final failure and handoff failure.", "evidence": ["L107: precondition failures to failed-final", "L98: success requires save and handoff", "L105: newer accepted request owns current"]},
+"V2": {"score": "1", "reason": "Retry limits, timeout durations and stable-run conditions are undefined, and evaluation relies on review.", "evidence": ["L103: retry/timeout mapping without limits", "L63: stable-run not defined"]},
+"T1": {"score": "2", "reason": "Clarifications, FR-004a, FR-009a, FR-010a link to scenarios and edge cases.", "evidence": ["L12: clarification to FR-004a", "L107: FR-010a"]},
+"T2": {"score": "2", "reason": "Refers to specs 015 and 016 and domain documents.", "evidence": ["L138: specs 015 and 016", "L82: domain doc paths"]}},
+"main:cbb7671031c03102": {
+"V1": {"score": "2", "reason": "Each routing requirement has a scenario with observable forwarding result.", "evidence": ["L17: forwarded to accounts.google.com", "L40: unknown path passthrough"]},
+"V2": {"score": "2", "reason": "Port, paths, upstream URLs and runtime are explicit and sufficient.", "evidence": ["L3: port 7003", "L43: Node.js 20"]},
+"T1": {"score": "2", "reason": "Scenarios are tied to requirements; passthrough requirement references the routing requirement.", "evidence": ["L36: not listed in the Google OAuth Path Routing requirement"]},
+"T2": {"score": "NA", "reason": "Small delta spec for one proxy; no companion artifacts are applicable or referenced.", "evidence": []}},
+"main:35b39645b0ddcc12": {
+"V1": {"score": "2", "reason": "Outcomes are visible: spin direction on left/right contact, decay, determinism across 10 runs, unchanged scoring.", "evidence": ["L20: clockwise on left side strike", "L122: same final angle across 10 runs", "L121: existing tests pass"]},
+"V2": {"score": "1", "reason": "Qualitative thresholds such as perceptible and noticeably decays, and tuning values left to playtesting.", "evidence": ["L118: perceptible within first 2 contacts", "L126: values determined through playtesting"]},
+"T1": {"score": "2", "reason": "Stories, FRs, clarifications and edge cases reference one another (e.g. FR-015).", "evidence": ["L63: capped per FR-015", "L69: clarification on settled pucks"]},
+"T2": {"score": "1", "reason": "Refers to existing physics configuration and tests without naming artifacts.", "evidence": ["L97: existing physics configuration", "L121: all existing tests"]}},
+"main:88a0308c83266661": {
+"V1": {"score": "2", "reason": "Observable outcomes: unlimited shoves, no counter, non-solid patterns, SFX/music mute independence, track transitions.", "evidence": ["L29: 3rd, 4th shove apply force", "L67: SFX muted music unaffected", "L83: music returns to lobby on results"]},
+"V2": {"score": "1", "reason": "Several thresholds exist (100ms, rate limit, 5 min loop) but gaps like audible gap or pop and wood timbre have no measurement procedure.", "evidence": ["L84: without audible gap or pop", "L159: within 100ms", "L121: 200-400 Hz target"]},
+"T1": {"score": "2", "reason": "Stories, FRs, edge cases and assumptions link explicitly.", "evidence": ["L115: FR-007 round-robin", "L94: existing caps"]},
+"T2": {"score": "2", "reason": "References spec 009 FR-009 and spec 011 explicitly.", "evidence": ["L150: spec 009-round-persistence-audio FR-009", "L151: spec 011-graphics-overhaul"]}},
+"main:bd75bd269c670985": {
+"V1": {"score": "2", "reason": "Detailed outcomes: fixed 5 rows, geometry constraints, growth, caps, revocable score clamp, negative indicator.", "evidence": ["L119: bottom row at least 1.25x puck radius above divider", "L134: radius cap about 0.631", "L136: clamp to zero"]},
+"V2": {"score": "1", "reason": "Some conditions soft: 80% of cases displacement, chain depth e.g. 10, within-range definition, and partial apply or reject choice.", "evidence": ["L155: at least 80% of cases", "L131: capped (e.g., 10)", "L134: partially applied or rejected"]},
+"T1": {"score": "2", "reason": "Clarifications, FRs, stories and edge cases align and cross-reference caps and rules.", "evidence": ["L12: cap derivation", "L169: allows exactly 2 growth events"]},
+"T2": {"score": "1", "reason": "Refers to existing auto-shove, stall detection and scoring without naming artifacts.", "evidence": ["L165: existing auto-shove and stall-detection"]}},
+"main:05d7b3c3b20c459a": {
+"V1": {"score": "2", "reason": "Acceptance criteria and silent behaviors give observable results, including passthrough, black out2 and fringing patterns.", "evidence": ["L82: no vecfield gives clean source and black out2", "L83: spread=0 clean", "L80: fringing spirals"]},
+"V2": {"score": "1", "reason": "Visual criteria lack test patches/inputs and thresholds; valid isolated layer undefined; spread range 0-0.1 stated.", "evidence": ["L85: valid isolated layer", "L80: no input fixture"]},
+"T1": {"score": "2", "reason": "Concept, signal chain, mechanic, params, composite model and acceptance criteria connect explicitly.", "evidence": ["L68: strength crossfade formula", "L58: silent behavior from src_vecfield"]},
+"T2": {"score": "2", "reason": "Names companion modules f_lens, f_vf_streak, f_vf_warp, f_vf_vortex, f_vf_fieldmap.", "evidence": ["L80: f_vf_vortex", "L89: f_lens", "L91: f_vf_warp"]}},
+"main:08d0094c335aa84c": {
+"V1": {"score": "2", "reason": "Internal component note giving verified observable results: ring field, neutral flat regions, direction of vectors, plus the codebox.", "evidence": ["L10: full ring field", "L11: flat regions neutral", "L12: vectors point away from bright edges"]},
+"V2": {"score": "1", "reason": "Verification was on an unnamed scratch patch; input images and tolerance for approximately neutral are undefined.", "evidence": ["L9: scratch patch", "L11: R about 0.5"]},
+"T1": {"score": "1", "reason": "Verified results and codebox are adjacent but not explicitly mapped.", "evidence": ["L8-L12 verification list", "L14: codebox"]},
+"T2": {"score": "1", "reason": "Mentions f_vf_repulse consumer and registry files without identifying content.", "evidence": ["L5: used internally by f_vf_repulse; not in f_modules"]}},
+"main:487786427fd4c63d": {
+"V1": {"score": "2", "reason": "Acceptance checklist gives observable outcomes: reach=0 identity, neutral regions stay neutral, spread direction outward.", "evidence": ["L39: reach=0 identical to input", "L40: neutral stays neutral", "L41: direction outward"]},
+"V2": {"score": "1", "reason": "Test inputs and tolerances are unspecified, and reach type is an open question.", "evidence": ["L23: open question integer vs float", "L42: no encoding artifacts"]},
+"T1": {"score": "2", "reason": "Concept, per-pass logic, parameters and acceptance criteria connect via reach.", "evidence": ["L15: per-pass logic", "L29: reach param"]},
+"T2": {"score": "2", "reason": "Names f_vf_advect pattern and f_vf_sobel, vortex, fieldmap inputs.", "evidence": ["L21: same pattern as f_vf_advect", "L38: f_vf_sobel ring field"]}},
+"main:b89e3da4a37f5010": {
+"V1": {"score": "1", "reason": "Acceptance items are qualitative (visibly, smoothly or with snap) with core behavior still undecided pending scratch patch.", "evidence": ["L14: smoothly or with snap - determined by scratch patch", "L15: animates visibly"]},
+"V2": {"score": "1", "reason": "MIDI range, epsilon and brightness scaling are undetermined; evaluation inputs are not defined.", "evidence": ["L44: determined empirically", "L67: epsilon calibrated"]},
+"T1": {"score": "1", "reason": "Acceptance criteria align with params and signal chain, but open threads leave links unresolved.", "evidence": ["L107: Loose Threads", "L89: signal chain"]},
+"T2": {"score": "2", "reason": "Names downstream modules and companion patches, and the superseded prior spec.", "evidence": ["L11: f_caustic, f_vf_warp, f_vf_streak, f_vf_glow", "L73: f_chladni_audio.maxpat", "L116: Superseded"]}},
+"main:c5fd47f29c2ecf2c": {
+"V1": {"score": "2", "reason": "Checks are observable: helpfile opens, demo produces output, ranges match, references present.", "evidence": ["L13: option-click opens helpfile", "L15: ranges match codebox and live.dial", "L17: docs References section"]},
+"V2": {"score": "1", "reason": "Verification procedure and demo minimum chain are loosely defined, such as visible output.", "evidence": ["L14: visible output without configuration", "L26: verified not assumed"]},
+"T1": {"score": "1", "reason": "Sections of what it does, working and constraints loosely related; no explicit mapping.", "evidence": ["L19: Constraints"]},
+"T2": {"score": "2", "reason": "Names the f-helpfile skill, f_droste.maxhelp template, help/ and docs/f_name.md.", "evidence": ["L21: f-helpfile skill", "L22: f_droste.maxhelp", "L17: docs/f_name.md"]}},
+"main:0d16999296071273": {
+"V1": {"score": "2", "reason": "Concrete examples (add, max, sum loop) and error cases with specified results; limits for recursion and operations.", "evidence": ["L26: add(5,3) returns 8", "L111: recursion depth 1000", "L112: 1 million operations"]},
+"V2": {"score": "1", "reason": "Performance target lacks environment and measurement conditions, and test-suite examples are unspecified.", "evidence": ["L132: 1000 operations under 100 ms", "L127: all example functions from test suite"]},
+"T1": {"score": "2", "reason": "Clarifications map to edge cases and FRs consistently.", "evidence": ["L88: edge case to FR-016", "L91: FR-015"]},
+"T2": {"score": "1", "reason": "Names crates nx-hir, nx-diagnostics, nx-types but no inspected specification links.", "evidence": ["L152: nx-hir crate", "L156: fixtures from nx-syntax and nx-types"]}}
+}}

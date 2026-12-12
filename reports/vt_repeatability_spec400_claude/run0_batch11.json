@@ -1,0 +1,142 @@
+{"documents": {
+"main:abbda397430efe91": {
+"V1": {"score": "2", "reason": "Behavioral spec; scenarios state observable success, failure diagnostics and no-disk-load outcomes.", "evidence": ["L54: fail with a library-load diagnostic", "L56: SHALL NOT silently load from disk"]},
+"V2": {"score": "2", "reason": "Concrete preconditions (registry contents, context visibility, import paths) define each check.", "evidence": ["L59: direct import ../widgets with ../ui missing", "L64: diagnostic names dependency chain"]},
+"T1": {"score": "2", "reason": "Each requirement is paired with scenarios that exercise it.", "evidence": ["L8-L35: requirement and scenarios", "L68-L76: build-time-only requirement and scenario"]},
+"T2": {"score": "NA", "reason": "Standalone main spec with no companion artifacts referenced or implied.", "evidence": []}},
+"main:ad2e0a38c223ac76": {
+"V1": {"score": "2", "reason": "Scenarios use concrete NX snippets with explicit accept/reject outcomes.", "evidence": ["L44-L46: two content properties rejected", "L72: label bound to \"label text\""]},
+"V2": {"score": "2", "reason": "Inputs are literal source snippets and expected phases (parsing, analysis, type checking) are named.", "evidence": ["L133-L135: conditional fragment conflict", "L152: content as ordinary identifier"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios; related rules (mutual exclusivity, fragments) reference the shared content-property concept.", "evidence": ["L110-L118: exclusivity", "L120-L123: fragments follow same rules"]},
+"T2": {"score": "NA", "reason": "No companion artifacts are referenced; standalone behavioral spec.", "evidence": []}},
+"main:ae3e9a02fe0a05dc": {
+"V1": {"score": "2", "reason": "Parser outputs are named node types for given inputs.", "evidence": ["L8: COMPONENT_DEFINITION with PROPERTY_DEFINITION", "L19: EMITS_GROUP with two EMIT_DEFINITION"]},
+"V2": {"score": "2", "reason": "Concrete input source strings and expected syntax tree nodes.", "evidence": ["L18: input component with emits", "L30: STATE_GROUP before element"]},
+"T1": {"score": "2", "reason": "Each requirement has scenarios using the same node vocabulary.", "evidence": ["L25-L34: state group requirement and scenarios"]},
+"T2": {"score": "NA", "reason": "Delta spec for syntax only; no companion artifacts referenced.", "evidence": []}},
+"main:cdc76ab61e20d70d": {
+"V1": {"score": "2", "reason": "JSON fields and base64 snapshot outcomes are observable.", "evidence": ["L11-L13: JSON object with rendered and state_snapshot", "L20: base64 state_snapshot"]},
+"V2": {"score": "2", "reason": "Inputs (MessagePack props/actions, raw snapshot bytes) and requested format are defined.", "evidence": ["L16-L18: raw snapshot and MessagePack action list"]},
+"T1": {"score": "2", "reason": "Scenarios tie back to the format-selection requirement.", "evidence": ["L3-L8: requirement", "L9-L24: scenarios"]},
+"T2": {"score": "1", "reason": "Companion runtime-output-format spec exists in the same change but is not linked; only 'existing MessagePack result payload' is implied.", "evidence": ["L24: existing MessagePack result payload"]}},
+"main:cf76e296c870f2ab": {
+"V1": {"score": "2", "reason": "Payload format for success and diagnostics is observable (UTF-8 JSON 42, JSON diagnostics array).", "evidence": ["L11: UTF-8 JSON payload 42", "L16-L17: JSON diagnostics, not MessagePack"]},
+"V2": {"score": "2", "reason": "Inputs (specific source, failing artifact call) and requested format are defined.", "evidence": ["L9: let root() = { 42 }"]},
+"T1": {"score": "2", "reason": "Scenarios map onto the single requirement covering success and diagnostics.", "evidence": ["L3-L6: requirement", "L8-L22: scenarios"]},
+"T2": {"score": "1", "reason": "Related component-runtime-bindings spec and 'existing canonical MessagePack payload' are implied but not linked.", "evidence": ["L22: existing canonical MessagePack payload"]}},
+"main:e3b0adb9828e8e3f": {
+"V1": {"score": "2", "reason": "LSP responses and published diagnostics are observable.", "evidence": ["L17-L18: advertised capabilities", "L33: empty diagnostics list published"]},
+"V2": {"score": "1", "reason": "Debounce delay and what counts as a 'supported NX context' for completion are undefined, limiting checks.", "evidence": ["L23: debounce analysis after edits", "L64: supported NX context"]},
+"T1": {"score": "2", "reason": "Requirements paired with scenarios; startup failure requirement links to the TextMate fallback in the extension requirement.", "evidence": ["L67-L70", "L83-L92"]},
+"T2": {"score": "NA", "reason": "References to Rust language-service APIs are not links to specific artifacts; no companion artifacts defined.", "evidence": []}},
+"main:f54bb128835bdf11": {
+"V1": {"score": "2", "reason": "Public type names and wire string outputs are checkable.", "evidence": ["L12-L14: public types exposed", "L21-L22: warning serialized as \"warning\""]},
+"V2": {"score": "2", "reason": "Specific enum values and wire mappings provide concrete test inputs.", "evidence": ["L15-L16: DealStage.PendingReview to pending_review"]},
+"T1": {"score": "2", "reason": "Requirement preamble motivates both scenarios.", "evidence": ["L4-L9", "L10-L24"]},
+"T2": {"score": "NA", "reason": "Delta spec with no companion artifacts referenced.", "evidence": []}},
+"main:921379712d46fdd1": {
+"V1": {"score": "2", "reason": "Endpoints with statuses, response shapes and error payloads are observable.", "evidence": ["L24-L47: response shape", "L119: HTTP 409 error body"]},
+"V2": {"score": "2", "reason": "Parameters, defaults, limits and concrete example inputs define the checks.", "evidence": ["L16-L22: parameter table", "L71: page 2 limit 5 returns items 6-10"]},
+"T1": {"score": "2", "reason": "Acceptance criteria table maps to requirements and scenarios.", "evidence": ["L357-L372: AC table", "L11-L71"]},
+"T2": {"score": "1", "reason": "References DTO names (UserListItemDto, CreateUserDto) and entities without pointing to definitions.", "evidence": ["L95: UserListItemDto", "L105: CreateUserDto"]}},
+"main:14742e9540cf2684": {
+"V1": {"score": "1", "reason": "'Stable validation error' and 'stable business error' are not defined (code, status, shape), so the rejection outcome is hard to check.", "evidence": ["L14: stable validation error", "L27: stable business error"]},
+"V2": {"score": "1", "reason": "Validation rules for 'invalid line-item values' and the Draft race condition test setup are not defined.", "evidence": ["L13: invalid line-item values", "L26: no longer Draft by save time"]},
+"T1": {"score": "2", "reason": "Requirements paired with scenarios.", "evidence": ["L3-L15", "L17-L28"]},
+"T2": {"score": "1", "reason": "Modifies existing capability and mentions billing endpoints/dialog without naming targets.", "evidence": ["L4: backend billing endpoints", "L31: shared billing invoice dialog"]}},
+"main:1af17781d05e76e8": {
+"V1": {"score": "2", "reason": "Menu entry, field set, default pivot layout and Unknown label are observable.", "evidence": ["L36: rows CustomerName, columns Year and Month, SUM", "L47: Year and Month labeled Unknown"]},
+"V2": {"score": "2", "reason": "Defaults (current year, Sent status) and date-range filters are defined.", "evidence": ["L11: current-year Sent invoices", "L19: Sent invoices within date range"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios and field transform ties to the pivot defaults.", "evidence": ["L21-L26", "L35-L40"]},
+"T2": {"score": "1", "reason": "References existing billing API and SML Invoice Stats without naming artifacts.", "evidence": ["L11: existing JB2026 billing API", "L50: Job Order > SML > Invoice Stats"]}},
+"main:33b368544b038723": {
+"V1": {"score": "2", "reason": "Build command with zero errors is an observable check.", "evidence": ["L7: dotnet build JB2026.sln", "L8: zero errors"]},
+"V2": {"score": "1", "reason": "The five target projects are not named, and 'zero warnings treated as errors' is ambiguous about configuration.", "evidence": ["L4: all five target projects", "L8: zero warnings treated as errors"]},
+"T1": {"score": "2", "reason": "Single requirement directly paired with its scenario.", "evidence": ["L3-L8"]},
+"T2": {"score": "1", "reason": "Five target projects are referenced but unidentified in this document.", "evidence": ["L4: five target projects"]}},
+"main:347e13c4b3804998": {
+"V1": {"score": "2", "reason": "PDF content type, columns, ordering and error handling are observable.", "evidence": ["L9: application/pdf", "L24-L25: later modified-on first"]},
+"V2": {"score": "1", "reason": "CJK legibility has no defined font set or judgment procedure; 'legacy-compatible' layout lacks a reference.", "evidence": ["L41: displayed legibly", "L11: legacy-compatible"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios.", "evidence": ["L3-L9", "L19-L25"]},
+"T2": {"score": "1", "reason": "Legacy report is invoked but not linked.", "evidence": ["L11: legacy-compatible stock record sections"]}},
+"main:3cddd2050f50014b": {
+"V1": {"score": "1", "reason": "Several outcomes are vague: 'appropriate decimal places', 'approximately' widths, and example-only empty message.", "evidence": ["L16: appropriate decimal places", "L53: e.g. No line items found"]},
+"V2": {"score": "1", "reason": "Widths are approximate and locale/format rules are not defined; no tolerance given.", "evidence": ["L23: approximately 70px", "L31: at least 300px"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios; data source (items array) is tied across requirements.", "evidence": ["L42: header's items array", "L68"]},
+"T2": {"score": "1", "reason": "Refers to master data and API response without identifying artifacts.", "evidence": ["L4: loaded with the master data", "L60: API response"]}},
+"main:3dfc5b5f64ba75cf": {
+"V1": {"score": "1", "reason": "Existence of documents is checkable but required content and adequacy of architecture notes, runbooks and decision log are undefined.", "evidence": ["L8: review package SHALL include notes, runbooks, decision log"]},
+"V2": {"score": "1", "reason": "No criteria define 'current' or what makes the baseline acceptable; excluded features list is only exemplified.", "evidence": ["L8: current architecture notes", "L15: such as Google GData"]},
+"T1": {"score": "2", "reason": "Requirements link to phase exit and Phase 2 scope scenarios.", "evidence": ["L4", "L11"]},
+"T2": {"score": "1", "reason": "References Phase 2 spike tasks and approved changes without links.", "evidence": ["L15: Phase 2 spike scope"]}},
+"main:51f9883e41cee8c1": {
+"V1": {"score": "1", "reason": "Existence of an approved playbook is checkable but content criteria for coexistence boundaries and rollback dependencies are undefined.", "evidence": ["L8: approved transition playbook SHALL exist"]},
+"V2": {"score": "1", "reason": "Approval authority and adequacy criteria are not defined.", "evidence": ["L6-L8"]},
+"T1": {"score": "2", "reason": "Requirement and scenario both tie to the Phase 3 exit and Phase 4 entry.", "evidence": ["L4", "L7"]},
+"T2": {"score": "1", "reason": "Relates to Phase 4 and rollback dependencies without links.", "evidence": ["L4: before Phase 4 begins"]}},
+"main:8a4ccee78dc4378e": {
+"V1": {"score": "2", "reason": "Result-set equivalence and zero EF6/EDMX references are observable.", "evidence": ["L8: result set SHALL match EF6", "L12: zero references to EF6 or .edmx"]},
+"V2": {"score": "1", "reason": "Dataset, query set and result comparison rules (ordering, tolerance) are not defined.", "evidence": ["L7: migrated entity query", "L8: same dataset"]},
+"T1": {"score": "2", "reason": "Requirement paired with two scenarios.", "evidence": ["L3-L12"]},
+"T2": {"score": "1", "reason": "Refers to legacy data layer and target projects without naming them.", "evidence": ["L4: legacy data layer", "L11: target projects"]}},
+"main:af763f0506e9c008": {
+"V1": {"score": "2", "reason": "Button order, enabled/disabled states, menu options and service call are observable.", "evidence": ["L8: toolbar button order", "L33: downloadInvoicePdf() called with selected ID"]},
+"V2": {"score": "2", "reason": "Selection preconditions and UI props are specified; optional tooltip explicitly out of scope.", "evidence": ["L22: exactly one invoice selected", "L72: not required for initial release"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios and share selection logic with Mark Sent.", "evidence": ["L19: same logic as Mark Sent"]},
+"T2": {"score": "1", "reason": "Names service functions and existing alert banner without linking definitions.", "evidence": ["L33: downloadInvoicePdf()", "L45: existing alert banner"]}},
+"main:b828c79b210f1d6c": {
+"V1": {"score": "2", "reason": "Theme switch behavior and contrast thresholds are observable.", "evidence": ["L9: WCAG AA 4.5:1 and 3:1", "L16: resolve from theme variables"]},
+"V2": {"score": "2", "reason": "Views enumerated, themes and contrast thresholds defined; regression pass procedure per route.", "evidence": ["L4: list of views", "L22-L24"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios; regression requirement covers follow-up routes.", "evidence": ["L18-L24"]},
+"T2": {"score": "1", "reason": "References the initial phase refactored views without a link.", "evidence": ["L24: initial phase refactored views"]}},
+"main:bc5c1b085b97cbb7": {
+"V1": {"score": "2", "reason": "Alert acknowledgement, zero P1/P2 incidents and live dashboard are observable.", "evidence": ["L8: acknowledge within 15 minutes", "L15: zero P1/P2 in prior 5 business days"]},
+"V2": {"score": "1", "reason": "P1/P2 severity definitions, business day calendar and 'real time' metric freshness are not defined.", "evidence": ["L11: P1 or P2 production incidents", "L18: real time"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios and tie to cutover and hypercare closure.", "evidence": ["L4", "L11"]},
+"T2": {"score": "1", "reason": "Incident log and maintenance window referenced without links.", "evidence": ["L15: incident log", "L21: maintenance window"]}},
+"main:d70dc17ca83d93be": {
+"V1": {"score": "2", "reason": "Pre-filled dialog, blocked save with warnings, and balance formula are observable.", "evidence": ["L34: newBalance = oldBalance + qty", "L42: no transaction on cancel"]},
+"V2": {"score": "2", "reason": "Validation conditions and signed integer inputs are defined.", "evidence": ["L22: not parsed as signed integer", "L25-L27: positive or negative accepted"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios; launch contexts connect to the form.", "evidence": ["L3-L12", "L29-L42"]},
+"T2": {"score": "1", "reason": "References legacy parity, StockView and ProductRecordDialog without links.", "evidence": ["L14: legacy-parity", "L7: StockView"]}},
+"main:d96d0b36e677a1eb": {
+"V1": {"score": "2", "reason": "Expand/collapse, icon state, preserved state on search, and refresh clearing are observable.", "evidence": ["L12-L13: collapse hides detail", "L41: all rows collapsed after reload"]},
+"V2": {"score": "2", "reason": "User actions and preconditions are clear; icon examples are non-normative.", "evidence": ["L23: e.g. plus icon", "L34: remain expanded if still in results"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios.", "evidence": ["L3-L16", "L29-L41"]},
+"T2": {"score": "NA", "reason": "Standalone UI behavior spec with no companion artifacts referenced.", "evidence": []}},
+"main:e52c98424f4662fe": {
+"V1": {"score": "2", "reason": "Endpoints, HTTP statuses and payload fields are observable.", "evidence": ["L30-L31: HTTP 401 invalid_refresh_token", "L53: HTTP 204 idempotent"]},
+"V2": {"score": "2", "reason": "Config key, defaults and custom value examples define evaluation.", "evidence": ["L9: Jwt:RefreshTokenExpiryDays", "L67-L68: default 30 days"]},
+"T1": {"score": "2", "reason": "Rotation, exchange and revocation requirements consistently reference one another.", "evidence": ["L26", "L60-L61"]},
+"T2": {"score": "NA", "reason": "No companion artifacts referenced; config key is internal.", "evidence": []}},
+"main:34c52775fb360732": {
+"V1": {"score": "2", "reason": "Acceptance scenarios and FRs give observable UI outcomes (collapse after 8 lines, 5 lines shown, credit disable).", "evidence": ["L76: only first 5 lines with Show more", "L149: composer disabled at zero credits"]},
+"V2": {"score": "1", "reason": "Some measures lack procedures: 'without performance degradation', 'smooth' scrolling and keyboard-only workflow criteria.", "evidence": ["L213: 100+ messages without degradation", "L78: older messages load smoothly"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs are connected only implicitly by topic; no mapping from story/acceptance to FR or SC IDs.", "evidence": ["L99: FR list", "L209: SC list"]},
+"T2": {"score": "1", "reason": "References constitution and shell state (aiCreditsCount, selectedPageId) from feature 001 without explicit links.", "evidence": ["L33: constitutional principle", "L147: shell aiCreditsCount state"]}},
+"main:831169fc102284b7": {
+"V1": {"score": "2", "reason": "Regions, widths, tabs, save states and preview hiding are observable.", "evidence": ["L131: 360px default, 280-600px", "L137: preview hides all shell UI"]},
+"V2": {"score": "1", "reason": "Usability measures (10 seconds, 90% of users) lack test procedure; 'normal network conditions' and 'high fidelity' undefined.", "evidence": ["L190: 90% of users", "L188: normal network conditions"]},
+"T1": {"score": "1", "reason": "Stories, FRs, SCs and entities are related by topic but not mapped explicitly.", "evidence": ["L123: FR list", "L179: SC list"]},
+"T2": {"score": "1", "reason": "Cites the constitution for spacing, typography and palette without a link.", "evidence": ["L150: constitution-defined spacing"]}},
+"main:e551fc0cd6b567b2": {
+"V1": {"score": "2", "reason": "Read-only panel, diff accept/reject, operation log statuses and undo are observable.", "evidence": ["L39: Accept applies change; Reject discards", "L56: Error status with friendly message"]},
+"V2": {"score": "1", "reason": "Metrics lack evaluation procedure, e.g. how the 95% validity, 80% acceptance rate, or 'accuracy of prediction' are measured.", "evidence": ["L168: 95% of changes valid", "L171: acceptance rate > 80%"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs overlap but have no explicit mapping; priorities partly conflict in rationale (US2 refers to 'alongside P1').", "evidence": ["L30: alongside P1", "L131-L152"]},
+"T2": {"score": "2", "reason": "Explicit dependency and assumption on feature 002-chat-panel, not inspected here.", "evidence": ["L180: per feature 002-chat-panel", "L203: Feature 002-chat-panel must be completed"]}},
+"main:5bec3c2657bbe7ac": {
+"V1": {"score": "2", "reason": "Classification, error name, return count and protection rules are observable.", "evidence": ["L58: DOMException.name is QuotaExceededError", "L176: returns count of reclaimed codecs"]},
+"V2": {"score": "2", "reason": "10-second activity window, API calls and state conditions define the checks.", "evidence": ["L7: past 10 seconds", "L180: state closed skipped"]},
+"T1": {"score": "2", "reason": "Protection rules, reclaimable query and trigger requirements reference the same classification.", "evidence": ["L160", "L174"]},
+"T2": {"score": "1", "reason": "Refers to WebCodecs [[codec work queue]] and codec classes without links to targets.", "evidence": ["L7: [[codec work queue]]"]}},
+"main:8d4441fd7f67ffb1": {
+"V1": {"score": "2", "reason": "Clone, close, transfer and serialization outcomes are observable via slot and access state.", "evidence": ["L23-L25: closed object format null, methods throw", "L41: no copy made"]},
+"V2": {"score": "2", "reason": "Operations (clone, close, postMessage with transfer, structuredClone) define inputs.", "evidence": ["L38: postMessage with transfer list", "L53: structuredClone without transfer"]},
+"T1": {"score": "2", "reason": "Requirements share the resource reference concept and map to scenarios.", "evidence": ["L9-L13", "L28-L42"]},
+"T2": {"score": "2", "reason": "Explicitly traces to W3C WebCodecs section 9.1 (external, not inspected).", "evidence": ["L3: per W3C WebCodecs spec section 9.1"]}},
+"main:d9c09fb777d2550e": {
+"V1": {"score": "2", "reason": "Slot values, thrown errors, events and output frames are observable.", "evidence": ["L26: [[state]] unconfigured", "L146: DataError thrown"]},
+"V2": {"score": "2", "reason": "Preconditions are expressed via internal slot states and specific inputs.", "evidence": ["L143-L146", "L282-L283"]},
+"T1": {"score": "2", "reason": "Methods, algorithms and slots cross-reference (Close/Reset VideoDecoder, Schedule Dequeue Event).", "evidence": ["L74: Schedule Dequeue Event", "L225: Reset algorithm"]},
+"T2": {"score": "2", "reason": "Explicit reference to docs/specs TOC and W3C spec; target not inspected.", "evidence": ["L5: Reference docs/specs/4-videodecoder-interface/TOC.md"]}}
+}}

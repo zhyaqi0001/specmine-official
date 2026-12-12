@@ -1,0 +1,92 @@
+{"documents": {
+"main:18341ebf8203f2fc": {
+"V1": {"score": "2", "reason": "Behavioral spec for the Node SDK; WHEN/THEN scenarios give observable outcomes such as empty diagnostics array, typed errors, no partial IR.", "evidence": ["L82: Valid workspace returns no diagnostics", "L134: disposed artifact fails with typed error", "L161: no partial IR"]},
+"V2": {"score": "1", "reason": "Several checks lack evaluation rules: 'equivalent for cache-key purposes', 'supported entrypoint', and 'eventually' for finalizer release are undefined.", "evidence": ["L158: equivalent for cache-key purposes", "L178: supported entrypoint", "L141: release eventually"]},
+"T1": {"score": "2", "reason": "Each requirement is tied to its scenarios, and the test requirement explicitly enumerates the behaviors to cover.", "evidence": ["L251: tests cover validation and build parity", "L257: tests cover IR and evaluation parity"]},
+"T2": {"score": "1", "reason": "Refers to the .NET SDK, the Rust IR pipeline and the TS IR runtime by name only; no links to companion specs or tests, and targets were not inspected.", "evidence": ["L202: parity with existing .NET SDK", "L29: pure TypeScript IR runtime"]}},
+"main:1b00e767a3263723": {
+"V1": {"score": "2", "reason": "Delta spec for package verification and publication; scenarios define observable outcomes such as tarball exports, smoke test, and no registry publish for PRs.", "evidence": ["L20: tarball contains public exports", "L27: smoke test does not import repo source path"]},
+"V2": {"score": "2", "reason": "Inputs and environments (release, CI, PR, packed tarball) and the concrete exports are specified, which is enough to check.", "evidence": ["L14: MinVer-derived version", "L20: named exports"]},
+"T1": {"score": "2", "reason": "Requirements are linked to scenarios, and verification obligations map to the package properties named in the requirement text.", "evidence": ["L4: verification proves version, files, exports", "L18: exports scenario"]},
+"T2": {"score": "1", "reason": "Cross-references to the VS Code VSIX workflow and compiler package GitHub Release are implicit; no links to companion specs.", "evidence": ["L43: tarball attached to compiler package GitHub Release"]}},
+"main:26ed181e06dc9264": {
+"V1": {"score": "2", "reason": "Behavioral spec with concrete source snippets and accept/reject outcomes per scenario.", "evidence": ["L61: analysis SHALL reject Admin extends User", "L144: duplicate inherited field rejected"]},
+"V2": {"score": "2", "reason": "Inputs are concrete source texts and host setup steps; the check phase (parsing, analysis, type checking) is named per scenario.", "evidence": ["L75: LibraryRegistry and ProgramBuildContext setup", "L179: type checking rejects"]},
+"T1": {"score": "2", "reason": "Requirements link to scenarios that exercise each rule across record and action families, including peer-file and imported alias cases.", "evidence": ["L51: base resolution rule", "L82: imported alias scenario"]},
+"T2": {"score": "1", "reason": "Relies on the prepared binding model, LibraryRegistry and ProgramBuildContext defined elsewhere without links; the Purpose is a TBD placeholder.", "evidence": ["L4: TBD purpose", "L52: prepared binding model"]}},
+"main:302a7c806acb372b": {
+"V1": {"score": "2", "reason": "Scenarios specify exact payloads (42, \"active\", $type maps) and what must not appear, giving clear pass/fail checks.", "evidence": ["L35: bare string \"active\"", "L66: not bare string \"idle\""]},
+"V2": {"score": "2", "reason": "Inputs are concrete NX snippets with the output format selected per call; the expected canonical values are stated.", "evidence": ["L17: evaluates let root() = { 42 }", "L56: LoadState.failed example"]},
+"T1": {"score": "2", "reason": "The enum and polymorphic rules in the first requirement are exercised by scenarios, and the union requirement explicitly contrasts with the enum contract.", "evidence": ["L53: bare-string output remains the enum value contract", "L68: enum scenario"]},
+"T2": {"score": "1", "reason": "Refers to the 'existing canonical MessagePack payload' and 'target schema' without linking to the defining specs.", "evidence": ["L30: existing canonical MessagePack payload"]}},
+"main:33b573358af776d0": {
+"V1": {"score": "2", "reason": "Parser/HIR scenarios state observable outputs (ACTION_DEFINITION node, lowered record marked action, type check accept).", "evidence": ["L14: produces ACTION_DEFINITION node", "L45: HIR lowering marks action record"]},
+"V2": {"score": "2", "reason": "Concrete source inputs and the phase (parsing, lowering, type checking) are named in each scenario.", "evidence": ["L62: lowering and type checking accept", "L68: type checking accepts the call"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios; the Purpose ties syntax to record compatibility, and inline emitted actions refer back to action records.", "evidence": ["L38: record-compatible requirement", "L72: inline emitted actions"]},
+"T2": {"score": "1", "reason": "Related inheritance behavior is duplicated rather than linked to the record-type-inheritance spec.", "evidence": ["L22: duplicated inheritance scenario"]}},
+"main:395341862b40ba4c": {
+"V1": {"score": "2", "reason": "Delta scenarios specify diagnostics emitted and not-loaded-from-disk outcomes for missing libraries.", "evidence": ["L17: library-load diagnostic", "L18: SHALL NOT silently load from disk"]},
+"V2": {"score": "2", "reason": "Setup of registry, build context and file inputs is concrete.", "evidence": ["L9: loads ../question-flow into LibraryRegistry", "L21: hidden ../internal-admin"]},
+"T1": {"score": "2", "reason": "Requirements link to scenarios; program construction is explicitly tied to the same import resolution result.", "evidence": ["L5: Program construction reuses resolution result", "L20: scenario"]},
+"T2": {"score": "1", "reason": "Refers to ProgramArtifact and ProgramBuildContext defined elsewhere with no links; this is an ADDED delta whose base spec was not read.", "evidence": ["L4: supplied ProgramBuildContext"]}},
+"main:45b419ab698c4843": {
+"V1": {"score": "2", "reason": "Modified action-records requirements give observable parse, lowering and type-check outcomes.", "evidence": ["L11: ACTION_DEFINITION node", "L61: type checking accepts"]},
+"V2": {"score": "2", "reason": "Concrete source inputs and named phases make checks usable.", "evidence": ["L54: derived action construction", "L85: inline derived action"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios align; derived behaviors are exercised in lowering and type checking.", "evidence": ["L35: requirement", "L46: derived action lowers with ancestry"]},
+"T2": {"score": "1", "reason": "Delta to the action-records capability; relationship to the inheritance spec and archive change is implicit only.", "evidence": ["L1: MODIFIED Requirements"]}},
+"main:46bb4fceb55aa723": {
+"V1": {"score": "2", "reason": "Given/When/Then scenarios and success criteria describe observable parse and type-check outcomes such as line/column errors and type mismatches.", "evidence": ["L32: error reports location of mismatched tag", "L49: type mismatch error", "L112: errors include line and column"]},
+"V2": {"score": "1", "reason": "Performance and memory thresholds are given but 'typical developer hardware' is unspecified, SC-002 depends on an undefined test suite, and warning vs error criteria are loose.", "evidence": ["L123: typical developer hardware", "L105: 100% of mismatches in test suite", "L108: 100MB for 10,000 lines"]},
+"T1": {"score": "1", "reason": "User stories, FRs and success criteria cover the same topics but have no explicit mapping IDs, so the connections are implicit.", "evidence": ["L21: User Story 1", "L70: FR-001", "L104: SC-001"]},
+"T2": {"score": "1", "reason": "Names the nx-syntax and nx-diagnostics crates and tree-sitter grammar as dependencies without links or tests; targets not inspected.", "evidence": ["L121: nx-diagnostics, nx-syntax", "L133: Sample .nx files"]}},
+"main:4b3aa085260fbcbe": {
+"V1": {"score": "2", "reason": "Scenarios define observable outcomes for import paths, packed contents and PR artifacts.", "evidence": ["L19: import from @nx-lang/language/grammar", "L35: no runtime outputs or nx-lsp"]},
+"V2": {"score": "2", "reason": "Exports, environments (release, CI, PR) and verification steps are concrete.", "evidence": ["L55: MinVer-derived version", "L67: smoke test imports JSON exports"]},
+"T1": {"score": "2", "reason": "The Purpose, requirements and scenarios are connected and the verification requirement points back to the package requirement.", "evidence": ["L5: Purpose", "L45: verification requirement"]},
+"T2": {"score": "1", "reason": "Related VS Code extension workflow and compiler package release are referenced only by name; no links.", "evidence": ["L71: VSIX workflow", "L84: compiler package GitHub Release"]}},
+"main:5331e19dd3c644e2": {
+"V1": {"score": "2", "reason": "Delta scenarios define observable release, draft, publish, skip and fail outcomes.", "evidence": ["L24: CI SHALL NOT publish while draft", "L40: workflow MUST fail before publishing", "L46: skip already-published version"]},
+"V2": {"score": "1", "reason": "'Registry-valid VSIX version' and 'required environment gates' lack explicit definitions, and 'release channel' selection is not specified here.", "evidence": ["L39: registry-valid VSIX version", "L45: selected release channel", "L64: required environment gates"]},
+"T1": {"score": "2", "reason": "Requirements link to scenarios and the release trigger ties to the publishing workflow and documentation requirement.", "evidence": ["L6: tag creates draft release", "L32: published release uses assets"]},
+"T2": {"score": "2", "reason": "Explicit links to docs/deployment-setup.md and docs/deployment.md and to named workflows; targets were not inspected.", "evidence": ["L118: link to docs/deployment-setup.md", "L120: link to docs/deployment.md"]}},
+"main:66dc854d6dee15aa": {
+"V1": {"score": "2", "reason": "Scenarios specify IR content (fingerprint, entrypoints, qualified references) and failure outcomes (no partial IR, runtime diagnostic for out-of-bounds index).", "evidence": ["L30: no partial IR", "L145: out-of-bounds fails with diagnostic", "L184: bare string \"dark\""]},
+"V2": {"score": "1", "reason": "Equivalence conditions are loose: 'equivalent inputs/options', 'explicitly documented formatting choices', 'enough information' for lossless literals, and the v1 feature set is not enumerated.", "evidence": ["L11: apart from documented formatting choices", "L197: enough information to preserve exact value", "L149: cannot be represented by v1 IR feature set"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios, and the fingerprint, qualified-reference and value-encoding rules refer back to one another.", "evidence": ["L33: fingerprint requirement", "L76: directory-loaded references"]},
+"T2": {"score": "1", "reason": "References the TypeScript runtime, native runtime output and ProgramArtifact without links; the Purpose is a TBD placeholder.", "evidence": ["L4: TBD purpose", "L58: TypeScript runtime"]}},
+"main:76173ce892978c27": {
+"V1": {"score": "2", "reason": "Scenarios state what a reference must include (module identity plus local item reference) and that no name rescan occurs.", "evidence": ["L13: includes identity of forms/input.nx", "L22: without rescanning for the visible name"]},
+"V2": {"score": "2", "reason": "Concrete module and component examples define what is checked, and the observed state is a runtime reference record.", "evidence": ["L11: function exported from forms/input.nx", "L26: search-box.nx handler"]},
+"T1": {"score": "2", "reason": "One requirement with three scenarios that each cover the stated reference kinds.", "evidence": ["L3: Requirement", "L10: scenarios"]},
+"T2": {"score": "1", "reason": "A MODIFIED delta whose base requirement and resolved-program-runtime spec were not provided; relationship is implicit.", "evidence": ["L1: MODIFIED Requirements"]}},
+"main:7d892d814e2444cd": {
+"V1": {"score": "2", "reason": "Scenarios give observable outputs such as $variant \"pending_review\" and DealStage.pending_review display.", "evidence": ["L12: preserves pending_review", "L13: $variant: \"pending_review\""]},
+"V2": {"score": "2", "reason": "Concrete enum source and the surfaces to check (runtime, host conversion, formatting) are named; the convention scenario names example members.", "evidence": ["L11: enum DealStage = ...", "L24: member names such as active, north"]},
+"T1": {"score": "2", "reason": "Both requirements link to their scenarios, and the convention scenario ties to the preserved-spelling rule through shared examples.", "evidence": ["L3: preserved spelling requirement", "L17: convention requirement"]},
+"T2": {"score": "1", "reason": "Mentions lowering, type analysis, formatting and codegen without links to those specs; 'first-party tooling' is not enumerated.", "evidence": ["L5: lowering, type analysis, formatting, code generation"]}},
+"main:8b146a8fde6a8022": {
+"V1": {"score": "2", "reason": "Scenarios state observable outcomes: lazy handler retained, lowering fails for unknown actions or prop collisions, normalized action lists, runtime error on empty results.", "evidence": ["L10: interpreting succeeds and retains callable handler", "L17: lowering fails", "L50: runtime error"]},
+"V2": {"score": "2", "reason": "Concrete source inputs and phases (lowering, interpretation, invocation) are given for each check.", "evidence": ["L9: render example", "L45: ordered actions"]},
+"T1": {"score": "2", "reason": "Requirements chain from lowering to validation to invocation to result normalization, each with scenarios.", "evidence": ["L24: implicit action binding", "L36: non-empty action list"]},
+"T2": {"score": "1", "reason": "Depends on action records and emits declarations defined in other specs, with no links.", "evidence": ["L9: action and component emits declarations"]}},
+"main:8e75b16f9fdf7716": {
+"V1": {"score": "2", "reason": "Scenarios define observable outcomes for packaging, tag handling, publication, credentials and LSP assets.", "evidence": ["L50: SHALL NOT publish while draft", "L152: MUST fail before publishing", "L228: verification MUST fail"]},
+"V2": {"score": "1", "reason": "'Registry-valid VSIX version', 'required environment gates', 'supported platform target' and release channel behavior are not defined.", "evidence": ["L68: registry-valid VSIX version", "L96: required environment gates", "L216: platform target that supports the Rust language server"]},
+"T1": {"score": "2", "reason": "Requirements link to scenarios, and the later LSP requirements are tied to the verification and native-target requirements.", "evidence": ["L222: verification validates LSP assets", "L236: native package targets"]},
+"T2": {"score": "2", "reason": "Explicit links to docs/deployment-setup.md and docs/deployment.md and to named workflows; targets were not inspected.", "evidence": ["L183: docs/deployment-setup.md", "L185: docs/deployment.md"]}},
+"main:92dc34fcc86536ad": {
+"V1": {"score": "2", "reason": "Scenarios state observable results: aggregated diagnostics, ModuleArtifact present or absent, file names in labels, and no execution on errors.", "evidence": ["L22: duplicate inherited field diagnostic and type diagnostic together", "L31: no LoweredModule", "L56: SHALL not execute root"]},
+"V2": {"score": "2", "reason": "Concrete inputs and setup (registry, build context, source names) make the evaluation conditions usable.", "evidence": ["L77: registry with ../ui and ../internal-admin", "L181: shared/./config.nx normalizes to shared/config.nx"]},
+"T1": {"score": "2", "reason": "The Purpose and requirements connect analysis phases, raw lowering and prepared validation, and scenarios link to the requirements.", "evidence": ["L4: Purpose", "L102: raw lowering requirement", "L120: prepared validation requirement"]},
+"T2": {"score": "1", "reason": "Relies on ModuleArtifact, ProgramBuildContext and NxWorkspace defined in other specs without links.", "evidence": ["L13: ModuleArtifact", "L154: NxWorkspace"]}},
+"main:9a1cf1a51aeb02e4": {
+"V1": {"score": "2", "reason": "Scenarios describe what each artifact must preserve or not persist, giving observable structural checks.", "evidence": ["L37: separate ModuleArtifacts", "L93: not persist a prepared module", "L145: different fingerprint metadata"]},
+"V2": {"score": "2", "reason": "Concrete files, imports and registry/build-context setups define inputs, though internal structure inspection is implied.", "evidence": ["L78: button.nx and theme.nx", "L226: entry identity a.nx vs b.nx"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios are linked, and requirements reference each other (library, program, workspace fingerprints).", "evidence": ["L50: ProgramArtifact embeds ResolvedProgram", "L136: fingerprints include selected snapshots"]},
+"T2": {"score": "1", "reason": "References to shared source analysis and the build context are by name only, with no links to those specs.", "evidence": ["L15: shared source analysis", "L112: ProgramBuildContext"]}},
+"main:9eec550865755c30": {
+"V1": {"score": "2", "reason": "Scenarios give observable outcomes: import resolved to a workspace module, missing import diagnostic, escape diagnostic, and no filesystem calls.", "evidence": ["L11: resolve to submitted module", "L24: missing import diagnostic", "L50: escape diagnostic"]},
+"V2": {"score": "2", "reason": "Concrete import paths and workspace contents are given for each check.", "evidence": ["L9: app/main.nx imports ../shared/questions.nx", "L49: ../../outside.nx"]},
+"T1": {"score": "2", "reason": "Requirements link to scenarios, and resolution precedence is stated against library fallback.", "evidence": ["L13: workspace module precedence", "L27: filesystem imports use shared resolver"]},
+"T2": {"score": "1", "reason": "Delta spec relies on ProgramBuildContext and the filesystem source provider defined elsewhere without links.", "evidence": ["L16: ProgramBuildContext", "L29: filesystem source provider"]}}
+}}

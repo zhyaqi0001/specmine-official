@@ -1,0 +1,167 @@
+{"documents": {
+"main:103b6b8c9210997e": {
+"V1": {"score": "2", "reason": "Behavioral delta spec; accept/reject of each node and edge kind and metadata preservation are observable via response validation.", "evidence": ["L8: validation succeeds", "L32: validation fails for event-theme", "L109: counts exclude themes"]},
+"V2": {"score": "2", "reason": "Inputs are explicit GET /graph-view payload kinds and fields; the 'diagnosable schema issue' is loose but the pass/fail condition is clear.", "evidence": ["L32: fails with a diagnosable schema issue", "L40: documentation lists kinds"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios, and the MODIFIED/ADDED split ties node, edge and theme behavior together.", "evidence": ["L3-L4", "L94-L95"]},
+"T2": {"score": "1", "reason": "References GET /graph-view, API mapping docs and Narrative.primaryTheme without identifiable paths.", "evidence": ["L37: API mapping documentation", "L103: Narrative.primaryTheme"]}},
+"main:1cd192b6661cea92": {
+"V1": {"score": "1", "reason": "Core rule hinges on subjective terms ('decorative', 'meaningful', 'only repeated route name') that make violation hard to judge, though import and Card-wrapper checks are observable.", "evidence": ["L4: decorative top-level Card", "L14: meaningful tool panels", "L52: unused imports removed"]},
+"V2": {"score": "1", "reason": "No criteria for which pages are 'active', or when a card is 'decorative' versus grouping; 'may' statements are not checkable.", "evidence": ["L30: distinct unit of content", "L39: when they improve grouping"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios cohere around breadcrumb identity, inner cards, cleanup and guidance.", "evidence": ["L16-L17", "L47-L48"]},
+"T2": {"score": "2", "reason": "Names concrete targets: app/(main), components/ui/card, separator, AGENTS.md.", "evidence": ["L52: components/ui/card", "L61: AGENTS.md"]}},
+"main:204eacc25ba172cb": {
+"V1": {"score": "2", "reason": "Locale cookie, fallback, html lang, Accept-Language headers and key parity are directly observable.", "evidence": ["L18: fall back to vi", "L50: html lang", "L112-L113: headers"]},
+"V2": {"score": "2", "reason": "Cookie name, accepted values, endpoints and header values are specified; typecheck parity is a clear procedure.", "evidence": ["L12: signapse_locale vi or en", "L68: typechecked"]},
+"T1": {"score": "2", "reason": "Landing-page and dictionary requirements build on the general dictionary requirement with explicit parity links.", "evidence": ["L150-L152", "L169-L171"]},
+"T2": {"score": "1", "reason": "References fetchAuthenticated, fetchPublic, app/[lang]/page.tsx and API mapping docs, but link targets are named only informally.", "evidence": ["L111: fetchAuthenticated()", "L155: app/[lang]/page.tsx"]}},
+"main:27a2439a6320eafd": {
+"V1": {"score": "2", "reason": "Status enum badges, link target /events/{eventId}, newsArticleId parsing and edge kind acceptance are observable.", "evidence": ["L8: enum values", "L13: /events/{eventId}", "L32-L33"]},
+"V2": {"score": "2", "reason": "Concrete field names and enum values define the evaluation inputs; the 'intended visual treatment' at L42 is the only soft spot.", "evidence": ["L21", "L42: retain intended evidence-to-event visual treatment"]},
+"T1": {"score": "2", "reason": "Each requirement ties renamed or removed fields to scenarios with before/after naming.", "evidence": ["L17", "L29"]},
+"T2": {"score": "1", "reason": "Refers to GET /graph-view and the backend contract, but no companion artifact path is given.", "evidence": ["L32: GET /graph-view"]}},
+"main:2b789430f6f4cd51": {
+"V1": {"score": "1", "reason": "Many outcomes are subjective ('dominant', 'visually secondary', 'smooth enough', 'does not feel like a secondary dashboard'), so satisfaction versus violation is not reliably distinguishable.", "evidence": ["L11: primary above-the-fold focus", "L32: smoothly enough", "L75: does not feel like a secondary dashboard"]},
+"V2": {"score": "1", "reason": "No thresholds, durations, hop limits or review procedure for the qualitative claims.", "evidence": ["L28: brief settle", "L43: compact way to adjust hops"]},
+"T1": {"score": "2", "reason": "Each requirement is supported by scenarios, and the sidebar/navigation hierarchy ties back to navigation.", "evidence": ["L20-L21"]},
+"T2": {"score": "1", "reason": "Refers to the navigation model and removed explanatory card only implicitly; the Purpose is TBD.", "evidence": ["L4: TBD", "L64: removed explanatory card"]}},
+"main:307661679aef6ed0": {
+"V1": {"score": "1", "reason": "Label priority and spacing are observable in principle, but terms like 'many visible nodes', 'high-connectivity' and 'nearby readable position' lack observable cutoffs.", "evidence": ["L7: many visible nodes", "L9: high-connectivity nodes", "L36: nearby readable position"]},
+"V2": {"score": "1", "reason": "The 'configured minimum distance' and bounded pass are not given values, so tests cannot be built.", "evidence": ["L23: configured minimum distance", "L22: bounded spacing pass"]},
+"T1": {"score": "2", "reason": "Label policy, spacing pass and drag release are connected through shared minimum-spacing semantics.", "evidence": ["L18", "L32"]},
+"T2": {"score": "1", "reason": "Mentions ForceAtlas2 layout and backend mutation but links to no other artifact.", "evidence": ["L22: ForceAtlas2"]}},
+"main:3116b50ad0d0900a": {
+"V1": {"score": "2", "reason": "As a documentation spec, required content (framing, URL behavior, guidance on intercepted routes, checks list) can be checked by reading the doc.", "evidence": ["L11: examples use Signapse concepts", "L42-L43", "L65"]},
+"V2": {"score": "2", "reason": "The target document is identified by role and the listed topics are enumerated; judgment is by content review.", "evidence": ["L65: list of checks", "L69"]},
+"T1": {"score": "2", "reason": "Requirements link canonical URL, escalation path, scope and cleanup checks.", "evidence": ["L52-L54", "L63-L65"]},
+"T2": {"score": "1", "reason": "Cites @/components/ui, app/(main)/@quickDetail and the documentation to be updated without exact artifact paths.", "evidence": ["L37", "L33"]}},
+"main:318fc9f0102fec4e": {
+"V1": {"score": "2", "reason": "Absence of h-10/h-8/size sm in toolbar controls and use of default heights are checkable by inspection.", "evidence": ["L9", "L22", "L53"]},
+"V2": {"score": "2", "reason": "Scope (primary toolbar row) and allowed exceptions are named, with explicit class examples.", "evidence": ["L13: w-full, sm:w-[120px]", "L53: flagged unless explicit product reason"]},
+"T1": {"score": "2", "reason": "Rules and exceptions for compact controls cross-reference the primary toolbar rule.", "evidence": ["L40", "L45"]},
+"T2": {"score": "2", "reason": "Names SortSelect, SelectTrigger, AppListToolbarLeading/Trailing and AGENTS.md.", "evidence": ["L20", "L48"]}},
+"main:3841509755db9d6a": {
+"V1": {"score": "2", "reason": "Default sort label, switch state, slug column absence, tooltips and empty copy are observable.", "evidence": ["L8", "L64", "L79"]},
+"V2": {"score": "1", "reason": "Some conditions are underspecified: 'concise' host display, 'closely enough to avoid layout shift', and exact Vietnamese copy are not defined.", "evidence": ["L34: host or short host/path", "L90: closely enough to avoid layout shift"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios align, with skeleton and slug requirements tied to the final table layout.", "evidence": ["L81-L82"]},
+"T2": {"score": "1", "reason": "Refers to the existing form behavior and shadcn data-icon convention without identifiable artifacts.", "evidence": ["L68", "L57"]}},
+"main:3a3f792349b3fe1d": {
+"V1": {"score": "2", "reason": "Routes, redirects, endpoints and omitted fields are directly observable.", "evidence": ["L24: GET /news-articles", "L65: redirect", "L47: MUST NOT render documentType"]},
+"V2": {"score": "2", "reason": "Fields, endpoints and DTO names are enumerated; the read gate is referenced but not defined here.", "evidence": ["L20", "L12: read gate"]},
+"T1": {"score": "2", "reason": "Requirements map legacy to canonical names consistently.", "evidence": ["L25", "L35"]},
+"T2": {"score": "1", "reason": "Cites backend NewsArticleResponse/ListResponse and the repo's protected-route pattern without paths.", "evidence": ["L25", "L13"]}},
+"main:3b4cb6e77e91dece": {
+"V1": {"score": "2", "reason": "Latest-candle close update and ignoring older, newer and SSE candle payloads are observable.", "evidence": ["L8-L9", "L14", "L26"]},
+"V2": {"score": "2", "reason": "Bucket comparison against the latest displayed candle is the explicit judging rule for each case.", "evidence": ["L7", "L17", "L21"]},
+"T1": {"score": "2", "reason": "Scenarios cover each quote-vs-bucket relation under a single requirement.", "evidence": ["L3-L4"]},
+"T2": {"score": "1", "reason": "A MODIFIED delta of the live SSE requirement, but the parent spec is only implied by the file name.", "evidence": ["L1: MODIFIED Requirements"]}},
+"main:3f852ddf01413fea": {
+"V1": {"score": "2", "reason": "Endpoint, permission gating, maximum of three narratives and empty/error/no-client-filter behavior are observable.", "evidence": ["L11", "L26", "L38"]},
+"V2": {"score": "1", "reason": "'Overview-sized page' and compact states are not quantified, and field priority is soft.", "evidence": ["L12: overview-sized page", "L27: prioritizes"]},
+"T1": {"score": "2", "reason": "Requirements link permission, data states and composition policy.", "evidence": ["L33-L34", "L51-L52"]},
+"T2": {"score": "1", "reason": "References GET /narratives, narrative:read and the overview composition policy without a target artifact.", "evidence": ["L52: Signapse overview composition and UI policy"]}},
+"main:41278fc0940c2aa7": {
+"V1": {"score": "1", "reason": "Modal vs. card shell is checkable, but 'dominant', 'compact or contextual', 'visually calm' are subjective.", "evidence": ["L7", "L15", "L33"]},
+"V2": {"score": "1", "reason": "No thresholds for viewport width or for what counts as 'all visible at the same time'.", "evidence": ["L10: desktop-width viewport", "L37"]},
+"T1": {"score": "2", "reason": "Requirements are linked through the canvas-first goal and contextual controls.", "evidence": ["L6", "L32"]},
+"T2": {"score": "1", "reason": "References the repo information-card shell and original graph payload without identifiable targets; Purpose TBD.", "evidence": ["L7", "L26"]}},
+"main:43340274d794110b": {
+"V1": {"score": "2", "reason": "Drawing tools, lock/hide/clear, scoping by asset/timeframe, preset colors and 1/2/3px sizes are observable.", "evidence": ["L34", "L190", "L196"]},
+"V2": {"score": "1", "reason": "'Narrow viewport', 'compact', and 'where supported by the chart engine' lack defined conditions.", "evidence": ["L111: narrow viewport", "L46: where supported"]},
+"T1": {"score": "2", "reason": "Later selected-drawing requirements extend and refer back to the toolbar (clear-all remains separate).", "evidence": ["L206-L209"]},
+"T2": {"score": "1", "reason": "Refers to KLineCharts overlays and the market chart annotation behavior without links.", "evidence": ["L20", "L93"]}},
+"main:477f694a3b775108": {
+"V1": {"score": "2", "reason": "Component separation, absence of a shared submit-owning form and AGENTS.md content are checkable via code search and doc review.", "evidence": ["L16", "L34", "L23"]},
+"V2": {"score": "2", "reason": "Branch keywords (initialData, mode, isEdit) and function names are explicit, giving a clear search procedure.", "evidence": ["L16", "L23"]},
+"T1": {"score": "2", "reason": "Flow-specific behavior and shared primitives rules reference each other.", "evidence": ["L19", "L27"]},
+"T2": {"score": "2", "reason": "Names createNewsOutlet, updateNewsOutlet, routes and AGENTS.md.", "evidence": ["L8", "L34"]}},
+"main:48d28f85d1dffabd": {
+"V1": {"score": "2", "reason": "Palette selection by theme, light-dark-light return to same palette, fallback to light and import boundary are observable.", "evidence": ["L18", "L23", "L29"]},
+"V2": {"score": "1", "reason": "The light and dark palettes are not defined here, so 'same palette' and 'drift' require external reference.", "evidence": ["L8: light chart palette", "L19: do not drift"]},
+"T1": {"score": "2", "reason": "Scenarios consistently tie to the deterministic palette requirement and adapter boundary.", "evidence": ["L3-L4", "L26"]},
+"T2": {"score": "1", "reason": "References app theme providers, shadcn tokens and backend DTOs as exclusions only.", "evidence": ["L29"]}},
+"main:51de06e961bb74c6": {
+"V1": {"score": "2", "reason": "Absence of slug in payloads, types, form and docs is checkable.", "evidence": ["L8", "L12", "L23"]},
+"V2": {"score": "2", "reason": "Reference snapshot docs/api_mapping.json defines the field set.", "evidence": ["L4"]},
+"T1": {"score": "2", "reason": "DTO, form and docs requirements all hinge on the removed slug.", "evidence": ["L3", "L14", "L25"]},
+"T2": {"score": "2", "reason": "Explicit links to docs/api_mapping.json and docs/APIMAPPING.md.", "evidence": ["L4", "L26"]}},
+"main:538b8190699997fd": {
+"V1": {"score": "2", "reason": "Endpoints, enums, labels, disabled-while-pending and empty states are observable.", "evidence": ["L38", "L53", "L16"]},
+"V2": {"score": "2", "reason": "Fields, enum values and counts are named; the 'professional Vietnamese labels' is subjective but enumerated enums bound it.", "evidence": ["L16", "L53"]},
+"T1": {"score": "2", "reason": "Requirements connect types, detail section, single and batch derivation and prompt options.", "evidence": ["L3", "L33", "L48"]},
+"T2": {"score": "1", "reason": "Names backend endpoints and event detail/derivation APIs without a link to the backend contract.", "evidence": ["L4", "L38"]}},
+"main:53bd66221bbdaf60": {
+"V1": {"score": "1", "reason": "Fill presence is observable, but 'semi-transparent' has no alpha range or visual test.", "evidence": ["L13: semi-transparent version", "L30"]},
+"V2": {"score": "1", "reason": "No opacity values or comparison procedure; the line tool list is enumerated.", "evidence": ["L8", "L38"]},
+"T1": {"score": "2", "reason": "Fill requirements parallel each other and the line-tools exclusion.", "evidence": ["L33-L35"]},
+"T2": {"score": "NA", "reason": "A short self-contained behavior spec with no applicable companion artifact relationship.", "evidence": []}},
+"main:562fc20db186f36f": {
+"V1": {"score": "2", "reason": "Composer, history sheet, navigation to /market-conversations/{id} and no table are observable.", "evidence": ["L8-L10", "L37", "L42-L43"]},
+"V2": {"score": "2", "reason": "Permission query:execute, routes and creation flow are named.", "evidence": ["L8", "L36"]},
+"T1": {"score": "2", "reason": "Entry, history, selection and detail requirements are linked via canonical route.", "evidence": ["L32-L33", "L45-L46"]},
+"T2": {"score": "1", "reason": "Refers to the existing creation flow and repo-standard empty state without explicit targets.", "evidence": ["L14", "L29"]}},
+"main:5fc7b013dd6b478b": {
+"V1": {"score": "1", "reason": "Skeleton cues (legend row, plot area, volume pane) are observable but 'resembles', 'low-emphasis' and 'compact' are subjective.", "evidence": ["L7", "L12-L14", "L30"]},
+"V2": {"score": "1", "reason": "No dimensional criteria for 'viewport-aware' sizing or 'short fixed-height' collapse.", "evidence": ["L37", "L43"]},
+"T1": {"score": "2", "reason": "Page-level and chart-level scenarios track the final chart surface.", "evidence": ["L32-L33"]},
+"T2": {"score": "1", "reason": "References the final chart surface and loaded chart implicitly; Purpose TBD.", "evidence": ["L37"]}},
+"main:604a21023c6a028f": {
+"V1": {"score": "2", "reason": "Popup content, omission of severity/rich details, outcome section presence and scroll containment are observable.", "evidence": ["L41", "L54", "L93"]},
+"V2": {"score": "1", "reason": "Edge/overflow, narrow screen and 'enough room' lack thresholds, and the outcome priority list is soft.", "evidence": ["L21", "L70", "L50"]},
+"T1": {"score": "2", "reason": "Requirements reference one another (preview vs outcome, hot vs warm) with field paths.", "evidence": ["L48", "L144", "L162"]},
+"T2": {"score": "1", "reason": "Names hotEvent/warmEpisode fields and shadcn components but not the backend contract artifacts.", "evidence": ["L125", "L144"]}},
+"main:6165b00ff95798c4": {
+"V1": {"score": "2", "reason": "Class equivalence, icon size-3 and absence of Badge are directly checkable.", "evidence": ["L13", "L35", "L51"]},
+"V2": {"score": "2", "reason": "Specific classes and labels are named; the 'true business signal' exception is slightly open.", "evidence": ["L13", "L45"]},
+"T1": {"score": "2", "reason": "Presentation, icon, badge and documentation requirements share the same rule.", "evidence": ["L6", "L27", "L53"]},
+"T2": {"score": "1", "reason": "Links to AGENTS.md only.", "evidence": ["L59: AGENTS.md"]}},
+"main:619c72cd56b495a2": {
+"V1": {"score": "2", "reason": "ScrollArea, RadioGroup/Field primitives, enabled confirm and selected id callbacks are observable.", "evidence": ["L8", "L21", "L32"]},
+"V2": {"score": "2", "reason": "Named components and conditions specify the checks; 'unchanged' behavior is assessed against existing behavior.", "evidence": ["L39-L40"]},
+"T1": {"score": "2", "reason": "Scroll, radio choice and business-preservation requirements are tied.", "evidence": ["L3", "L16", "L34"]},
+"T2": {"score": "1", "reason": "References existing callbacks and @/components/ui/ wrappers without a specific artifact.", "evidence": ["L40"]}},
+"main:621aa696da8560d4": {
+"V1": {"score": "2", "reason": "Env condition gating, no-redirect, no Authorization header and permission pass are observable.", "evidence": ["L10-L12", "L39", "L57"]},
+"V2": {"score": "2", "reason": "SIGNAPSE_AUTH_MODE=disabled and non-production conditions are explicit.", "evidence": ["L7", "L10"]},
+"T1": {"score": "2", "reason": "Guard requirement is referenced by every later requirement as 'when development auth mode is enabled'.", "evidence": ["L20", "L34", "L52"]},
+"T2": {"score": "1", "reason": "Mentions Clerk, /me, live SSE proxy and user API route without precise links.", "evidence": ["L43", "L71"]}},
+"main:65a78248e0c1b6f3": {
+"V1": {"score": "1", "reason": "Absence of rebuild and second custom state update is observable only via implementation inspection; 'dense graph' and 'behavior-equivalent' are vague.", "evidence": ["L8", "L13", "L14"]},
+"V2": {"score": "1", "reason": "No density threshold or inspection/measurement procedure for no extra update.", "evidence": ["L7: dense graph"]},
+"T1": {"score": "2", "reason": "Both scenarios derive from the built-in behavior requirement.", "evidence": ["L3-L4"]},
+"T2": {"score": "NA", "reason": "Single short delta; the parent spec is implied only by filename and not an applicable stated relationship.", "evidence": []}},
+"main:7281cc83be111b89": {
+"V1": {"score": "1", "reason": "Event handling is observable, but the candle event scenario (L40-L43, partial candle replaces/appends) conflicts with the later quote-only rule (L125-L127), so the expected outcome is ambiguous.", "evidence": ["L42: stores event as current live partial candle", "L127: does not use that payload to create, replace, or update rendered chart candles"]},
+"V2": {"score": "2", "reason": "Event names, statuses, endpoint and params are enumerated.", "evidence": ["L11", "L86", "L90"]},
+"T1": {"score": "2", "reason": "Event handling, rendering and status requirements are connected by named events.", "evidence": ["L38", "L59-L60"]},
+"T2": {"score": "1", "reason": "Refers to backend SSE endpoint, Twelve Data and Clerk token without links.", "evidence": ["L11", "L17"]}},
+"main:7bf50f962c1bcfd9": {
+"V1": {"score": "2", "reason": "Export in editor.read, no active-editor error, HTML-only save and read-only behavior are observable.", "evidence": ["L11", "L25", "L41"]},
+"V2": {"score": "2", "reason": "Lexical version and API calls are named; 'workflow unchanged' is compared against prior behavior.", "evidence": ["L15", "L37"]},
+"T1": {"score": "2", "reason": "Read context, persistence and workflow requirements are tied.", "evidence": ["L19-L20", "L32-L33"]},
+"T2": {"score": "1", "reason": "References personal note adapter and plugins without explicit links.", "evidence": ["L7"]}},
+"main:7e455058ecda35e4": {
+"V1": {"score": "2", "reason": "Requests, lookback ranges, dedupe, exhaustion, route params and invalid-candle handling are observable.", "evidence": ["L21", "L65-L66", "L26"]},
+"V2": {"score": "2", "reason": "Lookback mapping per timeframe and endpoint parameters are explicit.", "evidence": ["L21", "L16"]},
+"T1": {"score": "2", "reason": "Older loading, exhaustion, annotations and feedback requirements cross-reference.", "evidence": ["L72-L74", "L80-L81"]},
+"T2": {"score": "1", "reason": "Names endpoints GET /market-charts/candles and /annotations without linking an artifact.", "evidence": ["L15", "L81"]}},
+"main:8377d503f6896da6": {
+"V1": {"score": "2", "reason": "Drawer opens locally with unchanged URL, direct URL full page, denied states and inspector summary are observable.", "evidence": ["L11-L12", "L28", "L59"]},
+"V2": {"score": "2", "reason": "Node kinds, routes and permission conditions are specified; the lists of focused content are examples ('such as').", "evidence": ["L44", "L58"]},
+"T1": {"score": "2", "reason": "Quick detail requirements link to inspector and canonical page fallback.", "evidence": ["L80-L83", "L24"]},
+"T2": {"score": "1", "reason": "References shadcn Drawer and permission-aware fetch paths without precise targets.", "evidence": ["L55"]}},
+"main:885a282489e3406f": {
+"V1": {"score": "2", "reason": "API calls, payload shape, permission gates, save enablement and delete confirmation are observable.", "evidence": ["L13", "L21", "L76-L77"]},
+"V2": {"score": "2", "reason": "Endpoints, permissions and URL pagination indexing are explicit; 'meaningful content' is tied to visible-text normalization.", "evidence": ["L76", "L108"]},
+"T1": {"score": "2", "reason": "Requirements share the contentHtml/sanitization source of truth and permission rules.", "evidence": ["L73-L74", "L85-L87"]},
+"T2": {"score": "1", "reason": "Mentions the backend personal note API and repo conventions without linked artifacts.", "evidence": ["L7", "L82"]}},
+"main:8b3fef7f79640100": {
+"V1": {"score": "1", "reason": "Color treatments are only qualitatively described ('strongest', 'subtle cool'), and no concrete colors or contrast values define pass or fail.", "evidence": ["L11", "L19", "L45"]},
+"V2": {"score": "1", "reason": "Number parsing and 'unknown' handling are described but there are no thresholds or visual review procedure.", "evidence": ["L52", "L64"]},
+"T1": {"score": "2", "reason": "Impact, status, numeric and contract-safe requirements are coherently related.", "evidence": ["L6", "L66-L67"]},
+"T2": {"score": "1", "reason": "References existing variants/semantic tokens and row data fields without precise targets.", "evidence": ["L60", "L67"]}},
+"main:8ce0a76147d0f83c": {
+"V1": {"score": "2", "reason": "Capsule with state label and switch, aria-label, disabled state and skeleton shape are observable.", "evidence": ["L11-L12", "L16", "L23"]},
+"V2": {"score": "1", "reason": "'Compact', 'stable' and 'matches final control width and height' lack measurement or tolerance.", "evidence": ["L7", "L35", "L42"]},
+"T1": {"score": "2", "reason": "Capsule, accessibility, pending and skeleton requirements are tied to the same control.", "evidence": ["L37-L38"]},
+"T2": {"score": "1", "reason": "Names the news outlet Kich hoat column as an example without linking to its spec.", "evidence": ["L15"]}}
+}}

@@ -1,0 +1,80 @@
+{"documents": {
+"main:5553fe18147413ba": {
+"V1": {"score": "2", "reason": "Behavioral spec for upload scripts; each requirement has WHEN/THEN scenarios with observable outcomes (image created, script fails when CLI missing).", "evidence": ["L8: QCOW2 from output/ is uploaded to GCP as a custom image", "L19: an AMI is created", "L12: script fails with a clear error message"]},
+"V2": {"score": "1", "reason": "Pass/fail conditions for key outcomes are undefined: what counts as a clear error message, the date-stamp format, and how authenticated is checked.", "evidence": ["L12: fails with a clear error message", "L8: date-stamped name", "L11: installed and authenticated"]},
+"T1": {"score": "2", "reason": "Every requirement is paired with scenarios naming the same scripts and make targets; the Makefile requirement ties to the three upload scripts.", "evidence": ["L37: upload-gcp, upload-aws, upload-az targets invoke the corresponding scripts", "L40: make targets map to scenarios"]},
+"T2": {"score": "1", "reason": "Depends on the QCOW2 in output/ produced by the build capability but does not explicitly reference the image-build spec.", "evidence": ["L8: QCOW2 from output/", "L4: built QCOW2 image"]}
+},
+"main:7d3c68ddc540213e": {
+"V1": {"score": "2", "reason": "Build spec; outputs are concrete and checkable (output/arch-dev.qcow2 exists, builder image built, KVM flag passed).", "evidence": ["L41: available at output/arch-dev.qcow2", "L8: Docker builds the builder image containing QEMU, Packer"]},
+"V2": {"score": "1", "reason": "Some conditions are vague: build time approximately 5-10 minutes without hardware or size baseline, significantly longer without KVM, and file size minimization has no threshold.", "evidence": ["L30: approximately 5-10 minutes", "L34: significantly longer", "L37: minimize file size"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios and the Makefile scenario ties together container, KVM, Packer and output requirements.", "evidence": ["L52: builds Docker image, launches container with KVM passthrough, runs Packer, outputs QCOW2 to output/", "L15: cd_content seed linked to scenario at L23"]},
+"T2": {"score": "1", "reason": "Provisioners and the upload/deploy flows are implied but no explicit link to provisioning or upload specs.", "evidence": ["L23: so Packer can connect and run provisioners", "L41: output/arch-dev.qcow2"]}
+},
+"main:a7caba6f65fd3889": {
+"V1": {"score": "2", "reason": "Deploy scenarios and secrets, cloud-init, firewall results are observable (VM exists with size, port 22 only, git config values set, file permissions 600).", "evidence": ["L49: private key at ~/.ssh/ with permissions 600", "L82: port 22 open and no other inbound ports", "L68: growpart and btrfs filesystem resize run"]},
+"V2": {"score": "1", "reason": "Defaults are only sensible and unspecified, and the variable files for make deploy are vague; test environment per provider is not defined.", "evidence": ["L19: sensible defaults but be overridable", "L75: with the appropriate variable files"]},
+"T1": {"score": "2", "reason": "Scenarios are tied to requirements and Makefile targets map to specific directories and tfvars/cloud-init flows.", "evidence": ["L30: values interpolated into the cloud-init user-data template", "L71: deploy targets run terraform apply in the corresponding directory"]},
+"T2": {"score": "1", "reason": "Deploys the custom image from the build/upload capabilities but does not explicitly link to those specs.", "evidence": ["L4: deploy a VM from the custom-built image", "L19: custom image name/ID"]}
+},
+"main:dbba952af88360f5": {
+"V1": {"score": "2", "reason": "Provisioning scenarios state checkable post-conditions per script (packages installed, plugins line in .zshrc, binaries on PATH, ordered execution, build fails on non-zero exit).", "evidence": ["L15: .zshrc has plugins=(vi-mode)", "L44: claude is available on the PATH", "L59: Packer build fails and no image is produced"]},
+"V2": {"score": "2", "reason": "Inputs and environment are defined (fresh Arch cloud image, specific scripts, Node 24 LTS), enough to run the checks; remaining detail is minor.", "evidence": ["L7: runs on a fresh Arch cloud image", "L37: Node.js 24 LTS installed as the default"]},
+"T1": {"score": "2", "reason": "Each requirement names a script and a scenario; ordered execution requirement lists all scripts consistent with the others.", "evidence": ["L55: scripts execute in order 01 to 05", "L4: 01-base.sh requirement tied to scenario at L7"]},
+"T2": {"score": "1", "reason": "Refers to Packer provisioners and builds but has no explicit link to the build spec; this is a change-delta ADDED file with no reference to the main spec.", "evidence": ["L51: executed by Packer as shell provisioners", "L1: ADDED Requirements"]}
+},
+"main:ebd168f8f8f8c1cb": {
+"V1": {"score": "2", "reason": "Same checkable provisioning outcomes as the change delta, with Purpose and the primary user named as arch.", "evidence": ["L19: oh-my-zsh installed and zsh is the default login shell", "L63: Packer build fails and no image is produced"]},
+"V2": {"score": "2", "reason": "Environment (fresh Arch cloud image), scripts and versions are specified sufficiently for the checks.", "evidence": ["L11: fresh Arch cloud image", "L41: Node.js 24 LTS"]},
+"T1": {"score": "2", "reason": "Purpose statement plus requirement-to-scenario pairing by script name and an ordered execution requirement.", "evidence": ["L3: what is baked into the VM image during the Packer build", "L59: ordered scenario"]},
+"T2": {"score": "1", "reason": "Mentions Packer build but does not explicitly link to other specs or artifacts.", "evidence": ["L3: Packer build", "L55: executed by Packer"]}
+},
+"main:a256827f004209bd": {
+"V1": {"score": "2", "reason": "Infrastructure spec with inspectable outcomes (required files exist, strict options enabled, versions, theme persistence, zero lint and type errors).", "evidence": ["L17: must contain app/layout.tsx, app/page.tsx, tsconfig.json, next.config.ts", "L172: zero linting errors and zero type errors", "L38: components/ui files listed"]},
+"V2": {"score": "1", "reason": "Some conditions are underspecified: minimal tailwind config, lucide-react latest stable, no hydration mismatch and no flash have no detection procedure.", "evidence": ["L67: MUST NOT exist (or MUST be minimal)", "L158: lucide-react (latest stable)", "L80: no flash of light theme"]},
+"T1": {"score": "2", "reason": "Requirements link to concrete directories, components and scenarios that reference each other (FadeIn, hero-section, ThemeProvider, lib/data).", "evidence": ["L112: hero-section.tsx imports FadeIn", "L131: lib/data/ static data files"]},
+"T2": {"score": "1", "reason": "Folders reference future features (contact form actions, projects) without explicit links to companion specs.", "evidence": ["L132: lib/actions/ Server Actions (contact form)", "L131: projects, skills, services"]}
+},
+"main:0bb1a870fb6f2e43": {
+"V1": {"score": "2", "reason": "Acceptance scenarios and FRs give observable outcomes (inline panel, streaming preview, confirm dialog, only approved variables, upgrade prompt).", "evidence": ["L35: confirmation dialog asking Replace current generated template", "L87: auto-corrects or flags error", "L103: server returns error feature not available"]},
+"V2": {"score": "1", "reason": "Several metrics lack measurement procedures or are inconsistent: ready to use rating, 25% higher brand terminology, 30 seconds vs 10 seconds latency assumption, either truncates or prompts.", "evidence": ["L183: 80% of users rate templates as ready to use", "L184: 25% higher use of brand-specific terminology", "L181: under 30 seconds vs L201: under 10 seconds"]},
+"T1": {"score": "2", "reason": "Stories carry priority rationale and independent tests, clarifications feed into scenarios and FRs, and edge cases tie back to the same panel behaviors.", "evidence": ["L12: clarification answer reflected in L30 and FR-001", "L16: refinement auto-detect reflected in FR-012"]},
+"T2": {"score": "1", "reason": "Dependencies name Token service, RAG module and AI server options but Option A and B are not defined and nothing links to code or other artifacts.", "evidence": ["L205: Option A or Option B", "L207: Token service"]}
+},
+"main:2689635199e87ee6": {
+"V1": {"score": "2", "reason": "Concrete observable outcomes: permission prompt showing command and cwd, denylist blocks regardless of consent, 60 s default timeout, 600 s cap, structured result fields, audit log fields.", "evidence": ["L69: default 60 seconds process tree terminated", "L38: execution still prevented and denial reason shown", "L131: structured result fields"]},
+"V2": {"score": "1", "reason": "Key evaluation conditions are undefined: output size limit value, the denylist patterns, what counts as sensitive token and common secret variables, and platform baseline for the 5 s and 100 ms criteria.", "evidence": ["L128: size limits", "L129: destructive patterns in a denylist", "L133: common secret variables"]},
+"T1": {"score": "2", "reason": "Stories, FRs, entities and success criteria map consistently (timeout, denylist, audit fields) and assumptions explain v1 deferrals.", "evidence": ["L127: FR-007 matches L70 story 4", "L171: session-scoped allow deferred"]},
+"T2": {"score": "1", "reason": "Relies on existing skill registry, path-guard and permission system generically, without identifying targets.", "evidence": ["L163: existing skill registry, skill executor, permission prompt", "L164: existing path-guard mechanism"]}
+},
+"main:29a9234ae6b2ef3a": {
+"V1": {"score": "2", "reason": "Scenarios and FRs define observable outcomes: tool executes and result returns, unknown tool rejected, sandbox blocks fs access, 30 s timeout, import validates manifest, persists across restart.", "evidence": ["L55: terminated and error result returned after 30-second timeout", "L71: import rejected with clear error", "L72: skill persists after restart"]},
+"V2": {"score": "1", "reason": "Several conditions are underspecified: suspicious patterns for input rejection, how security audit verifies isolation, and baseline for 2 s round trip including network tools.", "evidence": ["L129: tokens, cookies, passwords, or suspicious patterns", "L144: verified by security audit", "L142: under 2 seconds for any built-in skill"]},
+"T1": {"score": "2", "reason": "Stories link priorities to dependencies, FRs match scenarios and scope boundaries, and entities correspond to FRs.", "evidence": ["L30: registry is the single source of truth", "L114: filesystem or automation approval ties to SC-004"]},
+"T2": {"score": "1", "reason": "References existing MCP system, Token service, SSE infrastructure and isolated-vm only in assumptions, with no links to artifacts; the Always Allow option in L88 is not tied to an FR.", "evidence": ["L153: existing SSE streaming infrastructure", "L155: existing Token service pattern"]}
+},
+"main:73d76967057e96a6": {
+"V1": {"score": "2", "reason": "Detailed observable outcomes: four cards with counts, filter updates, charts with tooltips, empty and error states, aggregation granularity by date range.", "evidence": ["L20: 4 summary cards with counts, trends and success rates within 2 seconds", "L83: daily under 90 days, weekly 90-365, monthly over 365", "L40: validation error and filter not applied"]},
+"V2": {"score": "1", "reason": "Performance conditions lack a defined environment or load procedure (standard broadband in a local Electron app, 100 concurrent users, 60fps), and the success rate and 100 percent fidelity checks are loosely defined.", "evidence": ["L113: standard broadband connection", "L116: up to 100 users", "L150: verified through automated daily data consistency checks"]},
+"T1": {"score": "2", "reason": "Stories, FRs, NFRs, entities and SCs cross-correspond clearly with priorities and rationale.", "evidence": ["L50: four charts match FR-013", "L95: 300ms debounce matches FR-004"]},
+"T2": {"score": "1", "reason": "Refers to a PRD and existing tables, TypeORM and IPC patterns, and next-step commands, but the PRD is not linked and nothing points to companion artifacts.", "evidence": ["L176: The PRD references existing tables", "L248: Run /speckit.clarify"]}
+},
+"main:9fc497309071049f": {
+"V1": {"score": "2", "reason": "Outputs are observable: structured fields, typed result statuses, no install without approval, retry once, audit log entries with required fields.", "evidence": ["L20: error includes missing_binary, dependency_id and reason", "L107: typed status list", "L51: no install command runs and result is permission_denied"]},
+"V2": {"score": "1", "reason": "Key conditions are loosely defined: confidence threshold (>0.9 vs default 0.8 configurable), sanitization rule for no full paths, 85 percent success measurement basis, and unrecognised error handling.", "evidence": ["L35: confidence >0.9", "L123: defaults to 0.8", "L82: no secrets, no full paths"]},
+"T1": {"score": "2", "reason": "Stories chain by dependency and FRs, entities, statuses and SCs align with story scenarios.", "evidence": ["L42: depends on P1 and P2", "L114: advisory and install tools separate"]},
+"T2": {"score": "1", "reason": "Mentions existing manifest, catalog and chat interface without links to specific artifacts.", "evidence": ["L102: manifest hints as input", "L118: signed server updates"]}
+},
+"main:c231246e42cc9b39": {
+"V1": {"score": "2", "reason": "Each tool has observable behaviors (line-numbered content, binary metadata, non-unique match error, create vs overwrite mode, permission prompt, path rejection).", "evidence": ["L40: fails with error indicating match is not unique", "L60: create mode on existing file fails", "L23: escaping path rejected with clear error"]},
+"V2": {"score": "1", "reason": "Output size limit, head limit and the deny list contents are left configurable or example-only, and test environment details for 2 s and 3 s targets are missing.", "evidence": ["L167: configurable application-level setting with sensible defaults", "L88: head limit", "L168: deny list includes at minimum"]},
+"T1": {"score": "2", "reason": "Stories, FR groups, entities, edge cases and SCs align (replace_all, deny list, permission flow), with priority rationale.", "evidence": ["L116: FR-011 matches L40 and SC-008", "L143: FR-026 matches SC-006"]},
+"T2": {"score": "1", "reason": "Reuses existing tool execution service, skill permission system and stream processor by name only, without links.", "evidence": ["L166: existing tool execution service and stream event processor", "L199: reuses existing skill permission system"]}
+},
+"main:ed91df99969fa41f": {
+"V1": {"score": "1", "reason": "Scenarios are checkable for statuses and saved fields, but central outcomes such as appropriate failure reason, basic format correctness, and efficiently manage resources have no stated criteria.", "evidence": ["L22: failed with an appropriate reason", "L92: basic format correctness", "L94: efficiently manage resources"]},
+"V2": {"score": "1", "reason": "Evaluation conditions are missing: how 80 percent of typical websites and deliverable emails are measured, what counts as standard pages, and the retry policy.", "evidence": ["L115: 80% of typical business websites", "L118: 95% valid and deliverable", "L95: retry failed extractions automatically"]},
+"T1": {"score": "2", "reason": "Stories, FRs, entities and SCs correspond with priority rationale and independent tests.", "evidence": ["L89: FR-011 statuses match entity at L103", "L98: FR-020 matches edge case at L70"]},
+"T2": {"score": "1", "reason": "Dependencies list remote AI service, Puppeteer and local DB generically without links to companion artifacts.", "evidence": ["L130: Remote AI service", "L133: Search results exist in the local database"]}
+}
+}}

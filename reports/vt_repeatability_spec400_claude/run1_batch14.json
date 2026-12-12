@@ -1,0 +1,62 @@
+{"documents": {
+"main:a25ed1559dc0c8ca": {
+"V1": {"score": "2", "reason": "Behavioral spec; Given/When/Then scenarios give observable outcomes (preview shown, error messages, photo propagates, win rate 66.7%).", "evidence": ["L20: Given/When/Then with preview for valid JPG/PNG/WebP under 5MB", "L111: 10 won, 5 lost -> 66.7%", "L43: Google OAuth form disabled with message"]},
+"V2": {"score": "2", "reason": "Thresholds and formulas are defined (5MB, 200x200, password rules, win-rate formula, 2s/1s timings, enumerated editor themes); the 0.0% or N/A choice is a minor permitted alternative.", "evidence": ["L168: resize to 200x200", "L186: password rules", "L238: SC-001..SC-010 timings"]},
+"T1": {"score": "1", "reason": "Stories, FR groups and SCs correspond by topic but are not explicitly cross-referenced by ID; priority rationales and independent tests give partial links.", "evidence": ["L14: Why this priority", "L164: FR groups by feature", "L231: Key Entities tie fields to FRs implicitly"]},
+"T2": {"score": "1", "reason": "References the Constitution Principle VII, existing contexts and Sharp stack, but none are linked or inspected.", "evidence": ["L87: Constitution Principle VII", "L253: AuthContext/ThemeContext/LanguageContext", "L256: Sharp in approved stack"]}
+},
+"main:dd0eae140371aa91": {
+"V1": {"score": "2", "reason": "Scenarios specify observable outcomes: 8 domain cards, 3 levels with durations, three-value verdict, disabled Start button, language of AI text.", "evidence": ["L20: 8 domain cards listed", "L56: verdict exactly Hire/Maybe/No Hire", "L95: Start button disabled"]},
+"V2": {"score": "1", "reason": "Several checks lack evaluation procedure: question relevance is 'validated by user sampling' with no sample or rubric, and question counts are approximate (~8/10/12).", "evidence": ["L136: 90% relevant, user sampling undefined", "L118: ~8/~10/~12 questions", "L140: 30% follow-up turns, no counting rule"]},
+"T1": {"score": "1", "reason": "Stories, FRs and SCs overlap in content (e.g. counts, verdict) but are not explicitly linked; priority rationales exist.", "evidence": ["L49: Why this priority", "L118: FR-015 mirrors story 3 counts"]},
+"T2": {"score": "1", "reason": "Mentions existing AI Interview module, InterviewSession model and Google provider as assumptions without identifiable targets.", "evidence": ["L144: existing AI Interview module reused", "L148: existing InterviewSession model extended"]}
+},
+"main:c62263cda86acb32": {
+"V1": {"score": "1", "reason": "Add/remove row outcomes are observable, but fidelity ('exactly match the paper form') is subjective and FR-008 persist vs reset is unresolved.", "evidence": ["L20: spacing matches paper form with no extra whitespace", "L77: FR-008 NEEDS CLARIFICATION persist or reset", "L64: validation active in preview left as question"]},
+"V2": {"score": "1", "reason": "SC-001 gives a 2px tolerance but the paper form reference, measurement method and viewport are not defined; FR-001 compares to runtime view while story compares to paper.", "evidence": ["L92: <=2px deviation vs paper form references", "L70: identical to production/runtime view", "L94: 50% testing time reduction, no baseline"]},
+"T1": {"score": "1", "reason": "Stories map loosely to FRs and SCs without explicit references; open questions in edge cases are not tied to FRs except FR-008.", "evidence": ["L14: Why this priority", "L77: FR-008 clarification", "L60: edge cases with no FR link"]},
+"T2": {"score": "1", "reason": "Refers to paper form reference and production runtime view but no identifiable artifacts.", "evidence": ["L16: paper form reference", "L75: production runtime environment"]}
+},
+"main:dbfab7938e9fb215": {
+"V1": {"score": "1", "reason": "Many core flows have observable outcomes, but FR-019, FR-049, FR-050 are unfinished 'MUST [NEEDS CLARIFICATION]' and preview interactivity and undo are unresolved.", "evidence": ["L159: FR-019 MUST [NEEDS CLARIFICATION]", "L207: preview interactive or static unresolved", "L228: undo/redo unresolved"]},
+"V2": {"score": "1", "reason": "Evaluation conditions are partly missing: 200ms drag-drop target flagged as unspecified, 'under 30 minutes' creation with no task, formula validation approach undecided, limits unspecified.", "evidence": ["L369: 200ms with NEEDS CLARIFICATION", "L348: under 30 minutes", "L126: formula validation unresolved"]},
+"T1": {"score": "1", "reason": "Scenarios map to FRs by topic; checklist lists clarifications and counts that do not match the body (45 FRs vs FR-001..078; 6 vs 7 clarifications).", "evidence": ["L318: 45 functional requirements", "L295: 6 clarifications identified", "L302: 7 items listed"]},
+"T2": {"score": "1", "reason": "Refers to doc/spec/designer.md, DSL v0.1 and JSON schema without inspectable details in this document.", "evidence": ["L6: read doc/spec/designer.md", "L327: DSL v0.1 must be finalized", "L234: DSL v0.1 JSON schema"]}
+},
+"main:25f39034f587fa8e": {
+"V1": {"score": "2", "reason": "Test-infrastructure spec; outcomes are observable (29 tests pass in CI, mock returns tokens, CSRF state rejected, error messages).", "evidence": ["L125: all 29 tests pass in CI", "L37: mock tokens returned", "L70: invalid state rejected with security error"]},
+"V2": {"score": "2", "reason": "Concrete thresholds and environment: 30s per test, 5 min suite, >99% across 100 runs, 50MB image, run command and CI context.", "evidence": ["L126: 5 minutes total", "L129: >99% over 100 runs", "L16: pnpm test:e2e --grep OAuth"]},
+"T1": {"score": "2", "reason": "Stories, FR-010 and SC-001/004 explicitly connect to the skipped tests and error scenarios; priority rationale links to existing file.", "evidence": ["L14: 650+ lines skipped in oauth-flow.spec.ts", "L112: FR-010 enable skipped tests", "L128: SC-004 error scenarios"]},
+"T2": {"score": "2", "reason": "Explicit named targets (frontend/e2e/oauth-flow.spec.ts, helpers simulateOAuthCallback/generateMockOAuthTokens, Docker Compose); targets not inspected here.", "evidence": ["L14: frontend/e2e/oauth-flow.spec.ts", "L139: existing test helpers", "L136: E2E Docker Compose environment"]}
+},
+"main:6ef414e2b7f64150": {
+"V1": {"score": "2", "reason": "Lifecycle, creation, editing and discovery have observable outcomes with concrete limits (title 10-200, 50+ char description, 1-5 tags, 20 per page, statuses).", "evidence": ["L147: field limits", "L155: status semantics", "L175: 20 topics per page"]},
+"V2": {"score": "1", "reason": "Several judgments lack procedure: 80% text similarity vs embeddings, '85% accuracy' without labeled set, 80% satisfaction, '>50% description rewrite', and 'extreme violations' auto-rejected are undefined.", "evidence": ["L148: 80% text match threshold", "L218: 85% accuracy of duplicate detection", "L130: extreme violations auto-rejected"]},
+"T1": {"score": "1", "reason": "Edge cases and dependencies relate to FRs (FR-030, FR-014 edge case) but most links are implicit; story-to-FR mapping is not explicit.", "evidence": ["L133: 50+ responses review matches FR-014", "L232: FR-030 depends on verification", "L14: priority rationale"]},
+"T2": {"score": "1", "reason": "Dependencies name verification, tagging, moderation, notification and search systems but without identifiable artifacts.", "evidence": ["L230: Dependencies section", "L234: Content Moderation System"]}
+},
+"main:acda6b9af84a8018": {
+"V1": {"score": "2", "reason": "Detection and feedback outcomes are observable with example messages, confidence thresholds, feedback limits and logging.", "evidence": ["L22: below 80% no feedback shown", "L116: max 2 items, severity order", "L72: 80-85% logged only"]},
+"V2": {"score": "1", "reason": "Many quality targets lack evaluation procedures: how precision/recall datasets are built, how 'adaptive' reduction and 'positive at least as often' are measured; thresholds 80/85% apply to differing inflammatory band wording.", "evidence": ["L187: >90% precision, held-out set undefined", "L149: affirmations at least as often as corrective", "L215: confidence correlates >0.85 on validation set"]},
+"T1": {"score": "1", "reason": "Stories relate to FRs and thresholds by topic; the architecture table links components to detections but no explicit requirement IDs.", "evidence": ["L229: architecture table", "L98: edge cases refer to priorities consistent with FR-004"]},
+"T2": {"score": "1", "reason": "Names Bedrock Claude models, trust-score Ability/Integrity dimensions and educational resources without identifiable companion artifacts.", "evidence": ["L246: AWS Bedrock Claude models", "L91: trust score Ability dimension"]}
+},
+"main:25708dd009ff8df7": {
+"V1": {"score": "1", "reason": "Core command outcomes are observable, but rapid succession is left as 'queue or ignore' and multiple-reference feedback has an alternate wording, leaving outcomes underspecified.", "evidence": ["L74: queue commands or ignore subsequent", "L64: Alternatively announce N references", "L20: play reference loads episode"]},
+"V2": {"score": "1", "reason": "Targets exist (1s latency, 90% accuracy, 5%/hour battery) but test phrases, 'quiet environment', device and measurement conditions are undefined; SC-002 and NFR-001 overlap in timing.", "evidence": ["L129: 90% in quiet environments", "L130: battery under 5% per hour", "L127: under 1 second from end of speech"]},
+"T1": {"score": "1", "reason": "Stories map to FRs by topic, with edge cases repeating audio messages; no explicit IDs linking stories, FRs and SCs.", "evidence": ["L61: edge-case feedback strings", "L84: FR-001..FR-013"]},
+"T2": {"score": "2", "reason": "Explicit dependencies on feature 003-reference-navigation, PlaybackHistoryManager, TranscriptLineEntity and iOS parity; targets not inspected.", "evidence": ["L156: D-003 feature 003-reference-navigation", "L104: PlaybackHistoryManager", "L102: TranscriptLineEntity"]}
+},
+"main:6070596251971130": {
+"V1": {"score": "2", "reason": "Settings help list is visually checkable: both platforms show Voice Commands section with phrases and descriptions, including the two named commands.", "evidence": ["L38: iOS Voice Commands section", "L43: play reference / jump to reference", "L99: exact descriptions"]},
+"V2": {"score": "1", "reason": "Some criteria lack definitions: 'standard device screen sizes', 'without truncation', and 90% user test with no sample or task defined; 'identical' on both platforms is judged by visual inspection only.", "evidence": ["L72: standard device screen sizes", "L74: 90% of users, no sample", "L73: visual inspection for identical"]},
+"T1": {"score": "2", "reason": "FR-006/007 explicitly correspond to the 'Voice Commands to Display' section and SC-002 ties completeness to the list.", "evidence": ["L43: FR-006", "L95: Voice Commands to Display", "L71: SC-002"]},
+"T2": {"score": "2", "reason": "Explicitly derives commands from feature 004 (voice-reference-navigation); target not inspected here.", "evidence": ["L14: feature 004", "L97: Based on feature 004"]}
+},
+"main:6534533312c95f67": {
+"V1": {"score": "2", "reason": "Tap navigation, styling, offline errors and history return have observable outcomes with exact error strings and URL format.", "evidence": ["L20: referenced episode loads and plays from start", "L62: URL pattern recognized", "L65: offline error message"]},
+"V2": {"score": "2", "reason": "Evaluation conditions are defined: URL format, 48dp touch target, 3-second timing under normal network, 100% parsing, specific error messages.", "evidence": ["L76: URL pattern for ID extraction", "L84: 48dp", "L114: 3 seconds"]},
+"T1": {"score": "1", "reason": "Stories map to FRs and SCs by topic with rationale, but no explicit IDs; User Story 3 relies on existing behavior.", "evidence": ["L44: Play Previous via PlaybackHistoryManager", "L117: SC-005"]},
+"T2": {"score": "2", "reason": "Explicit dependencies on TranscriptScreen.kt, PlayerViewModel, PodcastRepository, PlaybackHistoryManager and API endpoint; targets not inspected.", "evidence": ["L130: TranscriptScreen.kt", "L132: PodcastRepository", "L124: api.strollcast.com/episodes"]}
+}
+}}

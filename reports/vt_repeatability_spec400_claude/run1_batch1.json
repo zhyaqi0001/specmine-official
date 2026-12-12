@@ -1,0 +1,62 @@
+{"documents": {
+"main:4be6405ebe10ba0e": {
+"V1": {"score": "2", "reason": "Design/behavior spec for the #if construct; map-spread and array-element outcomes, loader errors and a manual matrix make satisfaction and violation distinguishable.", "evidence": ["L113: map-spread no else -> key removed", "L910: manual matrix of expected inbound output", "L903: golden config diff limited to named changes"]},
+"V2": {"score": "2", "reason": "Test cases name inputs (fake goos/goarch, bool vars), expected results, case-sensitivity and validation rules; the 'minimum 11 tests' vs 27 listed is a minor wording slip.", "evidence": ["L796: Minimum 11 tests (27 listed)", "L238: case-sensitive lower-case values", "L832: fake goos tests"]},
+"T1": {"score": "2", "reason": "Components, phases, tests, docs table and edge cases are explicitly cross-referenced to sections and motivations.", "evidence": ["L933: Phase 3 + 4c atomic", "L942: docs per section table", "L1015: refs to Real-world case section"]},
+"T2": {"score": "2", "reason": "Links to SPEC 046/068, named source files, docs files and release process are identifiable; targets not inspected.", "evidence": ["L567: SPEC 046 mechanism", "L600: links to docs/ARCHITECTURE.md etc.", "L359: core/template/vars_default.go"]}
+},
+"main:5689907791a77804": {
+"V1": {"score": "1", "reason": "Most items state target transport/TLS output, but 3.3 only sketches the alternate VMess string format and 3.5 leaves h2 handling as recommendation or explicit error, so the observable outcome is not fixed.", "evidence": ["L52: format cipher:uuid@host:port with optional query", "L71: recommend mapping h2 to http, else maybe error", "L72: alternative explicit refusal"]},
+"V2": {"score": "1", "reason": "Acceptance is generic (selected items closed with tests); no sample URIs, expected outbound JSON or exact precedence for aliases like peer/obfsParam/pinSHA256 are given.", "evidence": ["L104: selected items closed with tests", "L97: examples depersonalized, none given", "L90: pinSHA256 mapped 'where possible'"]},
+"T1": {"score": "2", "reason": "Each proposal maps to docs, current code behavior, planned change and rollout order and checklist.", "evidence": ["L112: order refers to item numbers", "L121: checklist 3.1-3.7", "L134: status by function"]},
+"T2": {"score": "2", "reason": "Links to sing-box docs, SPEC 023, source files and docs/ParserConfig.md are explicit; targets not inspected.", "evidence": ["L7: link to SPEC 023", "L38: link to node_parser_transport.go", "L105: ParserConfig.md, upcoming.md"]}
+},
+"main:5aad91532dc1ac3e": {
+"V1": {"score": "2", "reason": "Lookup order (LookPath then ExecDir/bin) and install target are checkable outcomes on Linux with and without sing-box on PATH.", "evidence": ["L9-12: LookPath then bin/", "L25-27: acceptance conditions", "L28: build/test/vet pass"]},
+"V2": {"score": "2", "reason": "Environment (Linux, PATH presence) and commands are defined; Debug logging and docs checks are simple to judge.", "evidence": ["L9: Linux only", "L28: go build/test/vet", "L20: Debug level logging"]},
+"T1": {"score": "2", "reason": "Goal, requirements and acceptance criteria correspond directly and out-of-scope items are listed.", "evidence": ["L11-12: ordered goal", "L19: install path requirement", "L27: matching acceptance"]},
+"T2": {"score": "2", "reason": "Links the issue, CONSTITUTION, IMPLEMENTATION_REPORT and docs to update; targets not inspected.", "evidence": ["L5: issue #48", "L21: SPECS/CONSTITUTION.md", "L30: IMPLEMENTATION_REPORT.md"]}
+},
+"main:6020010ebd6366d3": {
+"V1": {"score": "2", "reason": "Flags have defined effects on global pools and generated outbounds; acceptance bullets and UI states (disabled + tooltip, warning) are observable.", "evidence": ["L26: exclude_from_global effect", "L42: disabled + tooltip", "L63: expose candidates and filters"]},
+"V2": {"score": "2", "reason": "Synthetic field set for filter evaluation, empty-host behavior and empty filters are specified; build/test commands given.", "evidence": ["L120-123: synthetic tag/comment/host fields", "L125: empty host fails AND", "L69: commands for CGO environment"]},
+"T1": {"score": "2", "reason": "Requirements, decisions (sections 1-5) and acceptance refer to each other explicitly.", "evidence": ["L27: refers to PLAN section 3 and section 5", "L106: marker rule refers to section 5", "L63: acceptance cites section 5"]},
+"T2": {"score": "2", "reason": "Delegates to PLAN.md, IMPLEMENTATION_REPORT, ParserConfig.md and named code (outbound_filter.go); targets not inspected.", "evidence": ["L16: docs/ParserConfig.md, PLAN.md", "L120: outbound_filter.go", "L123: IMPLEMENTATION_REPORT"]}
+},
+"main:842c4b329f9fafca": {
+"V1": {"score": "2", "reason": "Dialog contents per resource (title, text, link, copy, folder, Close) and error-surfacing path are observable.", "evidence": ["L22: fixed text", "L27-30: per-resource URL and folder", "L35: acceptance dialog shown"]},
+"V2": {"score": "2", "reason": "Triggering failures are tied to named functions and fixed strings; optional link/folder vs required acceptance is a small looseness.", "evidence": ["L23: optional link", "L35: acceptance requires link and folder", "L37: build, tests, linter"]},
+"T1": {"score": "2", "reason": "Requirements, resource coverage, data structures and acceptance connect through shared function names and constants.", "evidence": ["L19: ShowDownloadFailedManual", "L42: parameters", "L44: constants"]},
+"T2": {"score": "2", "reason": "Names the code packages and functions to modify and constants location; targets not inspected.", "evidence": ["L31: internal/dialogs NewCustom", "L29: GetTemplateURL()", "L44: internal/constants"]}
+},
+"main:ace51e9829960c02": {
+"V1": {"score": "2", "reason": "Tab sources, level filtering, 300-entry cap, error message for missing file and refresh behavior are observable.", "evidence": ["L30: acceptance per tab", "L32: Log file not available", "L24: 300 lines tail"]},
+"V2": {"score": "2", "reason": "Timer interval, tail size, level set and sources are stated; level ordering wording is slightly loose but usable.", "evidence": ["L11: not lower than selected level", "L24: 5 second timer", "L19: levels Error..Trace"]},
+"T1": {"score": "2", "reason": "Goal, requirements, sources and acceptance repeat consistent tab-by-tab mapping.", "evidence": ["L13: API tab source", "L30: acceptance per tab", "L38: timer lifecycle"]},
+"T2": {"score": "2", "reason": "Names intercept points in debuglog.Log and api.writeLog and constitution; no document links, but code targets identifiable.", "evidence": ["L11: debuglog.Log() sink", "L13: api.writeLog()", "L26: constitution"]}
+},
+"main:e190579106133ef0": {
+"V1": {"score": "2", "reason": "Expansion cases with expected emitted config, golden tests and acceptance list make outcomes checkable.", "evidence": ["L459-479: expected emit case 1", "L1030-1036: golden tests", "L1053: five forms golden"]},
+"V2": {"score": "1", "reason": "The mandatory ru-direct golden fixture is internally inconsistent on inputs: geoip_enabled default is true in the definition but false in case 1/2 expansion, and dns tag prefix uses : vs . in step 8, so expected output under defaults is underdetermined.", "evidence": ["L384: geoip_enabled default true", "L453: geoip_enabled = false (defaults)", "L744: prefix with dot instead of colon"]},
+"T1": {"score": "2", "reason": "Preset structure, expansion steps, validation, tests and acceptance reference each other with explicit step and case numbering.", "evidence": ["L482: filter step 8", "L952: dangling ref handling", "L1087: invariants"]},
+"T2": {"score": "2", "reason": "Explicit dependencies on SPEC 045/046/052, named files, tests and RELEASE_PROCESS; targets not inspected.", "evidence": ["L5: Depends on SPEC 045, 046, 052", "L752: rule_utils.go ApplyOutboundToRule", "L1062: RELEASE_PROCESS.md 5.2"]}
+},
+"main:b0b0225f2231a3b6": {
+"V1": {"score": "2", "reason": "Scenarios give observable inputs and outcomes: serial command overrides joystick, stop after 500 ms silence, 200 ms resend and single S on release.", "evidence": ["L9: moves backward per serial", "L17: sets S and stops", "L24-26: 200 ms GET cmd?c=F, then S once"]},
+"V2": {"score": "2", "reason": "Timeouts, intervals and commands are numerically defined; sufficient for hardware or simulated checks.", "evidence": ["L16: 500 ms", "L24: every 200 ms", "L26: exactly once"]},
+"T1": {"score": "2", "reason": "Each requirement is tied to scenarios, and the dead-man timeout and resend interval are coherent.", "evidence": ["L12: timeout requirement", "L19-20: resend requirement", "L16-24: 500 ms vs 200 ms"]},
+"T2": {"score": "NA", "reason": "Delta behavioral spec with no declared companion artifacts; no cross-artifact relationship is applicable to assess from this text.", "evidence": []}
+},
+"main:1603a6f055b5a5ca": {
+"V1": {"score": "2", "reason": "Many scenarios with concrete inputs and outputs (5:39, 25, 0:30, 91:00, abc) distinguish satisfaction from violation.", "evidence": ["L19-20: 5:39 -> 339 s", "L29-30: clamp to 1:00", "L95-97: 324 s shows 5m"]},
+"V2": {"score": "2", "reason": "Range, formats, rounding and idle versus running conditions are defined; slider sync defined to nearest minute.", "evidence": ["L5: 60 to 5400 s", "L64: nearest whole minute", "L82-83: running takes effect next round"]},
+"T1": {"score": "2", "reason": "Requirements connect to scenarios and to each other (slider/badge sync, dial update, stats rounding).", "evidence": ["L54: slider and badge synchronised", "L73: timer:reset after apply_settings", "L87: 5:39 counts as 6 minutes"]},
+"T2": {"score": "NA", "reason": "Behavioral spec in an openspec capability folder; no companion artifact relationships are declared or required.", "evidence": []}
+},
+"main:29fa264a1c190495": {
+"V1": {"score": "2", "reason": "Exact message shapes and triggers for started, paused, resumed, reset and no-client behavior are checkable.", "evidence": ["L10: started payload total_secs", "L24: paused payload elapsed_secs", "L52: reset message"]},
+"V2": {"score": "2", "reason": "Inputs and outputs are explicit JSON messages; conditions such as getState after reset are defined.", "evidence": ["L56-57: getState then state snapshot", "L51: reset via stop or settings change", "L66: roundChange unchanged"]},
+"T1": {"score": "2", "reason": "Requirements pair with scenarios; the additive-compatibility requirement ties to the others.", "evidence": ["L59-61: additive requirement", "L56: reset then getState", "L66: roundChange format"]},
+"T2": {"score": "1", "reason": "Relies on existing roundChange/state protocol and TimerSnapshot but gives no pointer to the base spec or code defining them; connection is implicit.", "evidence": ["L61: existing protocol", "L66: <TimerSnapshot> format as before"]}
+}
+}}
