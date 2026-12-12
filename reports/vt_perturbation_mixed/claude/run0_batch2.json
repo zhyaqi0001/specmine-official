@@ -1,0 +1,62 @@
+{"documents": {
+"mixed:cd194012a4daa26c": {
+"V1": {"score": "2", "reason": "Delta behavioral spec for a dependency upgrade; satisfaction is observable via npm audit exit code, clean install and passing container tests.", "evidence": ["L15: command exits with code 0", "L31: install cleanly without peer dependency conflicts", "L37: tests using MongoDBContainer boot, execute, tear down"]},
+"V2": {"score": "2", "reason": "Command, audit level and pinned version ranges are defined, which is sufficient for this scope.", "evidence": ["L9: pinned version ranges", "L14: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "The single requirement is tied to its scenarios and the NFAC section explicitly avoids duplicating them.", "evidence": ["L7-L15: requirement and its scenario", "L23: NFAC cross-reference rule"]},
+"T2": {"score": "2", "reason": "Explicit link to the companion design.md is present with an identifiable target (not inspected, so textual traceability only).", "evidence": ["L3: link to design.md in archived change"]}
+},
+"mixed:23debe6989d16b8a": {
+"V1": {"score": "2", "reason": "Endpoint responses, status codes, gate lists, retry_policy values and log emissions are concretely observable.", "evidence": ["L20: all 8 universal and 5 web gates listed", "L30: HTTP 200 with empty gates and warning", "L51: DEBUG log with project, profile class, count"]},
+"V2": {"score": "2", "reason": "Inputs (profile type, failure condition), exact gate names and expected outputs are defined; only the warning text is loosely specified.", "evidence": ["L18-L20: web profile scenario", "L28: failure condition", "L30: one-line cause"]},
+"T1": {"score": "2", "reason": "In/out of scope map to requirements, each requirement has scenarios, and retry-policy requirement refers back to the registry entry field.", "evidence": ["L2-L5: in-scope items", "L16: GateRegistryEntry fields", "L34: retry_policy field"]},
+"T2": {"score": "1", "reason": "References code concepts (GateDefinition, gate_retry_policy, WebProjectType) but no links to companion design, tasks or tests.", "evidence": ["L4: GateDefinition", "L37: gate_retry_policy()", "L2-L11: no artifact links"]}
+},
+"mixed:c9800869a4f9b33c": {
+"V1": {"score": "2", "reason": "Each requirement has observable outcomes: settings.json contents, hook events, timeouts, exit code and backup creation.", "evidence": ["L15-L16: contains/does not contain hooks", "L31: exit 0 without modification", "L48-L52: exact timeouts"]},
+"V2": {"score": "2", "reason": "Inputs and preconditions of settings.json state are explicit, with exact timeout values and matchers; backup location is unspecified but immaterial to the checks.", "evidence": ["L23-L24: preconditions", "L34: events, matchers, timeouts", "L26: create a backup"]},
+"T1": {"score": "2", "reason": "Requirements are consistently tied to scenarios, and the default-config requirement matches the timeouts scenario and upgrade requirement.", "evidence": ["L34 vs L46-L52: timeouts", "L19 vs L25: hooks to add"]},
+"T2": {"score": "1", "reason": "Only references docs/developer-memory.md and script names; no links to proposal, design or tasks of the change.", "evidence": ["L8: docs/developer-memory.md", "L1-L52: no companion links"]}
+},
+"mixed:6326a0a0313a2e6e": {
+"V1": {"score": "2", "reason": "Command return values, UI states, error handling and signature outcomes are observable through scenarios.", "evidence": ["L52: returned object shape", "L57: returns null", "L71: abort installation on bad signature"]},
+"V2": {"score": "2", "reason": "Inputs (latest.json versions, check_for_updates flag, network failure) and expected results are defined; 'or equivalent' wording is a minor looseness.", "evidence": ["L51: latest.json higher version", "L28: flag false", "L19: Up to date (or equivalent)"]},
+"T1": {"score": "2", "reason": "UI requirement, commands, signing and manifest requirements reference each other by command and field names.", "evidence": ["L14: check_update and install_update", "L47: latest.json", "L80: manifest signatures"]},
+"T2": {"score": "1", "reason": "Names concrete files (capabilities/default.json, tauri.conf.json) but has no links to design, tasks or tests.", "evidence": ["L5: src-tauri/capabilities/default.json", "L66: tauri.conf.json"]}
+},
+"mixed:9db44fdd619caeda": {
+"V1": {"score": "2", "reason": "Each requirement has Given/When/Then with observable outcomes (service registered, error message logged, unregister called, bundle ACTIVE).", "evidence": ["L26: registers a QueryModel OSGi service", "L45: error logged text", "L65: bundle reaches ACTIVE"]},
+"V2": {"score": "2", "reason": "Environment is specified (Karaf 4.4.7, Pax Exam 4.13.5), manifest header format and exact log message given.", "evidence": ["L15: Pax Exam 4.13.5 with Karaf 4.4.7", "L24: manifest header example"]},
+"T1": {"score": "2", "reason": "Architecture section names components that are referenced by the requirements and scenarios.", "evidence": ["L10: QueryModelBundleTracker", "L21: tracker requirement", "L60: osgi-itest module"]},
+"T2": {"score": "2", "reason": "Explicit code paths and modules are named as implementation targets (targets not inspected).", "evidence": ["L10: osgi/src/main/java/.../QueryModelBundleTracker.java", "L15: osgi-itest module"]}
+},
+"mixed:99c9da350c91948d": {
+"V1": {"score": "2", "reason": "HTTP status codes and DB/GET outcomes make satisfaction and violation distinguishable.", "evidence": ["L16: HTTP 401, no document deleted", "L23: GET excludes deleted template", "L55: HTTP 404"]},
+"V2": {"score": "2", "reason": "Preconditions (auth token, user ownership, UUID vs ObjectId) are defined; scope of global deletion explicitly deferred to #126.", "evidence": ["L21: valid auth token", "L29: global deletion tracked in #126"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section maps proposal elements, design decision and requirements.", "evidence": ["L43-L45: proposal/design to requirement mapping"]},
+"T2": {"score": "2", "reason": "Links to tasks.md and issue #126 with identifiable targets (not inspected).", "evidence": ["L46: tasks.md item", "L29: #126"]}
+},
+"mixed:40ed414d6c9061f7": {
+"V1": {"score": "2", "reason": "Outcomes are checkable by regex on ids, 32-char hex token, grep returning zero matches and npm install exit code.", "evidence": ["L17: UUID v4 regex", "L41: 32-character hex string", "L73: zero matches"]},
+"V2": {"score": "2", "reason": "Exact patterns, grep command, runtime version and exit-code conditions are given; the CSPRNG claim is verified by documentation which is a reasonable procedure.", "evidence": ["L72: grep command", "L79: exit code 0 and lockfile has no uuid entries", "L65: confirmed by Node.js documentation"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements and design decisions to requirements and scenarios.", "evidence": ["L51-L55: mappings"]},
+"T2": {"score": "2", "reason": "Names proposal elements, design decisions and specific tasks (migrate-source-files etc.); targets not inspected.", "evidence": ["L55: Tasks: migrate-source-files, migrate-test-helpers, remove-package"]}
+},
+"mixed:8c8c961d4844729b": {
+"V1": {"score": "2", "reason": "Command return, row deletion, log messages and UI state transitions are all observable.", "evidence": ["L25: table empty and log of rows removed", "L17: log::error! with [sessions] prefix", "L55: no reset or clear button in About"]},
+"V2": {"score": "2", "reason": "Preconditions (empty table, DB failure, confirm/cancel) are covered; 'styled consistently' and 'make clear permanent' are lightly specified but acceptable for human review.", "evidence": ["L21: empty table", "L31: copy makes clear permanent", "L47: styled consistently"]},
+"T1": {"score": "2", "reason": "Requirements are connected to scenarios and the confirmation pattern is shared between actions; About requirement complements the Data subsection.", "evidence": ["L29: two-step confirmation pattern", "L51: About no longer contains actions"]},
+"T2": {"score": "1", "reason": "Names code targets (commands.rs, src/lib/ipc/index.ts) but has no links to proposal, design or tasks.", "evidence": ["L7: commands.rs", "L13: src/lib/ipc/index.ts"]}
+},
+"mixed:229ac82fcbff4e89": {
+"V1": {"score": "2", "reason": "Rendered sections, card counts, hidden groups and absence of network requests are observable.", "evidence": ["L25: three sections with 2/1/1 cards", "L31: other sections not rendered", "L69: no additional fetch requests"]},
+"V2": {"score": "2", "reason": "Inputs (characterType values, defaults, empty characterIds) are specified for each case.", "evidence": ["L23: characterType values", "L53: undefined defaults to Player Characters", "L47: characterIds empty"]},
+"T1": {"score": "2", "reason": "The MODIFIED requirement explicitly refers to the grouped sections defined in the ADDED requirement.", "evidence": ["L19: described above", "L13: members appear only in grouped cards"]},
+"T2": {"score": "1", "reason": "Generic reference to design.md and the CharacterMiniSummary component, with no specific links to proposal, tasks or tests.", "evidence": ["L3: design.md", "L7: CharacterMiniSummary"]}
+},
+"mixed:9ae2032645183e47": {
+"V1": {"score": "2", "reason": "Each call-site scenario states which resolve_model role is consulted, which is observable by inspection or test.", "evidence": ["L15: resolve_model(\"agent\")", "L36: escalation uses review_escalation", "L73: resolve_model(\"agent_small\")"]},
+"V2": {"score": "1", "reason": "The zero-literal obligation has no scenario and its exemption set is vague, so the pass/fail boundary is underspecified.", "evidence": ["L5: zero hardcoded literals outside exceptions", "L8: a few translation, cost and validation tables"]},
+"T1": {"score": "2", "reason": "The general requirement and per-call-site scenarios are connected through resolve_model and role names; the agent_small requirement refers to the defaults table.", "evidence": ["L11: resolve_model(role) rule", "L69: DIRECTIVE_DEFAULTS"]},
+"T2": {"score": "1", "reason": "Names modules and functions but does not link to a companion defaults/resolver spec, design or tasks.", "evidence": ["L8: defaults table and resolver mentioned without link", "L13-L65: call sites"]}
+}
+}}

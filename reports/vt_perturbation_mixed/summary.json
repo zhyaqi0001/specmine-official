@@ -1,0 +1,259 @@
+{
+ "problems": [],
+ "mixed": {
+  "T1s": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 13,
+    "n_base2": 16,
+    "rise": 0,
+    "n_base1": 4,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 8,
+    "n_base2": 14,
+    "rise": 4,
+    "n_base1": 6,
+    "to_U_NA": 0
+   }
+  },
+  "T2": {
+   "V1": {
+    "drop": 1,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 4,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 6,
+    "n_base2": 16,
+    "rise": 1,
+    "n_base1": 4,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 13,
+    "n_base2": 14,
+    "rise": 1,
+    "n_base1": 6,
+    "to_U_NA": 0
+   }
+  },
+  "C": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 2,
+    "n_base2": 16,
+    "rise": 1,
+    "n_base1": 4,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 2,
+    "n_base2": 14,
+    "rise": 1,
+    "n_base1": 6,
+    "to_U_NA": 0
+   }
+  },
+  "C2": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 1,
+    "n_base2": 16,
+    "rise": 4,
+    "n_base1": 4,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 4,
+    "n_base2": 14,
+    "rise": 3,
+    "n_base1": 6,
+    "to_U_NA": 0
+   }
+  }
+ },
+ "pilot_same_conditions": {
+  "T1s": {
+   "V1": {
+    "drop": 1,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 2,
+    "n_base2": 19,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 9,
+    "n_base2": 14,
+    "rise": 0,
+    "n_base1": 6,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 4,
+    "n_base2": 13,
+    "rise": 7,
+    "n_base1": 7,
+    "to_U_NA": 0
+   }
+  },
+  "T2": {
+   "V1": {
+    "drop": 1,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 5,
+    "n_base2": 19,
+    "rise": 0,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 0,
+    "n_base2": 14,
+    "rise": 6,
+    "n_base1": 6,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 13,
+    "n_base2": 13,
+    "rise": 0,
+    "n_base1": 7,
+    "to_U_NA": 0
+   }
+  },
+  "C": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 0,
+    "n_base2": 19,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 5,
+    "n_base2": 14,
+    "rise": 0,
+    "n_base1": 6,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 3,
+    "n_base2": 13,
+    "rise": 0,
+    "n_base1": 7,
+    "to_U_NA": 0
+   }
+  },
+  "C2": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 20,
+    "rise": 0,
+    "n_base1": 0,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 1,
+    "n_base2": 19,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 5,
+    "n_base2": 14,
+    "rise": 0,
+    "n_base1": 6,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 3,
+    "n_base2": 13,
+    "rise": 4,
+    "n_base1": 7,
+    "to_U_NA": 0
+   }
+  }
+ },
+ "base_label_changes_mixed_vs_pilot": {
+  "V1": 0,
+  "V2": 1,
+  "T1": 4,
+  "T2": 1
+ },
+ "base_run_to_run_mixed": {
+  "V1": 0,
+  "V2": 0,
+  "T1": 4,
+  "T2": 0
+ }
+}

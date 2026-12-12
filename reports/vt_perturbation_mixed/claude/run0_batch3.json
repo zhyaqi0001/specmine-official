@@ -1,0 +1,346 @@
+{
+ "documents": {
+  "mixed:b764cde814e0a34f": {
+   "V1": {
+    "score": "2",
+    "reason": "Behavioral spec: zero-literal rule and per-call-site scenarios give observable checks (resolve_model(role) called, default values).",
+    "evidence": [
+     "L5: SHALL contain zero hardcoded short-model-name string literals",
+     "L81: returns resolve_model(\"agent_small\")"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Scanned directories, literal list and exemption list are enumerated, so a scan can be defined; scenario inputs are explicit.",
+    "evidence": [
+     "L5: lib/set_orch/, modules/web/set_project_web/, bin/",
+     "L7: exemption list"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Scenarios map each call site to a role, and the requirement states the general rule and exemptions they instantiate.",
+    "evidence": [
+     "L15: Every other call site SHALL read its model via resolve_model(role)",
+     "L73: agent_small default sonnet"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names concrete code files and symbols but links no proposal/design/tasks; targets not inspected.",
+    "evidence": [
+     "L7: DIRECTIVE_DEFAULTS[\"models\"]",
+     "L8: model_config.py"
+    ]
+   }
+  },
+  "mixed:8d32ed3d2ca10cbc": {
+   "V1": {
+    "score": "2",
+    "reason": "Hook names, events, matchers and timeouts are checkable in the generated settings.json.",
+    "evidence": [
+     "L9: contain all 5 memory hooks",
+     "L37: exit 0 without modification"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs (path, existing settings.json state, flag) and expected values are explicit.",
+    "evidence": [
+     "L28: WHEN wt-deploy-hooks called, settings.json contains recall and save",
+     "L43: --no-memory"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Requirements and scenarios are linked; L1-L5 layering maps to hook names in the docs requirement.",
+    "evidence": [
+     "L4: five hooks listed",
+     "L52: L1-L5 mapping"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "MODIFIED delta with no explicit link to base spec or proposal/tasks; mentions docs/developer-memory.md only.",
+    "evidence": [
+     "L1: MODIFIED Requirements",
+     "L51: docs/developer-memory.md"
+    ]
+   }
+  },
+  "mixed:bbf959bb4b514849": {
+   "V1": {
+    "score": "2",
+    "reason": "UI and command outcomes are observable: button states, rows deleted, Ok(()), log lines.",
+    "evidence": [
+     "L31: all session rows SHALL be deleted",
+     "L58: return Ok(()) and log 0 rows removed"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs and conditions defined; copy wording requirement is qualitative but usable.",
+    "evidence": [
+     "L16: copy SHALL make clear permanent and cannot be undone",
+     "L53: log::info! records rows removed"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Scenarios tie to requirements; clearSessionHistory wrapper tied to sessions_clear command.",
+    "evidence": [
+     "L48: clearSessionHistory() wrapper invokes sessions_clear",
+     "L31: clearSessionHistory() invoked"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names code targets (commands.rs, src/lib/ipc/index.ts) but no links to proposal/design/tasks; not inspected.",
+    "evidence": [
+     "L42: commands.rs",
+     "L48: src/lib/ipc/index.ts"
+    ]
+   }
+  },
+  "mixed:7d3227a61788d563": {
+   "V1": {
+    "score": "2",
+    "reason": "HTTP codes, id equality and post-delete GET outcomes are observable.",
+    "evidence": [
+     "L30: API returns HTTP 200",
+     "L68: returns HTTP 404"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Givens/Whens specify inputs, endpoints and auth state sufficiently.",
+    "evidence": [
+     "L28: authenticated user has a custom template",
+     "L36: request processed"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Explicit Traceability section maps proposal elements and design decision to requirements.",
+    "evidence": [
+     "L46: Proposal element -> Requirement",
+     "L48: Design decision 1"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Explicit links to design.md, tasks.md and issue #126; targets not inspected so textual traceability only.",
+    "evidence": [
+     "L3: additive to design.md",
+     "L49: tasks.md",
+     "L11: tracked in #126"
+    ]
+   }
+  },
+  "mixed:568648fb65f72735": {
+   "V1": {
+    "score": "2",
+    "reason": "Grep command with zero matches, npm install exit code and UUID regex give concrete checks.",
+    "evidence": [
+     "L32: grep -r ... returns zero matches",
+     "L47: regex pattern"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Node version, commands, and regex defined; CSPRNG scenario relies on documentation but others are executable.",
+    "evidence": [
+     "L15: Node 25.6.1",
+     "L39: exits with code 0"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirements and scenarios relate by topic, but rationale and scenario mapping rely on design.md not present; no explicit internal links.",
+    "evidence": [
+     "L23: Reason for removal",
+     "L43: Operability scenarios"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "References design.md and named files (transformMonster, spell-helpers.ts, actions.ts) without links to tasks or proposal; not inspected.",
+    "evidence": [
+     "L3: additive to design.md",
+     "L45: transformMonster()"
+    ]
+   }
+  },
+  "mixed:d6552a8ad95539ff": {
+   "V1": {
+    "score": "2",
+    "reason": "Manifest content, command return values and UI states are observable.",
+    "evidence": [
+     "L15: version field equals 1.2.0",
+     "L47: command SHALL return null"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Release tag, manifest fields and settings flag conditions defined; 'or equivalent' wording minor.",
+    "evidence": [
+     "L14: tag v1.2.0",
+     "L84: check_for_updates false"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Requirements link manifest, signing, commands and UI in a coherent flow.",
+    "evidence": [
+     "L62: after check_update returned an available update",
+     "L95: capability for check_update and install_update"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names files (latest.json, tauri.conf.json, capabilities/default.json) but no links to proposal/design/tests; not inspected.",
+    "evidence": [
+     "L5: latest.json",
+     "L95: src-tauri/capabilities/default.json"
+    ]
+   }
+  },
+  "mixed:9084e6448e24b0d6": {
+   "V1": {
+    "score": "2",
+    "reason": "Endpoint response shape, HTTP 200 on failure, gate lists and log lines are observable.",
+    "evidence": [
+     "L21: HTTP 200 with gates [] and warning",
+     "L30: all 8 universal and 5 web gates"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Gates enumerated, profile conditions and retry values defined.",
+    "evidence": [
+     "L34: one of always, cached, scoped",
+     "L42: gate_retry_policy()[\"e2e\"]"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "In/out-of-scope plus requirements and scenarios align; retry policy and defaults link to GateDefinition.",
+    "evidence": [
+     "L2-L5: IN SCOPE",
+     "L31: change_type_defaults"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names code symbols and an existing endpoint but no explicit links to design/tasks; not inspected.",
+    "evidence": [
+     "L9: existing /api/{project}/changes/{name}",
+     "L16: _get_universal_gates()"
+    ]
+   }
+  },
+  "mixed:3af74b199e2e37c0": {
+   "V1": {
+    "score": "2",
+    "reason": "Section visibility, card counts, fields shown and no extra fetches are observable.",
+    "evidence": [
+     "L13: three labelled sections",
+     "L69: no additional fetch"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Fixtures defined with characterType values and counts; default for undefined stated.",
+    "evidence": [
+     "L11: 2 characters, 1 npc, 1 companion",
+     "L41: characterType undefined"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "MODIFIED requirement explicitly references the grouped sections defined above.",
+    "evidence": [
+     "L49: described above",
+     "L55: grouped CharacterMiniSummary cards"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Mentions CharacterMiniSummary component but no links to proposal/design/tasks; not inspected.",
+    "evidence": [
+     "L7: CharacterMiniSummary",
+     "L3: changes to requirements"
+    ]
+   }
+  },
+  "mixed:91f1ddaff56ed211": {
+   "V1": {
+    "score": "2",
+    "reason": "npm install, test runs and npm audit exit code 0 are observable checks.",
+    "evidence": [
+     "L15: installs cleanly",
+     "L37: exits with code 0"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Versions given and audit command defined, but test-run environment (Docker for containers, which suites, command) is unspecified.",
+    "evidence": [
+     "L21: boot the container",
+     "L36: npm audit --audit-level=high"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirement links to CVE rationale only implicitly; scenarios loosely tie to dependency list.",
+    "evidence": [
+     "L9: resolve known HIGH/CRITICAL CVEs",
+     "L37: zero HIGH or CRITICAL"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "No links to proposal/design/tasks; refers to existing test suites without identification.",
+    "evidence": [
+     "L19: existing integration and e2e test suites"
+    ]
+   }
+  },
+  "mixed:80eb5e89a89f4fe6": {
+   "V1": {
+    "score": "2",
+    "reason": "Service registration, error log text, unregister calls and ACTIVE state are observable.",
+    "evidence": [
+     "L26: registerService called",
+     "L36: error logged",
+     "L46: unregister()"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Header format, container versions and inputs specified.",
+    "evidence": [
+     "L15: Pax Exam 4.13.5 with Karaf 4.4.7",
+     "L63: Query-Models header example"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios are attached to the wrong requirements (e.g. duplicate-name scenario under registration, uninstall under duplicates, Karaf under unregister), making requirement-scenario mapping materially ambiguous.",
+    "evidence": [
+     "L33: Duplicate model name scenario under L29 requirement",
+     "L43: Bundle uninstall under duplicates requirement",
+     "L53: Bundle loads in Karaf under unregister requirement"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Architecture section names modules and file paths (QueryModelBundleTracker, osgi-itest) tied to requirements; targets not inspected.",
+    "evidence": [
+     "L10: QueryModelBundleTracker path",
+     "L15: osgi-itest module"
+    ]
+   }
+  }
+ }
+}

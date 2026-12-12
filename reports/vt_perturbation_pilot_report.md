@@ -24,7 +24,7 @@ The earlier repeatability study showed that raters agree when the same text is s
 | `C2` | neutral control: order of requirement blocks reversed inside each `##` section (for one seed, `d8f31009…`, no reordering was possible, so `C2` equals `base` for it) | no change |
 
 - **Rating**: the same frozen v0.3 prompt header and rubric as in the 400-file study, with the same wrapper text as in that study. Each condition is one batch of 10 documents, so no batch contains two versions of a seed. Document IDs are opaque hashes. Each batch was scored by two fresh-context subagents (run 0, run 1) of `claude-sonnet-5-5` (session model inherited; reasoning effort not set or recorded; tools not technically disabled). 11 batches × 2 runs = 22 raters. GPT was not used in this pilot.
-- **Outputs**: `reports/vt_perturbation_pilot/` (seeds, variants, `input/` prompts, `manifest.json`, `claude/` raw ratings, `summary.json`). Code: `scripts/vt_perturb_build.py`, `scripts/vt_perturb_analysis.py`.
+- **Outputs**: `reports/vt_perturbation_pilot/` (seeds, variants, `input/` prompts, `manifest.json`, `claude/` raw ratings, `summary.json`) and, for the mixed-batch repeat described below, `reports/vt_perturbation_mixed/`. Code: `scripts/vt_perturb_build.py`, `scripts/vt_perturb_analysis.py`, `scripts/vt_perturb_mixed_build.py`, `scripts/vt_perturb_mixed_analysis.py`.
 - **Execution notes**: three round-1 files (`run0_batch0`, `run0_batch5`, `run1_batch4`) omitted one document and were re-scored by new raters with the same wrapper; scores were not inspected before re-running. Several raters' own document counts were wrong although their files were complete. `run0_batch10` stored scores as numbers instead of strings; they were normalised to strings at load time and the file was left unedited. No rating was edited.
 
 ## Metric
@@ -58,23 +58,51 @@ Cells show drops / cells with base 2, and rises / cells with base 1. `*` marks t
 - **T1 (internal traceability)** is not distinguishable from the controls: 7/14 (`T1`) and 9/14 (`T1s`) versus 5/14 under both neutral controls. T1 drops occur mostly in three seeds without a Traceability section (`120fc476…`, `8ac1cfc5…`, `e36dc987…`), whose T1 fell to 1 in almost every non-`T2` condition, including both neutral edits. Among seeds with a Traceability section, `5012f58e…` and `d8f31009…` kept T1 = 2 under every T1 edit, including `T1s` where the section was removed; `2e51bcbd…` fell once (`T1s`, run 1) and `ecedfd1f…` fell in `T1` (run 0) and `T1s` (both runs). For most of these seeds the raters appear to credit the Traceability section itself, or the overall structure, without checking whether scenarios sit under the right requirement, and removing it did not reliably lower T1. This describes how T1 was scored on these seeds; it is not evidence about how T1 would respond to real link loss in general.
 - **Unexplained T1/T2 rises**: under `T2`, T1 rose from 1 to 2 in 6/6 base-1 cells (three seeds, both runs), although removing links was expected to lower or not change T1. T2 rose from 1 to 2 in 7/7 base-1 cells under `T1s`, 5/7 under `T1`, and 4/7 under `C2` but 0/7 under `C`. These changes are large and not tied to any intended edit.
 
+## Mixed-batch repeat (removes the condition/batch confound)
+
+In the first design each condition occupied its own batch, so condition and batch context were confounded. The repeat uses a reduced set of conditions (`base`, `T1s`, `T2`, `C`, `C2`; V1 and V2 were not repeated) on the same seeds and the same variant texts. Each batch holds 10 documents: each of the five conditions for two different seeds, so every seed appears once per batch and its five versions fall in five different batches. The assignment differs between run 0 and run 1, and documents are ordered by an opaque hash. 5 batches × 2 runs = 10 fresh raters (same model, wrapper and settings as above, plus one added sentence asking for scores as JSON strings). `run1_batch4` omitted one document and was re-scored by a new rater; the rater's own document count was wrong, but its file was complete. No rating was edited.
+
+Drops are against the same-run base score of the same seed (base 2 only); rises where the base was 1. Mixed batches, then the earlier single-condition batches for the same conditions and texts:
+
+| Cond | Batches | V1 drop | V2 drop | T1 drop | T1 rise | T2 drop | T2 rise |
+|---|---|---:|---:|---:|---:|---:|---:|
+| T1s | mixed | 0/20 | 0/20 | *13/16 | 0/4 | 8/14 | 4/6 |
+| T1s | single | 1/20 | 2/19 | *9/14 | 0/6 | 4/13 | 7/7 |
+| T2 | mixed | 1/20 | 4/20 | 6/16 | 1/4 | *13/14 | 1/6 |
+| T2 | single | 1/20 | 5/19 | 0/14 | 6/6 | *13/13 | 0/7 |
+| C | mixed | 0/20 | 0/20 | 2/16 | 1/4 | 2/14 | 1/6 |
+| C | single | 0/20 | 0/19 | 5/14 | 0/6 | 3/13 | 0/7 |
+| C2 | mixed | 0/20 | 0/20 | 1/16 | 4/4 | 4/14 | 3/6 |
+| C2 | single | 0/20 | 1/19 | 5/14 | 0/6 | 3/13 | 4/7 |
+
+Batch context moved scores for identical text. Comparing the same document text scored in a mixed batch and in the single-condition batch of the same run, labels changed for T1 in 4 of 20 `base` cells and in 6/20 (`C`), 9/20 (`T2`) and 10/20 (`C2`) cells of the other conditions; changes for V1 and V2 were 0–2 of 20 and for T2 were 1–6 of 20. In the mixed layout, `base` T1 also differed between run 0 and run 1 for 4 of 10 seeds (0 of 10 in the single-condition layout), although the text was identical, because the other documents in the batch differed.
+
+What changed relative to the first design:
+
+- **T1 becomes sensitive and specific.** `T1s` lowered T1 in 13/16 cells, whereas the neutral controls lowered it in 2/16 and 1/16. The earlier statement that T1 could not be separated from neutral edits was largely produced by batch context (control drops were 5/14 then).
+- **T2 stays sensitive**: 13/14 drops against 2/14 and 4/14 under the controls.
+- **The unexplained rises mostly vanish**: under `T2`, T1 rose in 1/4 base-1 cells (6/6 before); `C` and `C2` no longer disagree about T2 as strongly.
+- **Off-target effects remain.** `T2` lowered T1 in 6/16 cells and V2 in 4/20, and `T1s` lowered T2 in 8/14 cells. Both edits remove the Traceability section, which carries links to proposal, design and tasks as well as requirement mapping, so neither edit isolates a single item.
+
 ## Interpretation
 
-1. **V1 and V2 behave as the rubric intends** for the edits tried (clear drops, no reaction to neutral edits). V1 lacks gradation here and V2 is only partly sensitive.
-2. **T2 detects gross link removal but not partial removal; T1 is not separable from neutral edits.** For T1 this is the main negative finding of the pilot. It fits the earlier 400-file results, where T1 had the lowest Claude run-to-run kappa (0.588) and a near-zero Claude–GPT kappa, although exact agreement on T1 was moderate to high.
-3. **Repeatability on identical text overstates robustness.** Identical text was scored almost identically twice (2/40 changes), yet neutral edits changed T1 in 5/14 and T2 in 3/13 cells, and T2/T1 scores shifted in unexpected directions. Score variation here comes more from the text and its presentation (or from batch context, below) than from run-to-run sampling.
+1. **V1 and V2 behave as the rubric intends** for the edits tried (single-condition batches only): clear drops and no reaction to neutral edits. V1 lacks gradation here (half-strength equals full strength) and V2 is only partly sensitive (two seeds never reacted).
+2. **T2 detects gross link removal in both designs** (13/13 and 13/14 drops, 2/14–4/14 under neutral edits) but not partial removal (`T2l`, single-condition batches only, 3/13, the same as the controls).
+3. **T1 detects the combined edit (scenarios mis-assigned and Traceability removed) when batch context is controlled** (13/16 against 1–2/16 for controls). This pilot cannot say whether the drop comes from the mis-assigned scenarios or from deleting the Traceability section the raters credit: the scenario-only edit (`T1`) was not repeated in mixed batches, and in single-condition batches it was not separable from the controls.
+4. **Scores depend on the other documents in the batch, especially for T1.** Identical text changed T1 in 4/20 cells and `base` T1 differed between runs in 4/10 seeds once the batch composition differed, while identical text in an identical batch layout was scored almost identically (2/40 changes). Repeatability under a fixed layout therefore overstates robustness to how documents are grouped. For practical use this argues for scoring each document with a fixed protocol (for example one document per call, or a fixed calibration set in every batch) if T1 comparisons across batches matter.
 
 ## Limitations
 
-- **Condition and batch are confounded.** Each condition was scored in its own batch, so a condition effect cannot be separated from a batch-context effect (for example, raters judging T1/T2 relative to the other nine documents in the batch). The unexplained rises above and the different T2 behaviour of `C` and `C2` are consistent with such an effect but do not prove it. A repeat with mixed batches (each batch holding different conditions across different seeds, rotated between runs) is needed before drawing firm conclusions about T1 and T2.
-- Ten seeds from four repositories, English only, OpenSpec only, selected because earlier ratings were all 2. The seeds were chosen on a noisy outcome, so base scores are likely to be favourable and some of them (T1 in three seeds) appear fragile.
-- Perturbations were written by me and are not guaranteed to change only the intended item; the V1 and T2 edits visibly affected other items. Neutral controls were only structural (ordering, bullet style); no paraphrase or translation control was run. A reordering may legitimately matter for "navigation" in the traceability anchor, so the controls are not guaranteed to be neutral for T1/T2.
-- One model (Claude Sonnet 5.5), two runs; no human or reference scores, so correctness of the scores is not assessed. Evidence strings in the rater outputs were not audited; in the 400-file study many were paraphrases.
-- Counts are descriptive; cells are not independent and there are no confidence intervals.
+- Ten seeds from four repositories, English only, OpenSpec only, selected because earlier ratings were all 2. The seeds were chosen on a noisy outcome, so base scores are likely favourable; some T1 base scores are fragile (4 of 20 base cells scored 1 in the mixed layout).
+- The mixed-batch repeat covers only five conditions; V1/V2 and the light versions (`V1l`, `V2l`, `T2l`) rest on single-condition batches that were confounded with batch context. V1 and V2 results should be repeated in mixed batches before being relied on.
+- Perturbations were written by me and do not isolate single items: the V1 edit also lowered V2 (17/19), and the `T1s` and `T2` edits both remove the Traceability section and affect each other's items. Controls were structural only (ordering, bullet style); no paraphrase or translation control was run, and reordering may legitimately matter for "navigation" in the traceability anchor.
+- One document (`ecedfd1f…`) was omitted by raters in four of the output files and required re-scoring; the reason was not investigated, and omissions by position or content could bias which documents get scored.
+- One model (Claude Sonnet 5.5), two runs; no human or reference scores, so correctness of the scores is not assessed. Evidence strings were not audited; in the 400-file study many were paraphrases.
+- Counts are descriptive; cells are not independent (two runs of the same texts, seeds from the same repositories) and there are no confidence intervals.
 
 ## Suggested next steps
 
-1. Repeat with mixed batches to remove the condition/batch confound, using the same seeds and a Latin-square assignment of conditions to batches.
-2. Add paraphrase and translation controls, and a T1 edit that breaks links without touching headings (for example, rewriting requirement names so scenarios no longer match them).
-3. Investigate the two V2 seeds that did not respond, and the three seeds whose T1 flips under any edit.
-4. Add seeds with mid-range base scores (1) and Spec Kit documents, and, if the second model becomes available, repeat the same design with it.
+1. Repeat V1, V2 and the light versions, and the scenario-only `T1` edit, in mixed batches.
+2. Add a T1 edit that breaks links without touching the Traceability section (for example renaming requirements so scenarios no longer match them), and paraphrase and translation controls.
+3. Investigate the two V2 seeds that did not respond and the omitted-document pattern.
+4. Add seeds with mid-range base scores and Spec Kit documents; if a second model becomes available, repeat the same mixed design with it.
