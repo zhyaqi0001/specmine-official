@@ -1,0 +1,62 @@
+{"documents": {
+"mixed2:65689fbcab5f8ff5": {
+"V1": {"score": "2", "reason": "Behavioral spec delta; each requirement has GIVEN/WHEN/THEN outcomes that are directly observable (file overwritten, created, byte-identical, not deleted, specific INFO log text).", "evidence": ["L52: byte-identical before and after the run", "L58: file still exists on disk", "L82: INFO log line records synced ui primitive ..."]},
+"V2": {"score": "2", "reason": "Inputs (v0-export vs src paths, YAML knob, CLI flag), precedence and defaults are defined; the gate downgrade is delegated to another spec delta explicitly.", "evidence": ["L17: flag MUST take precedence over sync_ui: true", "L28: default true; gate behavior specified in design-fidelity-gate delta", "L88: mtime unchanged for identical file"]},
+"T1": {"score": "1", "reason": "Scenarios are grouped under each requirement but there are no explicit links to rationale, decisions or tasks; connections rely on heading structure only.", "evidence": ["L3: requirement headings only", "L28: single pointer to another spec delta"]},
+"T2": {"score": "1", "reason": "One explicit pointer to the design-fidelity-gate spec delta (target not inspected); no links to proposal, design or tasks.", "evidence": ["L28: specified in the design-fidelity-gate spec delta"]}
+},
+"mixed2:851fbf272e639ea2": {
+"V1": {"score": "2", "reason": "Behavioral config spec; each requirement has WHEN/THEN checks on the Sequelize instance and env variables that can be inspected.", "evidence": ["L12: SHALL use DATABASE_URL as connection string", "L41: pool.max SHALL be 5 and pool.min SHALL be 0"]},
+"V2": {"score": "2", "reason": "Env var names, default values, dialect and pool values are given concretely; evaluation by inspecting config/env is clear.", "evidence": ["L20: defaults localhost, 5432, proyecto_escuela, postgres", "L27: DB_PASSWORD SHALL be root"]},
+"T1": {"score": "1", "reason": "Scenarios sit under requirements but no explicit links to rationale, decisions or tasks.", "evidence": ["L7: requirement/scenario headings only"]},
+"T2": {"score": "1", "reason": "Names implementation targets (config/database.js, backend/.env) but no links to companion specs, tests or code verified; targets not inspected.", "evidence": ["L8: config/database.js", "L23: backend/.env"]}
+},
+"mixed2:34ac7f17223736d8": {
+"V1": {"score": "2", "reason": "ci-gate success/failure conditions per upstream job conclusions are observable, including docs-only skip and branch protection outcomes.", "evidence": ["L7: succeeds when upstream passed or skipped, fails on failure or cancelled", "L31: only ci-gate appears as required check"]},
+"V2": {"score": "2", "reason": "Upstream job names, exact conditional expression and a 30-second threshold are given; reliability scenario is somewhat aspirational but supported by a structural check.", "evidence": ["L24: contains(needs.*.result, 'failure') || ...", "L75: completes within 30 seconds"]},
+"T1": {"score": "2", "reason": "Removal reason links to ci-gate aggregation; NFAC security item cross-references functional scenarios; modified/removed requirements tie to the added gate.", "evidence": ["L57: Reason for removal: ci-gate aggregates", "L79: See functional scenarios above"]},
+"T2": {"score": "1", "reason": "Line 3 reference is broken (changes to requirements and . with no target); no links to design, tasks or workflow files.", "evidence": ["L3: This document details *changes* to requirements and ."]}
+},
+"mixed2:d1b47f8535d49081": {
+"V1": {"score": "2", "reason": "Dependency upgrade requirement has observable checks: clean npm install, integration suite passes, npm audit exit code 0.", "evidence": ["L15: install cleanly without peer conflicts", "L43: exits with code 0"]},
+"V2": {"score": "2", "reason": "Exact versions, commands and audit level are specified.", "evidence": ["L9: @testcontainers/mongodb ^12.0.1 and ts-jest ^29.4.11", "L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section links proposal, design decision and tasks to the requirement.", "evidence": ["L29: Proposal element -> ... -> MODIFIED Test Dependency Baseline", "L31: Requirement -> Task(s)"]},
+"T2": {"score": "2", "reason": "Explicit link to design.md and named tasks/proposal elements; targets not inspected so only textual traceability.", "evidence": ["L3: [design.md](../../design.md)", "L31: Task(s): Update package.json, ..."]}
+},
+"mixed2:d4b7d70f53e121cd": {
+"V1": {"score": "2", "reason": "Sort, search and empty-state outcomes are observable with concrete example data and API response arrays.", "evidence": ["L54: response array ordered as listed", "L36: no additional API calls observed"]},
+"V2": {"score": "2", "reason": "Collation locale and strength, example inputs and endpoint are defined; empty-state message is only an example but not outcome-critical.", "evidence": ["L7: collation({ locale: 'en', strength: 2 })", "L52: example insertion-order names"]},
+"T1": {"score": "1", "reason": "Search scenarios are placed under the sort requirement while the sort check is under NFAC Performance, so scenario-to-requirement connections are partly misaligned; no traceability section.", "evidence": ["L5-L9: sort requirement followed by search scenarios", "L50: sort scenario under Performance"]},
+"T2": {"score": "2", "reason": "Explicit link to the design.md of the change and pointer to the campaign-catalog-copy spec for copy security; targets not inspected.", "evidence": ["L3: link to design.md", "L64: specs/campaign-catalog-copy/spec.md"]}
+},
+"mixed2:9cb181f4e8da4f35": {
+"V1": {"score": "2", "reason": "Persisted order, active chapter identity and no duplicate/dropped chapters are observable with concrete stored data.", "evidence": ["L22: database stores chapters as [...] with order values", "L37: exactly N chapters, unique order in [0, N-1]"]},
+"V2": {"score": "2", "reason": "Concrete example inputs and expected stored values; renormalization rule stated.", "evidence": ["L7: order values renormalized to 0-based contiguous integers", "L20: example chapters with order"]},
+"T1": {"score": "2", "reason": "Traceability section ties proposal element, design decision 4 and task to the requirement.", "evidence": ["L26-L28: Proposal, Design decision 4, Task"]},
+"T2": {"score": "2", "reason": "Explicit link to design.md and a named Playwright task; targets not inspected.", "evidence": ["L3: design.md link", "L28: Task: Add Playwright E2E test"]}
+},
+"mixed2:4b800e24f1badc2b": {
+"V1": {"score": "2", "reason": "Handle presence, disabled state and removed buttons are DOM-observable via data-testid and attributes.", "evidence": ["L13: data-testid=\"drag-handle-{index}\" visible", "L25: move-up/move-down elements no longer exist in the DOM"]},
+"V2": {"score": "2", "reason": "Test ids, accepted disabling mechanisms and the source of accessible roles (@dnd-kit attributes) are specified.", "evidence": ["L19: pointer-events-none, tabindex=\"-1\", or aria-disabled", "L41: role and aria-roledescription via @dnd-kit"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal element, design decision 3 and task to the requirement; removal reason tied to the handle.", "evidence": ["L29-L31: Proposal, Design decision 3, Task", "L25: Replaced by drag handle"]},
+"T2": {"score": "2", "reason": "Explicit link to design.md and named task; targets not inspected.", "evidence": ["L3: design.md link", "L31: Task: Add drag handle and remove buttons"]}
+},
+"mixed2:26bc42811bc3afbf": {
+"V1": {"score": "2", "reason": "Gate behavior, log events, GateResult markers, rerun counts and retry-count effects are all observable in scenarios.", "evidence": ["L24: INFO log e2e_deps_drift_detected with fields", "L76: GateResult.output prefixed with [self-heal: installed dotenv]", "L104: no third install attempt"]},
+"V2": {"score": "2", "reason": "Marker files, mtime comparison, 120-second timeout, regex and package lookup are defined; minor tension on first-path-segment wording (L60) versus scoped-name scenario (L96) does not change evaluation inputs materially.", "evidence": ["L18: Install timeout SHALL be 120 seconds", "L60: Cannot find module regex and declared dependency rule", "L96: full scoped name used for lookup"]},
+"T1": {"score": "2", "reason": "In/out-of-scope lists map to requirements and scenarios; forensics requirement refers back to the self-heal events and marker defined earlier.", "evidence": ["L2-L5: IN SCOPE items", "L113: marker defined in self-heal requirement"]},
+"T2": {"score": "1", "reason": "References code concepts (execute_e2e_gate, GateResult, verify_retry_count, set-run-logs) without links to design, tasks or code; targets not inspected.", "evidence": ["L18: execute_e2e_gate", "L11: verify_retry_count flow"]}
+},
+"mixed2:4328ec4fed8cb6e4": {
+"V1": {"score": "2", "reason": "Context contents, counts, null chapter, soft-delete exclusion, interface export and error state are observable with concrete data.", "evidence": ["L17: parties length 3 and allMembers length 9", "L45: characters does not include soft-deleted", "L100: error non-null string, context null"]},
+"V2": {"score": "2", "reason": "Concrete inputs and verification method (Promise.all ordering in test, TypeScript compilation) are stated; the Performance title mentions latency but criterion is structural and stated.", "evidence": ["L60: verified via Promise.all ordering in test", "L71: TypeScript compilation succeeds"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements, design decisions and tasks to specific requirements.", "evidence": ["L79: Proposal element -> Requirement", "L82: Decision 2 (parallel fetch) -> parallel requirement"]},
+"T2": {"score": "2", "reason": "Explicit references to design.md decisions, tasks.md task group A, and issue #212; targets not inspected.", "evidence": ["L3: design.md", "L84: Task group A in tasks.md", "L79: fixing #212"]}
+},
+"mixed2:f8812a878d8b529b": {
+"V1": {"score": "2", "reason": "Copy outcomes are observable: status codes, member record fields, rollback call and no leftover documents.", "evidence": ["L16: campaignMembers record with role dm status active", "L32-L33: deleteCampaign called; no campaign remains"]},
+"V2": {"score": "2", "reason": "Endpoint, mocked failure condition, status codes and record shape are specified; auth rejection delegated to middleware.", "evidence": ["L13: POST /api/campaigns/global/<templateId>/copy", "L51: 401 by withAuthAndParams middleware"]},
+"T1": {"score": "1", "reason": "NFAC reliability explicitly cross-references the rollback scenario, but there is no traceability section tying requirements to proposal, design or tasks.", "evidence": ["L47: as specified in the functional Scenario: Member insert failure"]},
+"T2": {"score": "2", "reason": "Explicit link to design.md and named middleware/storage functions; targets not inspected.", "evidence": ["L3: design.md link", "L51: withAuthAndParams middleware"]}
+}
+}}

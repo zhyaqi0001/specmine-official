@@ -1,0 +1,62 @@
+{"documents": {
+"mixed2:12c6bbd6ecbe7355": {
+"V1": {"score": "2", "reason": "Role: behavioral spec (modified requirements) for catalog sorting and search. Scenarios give concrete inputs and expected outputs.", "evidence": ["L11-13: sorted order example", "L27-29: 'rim' filters to one template", "L60: no additional API calls observed"]},
+"V2": {"score": "2", "reason": "Sort collation, case-insensitive contains matching and the API endpoint are defined; empty-state wording is given as an example only, which has minor impact.", "evidence": ["L7: sort and collation spec", "L23: case-insensitive contains", "L42: empty-state message e.g."]},
+"T1": {"score": "1", "reason": "No traceability section; scenarios sit under their requirements but there are no links to rationale, design or tasks. Line 3 is truncated ('and .').", "evidence": ["L3: 'changes to requirements and .'", "L64: 'covered elsewhere' without a pointer"]},
+"T2": {"score": "1", "reason": "No identifiable links to design, tasks or tests. The only reference is a vague 'elsewhere' for copy-action security.", "evidence": ["L64: 'The copy action security is covered elsewhere.'"]}
+},
+"mixed2:2e564789611e37ea": {
+"V1": {"score": "2", "reason": "Role: delta behavioral spec for the drag handle. Handle presence, data-testid, removal of move buttons and disabled-during-save are observable in the DOM.", "evidence": ["L19: testids no longer exist in DOM", "L29: data-testid=drag-handle-{index} visible", "L35: non-interactive during save"]},
+"V2": {"score": "2", "reason": "Conditions are sufficiently defined (selectors, save-in-progress state, accepted disabling mechanisms). Screen-reader announcement depends on the @dnd-kit attributes, which is acceptable.", "evidence": ["L13: role and aria-roledescription from @dnd-kit", "L35: pointer-events-none / tabindex -1 / aria-disabled"]},
+"T1": {"score": "1", "reason": "The removal reason links the removed buttons to the handle replacement, but there is no traceability section tying the requirements to proposal, tasks or acceptance.", "evidence": ["L19: 'Replaced by drag handle'"]},
+"T2": {"score": "2", "reason": "Explicit link to design.md identifies a companion target. It was not inspected, so this establishes textual traceability only.", "evidence": ["L3: link to ../../design.md"]}
+},
+"mixed2:c221ef2bafd2a3c2": {
+"V1": {"score": "2", "reason": "Role: delta behavioral spec for persisted chapter order. Scenarios give concrete stored order values and reload and badge outcomes.", "evidence": ["L13: stored chapters with order 0,1,2", "L25: ACTIVE badge persists", "L41: exactly N chapters, unique order in [0,N-1]"]},
+"V2": {"score": "2", "reason": "Initial state, actions and expected database state are specified; renormalization to 0-based contiguous integers is defined.", "evidence": ["L7: 0-based contiguous renormalization", "L11-13: concrete data"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal element, design decision 4 and the task to the requirement.", "evidence": ["L29-31: traceability links"]},
+"T2": {"score": "2", "reason": "Explicit links to design.md, a design decision and a named Playwright task. Targets were not inspected.", "evidence": ["L3: design.md link", "L30: Design decision 4", "L31: Task: Playwright E2E test"]}
+},
+"mixed2:dd7be73c5af18268": {
+"V1": {"score": "2", "reason": "Role: behavioral spec for copying a campaign. Status codes, member record fields and rollback outcomes are observable.", "evidence": ["L14-16: 201, GET 200, member record fields", "L31-33: 500, deleteCampaign called, no campaign remains"]},
+"V2": {"score": "2", "reason": "Preconditions, endpoint and fault injection (addMember throws) are defined. Success and failure paths are checkable.", "evidence": ["L28-29: saveCampaign succeeds, addMember throws", "L51: 401 by middleware"]},
+"T1": {"score": "2", "reason": "The NFAC reliability requirement explicitly cross-references the functional rollback scenario, and security points to the auth middleware.", "evidence": ["L47: 'as specified in the functional Scenario: Member insert failure'"]},
+"T2": {"score": "1", "reason": "No links to design, proposal or tasks. Only an implicit reference to the withAuthAndParams middleware and storage methods.", "evidence": ["L3: no companion link", "L51: withAuthAndParams"]}
+},
+"mixed2:43589aea42a553f6": {
+"V1": {"score": "2", "reason": "Role: delta spec for the test dependency baseline. Outcomes are observable: clean npm install, test suite passes, npm audit exit code 0.", "evidence": ["L15: installs cleanly", "L21: container boots, tests run, teardown without regressions", "L43: exit code 0"]},
+"V2": {"score": "2", "reason": "Versions, command and audit level are specified. 'Existing' suites are identified by the repo's test runner.", "evidence": ["L9: versions", "L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal, design decision and tasks to the requirement.", "evidence": ["L29-31"]},
+"T2": {"score": "2", "reason": "Explicit design.md link and named task steps. Targets were not inspected.", "evidence": ["L3: design.md link", "L31: tasks"]}
+},
+"mixed2:9bcab7ea59f1039b": {
+"V1": {"score": "2", "reason": "Role: behavioral spec for fetchCampaignContext. Scenarios define concrete inputs and outputs such as counts, null chapter, and error state.", "evidence": ["L62: parties length 3, allMembers length 9", "L46: context.chapter === null", "L103: error non-null, context null"]},
+"V2": {"score": "2", "reason": "Mocked fetches, data and verification method (Promise.all ordering in test) are specified. 'Acceptable latency' scenario is judged by the single Promise.all structure rather than a numeric threshold, which is workable.", "evidence": ["L13: verified via Promise.all ordering", "L111: no serial awaits"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements, design decisions 1-3 and a task group to requirements.", "evidence": ["L88-93"]},
+"T2": {"score": "2", "reason": "Explicit links to design decisions and tasks.md Task group A, plus named files. Targets were not inspected.", "evidence": ["L3: design.md", "L93: Task group A in tasks.md"]}
+},
+"mixed2:ea323ed4ae127b2d": {
+"V1": {"score": "2", "reason": "Role: delta spec for the ci-gate job and branch protection. Gate success/failure for the pass, fail and skipped cases is observable, along with the merge-blocking behavior.", "evidence": ["L17: ci-gate fails", "L22: docs-only success", "L43: merge blocked"]},
+"V2": {"score": "2", "reason": "The evaluation expression, upstream job list and 30s limit are given.", "evidence": ["L16: contains() expression", "L25: upstream job list", "L75: 30 seconds"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decision 5 and tasks to requirements.", "evidence": ["L55-59"]},
+"T2": {"score": "2", "reason": "Explicit design.md link and named tasks. Targets were not inspected.", "evidence": ["L3: design.md path", "L58-59: tasks"]}
+},
+"mixed2:6712b4fefa649d81": {
+"V1": {"score": "2", "reason": "Role: behavioral spec for dependency-drift and self-heal in the e2e gate. Log events, fields, GateResult markers and install and rerun counts are observable.", "evidence": ["L56-57: log events and fields", "L99: output prefix", "L73: no third install"]},
+"V2": {"score": "2", "reason": "Marker files, mtime comparison, 120s timeout, regex and package-name extraction are defined. Boundary 'at or after' is explicit.", "evidence": ["L18: marker files, 120 seconds", "L60: regex and declared key rule", "L46: mtime at or after"]},
+"T1": {"score": "2", "reason": "Scope sections bound the requirements and scenarios are tied to requirement clauses. Out-of-scope items point to the existing functions that continue to operate.", "evidence": ["L1-13: in/out scope", "L72: pre-gate install does not count"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or tests. Only implicit references to code names (profile.detect_dep_install_command, set-run-logs, verify_retry_count).", "evidence": ["L10: _reinstall_deps_if_needed, _post_merge_deps_install", "L124: set-run-logs"]}
+},
+"mixed2:554a5c0aea8ec668": {
+"V1": {"score": "2", "reason": "Role: behavioral/config spec for the DB connection. Each scenario names an inspectable config value or an environment condition and its outcome.", "evidence": ["L26: pool.max 5, pool.min 0", "L33: DATABASE_URL used", "L41: defaults"]},
+"V2": {"score": "2", "reason": "Environment variable names, defaults and fallback order are given. The credentials check is deterministic.", "evidence": ["L37: individual vars", "L41: defaults"]},
+"T1": {"score": "1", "reason": "Scenarios are misplaced relative to their requirements (e.g. the dialect scenario sits under 'Development credentials', pool scenario under 'Database dialect'), so the requirement-to-scenario mapping must be inferred.", "evidence": ["L14-19: credentials requirement followed by dialect scenario", "L21-26: dialect requirement followed by pool scenario"]},
+"T2": {"score": "1", "reason": "No links to design, tasks or tests; only named files (config/database.js, backend/.env).", "evidence": ["L8: config/database.js", "L12: backend/.env"]}
+},
+"mixed2:317c9228b542e600": {
+"V1": {"score": "2", "reason": "Role: delta behavioral spec for the UI primitive sync. File created, overwritten, unchanged (mtime), preserved or skipped outcomes and log lines are observable.", "evidence": ["L12-13: overwritten and INFO log", "L19: mtime unchanged", "L51: byte-identical"]},
+"V2": {"score": "2", "reason": "Comparison criterion (bytes differ), config knob and default, CLI precedence and log formats are defined.", "evidence": ["L5: bytes differ", "L61: default true", "L78: flag precedence"]},
+"T1": {"score": "2", "reason": "Requirements, scenarios and the opt-out/CLI relationship are explicitly connected, including the flag-over-YAML precedence.", "evidence": ["L61: opt-out", "L78: precedence over YAML"]},
+"T2": {"score": "2", "reason": "Explicitly delegates the ui-primitive-skew behavior to the design-fidelity-gate spec delta. Target not inspected.", "evidence": ["L61: 'specified in the design-fidelity-gate spec delta'"]}
+}
+}}

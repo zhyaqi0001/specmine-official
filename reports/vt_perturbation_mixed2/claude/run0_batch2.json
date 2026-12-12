@@ -1,0 +1,62 @@
+{"documents": {
+"mixed2:ce03c9d6f6a31244": {
+"V1": {"score": "2", "reason": "Behavioral spec for catalog sort and search; scenarios give concrete observable outcomes (ordered array, empty array, filtered cards).", "evidence": ["L17: response array is ordered", "L37: only Rime of the Frostmaiden is rendered"]},
+"V2": {"score": "2", "reason": "Collation locale/strength, case-insensitive match, and the no-network-call check are defined with concrete inputs.", "evidence": ["L7: collation({ locale: 'en', strength: 2 })", "L63: no additional API calls observed"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section maps proposal elements and design decisions to requirements and tasks.", "evidence": ["L49: Proposal element -> Requirement", "L53: Requirement -> Task"]},
+"T2": {"score": "2", "reason": "Links to design.md and campaign-catalog-copy spec are present with identifiable targets; targets were not inspected.", "evidence": ["L3: link to design.md", "L67: campaign-catalog-copy/spec.md"]}
+},
+"mixed2:aefabd1b58e2f9f4": {
+"V1": {"score": "2", "reason": "Persisted order and ACTIVE badge outcomes are directly observable with concrete data.", "evidence": ["L13: database stores chapters as [...]", "L35: exactly N chapters, unique order"]},
+"V2": {"score": "2", "reason": "Inputs and expected stored values are explicit; the order range is defined.", "evidence": ["L12: drags The Inn to position 0", "L35: order in [0, N-1]"]},
+"T1": {"score": "1", "reason": "Scenarios follow from the requirement but there is no traceability to proposal or design decisions within the document.", "evidence": ["L7: requirement statement", "L3: no design reference"]},
+"T2": {"score": "1", "reason": "Document says it details changes but names no companion proposal, design or tasks; relationships are implicit.", "evidence": ["L3: This document details changes to requirements."]}
+},
+"mixed2:5e73330b642a1596": {
+"V1": {"score": "2", "reason": "Behavior-specific log events, markers and gate outcomes make satisfaction and violation observable.", "evidence": ["L24: e2e_deps_drift_detected log fields", "L76: output prefixed with [self-heal: installed dotenv]"]},
+"V2": {"score": "2", "reason": "Marker files, 120 s timeout, regex, scoped-name lookup and at-most-once rule are defined.", "evidence": ["L18: Install timeout SHALL be 120 seconds", "L60: regex Cannot find module"]},
+"T1": {"score": "2", "reason": "Scope sections tie to requirements; scenarios reference the requirement terms and each other (pre-gate vs self-heal).", "evidence": ["L11: out-of-scope rerun limit", "L103: pre-gate install does not count as self-heal"]},
+"T2": {"score": "2", "reason": "Names concrete companion code artifacts (execute_e2e_gate, _reinstall_deps_if_needed, set-run-logs) as relationships; not inspected.", "evidence": ["L10: _reinstall_deps_if_needed, _post_merge_deps_install", "L117: set-run-logs"]}
+},
+"mixed2:820759c668d367af": {
+"V1": {"score": "2", "reason": "ci-gate success/failure conditions per upstream job results are clearly observable.", "evidence": ["L13: ci-gate completes with success", "L25: ci-gate fails, blocking merge"]},
+"V2": {"score": "2", "reason": "Expression for evaluation and a 30 second time bound are given; upstream jobs are listed.", "evidence": ["L24: contains(needs.*.result, 'failure')", "L83: completes within 30 seconds"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal, design decision and tasks to requirements.", "evidence": ["L61: Proposal element -> Requirement", "L64: Requirement -> Task"]},
+"T2": {"score": "2", "reason": "References design.md and named tasks/workflow file; targets identifiable but not inspected.", "evidence": ["L3: design.md", "L64: Task: Add ci-gate job to build-test.yml"]}
+},
+"mixed2:381bbfa169444a2b": {
+"V1": {"score": "2", "reason": "Copy endpoint outcomes (201/404/500, rollback, member record) are observable.", "evidence": ["L13: response status is 500", "L30: campaignMembers contains record"]},
+"V2": {"score": "2", "reason": "Concrete endpoints, status codes, record fields and failure injection conditions are given.", "evidence": ["L11: storage.addMember throws", "L30: role 'dm', status 'active'"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal, design decision and task to the requirement; NFAC refers to functional scenario.", "evidence": ["L42: Proposal element -> Requirement", "L50: as specified in functional scenario"]},
+"T2": {"score": "2", "reason": "Links to design.md and middleware withAuthAndParams; targets identifiable, not inspected.", "evidence": ["L3: design.md link", "L54: withAuthAndParams middleware"]}
+},
+"mixed2:f53946b0163c943a": {
+"V1": {"score": "2", "reason": "Each requirement has concrete scenarios with checkable return values and error state.", "evidence": ["L19: context.allMembers has length 9", "L102: error non-null and context remains null"]},
+"V2": {"score": "2", "reason": "Inputs and mocks are specified; parallelism is judged via Promise.all ordering in test and loading transition.", "evidence": ["L68: verified via Promise.all ordering in test", "L94: single Promise.all resolution"]},
+"T1": {"score": "1", "reason": "No traceability section linking requirements to proposal, design or tasks; connections are implicit via requirement titles.", "evidence": ["L1-L102: no proposal/design/task mapping"]},
+"T2": {"score": "1", "reason": "Names code files (lib/types.ts, pages) but line 3 is truncated ('and .') so the companion reference is lost.", "evidence": ["L3: This document details changes to requirements and .", "L79: app/campaigns/[id]/prompts/page.tsx"]}
+},
+"mixed2:2e564789611e37ea": {
+"V1": {"score": "2", "reason": "Handle presence, test ids, removed buttons and disabled-during-save are observable in the DOM.", "evidence": ["L29: data-testid=drag-handle-{index} visible", "L19: move-up/move-down no longer exist in DOM"]},
+"V2": {"score": "2", "reason": "Disabled state allows listed mechanisms; a-11y role is defined via @dnd-kit attributes; conditions are sufficiently defined.", "evidence": ["L13: role and aria-roledescription from @dnd-kit", "L35: pointer-events-none, tabindex=-1, or aria-disabled"]},
+"T1": {"score": "2", "reason": "Removal rationale ties the removed buttons to the added drag handle; NFAC scenarios apply to the handle requirement.", "evidence": ["L19: Replaced by drag handle"]},
+"T2": {"score": "2", "reason": "Links to design.md and names @dnd-kit and test ids; targets not inspected.", "evidence": ["L3: design.md link", "L13: @dnd-kit {...attributes}"]}
+},
+"mixed2:554a5c0aea8ec668": {
+"V1": {"score": "2", "reason": "Config values (dialect, pool, defaults, DATABASE_URL fallback) are verifiable by inspection or env-based checks.", "evidence": ["L26: pool.max 5 and pool.min 0", "L41: defaults to localhost, 5432"]},
+"V2": {"score": "2", "reason": "Conditions (env set/unset) and exact values are explicit; inspection procedure is straightforward.", "evidence": ["L32: WHEN DATABASE_URL is set", "L37: WHEN DATABASE_URL is not set"]},
+"T1": {"score": "1", "reason": "Scenarios are placed under the wrong requirements (e.g., dialect scenario under Development credentials; pool scenario under Database dialect), so requirement-scenario links are misaligned.", "evidence": ["L14-L19: credentials requirement with dialect scenario", "L21-L26: dialect requirement with pool scenario"]},
+"T2": {"score": "1", "reason": "No explicit link to companion specs, tests or tasks; only file names config/database.js and backend/.env are mentioned.", "evidence": ["L8: config/database.js", "L12: backend/.env"]}
+},
+"mixed2:65689fbcab5f8ff5": {
+"V1": {"score": "2", "reason": "File-level outcomes (created, overwritten, untouched, byte-identical, mtime) and log lines are observable.", "evidence": ["L52: byte-identical before and after", "L88: mtime unchanged"]},
+"V2": {"score": "2", "reason": "Comparison criterion (bytes differ), flag precedence, default and log formats are defined.", "evidence": ["L74: whenever the existing target's bytes differ", "L17: flag takes precedence over YAML"]},
+"T1": {"score": "2", "reason": "Requirements, config knob, CLI flag and log scenarios cross-refer coherently within the document.", "evidence": ["L17: overrides the YAML knob", "L28: sync_ui boolean default true"]},
+"T2": {"score": "2", "reason": "Explicitly delegates gate downgrade to the design-fidelity-gate spec delta; target identifiable, not inspected.", "evidence": ["L28: specified in the design-fidelity-gate spec delta"]}
+},
+"mixed2:d1b47f8535d49081": {
+"V1": {"score": "2", "reason": "Dependency upgrade outcomes are observable through clean install, test suite pass and audit exit code.", "evidence": ["L15: install cleanly", "L43: exits with code 0"]},
+"V2": {"score": "2", "reason": "Version ranges and exact audit command and level are specified.", "evidence": ["L9: @testcontainers/mongodb ^12.0.1, ts-jest ^29.4.11", "L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal, design decision and tasks to the modified requirement.", "evidence": ["L29: Proposal element -> MODIFIED Test Dependency Baseline", "L31: Requirement -> Task(s)"]},
+"T2": {"score": "2", "reason": "Links to design.md and enumerated tasks (package.json, lockfile); targets not inspected.", "evidence": ["L3: design.md link", "L31: Update package.json, regenerate package-lock.json"]}
+}
+}}
