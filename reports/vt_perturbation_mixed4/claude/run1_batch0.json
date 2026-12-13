@@ -1,0 +1,304 @@
+{
+ "documents": {
+  "mixed4:c0276fd8cee2b277": {
+   "V1": {
+    "score": "2",
+    "reason": "Scenarios give concrete observable outcomes (service registered, error message logged, unregister called, ACTIVE state).",
+    "evidence": [
+     "L26: loads model and registers QueryModel service",
+     "L45: error logged 'Query model already loaded: myQuery'"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Container (Karaf 4.4.7, Pax Exam 4.13.5), manifest header example and expected log text are given.",
+    "evidence": [
+     "L15: Pax Exam 4.13.5 with Karaf 4.4.7"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Architecture components map to requirements only implicitly by name; no explicit links.",
+    "evidence": []
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names concrete module and file paths and the BundleTrackerManager dependency.",
+    "evidence": [
+     "L10: osgi/src/main/java/.../QueryModelBundleTracker.java"
+    ]
+   }
+  },
+  "mixed4:5032c228bdc02f51": {
+   "V1": {
+    "score": "2",
+    "reason": "Endpoint, response shape, HTTP 200 plus warning, retry_policy values and log requirements are observable.",
+    "evidence": [
+     "L30: HTTP 200 with gates [] and warning",
+     "L44: retry_policy equals always"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Specific gate counts and names, profiles, fallback defaults and log content are defined.",
+    "evidence": [
+     "L20: 8 universal and 5 web gates named"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "IN/OUT scope maps to requirements and scenarios; fields and defaults connect across requirements.",
+    "evidence": []
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References _get_universal_gates, profile.register_gates, gate_retry_policy, GateDefinition and the existing changes endpoint.",
+    "evidence": [
+     "L16: _get_universal_gates(), profile.register_gates()",
+     "L9: /api/{project}/changes/{name}"
+    ]
+   }
+  },
+  "mixed4:8fc1d43d6b3a54be": {
+   "V1": {
+    "score": "1",
+    "reason": "Timeout scenario and exit-0 check are observable, but several core scenarios (fresh deploy, upgrade, --no-memory) only say 'the system responds appropriately'.",
+    "evidence": [
+     "L9: THEN the system responds appropriately",
+     "L38: THEN the system responds appropriately"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Timeouts and inputs are specified, but expected results of fresh deploy, upgrade and --no-memory are undefined.",
+    "evidence": [
+     "L26: THEN the system responds appropriately"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirements and scenarios are paired but no explicit links to rationale, design or tasks.",
+    "evidence": []
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names scripts and docs/developer-memory.md but no links to design/tasks or tests.",
+    "evidence": [
+     "L45: docs/developer-memory.md"
+    ]
+   }
+  },
+  "mixed4:def5b36c6a27808d": {
+   "V1": {
+    "score": "1",
+    "reason": "Integration suite scenario is observable, but install and npm audit scenarios end in 'responds appropriately' with no pass criterion.",
+    "evidence": [
+     "L15: Then the system responds appropriately",
+     "L43: Then the system responds appropriately"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Versions are pinned, but npm audit outcome (e.g. zero high/critical findings, exit code) is not defined.",
+    "evidence": [
+     "L42: npm audit --audit-level=high executed"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section maps proposal, design and requirement to tasks.",
+    "evidence": [
+     "L29-31: Traceability mappings"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links design.md and enumerates tasks.",
+    "evidence": [
+     "L3: link to design.md"
+    ]
+   }
+  },
+  "mixed4:3db70f8b7b574e53": {
+   "V1": {
+    "score": "2",
+    "reason": "Deletion, rejection, 404 and UUID id outcomes are observable.",
+    "evidence": [
+     "L18: GET does not include deleted template",
+     "L59: API returns HTTP 404"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs and conditions (auth token, user A/B, loader call) are clear; outcomes concrete.",
+    "evidence": []
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability maps proposal and design decisions to both requirements; the root-cause note ties to the fix.",
+    "evidence": [
+     "L46-48: Traceability"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References tasks.md, lib/storage.ts and issue #126.",
+    "evidence": [
+     "L31: tracked in #126",
+     "L49: tasks.md"
+    ]
+   }
+  },
+  "mixed4:ad45658bade6561b": {
+   "V1": {
+    "score": "2",
+    "reason": "Valid UUID, grep zero matches and npm install exit 0 are observable.",
+    "evidence": [
+     "L73: command returns zero matches",
+     "L79: exits with code 0"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Node version, exact grep command and exit code criteria are given.",
+    "evidence": [
+     "L63: Node 25.6.1"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability links proposal, design decisions and tasks to requirements and scenarios.",
+    "evidence": [
+     "L51-55: Traceability"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Named tasks and source files (actions.ts, isolation.ts, spell-helpers.ts).",
+    "evidence": [
+     "L55: Tasks: migrate-source-files ..."
+    ]
+   }
+  },
+  "mixed4:e7a81dba2d19ae88": {
+   "V1": {
+    "score": "2",
+    "reason": "Scenarios give observable outcomes (version field value, null return, error, button text).",
+    "evidence": [
+     "L9: version equals 1.2.0",
+     "L41: command SHALL return null"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Trigger conditions, manifest format and returned object shape are defined.",
+    "evidence": [
+     "L45: object with version, body, date"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirements relate through shared commands but there are no explicit links or rationale.",
+    "evidence": []
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names files (latest.json, tauri.conf.json, capabilities/default.json) but no links to design, tasks or tests.",
+    "evidence": [
+     "L83: src-tauri/capabilities/default.json"
+    ]
+   }
+  },
+  "mixed4:d4e71f598ba37bd6": {
+   "V1": {
+    "score": "1",
+    "reason": "Command behavior and logging are specified in prose, but every scenario outcome is 'the system responds appropriately', so checks are undefined.",
+    "evidence": [
+     "L18: THEN the system responds appropriately",
+     "L54: THEN the system responds appropriately"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Log levels and SQL are given but scenario outcomes (rows removed, UI states) lack evaluation criteria.",
+    "evidence": [
+     "L5: DELETE FROM sessions in a transaction"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirements are related implicitly (Data subsection vs About) with no explicit links.",
+    "evidence": []
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names commands.rs and src/lib/ipc/index.ts but no links to companion artifacts.",
+    "evidence": [
+     "L7: commands.rs",
+     "L13: src/lib/ipc/index.ts"
+    ]
+   }
+  },
+  "mixed4:08ee8283354fcaa4": {
+   "V1": {
+    "score": "2",
+    "reason": "Each scenario names a call site and the resolve_model role it must consult, which is checkable.",
+    "evidence": [
+     "L19: consults resolve_model(\"agent\")",
+     "L77: returns resolve_model(\"agent_small\")"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Exclusion list is clear, but 'sensible default' / 'the default model' for agent_small is undefined, so that check has no concrete expected value.",
+    "evidence": [
+     "L73: agent_small SHALL have a sensible default",
+     "L81: the result is the default model"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios map to the rule and its exclusions only implicitly; no explicit links.",
+    "evidence": []
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Cites concrete files and symbols (DIRECTIVE_DEFAULTS, model_config.py, _MODEL_MAP, _RATES).",
+    "evidence": [
+     "L7: lib/set_orch/config.py::DIRECTIVE_DEFAULTS"
+    ]
+   }
+  },
+  "mixed4:458a26b68aa688e4": {
+   "V1": {
+    "score": "2",
+    "reason": "Section visibility, counts and fields are observable in rendering scenarios.",
+    "evidence": [
+     "L13: three labelled sections with 2, 1, 1 cards",
+     "L78: no additional fetch requests"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Concrete inputs (characterType values, empty characterIds) and expected labelled sections are given.",
+    "evidence": [
+     "L35: characterId: [] no sections"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability maps proposal and design decisions to requirements and tasks.",
+    "evidence": [
+     "L63-68: Traceability"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References proposal, design decision 5 and tasks plus component names.",
+    "evidence": [
+     "L65: Design decision 5"
+    ]
+   }
+  }
+ }
+}

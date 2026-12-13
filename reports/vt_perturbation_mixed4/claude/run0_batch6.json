@@ -1,0 +1,52 @@
+{"documents": {
+"mixed4:42abe16e22f71f53": {
+"V1": {"score": "2", "reason": "Behavioral spec; scenarios give concrete observable outcomes (HTTP 200, empty gates, warning, specific gate names, retry_policy values, log lines).", "evidence": ["L21: HTTP 200 with gates [] and warning", "L30: all 8 universal gates and 5 web gates", "L39: retry_policy equals always"]},
+"V2": {"score": "2", "reason": "Inputs (profile type, failure condition), expected values and log levels are defined well enough to check.", "evidence": ["L19: profile cannot be resolved", "L42: gate_retry_policy()[e2e] == cached", "L47: DEBUG log naming project, class, count"]},
+"T1": {"score": "1", "reason": "Scope items map to requirements only implicitly; no explicit links or rationale, though the structure is easy to follow.", "evidence": ["L2-5: in-scope list", "L16: requirement text"]},
+"T2": {"score": "2", "reason": "Names concrete code artifacts (_get_universal_gates, profile.register_gates, gate_retry_policy) and the existing changes endpoint; targets were not inspected.", "evidence": ["L16: _get_universal_gates(), profile.register_gates()", "L9: existing /api/{project}/changes/{name}"]}},
+"mixed4:0438dd48aef1bd95": {
+"V1": {"score": "1", "reason": "The zero-literals rule is checkable, but nearly all scenarios have the placeholder outcome 'the system responds appropriately', so per-call-site outcomes are not distinguishable.", "evidence": ["L19: THEN the system responds appropriately", "L5: zero hardcoded literals outside list", "L79: responds appropriately"]},
+"V2": {"score": "1", "reason": "No method for detecting literals is defined, and scenario conditions such as the expected model values or role names are not given.", "evidence": ["L5: zero literals, no detection procedure", "L74: S+non-feature with no expected value in THEN"]},
+"T1": {"score": "1", "reason": "Scenarios map to call sites and the second requirement ties to the DIRECTIVE_DEFAULTS exemption, but links are implicit.", "evidence": ["L71: agent_small default in DIRECTIVE_DEFAULTS", "L7: canonical defaults table"]},
+"T2": {"score": "2", "reason": "Explicit file/function targets (config.py, model_config.py, dispatcher, planner, verifier) are named; not inspected.", "evidence": ["L7-11: named module paths", "L17: dispatcher.resolve_change_model"]}},
+"mixed4:ad45658bade6561b": {
+"V1": {"score": "2", "reason": "Scenarios give checkable outcomes such as valid UUID id, grep returning zero matches, npm install exit 0.", "evidence": ["L17: id is a valid UUID", "L73: zero matches", "L79: exits 0 and lock has no uuid entries"]},
+"V2": {"score": "2", "reason": "Grep command, Node version and npm install conditions are explicit.", "evidence": ["L72: exact grep command", "L63: Node 25.6.1"]},
+"T1": {"score": "2", "reason": "Explicit traceability section links proposal, design decisions, requirements and scenarios.", "evidence": ["L53: Design decision 1 -> requirement", "L54: Design decision 2 -> scenario"]},
+"T2": {"score": "2", "reason": "Links to proposal, design and named tasks are explicit; targets not inspected.", "evidence": ["L55: Tasks: migrate-source-files, migrate-test-helpers, remove-package", "L51: Proposal element"]}},
+"mixed4:34d444ae9f0cd3e8": {
+"V1": {"score": "2", "reason": "Scenarios specify observable settings.json contents, events, matchers, timeouts and exit behavior.", "evidence": ["L10: warmstart in SessionStart with timeout 10", "L37: exit 0 without modification", "L45: SHALL NOT contain wt-hook-memory-*"]},
+"V2": {"score": "2", "reason": "Inputs and preconditions (existing settings.json contents, flags) and exact expected values are defined.", "evidence": ["L29-30: existing hooks present/absent", "L43: --no-memory flag"]},
+"T1": {"score": "1", "reason": "Requirements and scenarios are coherent, but no explicit rationale or cross-links; the documentation requirement's L1-L5 labelling is only loosely tied to the hook list.", "evidence": ["L52: L1..L5 labels", "L4: hook list"]},
+"T2": {"score": "1", "reason": "Names scripts and hooks but gives no links to the proposal, design, tasks or tests.", "evidence": ["L4: wt-deploy-hooks, wt-hook-*", "L1: MODIFIED Requirements, no references"]}},
+"mixed4:8e6374e503faa3f7": {
+"V1": {"score": "2", "reason": "Most scenarios have observable outcomes (null, error, Install button, no call made); a few are loose ('at least an update descriptor', 'or equivalent').", "evidence": ["L47: return null", "L84: check_update SHALL NOT be called", "L42: at least an update descriptor"]},
+"V2": {"score": "1", "reason": "Evaluation conditions are underspecified: 'supported platforms' and version comparison are undefined, and the network failure condition has no timeout or definition.", "evidence": ["L10: valid entries for the supported platforms", "L51: manifest URL unreachable", "L74: Up to date (or equivalent)"]},
+"T1": {"score": "1", "reason": "Requirements chain logically (manifest, signing, commands, UI, capability) but links are implicit.", "evidence": ["L95: capability for check_update and install_update", "L69: UI calls install_update"]},
+"T2": {"score": "1", "reason": "Refers to concrete files (latest.json, tauri.conf.json, capabilities/default.json) but no links to proposal, design, tasks or tests.", "evidence": ["L21: tauri.conf.json", "L95: src-tauri/capabilities/default.json"]}},
+"mixed4:d629f3ae74842335": {
+"V1": {"score": "2", "reason": "Scenarios give observable outcomes such as service registration, logged error message, unregister call and ACTIVE bundle state.", "evidence": ["L45: error logged 'Query model already loaded: myQuery'", "L55: unregister() is called", "L65: bundle reaches ACTIVE"]},
+"V2": {"score": "2", "reason": "Manifest header example, container version (Karaf 4.4.7) and test framework are specified.", "evidence": ["L24: Query-Models header example", "L63: Karaf 4.4.7 container"]},
+"T1": {"score": "2", "reason": "The Architecture section ties components to requirements, which in turn tie to scenarios.", "evidence": ["L10-14: tracker responsibilities", "L15: osgi-itest module"]},
+"T2": {"score": "2", "reason": "Gives concrete source path and module references (QueryModelBundleTracker.java, osgi-itest); not inspected.", "evidence": ["L10: osgi/src/main/java/.../QueryModelBundleTracker.java", "L11: BundleTrackerManager"]}},
+"mixed4:f6c2df6e65357213": {
+"V1": {"score": "1", "reason": "Several core scenarios, including the central clear-history outcome and cancel behavior, say only 'the system responds appropriately'.", "evidence": ["L18: THEN the system responds appropriately", "L44: responds appropriately", "L54: responds appropriately"]},
+"V2": {"score": "1", "reason": "Log wording and row count are specified, but several scenarios lack expected values and the confirmation copy criteria are loosely defined.", "evidence": ["L10: log includes row count", "L34: copy makes clear permanent"]},
+"T1": {"score": "1", "reason": "Requirements link logically (Data subsection, About removal) but no explicit rationale or cross-references.", "evidence": ["L32: Reset All Settings in Data", "L58: About no longer contains it"]},
+"T2": {"score": "2", "reason": "Names specific code artifacts (sessions_clear, commands.rs, src/lib/ipc/index.ts); not inspected.", "evidence": ["L5: sessions_clear", "L13: src/lib/ipc/index.ts"]}},
+"mixed4:a32d04d3e8dd1afb": {
+"V1": {"score": "2", "reason": "Outcomes are observable: clean npm install, tests boot MongoDBContainer, npm audit exits 0.", "evidence": ["L15: install cleanly", "L21: boot, execute, tear down", "L43: exits with code 0"]},
+"V2": {"score": "2", "reason": "Versions, commands and audit level are explicitly defined.", "evidence": ["L9: versions", "L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal, design and tasks to the requirement.", "evidence": ["L29-31: traceability chain"]},
+"T2": {"score": "2", "reason": "Task names and proposal/design are referenced explicitly; not inspected.", "evidence": ["L31: Tasks: Update package.json, regenerate package-lock.json"]}},
+"mixed4:496fa922ef51c69a": {
+"V1": {"score": "2", "reason": "Scenarios give clear observable outcomes (sections visible or hidden, card counts, fields shown, no fetch calls).", "evidence": ["L13: three labelled sections with counts", "L19: other sections not rendered", "L78: no additional fetch or HTTP requests"]},
+"V2": {"score": "2", "reason": "Inputs and conditions are concrete (characterType values, undefined default, empty characterIds).", "evidence": ["L11: characterType values", "L35: characterIds: []"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements and design decision 5 to requirements and tasks.", "evidence": ["L63-68: traceability list"]},
+"T2": {"score": "2", "reason": "Links to proposal, design and named task are explicit; not inspected.", "evidence": ["L65: Design decision 5", "L67: Task: Update party list card rendering"]}},
+"mixed4:3db70f8b7b574e53": {
+"V1": {"score": "2", "reason": "Deletion and loader outcomes are observable (subsequent GET excludes template, 404, id equals UUID).", "evidence": ["L18: GET does not include deleted template", "L59: HTTP 404", "L37: id equal to stored UUID"]},
+"V2": {"score": "2", "reason": "Preconditions and request forms are defined; 'API reports success' is slightly loose but the surrounding conditions suffice.", "evidence": ["L16: DELETE /api/monsters/[id] with valid auth token", "L36: storage.loadGlobalMonsterTemplates() called"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decision and tasks to requirements.", "evidence": ["L46-49: traceability list"]},
+"T2": {"score": "2", "reason": "References tasks.md, lib/storage.ts and issue #126 explicitly; not inspected.", "evidence": ["L31: tracked in #126", "L49: tasks.md"]}}
+}}

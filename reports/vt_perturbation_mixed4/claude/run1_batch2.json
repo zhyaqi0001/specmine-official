@@ -1,0 +1,52 @@
+{"documents": {
+"mixed4:a32d04d3e8dd1afb": {
+"V1": {"score": "2", "reason": "Delta spec for test dependency baseline; scenarios give observable outcomes (clean install, container tests pass, audit exit code 0).", "evidence": ["L15: dependencies install cleanly", "L21: tests boot container, execute, tear down", "L43: exits with code 0"]},
+"V2": {"score": "2", "reason": "Commands and thresholds are defined (npm install, npm audit --audit-level=high, exit 0, pinned versions).", "evidence": ["L9: versions pinned", "L42: npm audit --audit-level=high"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal, design and requirement to the MODIFIED requirement and to tasks.", "evidence": ["L29: Proposal element -> MODIFIED Test Dependency Baseline", "L31: Requirement -> Task(s)"]},
+"T2": {"score": "1", "reason": "Links to proposal, design and tasks are present but name generic task descriptions without identifiers; targets not inspected.", "evidence": ["L31: Update package.json, regenerate package-lock.json, verify test suite, verify audit"]}},
+"mixed4:34d444ae9f0cd3e8": {
+"V1": {"score": "2", "reason": "Scenarios specify observable settings.json contents, backup, exit 0, and flag behavior.", "evidence": ["L9: settings.json SHALL contain all 5 memory hooks", "L37: exit 0 without modification", "L45: SHALL NOT contain any wt-hook-memory-* hooks"]},
+"V2": {"score": "2", "reason": "Events, matchers, and exact timeouts are defined; preconditions of each scenario are explicit.", "evidence": ["L4: timeouts and matchers", "L29: preconditions on existing settings"]},
+"T1": {"score": "2", "reason": "Each requirement has scenarios that restate its hooks and timeouts, and the docs requirement maps L1-L5 layers to hooks.", "evidence": ["L52: L1 (warmstart) ... L5 (save)", "L25: upgrade requirement matches L27 scenario"]},
+"T2": {"score": "1", "reason": "Names scripts (wt-deploy-hooks, hooks) but gives no explicit links to proposal, design or tests; companions not inspected.", "evidence": ["L4: names wt-hook-* scripts"]}},
+"mixed4:344de4b2c75ebaa0": {
+"V1": {"score": "2", "reason": "Behaviors are checkable: rows deleted, Ok(()) on empty, log::error on failure, confirm/cancel UI states.", "evidence": ["L18: all rows deleted, table empty", "L23: returns Ok(()) and logs 0 rows", "L54: Cancel deletes no data"]},
+"V2": {"score": "2", "reason": "Preconditions and log levels/prefix are defined; copy requirement is qualitative but understandable.", "evidence": ["L28: log::error! with [sessions] prefix", "L34: copy permanent and cannot be undone"]},
+"T1": {"score": "2", "reason": "Scenarios map directly to requirements; the Data subsection and About removal requirements cross-refer consistently.", "evidence": ["L32: Data subsection with Reset All Settings", "L58: About no longer contains Reset"]},
+"T2": {"score": "1", "reason": "References concrete code targets (commands.rs, ipc/index.ts) but no links to proposal/design/tasks; not inspected.", "evidence": ["L7: commands.rs logging conventions", "L13: src/lib/ipc/index.ts"]}},
+"mixed4:14dce724bd93358b": {
+"V1": {"score": "2", "reason": "Zero-literal rule with an explicit exclusion list is checkable by scan; scenarios give per-call-site expected resolve_model role.", "evidence": ["L5: zero hardcoded literals outside listed files", "L19: self.model = resolve_model(\"agent\")", "L81: returns resolve_model(\"agent_small\")"]},
+"V2": {"score": "2", "reason": "Scan scope (directories), literal list, exclusions and defaults are defined.", "evidence": ["L5: directories and literal list", "L7-L13: exclusions"]},
+"T1": {"score": "2", "reason": "Scenarios enumerate call sites tied to the requirement and roles; second requirement ties agent_small to DIRECTIVE_DEFAULTS.", "evidence": ["L15: every other call site SHALL read via resolve_model", "L73: agent_small default sonnet"]},
+"T2": {"score": "2", "reason": "Explicit code-level references (files, functions, tables) identify targets.", "evidence": ["L7: config.py::DIRECTIVE_DEFAULTS", "L9: subprocess_utils.py::_MODEL_MAP"]}},
+"mixed4:43f06c037ecc8c13": {
+"V1": {"score": "1", "reason": "Several core outcomes (manifest present, tampered bundle rejected, update available, network unreachable) are just 'the system responds appropriately', which is not observable; others are well specified.", "evidence": ["L10: the system responds appropriately", "L26: tampered bundle -> responds appropriately", "L52: network unreachable -> responds appropriately"]},
+"V2": {"score": "1", "reason": "Version/tag comparison and null return are defined, but the pass/fail behaviors for tamper, unreachable, and disabled check lack evaluation criteria.", "evidence": ["L15: version equals 1.2.0", "L84: check disabled -> responds appropriately"]},
+"T1": {"score": "1", "reason": "Scenarios sit under their requirements, but placeholder THENs leave the connection between obligation and acceptance incomplete.", "evidence": ["L21: signing requirement", "L26: placeholder outcome"]},
+"T2": {"score": "1", "reason": "Names concrete artifacts (latest.json, tauri.conf.json, capabilities/default.json, secret name) but no links to companion docs or tests; not inspected.", "evidence": ["L21: tauri.conf.json", "L95: src-tauri/capabilities/default.json"]}},
+"mixed4:1c0f0cc15a154511": {
+"V1": {"score": "2", "reason": "Regex for v4 UUID, 32-char hex token, grep returning zero matches, and npm install exit 0 are observable checks.", "evidence": ["L17: v4 regex", "L73: zero matches", "L79: exit 0, no uuid entries in lock"]},
+"V2": {"score": "2", "reason": "Exact grep command, runtime version, and commands are specified; CSPRNG scenario relies on documentation but is acceptable.", "evidence": ["L72: grep command", "L63: Node 25.6.1"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements and design decisions to requirements and scenarios.", "evidence": ["L51-L54: proposal/design to requirement", "L54: decision 2 -> hyphen-strip scenario"]},
+"T2": {"score": "2", "reason": "Links to proposal, design decisions and named tasks, plus concrete files and functions; targets not inspected.", "evidence": ["L55: Tasks: migrate-source-files, migrate-test-helpers, remove-package", "L3: additive to design.md"]}},
+"mixed4:6c0ee0f5aaf0cc7c": {
+"V1": {"score": "1", "reason": "The requirement states checkable grouping and hidden empty groups, but every scenario's THEN is 'the system responds appropriately', so expected outcomes are not stated in acceptance.", "evidence": ["L7: grouped sections, empty groups hidden", "L13: responds appropriately", "L55: comma list no longer rendered -> responds appropriately"]},
+"V2": {"score": "1", "reason": "Inputs are defined in Givens, but there is no defined judgment for outcomes, including the performance criterion for network requests.", "evidence": ["L78: responds appropriately", "L31: displayed fields but no outcome"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decision 5 and tasks to both requirements.", "evidence": ["L63-L68: traceability mappings"]},
+"T2": {"score": "2", "reason": "Explicit links to design decision 5, proposal elements, and a named task; targets not inspected.", "evidence": ["L65: Design decision 5", "L67: Task: Update party list card rendering"]}},
+"mixed4:dce1b176e2b98eef": {
+"V1": {"score": "2", "reason": "Scenarios give HTTP status codes and follow-up GET/ID checks distinguishing satisfaction from violation.", "evidence": ["L17-L18: 200 and absent from subsequent GET", "L24: 401", "L37: id equals stored UUID"]},
+"V2": {"score": "2", "reason": "Auth state, endpoints and inputs are defined; scope limitation (#126) is explicit.", "evidence": ["L16: DELETE /api/monsters/[id]", "L31: #126 excluded"]},
+"T1": {"score": "2", "reason": "Traceability section ties proposal elements, design decision and tasks to the two requirements; the NFAC scenarios cover both.", "evidence": ["L46-L49: traceability", "L11: rationale for fix"]},
+"T2": {"score": "2", "reason": "Links to proposal, design, tasks.md and issue #126, naming lib/storage.ts; targets not inspected.", "evidence": ["L49: tasks.md - Fix loaders in lib/storage.ts", "L31: tracked in #126"]}},
+"mixed4:ff13e71573b7b769": {
+"V1": {"score": "2", "reason": "Endpoint, response shape, 200-with-warning behavior, defaults and log emission give observable pass/fail outcomes.", "evidence": ["L16: GET /api/{project}/gates/registry shape", "L30: successful response with no gates plus warning", "L44: retry_policy equals \"always\""]},
+"V2": {"score": "1", "reason": "The set of 'supported policies' is not enumerated, and the e2e scenario does not state the expected policy value; the garbled Given hinders concrete checking.", "evidence": ["L34: one of the supported policies", "L37-L39: declares a retry policy for e2e, that policy"]},
+"T1": {"score": "2", "reason": "In/out scope items map to requirements and scenarios, and requirements name their sources (_get_universal_gates, register_gates, gate_retry_policy).", "evidence": ["L2-L5: in-scope items", "L16: sources for gates", "L34: source of retry_policy"]},
+"T2": {"score": "2", "reason": "References concrete code symbols and a sibling endpoint for deferred behavior; targets not inspected.", "evidence": ["L9: /api/{project}/changes/{name}", "L16: _get_universal_gates(), profile.register_gates()"]}},
+"mixed4:3dc88213ec0304ad": {
+"V1": {"score": "2", "reason": "Scenarios give observable outcomes: service registered and discoverable, error logged, unregister called, bundle ACTIVE.", "evidence": ["L36: discoverable via OSGi service lookup", "L45-L46: error logged, duplicate not registered", "L65: ACTIVE and EPackage registered"]},
+"V2": {"score": "2", "reason": "Environment and inputs (Karaf, Pax Exam, Query-Models header, model/query.model) are named sufficiently.", "evidence": ["L60: Karaf with Pax Exam", "L26: model/query.model"]},
+"T1": {"score": "2", "reason": "Architecture section names components that the requirements and scenarios then reference.", "evidence": ["L10: QueryModelBundleTracker", "L21: requirement referencing tracker", "L26: QueryRegisterCallback"]},
+"T2": {"score": "2", "reason": "Explicit code path and module references (osgi, osgi-itest, BundleTrackerManager); targets not inspected.", "evidence": ["L10: osgi/src/main/java/.../QueryModelBundleTracker.java", "L15: osgi-itest module"]}}
+}}

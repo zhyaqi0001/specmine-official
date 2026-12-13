@@ -1,0 +1,348 @@
+{
+ "documents": {
+  "mixed4:f4476f4695a1a42d": {
+   "V1": {
+    "score": "1",
+    "reason": "Behavioral spec; the install and test-suite scenarios end in 'the system responds appropriately', so pass/fail is not observable.",
+    "evidence": [
+     "L15: Then the system responds appropriately",
+     "L21: Then the system responds appropriately"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Version ranges and the audit level are given, but success criteria such as exit code or zero HIGH/CRITICAL findings are not defined.",
+    "evidence": [
+     "L9: ^12.0.1 ... ^29.4.11",
+     "L41: npm audit --audit-level=high"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Explicit traceability section maps proposal, design and requirement to tasks.",
+    "evidence": [
+     "L29-31"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links to design.md and names the tasks and proposal elements; targets not inspected.",
+    "evidence": [
+     "L3",
+     "L31"
+    ]
+   }
+  },
+  "mixed4:7f756088766f20e2": {
+   "V1": {
+    "score": "1",
+    "reason": "Some scenarios are concrete (registerService call, unregister), but the discovery, duplicate-name and Karaf scenarios end in 'responds appropriately'.",
+    "evidence": [
+     "L26",
+     "L45",
+     "L64"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Environment and versions (Karaf 4.4.7, Pax Exam 4.13.5), manifest header example and calls are specified.",
+    "evidence": [
+     "L15",
+     "L24"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Architecture section and requirements share component names, but there is no explicit mapping between them.",
+    "evidence": [
+     "L10-14"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names code components, a path with elided prefix, and an external dependency; targets not inspected.",
+    "evidence": [
+     "L10",
+     "L11"
+    ]
+   }
+  },
+  "mixed4:b5010f703fa5223f": {
+   "V1": {
+    "score": "2",
+    "reason": "Outcomes are observable: rows deleted, Ok(()), log messages, UI states.",
+    "evidence": [
+     "L18",
+     "L23",
+     "L44"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Conditions are defined (empty table, failure, confirm/cancel); log format is specified.",
+    "evidence": [
+     "L22-23",
+     "L28"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Each requirement has its own scenarios that cover its behavior.",
+    "evidence": [
+     "L5",
+     "L15-28"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names the command, the ipc wrapper file and existing group headings.",
+    "evidence": [
+     "L13",
+     "L32"
+    ]
+   }
+  },
+  "mixed4:e7a81dba2d19ae88": {
+   "V1": {
+    "score": "2",
+    "reason": "Concrete outcomes: version equals tag, null returned, error shape, UI states.",
+    "evidence": [
+     "L9",
+     "L41",
+     "L45"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs and conditions are defined; 'or equivalent' wording is minor.",
+    "evidence": [
+     "L36-37",
+     "L68-69"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Requirements carry scenarios and refer to each other (check_update, install_update, UI).",
+    "evidence": [
+     "L61",
+     "L54"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names concrete artifacts: latest.json, tauri.conf.json, capabilities/default.json.",
+    "evidence": [
+     "L19",
+     "L83"
+    ]
+   }
+  },
+  "mixed4:1c0f0cc15a154511": {
+   "V1": {
+    "score": "2",
+    "reason": "Regex, grep and npm install exit-code checks are observable.",
+    "evidence": [
+     "L17",
+     "L72-73",
+     "L79"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Pattern, command, runtime version and exit code are specified.",
+    "evidence": [
+     "L17",
+     "L72",
+     "L79"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section maps proposal elements, design decisions and tasks to requirements and scenarios.",
+    "evidence": [
+     "L51-55"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References design.md, task names and named source files.",
+    "evidence": [
+     "L3",
+     "L55"
+    ]
+   }
+  },
+  "mixed4:365516a01b9e3e71": {
+   "V1": {
+    "score": "2",
+    "reason": "Scenarios define visible sections per type, fields shown and the removed comma list.",
+    "evidence": [
+     "L19",
+     "L31",
+     "L55"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs are defined; the NFAC 'unnecessary requests' is vague but peripheral.",
+    "evidence": [
+     "L35-37",
+     "L78"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section maps proposal and design decisions to requirements and tasks.",
+    "evidence": [
+     "L63-68"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links to design decisions and a named task; names CharacterMiniSummary.",
+    "evidence": [
+     "L65",
+     "L67"
+    ]
+   }
+  },
+  "mixed4:67895b3de628f7ba": {
+   "V1": {
+    "score": "1",
+    "reason": "Core endpoint scenarios (13 gates, profile failure, default retry policy) end in 'responds appropriately', so the outcomes are undefined.",
+    "evidence": [
+     "L20",
+     "L29",
+     "L42"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "The gate list for the web profile is not enumerated, and the failure response is not stated in the scenarios even though the scope names it.",
+    "evidence": [
+     "L19",
+     "L5"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "The scope section ties to the requirements (warning, retry policy, defaults) and the scenarios are nested under them.",
+    "evidence": [
+     "L5",
+     "L16",
+     "L32"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names functions and the existing endpoint it defers to.",
+    "evidence": [
+     "L16",
+     "L9"
+    ]
+   }
+  },
+  "mixed4:dce1b176e2b98eef": {
+   "V1": {
+    "score": "2",
+    "reason": "HTTP codes, subsequent GET and UUID id equality are observable.",
+    "evidence": [
+     "L17-18",
+     "L59",
+     "L37"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Preconditions and the auth state are defined.",
+    "evidence": [
+     "L14",
+     "L22"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section links proposal and design to requirements and tasks.",
+    "evidence": [
+     "L46-49"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References tasks.md, issue #126 and lib/storage.ts.",
+    "evidence": [
+     "L31",
+     "L49"
+    ]
+   }
+  },
+  "mixed4:99ec5eb39a1725d7": {
+   "V1": {
+    "score": "1",
+    "reason": "Every scenario outcome is 'the system responds appropriately'; only the requirement text carries concrete hook and timeout values.",
+    "evidence": [
+     "L8",
+     "L12",
+     "L30"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "The inputs (path, --no-memory) are given, but existing-config states and pass criteria are not defined.",
+    "evidence": [
+     "L18",
+     "L22"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios sit under requirements, but the vacuous outcomes weaken the behavior-to-acceptance link.",
+    "evidence": [
+     "L8",
+     "L19"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names scripts, hooks and docs/developer-memory.md.",
+    "evidence": [
+     "L4",
+     "L36"
+    ]
+   }
+  },
+  "mixed4:eba72204bc07dcf5": {
+   "V1": {
+    "score": "2",
+    "reason": "Each call site has an observable check on resolve_model role; the zero-literal rule has an enumerated exception list.",
+    "evidence": [
+     "L5-13",
+     "L23"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Directories, literals and roles are defined; agent_small default is given as sonnet.",
+    "evidence": [
+     "L5",
+     "L81"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Scenarios map to the requirement's call sites and roles; the second requirement refers to the first.",
+    "evidence": [
+     "L15",
+     "L73"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names concrete modules and functions.",
+    "evidence": [
+     "L7-11"
+    ]
+   }
+  }
+ }
+}

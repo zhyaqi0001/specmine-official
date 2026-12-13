@@ -1,0 +1,340 @@
+{
+ "documents": {
+  "mixed4:78cb6253b247de52": {
+   "V1": {
+    "score": "2",
+    "reason": "Delete and rejection outcomes are observable via API response and a follow-up GET.",
+    "evidence": [
+     "L17-18: API reports success; GET excludes template",
+     "L59-60: API rejects; B's template not deleted"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Given/When/Then conditions are concrete enough; status codes unspecified but outcomes checkable.",
+    "evidence": [
+     "L15-16: authenticated user, DELETE /api/monsters/[id]",
+     "L37: id equals stored UUID"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section links proposal elements, design decision and requirements.",
+    "evidence": [
+     "L46-48: proposal/design -> requirements"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Explicit links to design.md, tasks.md and issue #126 with identifiable targets (not inspected).",
+    "evidence": [
+     "L3: additive to design.md",
+     "L49: tasks.md",
+     "L31: #126"
+    ]
+   }
+  },
+  "mixed4:ba5f8ab43fca97e6": {
+   "V1": {
+    "score": "2",
+    "reason": "Hook placement, matchers and timeouts are directly checkable in settings.json.",
+    "evidence": [
+     "L9-14: all 5 hooks in events",
+     "L36-37: exit 0 without modification"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs (command, existing settings state) and expected values are concrete.",
+    "evidence": [
+     "L28-30: preconditions",
+     "L18-22: timeout values"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirements and scenarios are co-located, but no explicit links among rationale, decisions or tasks.",
+    "evidence": [
+     "L3-4: requirement with scenarios, no traceability section"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names scripts and docs/developer-memory.md but no explicit links to companion proposal, design or tasks.",
+    "evidence": [
+     "L52: docs/developer-memory.md",
+     "L4: wt-deploy-hooks"
+    ]
+   }
+  },
+  "mixed4:d4e71f598ba37bd6": {
+   "V1": {
+    "score": "1",
+    "reason": "Requirement prose states the outcome for sessions_clear, but nearly all scenarios say only 'the system responds appropriately', so UI and error outcomes are not observable.",
+    "evidence": [
+     "L17-18: responds appropriately",
+     "L27-28: failed clear -> responds appropriately",
+     "L53-54: Cancel"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Inputs are given, but expected results and how to check row removal, logging or UI state are not defined in the scenarios.",
+    "evidence": [
+     "L5: DELETE FROM sessions",
+     "L9-11: log messages in prose only"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirement text contains detail but scenarios are not tied to its stated outcomes; no explicit links.",
+    "evidence": [
+     "L5: Ok(()) / error",
+     "L18: vague THEN"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Mentions commands.rs and src/lib/ipc/index.ts, but no links to proposal, design, tasks or tests.",
+    "evidence": [
+     "L7: commands.rs",
+     "L13: src/lib/ipc/index.ts"
+    ]
+   }
+  },
+  "mixed4:ff0283ce8208eaf6": {
+   "V1": {
+    "score": "2",
+    "reason": "Zero-literal rule with an explicit exception list is checkable, and each scenario names the function and the resolve_model role consulted.",
+    "evidence": [
+     "L5-13: literals and exceptions",
+     "L19: resolve_model(\"agent\")"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Scope directories, exception files and default values are concrete and support a search-based check.",
+    "evidence": [
+     "L5: directories and literal list",
+     "L81: result is \"sonnet\""
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios map to call sites and the second requirement refers to DIRECTIVE_DEFAULTS, but there is no explicit rationale, design or task linkage.",
+    "evidence": [
+     "L73: DIRECTIVE_DEFAULTS",
+     "L17-69: per-site scenarios"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Explicit file::symbol targets are named (config.py, model_config.py, subprocess_utils.py, cost.py, cli.py); not inspected.",
+    "evidence": [
+     "L7-11: file::symbol references"
+    ]
+   }
+  },
+  "mixed4:392ff78eca499233": {
+   "V1": {
+    "score": "2",
+    "reason": "Observable checks: npm install clean, test suite with MongoDBContainer passes, npm audit exits 0.",
+    "evidence": [
+     "L15: installs cleanly",
+     "L43: exit code 0"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Commands and thresholds (audit-level=high, exit code 0) are given; exact versions are in traceability (testcontainers v12, ts-jest 29.4.11).",
+    "evidence": [
+     "L41-43: npm audit --audit-level=high",
+     "L30: versions"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section links proposal, design decision, requirement and tasks.",
+    "evidence": [
+     "L29-31: proposal -> requirement -> tasks"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Explicit link to design.md and named task list; targets identifiable, not inspected.",
+    "evidence": [
+     "L3: design.md link",
+     "L31: tasks"
+    ]
+   }
+  },
+  "mixed4:ae1462577fe7005e": {
+   "V1": {
+    "score": "2",
+    "reason": "Registration, duplicate rejection with exact log message, unregistration and ACTIVE bundle state are observable.",
+    "evidence": [
+     "L45: error message text",
+     "L55: unregister() called"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Header syntax, versions (Karaf 4.4.7, Pax Exam 4.13.5) and API calls are concrete.",
+    "evidence": [
+     "L24: manifest header example",
+     "L63: Karaf 4.4.7"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Architecture section names components and requirements refer to them consistently.",
+    "evidence": [
+     "L10-14: QueryModelBundleTracker",
+     "L21: requirement uses same names"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "References hu.blackbelt.osgi.utils and osgi-itest module, but no links to proposal, design or tasks.",
+    "evidence": [
+     "L11: BundleTrackerManager",
+     "L15: osgi-itest"
+    ]
+   }
+  },
+  "mixed4:b9b38a5e58d843c7": {
+   "V1": {
+    "score": "2",
+    "reason": "Valid UUID id output, no uuid references and clean npm install are observable.",
+    "evidence": [
+     "L17: id is a valid UUID",
+     "L73: zero matches"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "RFC 4122 v4 pattern and search/npm install procedures define the checks; moderately loose on the search method.",
+    "evidence": [
+     "L23: RFC 4122 v4 pattern",
+     "L72: search for uuid imports"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section maps proposal elements, design decisions and tasks to requirements and scenarios.",
+    "evidence": [
+     "L51-55: mapping"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links to design.md and named tasks; target files named (transformMonster, spell-helpers.ts).",
+    "evidence": [
+     "L3: design.md",
+     "L55: tasks"
+    ]
+   }
+  },
+  "mixed4:43f06c037ecc8c13": {
+   "V1": {
+    "score": "1",
+    "reason": "Several scenarios say only 'the system responds appropriately', including manifest presence, tampered bundle rejection and network failure.",
+    "evidence": [
+     "L10: manifest present -> responds appropriately",
+     "L26: tampered bundle",
+     "L52: network unreachable"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Some conditions are defined (version equals tag, null return), but outcomes for core cases like rejection are not.",
+    "evidence": [
+     "L15: version field equals 1.2.0",
+     "L47: returns null"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Requirements and scenarios are co-located, but there are no explicit links among rationale, decisions or tasks.",
+    "evidence": [
+     "L3-100: no traceability links"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Names latest.json, tauri.conf.json and capabilities/default.json, but there are no links to companion documents or tests.",
+    "evidence": [
+     "L21: tauri.conf.json",
+     "L95: src-tauri/capabilities/default.json"
+    ]
+   }
+  },
+  "mixed4:a40314c9ffd9980c": {
+   "V1": {
+    "score": "2",
+    "reason": "Response shape, gate names, HTTP 200 with empty gates and warning, and log lines are observable.",
+    "evidence": [
+     "L30: HTTP 200 with gates [] and warning",
+     "L20: 13 gates listed"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Profile types, gate lists and failure triggers are concrete; retry_policy defaults are defined.",
+    "evidence": [
+     "L28: profile cannot be resolved",
+     "L43-44: default always"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "In/out-of-scope lists map to requirements and scenarios; fields are consistently defined.",
+    "evidence": [
+     "L2-5: in scope",
+     "L16: entry fields"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References GateDefinition, profile.gate_retry_policy() and /api/{project}/changes/{name}; targets named, not inspected.",
+    "evidence": [
+     "L9: changes endpoint",
+     "L34: gate_retry_policy()"
+    ]
+   }
+  },
+  "mixed4:a2c42a8119ff4e8a": {
+   "V1": {
+    "score": "2",
+    "reason": "Section visibility, card counts and no comma-joined string are observable UI outcomes.",
+    "evidence": [
+     "L37: three sections with 2/1/1 cards",
+     "L48: no comma-joined string"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs are concrete (characterType values, member counts) and expected visible fields are listed.",
+    "evidence": [
+     "L35: member mix",
+     "L22: six fields"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section links proposal elements and design decision 5 to requirements and tasks.",
+    "evidence": [
+     "L56-61: mapping"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links to design.md and named task; targets identifiable, not inspected.",
+    "evidence": [
+     "L3: design.md",
+     "L60: Task: Update party list card rendering"
+    ]
+   }
+  }
+ }
+}
