@@ -1,0 +1,62 @@
+{"documents": {
+"mixed3:87dc6955159f43bb": {
+"V1": {"score": "2", "reason": "Behavioral spec for InitiativeEntry; each requirement has Given/When/Then scenarios with observable outcomes (onSet/onClose called or not, alert called).", "evidence": ["L23: SHALL call onClose when Escape pressed and initiativeRoll set", "L61: window.alert is called and onSet is not called"]},
+"V2": {"score": "1", "reason": "Inputs are mostly concrete, but outcomes are loose: '+3 (or equivalent)', 'total is within valid range' (range undefined), and 'bonus, total' unspecified in the dice payload.", "evidence": ["L13: \"+3\" (or equivalent) is visible", "L77: total is within valid range", "L55: { roll: 12, bonus, total, method: 'manual' }"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section maps proposal elements, design decisions and task T3 to requirements.", "evidence": ["L95-98: Proposal/Design decision/Task T3 links"]},
+"T2": {"score": "2", "reason": "Links to base design.md by path and to Task T3 and design decisions; targets not inspected, so textual traceability only.", "evidence": ["L3: design.md link", "L98: Requirements -> Task T3"]}
+},
+"mixed3:9c7757b74fa8371d": {
+"V1": {"score": "2", "reason": "Requirements for DTOs, form and API-mapping doc have checkable outcomes (payload excludes slug, form shows no slug control, doc does not claim drift).", "evidence": ["L8: payload MUST NOT include slug", "L23: form MUST NOT ask for slug"]},
+"V2": {"score": "1", "reason": "Reference source is docs/api_mapping.json (not inspected), 'useful timestamps' and 'accurately state' lack criteria.", "evidence": ["L19: useful timestamps", "L30: accurately state whether ... still drifting"]},
+"T1": {"score": "1", "reason": "No explicit internal links among requirements, rationale or tasks; relation is only implied by shared slug theme.", "evidence": ["L15: because the backend no longer exposes this field"]},
+"T2": {"score": "1", "reason": "Cites docs/api_mapping.json and docs/APIMAPPING.md as targets (note differing file names) but no links to proposal, design or tasks; targets not inspected.", "evidence": ["L4: docs/api_mapping.json", "L26: docs/APIMAPPING.md"]}
+},
+"mixed3:d50eb5f2914aaa95": {
+"V1": {"score": "2", "reason": "Outcomes are observable via npx tsc --noEmit and named files; fixture satisfies DndBeyondCharacterData directly; contract not widened.", "evidence": ["L106-109: tsc no longer reports failures in named files", "L18: fixture satisfies DndBeyondCharacterData"]},
+"V2": {"score": "2", "reason": "Command, working directory and target files are defined; the review-based scenarios have clear criteria.", "evidence": ["L106: npx tsc --noEmit from project root", "L116: contract definitions not widened"]},
+"T1": {"score": "2", "reason": "Traceability section ties proposal elements, design decisions 1-3 and tasks 1-6 to requirements.", "evidence": ["L65-78: Proposal/Design/Task mappings"]},
+"T2": {"score": "2", "reason": "References issue #138, design.md, tasks.md and specific source/test files; targets not inspected.", "evidence": ["L9: #138", "L78: tasks 1 through 6 in tasks.md"]}
+},
+"mixed3:084ecb38c1624d8b": {
+"V1": {"score": "2", "reason": "Exit classification, stop_reason values, API field and banner outcomes are concretely observable, plus a per-signal unit test requirement.", "evidence": ["L14: stop_reason permanent_error:spec_not_found", "L72: response JSON with permanent_error"]},
+"V2": {"score": "1", "reason": "'Last N lines' of stderr is undefined; 'referenced file' placeholders obscure file locations; mixed handling of code 127 vs stderr pattern.", "evidence": ["L30: last N lines of stderr.log", "L64: unit tests in the referenced file"]},
+"T1": {"score": "2", "reason": "Rationale and observed incident link the requirement to the catalog, API and tests; the catalog reason codes connect to scenarios.", "evidence": ["L6-8: motivation and observed incident", "L81: every entry has a unit test"]},
+"T2": {"score": "1", "reason": "Cross-artifact targets are given as 'the referenced file' (unrecoverable placeholders) with no companion links; only function and endpoint names.", "evidence": ["L30: constant in the referenced file", "L73: spec file the referenced file not found"]}
+},
+"mixed3:49f7c3c70af5c308": {
+"V1": {"score": "2", "reason": "Parsing, matching and coverage computations have defined outputs (TestCase fields, covered/uncovered lists, coverage_pct formula, empty coverage on failure).", "evidence": ["L65: coverage_pct formula", "L38: empty TestCoverage with coverage_pct = 0"]},
+"V2": {"score": "2", "reason": "Input formats, match rule (case-insensitive, whitespace-tolerant) and formula are defined; minor gaps such as how scenario_slug is derived do not block checks.", "evidence": ["L22: header and checkbox format", "L54: match by test_file + test_name"]},
+"T1": {"score": "2", "reason": "In/out scope list maps to requirements, and REQ IDs/uncovered_reqs link parsing, matching and gap detection.", "evidence": ["L4-9: in scope", "L79: appears in uncovered_reqs"]},
+"T2": {"score": "1", "reason": "Refers to JOURNEY-TEST-PLAN.md, digest, profile parse_test_results and state.extras, but no links to proposal, design or tasks.", "evidence": ["L41: profile's parse_test_results()", "L59: state.extras[\"test_coverage\"]"]}
+},
+"mixed3:3d0024bc9dc367bc": {
+"V1": {"score": "1", "reason": "Several obligations are checkable (getType returns from, getBase resolves, limit/offset), but many scenarios sit under unrelated requirements and the 'valid' outcome of validation is vague.", "evidence": ["L52: Select is valid with mainTarget", "L70: limits results to 10 starting at offset 20"]},
+"V2": {"score": "1", "reason": "Validation criteria and the evaluation of 'model is validated' are undefined; generated-API completeness has no evaluation rule.", "evidence": ["L51: when the model is validated", "L96: all required attributes settable via fluent API"]},
+"T1": {"score": "1", "reason": "Scenarios are misaligned with their parent requirements (e.g. pagination under Join, EQUALS under SubSelect), so requirement-to-scenario connections are materially ambiguous.", "evidence": ["L63-70: Join requirement with SubSelect pagination scenario", "L72-79: SubSelect requirement with EQUALS scenario"]},
+"T2": {"score": "1", "reason": "Names files such as query.ecore and generateModel.mwe2 but has no links to tests, tasks or companion specs; targets not inspected.", "evidence": ["L100: generateModel.mwe2", "L9: model/model/query.ecore"]}
+},
+"mixed3:5d47299c97044970": {
+"V1": {"score": "2", "reason": "Documentation deliverable is checkable by inspection: required columns, seeded rows, notes, docs-only diff and existence of docs/webui-parity-matrix.md.", "evidence": ["L11: required columns listed", "L43: docs/webui-parity-matrix.md exists"]},
+"V2": {"score": "1", "reason": "Roadmap rows are defined only by reference to an uninspected file; 'concise' and 'KOReader-first principles' lack criteria; scenarios are mispaired with requirements.", "evidence": ["L14: docs/superpowers/specs/2026-05-22-plugin-roadmap.md", "L32: KOReader-first product principles"]},
+"T1": {"score": "1", "reason": "Scenarios are shifted relative to their requirements (e.g. documentation-only scenario under scope boundaries), blurring connections.", "evidence": ["L31-36: scope requirement with documentation-only scenario"]},
+"T2": {"score": "2", "reason": "Explicit references to the roadmap document (Priority 2 rows) and the output matrix path; targets not inspected.", "evidence": ["L14: roadmap path", "L18: initial rows identified by the roadmap"]}
+},
+"mixed3:a800c97ef297d249": {
+"V1": {"score": "2", "reason": "Release trigger, draft release, idempotent skip, invalid version failure and no-publish-on-PR outcomes are observable workflow behaviors.", "evidence": ["L47: SHALL NOT publish while draft", "L23: skip registry write as idempotent retry"]},
+"V2": {"score": "2", "reason": "Tag format, version derivation, preconditions for publishing (tests, verification, secrets, environment) and registry channel are specified.", "evidence": ["L52-53: version derived from vscode-v tag", "L93-100: publish preconditions"]},
+"T1": {"score": "1", "reason": "Requirements interlock by shared terms (draft release to publish workflow) but there is no explicit internal rationale or mapping; scenarios partly misaligned with parent requirements.", "evidence": ["L6-8: tag creates draft, publishing triggers registries"]},
+"T2": {"score": "2", "reason": "Links to docs/deployment-setup.md and docs/deployment.md and names specific workflows; targets not inspected.", "evidence": ["L131: docs/deployment-setup.md", "L133: docs/deployment.md"]}
+},
+"mixed3:e8e135c12ff4f7c1": {
+"V1": {"score": "2", "reason": "Validation outcomes are observable (exception thrown or not, URI strings for JAR and directory, expected errors tolerated), despite scenarios being mispaired with requirements.", "evidence": ["L46: jar:<jar-path>!/validations/", "L77: ScriptExecutionException thrown"]},
+"V2": {"score": "1", "reason": "Main query.evl is a TODO placeholder so 'well-formed model passes' has little discriminating power; 'default EVL script root' and caching effects are undefined.", "evidence": ["L15: query.evl currently a TODO placeholder", "L63: wrapped EMF model context uses caching"]},
+"T1": {"score": "1", "reason": "Scenarios are shifted under the wrong requirements (e.g. URI from JAR under QueryUtils injection), making requirement-scenario links ambiguous.", "evidence": ["L39-46: QueryUtils requirement with URI scenarios"]},
+"T2": {"score": "1", "reason": "Names source paths and one ticket JNG-4275 but no links to tests or companion specs; targets not inspected.", "evidence": ["L15: JNG-4275", "L9: QueryEpsilonValidator.java path"]}
+},
+"mixed3:3b63d484119a15e2": {
+"V1": {"score": "2", "reason": "Each requirement has concrete observable outcomes (checkbox presence, prompt text containing the block, prompt cleared, no extra API calls).", "evidence": ["L39: prompt does NOT contain the notes string", "L79-83: output contains exactly the block"]},
+"V2": {"score": "2", "reason": "Concrete inputs (notes strings, whitespace-only, includeNotes flag) and exact output format are given.", "evidence": ["L59: notes is whitespace only", "L67: opts.includeNotes true and notes.trim() non-empty"]},
+"T1": {"score": "2", "reason": "Traceability section maps proposal elements, design decisions 1, 3, 4 and tasks to requirements.", "evidence": ["L91-100: proposal/design/task mappings"]},
+"T2": {"score": "2", "reason": "References design.md, named tasks and code locations (lib/prompts/templates.ts); targets not inspected.", "evidence": ["L3: design.md", "L65: lib/prompts/templates.ts"]}
+}
+}}

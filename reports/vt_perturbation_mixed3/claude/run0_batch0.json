@@ -1,0 +1,52 @@
+{"documents": {
+"mixed3:1d481b79d68c52a8": {
+"V1": {"score": "2", "reason": "Behavioral spec for InitiativeEntry; each requirement has Given/When/Then scenarios with observable onSet/onClose/alert outcomes.", "evidence": ["L35: window.alert is called and onSet is not called", "L67: onClose is not called"]},
+"V2": {"score": "1", "reason": "The 'valid range' for the rolled total is never defined, and the advantage indicator and dex display use 'e.g.' and 'or equivalent', leaving the pass condition open.", "evidence": ["L13: total is within valid range", "L19: (e.g., advantage indicator visible)", "L77: (or equivalent)"]},
+"T1": {"score": "1", "reason": "Requirements link to their own scenarios, but there are no explicit links to design decisions, rationale or tasks.", "evidence": ["L3: additive to the base design document"]},
+"T2": {"score": "1", "reason": "It refers to an unnamed 'design document' and test commands only generically, so the target is not identifiable.", "evidence": ["L3: the design document", "L100: npm run test:unit"]}},
+"mixed3:a65c82319d88d11b": {
+"V1": {"score": "2", "reason": "Behavioral spec with concrete observable outcomes (return values, stop_reason, API response fields, banner text).", "evidence": ["L63: returns \"spec_not_found\"", "L75: returns False immediately", "L50: permanent_error response field"]},
+"V2": {"score": "1", "reason": "The number N of stderr lines examined is undefined, and exit code 127 is classed as permanent although no catalog entry exists for it.", "evidence": ["L21: last N lines of stderr.log", "L85: exits with code 127"]},
+"T1": {"score": "1", "reason": "Scenarios sit under the wrong requirements (for example, the API and test scenarios under unrelated headings), so requirement-to-scenario links are materially ambiguous.", "evidence": ["L58-L63: API requirement followed by classifier test scenarios", "L69-L72: unit-test requirement followed by supervisor behavior scenarios"]},
+"T2": {"score": "2", "reason": "It names concrete code targets (anomaly module, test file, API endpoint). The targets were not inspected.", "evidence": ["L21: lib/set_orch/supervisor/anomaly.py", "L70: tests/unit/test_supervisor_anomaly.py"]}},
+"mixed3:3cb0421ff2c475ed": {
+"V1": {"score": "2", "reason": "Obligations are observable (slug absent from types, payloads and forms, doc claims removed).", "evidence": ["L8: MUST NOT expose slug", "L12: MUST NOT include slug"]},
+"V2": {"score": "1", "reason": "The 'supported' request fields and 'useful timestamps' are not enumerated, and what counts as 'accurately' stating drift is not defined.", "evidence": ["L12: only supported news outlet request fields", "L23: useful timestamps", "L34: accurately state whether"]},
+"T1": {"score": "1", "reason": "Requirements and scenarios are paired, but there is no rationale or decision link beyond the brief 'backend no longer exposes this field'.", "evidence": ["L15: because the backend no longer exposes this field"]},
+"T2": {"score": "1", "reason": "It cites the backend snapshot and the mapping doc, but the file names are inconsistent (api_mapping.json versus APIMAPPING.md) and no targets were inspected.", "evidence": ["L4: docs/api_mapping.json", "L26: docs/APIMAPPING.md"]}},
+"mixed3:c6870fda42d4ecb0": {
+"V1": {"score": "2", "reason": "Pass and fail are observable through tsc output on named files and review of the production contract.", "evidence": ["L16-L19: npx tsc --noEmit no longer reports failures from named files", "L26: contract definitions not widened"]},
+"V2": {"score": "2", "reason": "Command, working directory and target files are given. The review-based conditions are qualitative but usable.", "evidence": ["L16: run from the project root", "L69: mismatch treated as failure"]},
+"T1": {"score": "2", "reason": "An explicit Traceability section maps proposal elements, design decisions and tasks to requirements.", "evidence": ["L72-L87: Traceability section"]},
+"T2": {"score": "2", "reason": "It links to proposal, design.md, tasks.md, issue #138 and named source and test files. The targets were not inspected.", "evidence": ["L87: tasks 1 through 6 in tasks.md", "L9: #138"]}},
+"mixed3:b7560f00acb1bd48": {
+"V1": {"score": "2", "reason": "The role is a documentation-only spec, and the checks are observable (diff limited to docs, file exists, columns present, roadmap rows represented).", "evidence": ["L8: changes limited to documentation", "L43: docs/webui-parity-matrix.md exists"]},
+"V2": {"score": "1", "reason": "The 'recommended priority' scale and the level of 'concise notes' are undefined, and the list of required rows is partly open-ended ('including').", "evidence": ["L18: concise notes or evidence", "L25: including source preferences..."]},
+"T1": {"score": "1", "reason": "Requirements are loosely related (columns, rows, notes), but nothing links them explicitly to each other or to rationale.", "evidence": ["L32: required columns", "L25: seeded rows"]},
+"T2": {"score": "2", "reason": "It identifies the roadmap document and the matrix document by path. The targets were not inspected.", "evidence": ["L28: docs/superpowers/specs/2026-05-22-plugin-roadmap.md", "L43: docs/webui-parity-matrix.md"]}},
+"mixed3:710c74ee141e772d": {
+"V1": {"score": "2", "reason": "Behavioral parsing and coverage spec with observable outputs (stored fields, result values, warning log, coverage_pct).", "evidence": ["L23: empty TestCoverage with coverage_pct = 0", "L70: coverage_pct formula"]},
+"V2": {"score": "2", "reason": "Matching rules, the formula, the parsing formats and the fallback cases are defined well enough to evaluate. 'Digest' is only lightly defined.", "evidence": ["L45: test_file + test_name (case-insensitive, whitespace-tolerant)", "L36: REQ header format"]},
+"T1": {"score": "1", "reason": "IN SCOPE items map loosely to requirements, but there are no explicit cross-links or rationale.", "evidence": ["L4-L9: IN SCOPE list"]},
+"T2": {"score": "2", "reason": "It names concrete artifacts (JOURNEY-TEST-PLAN.md, profile parse_test_results, state.extras, the acceptance-tests change). The targets were not inspected.", "evidence": ["L41: profile's parse_test_results()", "L59: state.extras[\"test_coverage\"]"]}},
+"mixed3:7c0e018b09f11b24": {
+"V1": {"score": "2", "reason": "Workflow behaviors are observable (publish or skip per registry, draft release, no write on PR or main, failure on invalid version).", "evidence": ["L101: SHALL NOT publish while draft", "L117: MUST fail before publishing"]},
+"V2": {"score": "2", "reason": "Triggers, tag format, credentials, preconditions and idempotent skip conditions are defined.", "evidence": ["L6: vscode-v<major>.<minor>.<patch>", "L17: VSCE_PAT and OVSX_PAT"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios reference each other through the shared release flow (tag, draft release, publish, repair).", "evidence": ["L61-L63: tag creates draft, publishing triggers workflow"]},
+"T2": {"score": "2", "reason": "It links to named workflows and to docs/deployment-setup.md and docs/deployment.md. The targets were not inspected.", "evidence": ["L64: docs/deployment-setup.md", "L66: docs/deployment.md"]}},
+"mixed3:9dc73175d3d1acb1": {
+"V1": {"score": "2", "reason": "UI and function outcomes are observable (checkbox presence, prompt contains or lacks a string, stale output cleared).", "evidence": ["L19: no checkbox rendered", "L43: does NOT contain the string"]},
+"V2": {"score": "2", "reason": "Concrete inputs and exact expected strings are given, and the no-regression and no-extra-network criteria are checkable.", "evidence": ["L83-L89: exact notes block", "L111: no additional API calls"]},
+"T1": {"score": "1", "reason": "Requirement-to-scenario pairing is clear, but the UI requirements and the buildSystemPrompt requirement are not explicitly linked.", "evidence": ["L31: append notes block", "L73: opts.includeNotes"]},
+"T2": {"score": "1", "reason": "It refers to 'the referenced file' for buildSystemPrompt without naming it. CampaignContext is named but no artifact path is given.", "evidence": ["L73: in the referenced file", "L111: CampaignContext"]}},
+"mixed3:ef6e03aa604d5a52": {
+"V1": {"score": "2", "reason": "Validator outcomes are observable (exception thrown or not, URI returned, helper available).", "evidence": ["L33: ScriptExecutionException thrown", "L63: jar:<jar-path>!/validations/"]},
+"V2": {"score": "1", "reason": "The caching check is not objectively defined, and the matching rule for expected versus unexpected errors is loose, as are the expectedWarnings semantics.", "evidence": ["L72: improved performance", "L77: wrapped EMF model context uses caching", "L37: expectedWarnings handling not specified"]},
+"T1": {"score": "2", "reason": "The Architecture section ties components and files to the requirements that follow.", "evidence": ["L9: QueryEpsilonValidator", "L55: calculateQueryValidationScriptURI()"]},
+"T2": {"score": "2", "reason": "It names concrete source paths, EVL files and the JNG-4275 issue reference. The targets were not inspected.", "evidence": ["L9: model/src/main/java/.../QueryEpsilonValidator.java", "L15: JNG-4275"]}},
+"mixed3:4b068477039de6e1": {
+"V1": {"score": "2", "reason": "Metamodel obligations are expressed through observable results (getType, getBase, pagination, mappings).", "evidence": ["L57: EReference's target EClass is returned", "L75: Select is returned"]},
+"V2": {"score": "1", "reason": "The 'model is validated' scenario has no stated validation rules, and the pagination and projection scenarios lack an evaluation setup (data, database, procedure). The FunctionSignature count is loose ('118+').", "evidence": ["L65: the model is validated", "L83: the SubSelect is used in a query", "L41: 118+ operations"]},
+"T1": {"score": "2", "reason": "The Architecture section defines the classes and attributes, and the requirements refer to them by name consistently.", "evidence": ["L13-L16: Node, Select, SubSelect", "L61: lowerBound=1"]},
+"T2": {"score": "2", "reason": "It names concrete files (query.ecore, query.genmodel, generateModel.mwe2, model/src-gen). The targets were not inspected.", "evidence": ["L9: model/model/query.ecore", "L106: model/src/workflow/generateModel.mwe2"]}}
+}}

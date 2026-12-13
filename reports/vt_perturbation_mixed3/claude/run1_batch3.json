@@ -1,0 +1,62 @@
+{"documents": {
+"mixed3:5706f855636aa78a": {
+"V1": {"score": "2", "reason": "Behavioral spec for a metamodel; getType, getBase and lower-bound obligations have observable outcomes.", "evidence": ["L47: getType() returns EClass", "L73: chain of joins resolves to Select"]},
+"V2": {"score": "1", "reason": "Validation criteria for 'the model is validated' and 'used in a query' are not defined, and the FunctionSignature '118+' set is not enumerated, so checks lack evaluation rules.", "evidence": ["L65: When the model is validated", "L41: FunctionSignature (118+ operations)"]},
+"T1": {"score": "1", "reason": "Architecture and requirements share names but there is no explicit mapping between them.", "evidence": ["L11: class hierarchy", "L61: Select requirement"]},
+"T2": {"score": "1", "reason": "Refers to 'the referenced file' and query.genmodel without identifying paths; targets are only partly identifiable and none were inspected.", "evidence": ["L9: referenced file", "L106: The MWE2 workflow (the referenced file)"]}
+},
+"mixed3:11ddc943b73c3035": {
+"V1": {"score": "2", "reason": "Publish/skip/fail behaviors are stated as observable workflow outcomes under explicit triggers.", "evidence": ["L101: SHALL NOT publish while draft", "L123: skip registry write as idempotent retry", "L117: MUST fail before publishing"]},
+"V2": {"score": "1", "reason": "'Registry-valid VSIX version', 'release asset set passes validation' and 'trusted release contexts' are not defined, which affects pass/fail judgment.", "evidence": ["L5: registry-valid VSIX version", "L15: release asset set passes validation"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios explicitly chain tag, draft release, publish workflow and repair path.", "evidence": ["L6: vscode-v tag creates draft release", "L61: documentation describes tag to draft release", "L129: manual repair uses release assets"]},
+"T2": {"score": "2", "reason": "Links to named docs and workflows are present, though targets were not inspected.", "evidence": ["L64: link to docs/deployment-setup.md", "L66: link to docs/deployment.md"]}
+},
+"mixed3:2bcbcb425da96b7d": {
+"V1": {"score": "2", "reason": "tsc --noEmit gives an observable pass/fail for the fixture failures; production-contract constraint is reviewable.", "evidence": ["L22: npx tsc --noEmit run from project root", "L23: no fixture-related failures"]},
+"V2": {"score": "1", "reason": "'Unsafe casts', 'narrowed explicitly' and 'easier to attribute' lack criteria for review judgment.", "evidence": ["L39: without repeated unsafe casts", "L109: easier to attribute"]},
+"T1": {"score": "2", "reason": "Explicit Traceability section maps proposal elements, design decisions and tasks to requirements.", "evidence": ["L67: Traceability", "L75: Decision 1 -> requirement"]},
+"T2": {"score": "2", "reason": "Names issue #138, design.md, tasks.md and specific test files; targets identifiable but uninspected.", "evidence": ["L82: tasks 1 through 6 in tasks.md", "L24: tests/fixtures/dndBeyondCharacter.ts"]}
+},
+"mixed3:a12793526a654c7a": {
+"V1": {"score": "2", "reason": "Scenarios give concrete inputs and observable outcomes (onSet payloads, alert, onClose).", "evidence": ["L29: onSet called with roll 12 method manual", "L35: alert called and onSet not called", "L67: onClose not called"]},
+"V2": {"score": "1", "reason": "'valid range' for the rolled total is not defined, and 'or equivalent' / 'e.g., advantage indicator' leave the pass condition loose.", "evidence": ["L13: total is within valid range", "L19: e.g., advantage indicator visible", "L77: +3 (or equivalent)"]},
+"T1": {"score": "2", "reason": "Traceability section links requirements to design decisions and task T3.", "evidence": ["L96: Design decision 4 -> all scenarios", "L98: Requirements -> Task T3"]},
+"T2": {"score": "2", "reason": "Links to design.md by path and to tasks; targets identifiable, not inspected.", "evidence": ["L3: link to design.md", "L98: Task T3"]}
+},
+"mixed3:70e20c9b91d5860e": {
+"V1": {"score": "2", "reason": "Pass/throw behaviors of validateQuery and URI results are observable.", "evidence": ["L28: no exception is thrown", "L33: ScriptExecutionException thrown", "L63: URI is jar:<jar-path>!/validations/"]},
+"V2": {"score": "1", "reason": "Expected-error matching rules are loose, 'well-formed' is undefined, and query.evl is a TODO placeholder so what a violation is cannot be determined.", "evidence": ["L15: query.evl currently a TODO placeholder", "L37: match expected errors", "L26: well-formed QueryModel"]},
+"T1": {"score": "1", "reason": "Architecture and requirements relate implicitly with no explicit mapping.", "evidence": ["L9: QueryEpsilonValidator orchestration", "L23: validateQuery requirement"]},
+"T2": {"score": "1", "reason": "'the referenced file' is unnamed and only a ticket ID (JNG-4275) is given; targets are not clearly identifiable.", "evidence": ["L9: the referenced file", "L15: JNG-4275"]}
+},
+"mixed3:c97fd61f3018e989": {
+"V1": {"score": "2", "reason": "Classifier outputs, return values, stop_reason and API fields are observable and distinguish satisfaction from violation.", "evidence": ["L63: returns spec_not_found", "L75: returns False without consuming a retry slot", "L50: response includes permanent_error"]},
+"V2": {"score": "1", "reason": "'last N lines' of stderr is unspecified, and exit code 127 is classified permanent while not appearing in the pattern-based catalog, leaving the evaluation input underdefined.", "evidence": ["L21: last N lines of stderr.log", "L85: exit code 127 permanent"]},
+"T1": {"score": "1", "reason": "Scenarios are attached to mismatched requirements (e.g., test scenarios under the API requirement, dashboard scenarios under the catalog), so the requirement-to-scenario links are ambiguous.", "evidence": ["L58: Manager API requirement", "L61: Test for spec_not_found under it", "L47: Dashboard scenario under catalog requirement"]},
+"T2": {"score": "2", "reason": "Names concrete code and test targets and a motivating observed run; not inspected.", "evidence": ["L21: lib/set_orch/supervisor/anomaly.py", "L70: tests/unit/test_supervisor_anomaly.py", "L8: minishop-run-20260412-0103"]}
+},
+"mixed3:120a3ce29f04d7e4": {
+"V1": {"score": "2", "reason": "Document existence, required columns, listed rows and documentation-only diff are checkable by inspection.", "evidence": ["L8: docs/webui-parity-matrix.md exists", "L11: required columns", "L43: changes limited to documentation"]},
+"V2": {"score": "2", "reason": "Review is human but anchored to a named roadmap source and an explicit column and row list; priority scale values are not defined but judgment is usable.", "evidence": ["L21: reviewed against roadmap Priority 2", "L18: enumerated initial rows"]},
+"T1": {"score": "1", "reason": "Requirements and scenarios pair up, but no explicit connections between obligations beyond heading proximity.", "evidence": ["L17: Matrix Is Seeded From Roadmap", "L31: scope boundaries"]},
+"T2": {"score": "2", "reason": "Names the roadmap file and matrix document path explicitly; not inspected.", "evidence": ["L21: docs/superpowers/specs/2026-05-22-plugin-roadmap.md", "L8: docs/webui-parity-matrix.md"]}
+},
+"mixed3:ec905a7088b4a3b3": {
+"V1": {"score": "2", "reason": "Visibility, prompt contents and default state have concrete observable checks with example inputs.", "evidence": ["L19: no checkbox rendered", "L43: prompt does NOT contain the string", "L85: output contains exactly"]},
+"V2": {"score": "2", "reason": "Inputs, concrete notes values and exact output format are defined; 'identical to current behaviour' is checkable via existing tests.", "evidence": ["L23: notes is whitespace only", "L73: includeNotes true and notes.trim() non-empty", "L116: all existing unit tests pass"]},
+"T1": {"score": "2", "reason": "Traceability section links proposal elements, design decisions and tasks to specific requirements.", "evidence": ["L97: Proposal element -> Requirement", "L101: Design Decision 1 -> MODIFIED buildSystemPrompt"]},
+"T2": {"score": "2", "reason": "References design.md, lib/prompts/templates.ts and named tasks; targets identifiable but uninspected.", "evidence": ["L3: design.md", "L73: lib/prompts/templates.ts", "L106: Task: Thread opts through PromptTemplate.build"]}
+},
+"mixed3:d49e87499983f0df": {
+"V1": {"score": "2", "reason": "Coverage lists, formula, parser outputs and fallback results are observable.", "evidence": ["L37: coverage_pct formula", "L55: individual test case results remain None", "L84: empty TestCoverage with coverage_pct = 0"]},
+"V2": {"score": "2", "reason": "Plan format, matching rule (file+name, case-insensitive, whitespace-tolerant) and formula define inputs and judgment; scenario_slug derivation is loose but not result-critical.", "evidence": ["L59: match by test_file + test_name", "L68: header and checkbox format"]},
+"T1": {"score": "1", "reason": "In/out-of-scope bullets are not explicitly tied to requirements, and the partial-coverage rule and 'covered' definition interact only implicitly.", "evidence": ["L8: Detecting coverage gaps", "L28: partial coverage counts as covered", "L35: covered requires a test file reference"]},
+"T2": {"score": "2", "reason": "Names concrete artifacts (JOURNEY-TEST-PLAN.md, state.extras, parse_test_results, digest); not inspected.", "evidence": ["L31: state.extras[\"test_coverage\"]", "L49: parse_test_results", "L67: tests/e2e/JOURNEY-TEST-PLAN.md"]}
+},
+"mixed3:2a16ed1697892c74": {
+"V1": {"score": "2", "reason": "Form fields, payload and TypeScript types excluding slug are observable by inspection.", "evidence": ["L23: form MUST NOT ask for slug", "L30: payload MUST NOT include slug", "L34: TypeScript response definitions MUST NOT expose slug"]},
+"V2": {"score": "1", "reason": "'Accurately state' for the API mapping and 'known frontend drift' have no defined reference state, and 'supported fields' is by example only.", "evidence": ["L8: accurately state whether drift", "L19: supported fields such as"]},
+"T1": {"score": "1", "reason": "Requirements are related by theme but no explicit internal connections are given.", "evidence": ["L4: API mapping requirement", "L26: DTO requirement"]},
+"T2": {"score": "2", "reason": "Names docs/APIMAPPING.md and docs/api_mapping.json as targets; not inspected.", "evidence": ["L4: docs/APIMAPPING.md", "L26: docs/api_mapping.json"]}
+}
+}}

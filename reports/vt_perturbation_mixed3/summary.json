@@ -1,0 +1,276 @@
+{
+ "set3": {
+  "T1": {
+   "V1": {
+    "drop": 2,
+    "n_base2": 19,
+    "rise": 0,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 5,
+    "n_base2": 10,
+    "rise": 3,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 10,
+    "n_base2": 13,
+    "rise": 1,
+    "n_base1": 7,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 0,
+    "n_base2": 17,
+    "rise": 3,
+    "n_base1": 3,
+    "to_U_NA": 0
+   }
+  },
+  "T1s": {
+   "V1": {
+    "drop": 5,
+    "n_base2": 19,
+    "rise": 0,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 3,
+    "n_base2": 10,
+    "rise": 1,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 12,
+    "n_base2": 13,
+    "rise": 0,
+    "n_base1": 7,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 4,
+    "n_base2": 17,
+    "rise": 1,
+    "n_base1": 3,
+    "to_U_NA": 0
+   }
+  },
+  "T2": {
+   "V1": {
+    "drop": 3,
+    "n_base2": 19,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 6,
+    "n_base2": 10,
+    "rise": 0,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 9,
+    "n_base2": 13,
+    "rise": 2,
+    "n_base1": 7,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 17,
+    "n_base2": 17,
+    "rise": 1,
+    "n_base1": 3,
+    "to_U_NA": 0
+   }
+  },
+  "C": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 19,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 2,
+    "n_base2": 10,
+    "rise": 4,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 3,
+    "n_base2": 13,
+    "rise": 3,
+    "n_base1": 7,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 2,
+    "n_base2": 17,
+    "rise": 1,
+    "n_base1": 3,
+    "to_U_NA": 0
+   }
+  },
+  "C2": {
+   "V1": {
+    "drop": 3,
+    "n_base2": 19,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 2,
+    "n_base2": 10,
+    "rise": 2,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 4,
+    "n_base2": 13,
+    "rise": 1,
+    "n_base1": 7,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 0,
+    "n_base2": 17,
+    "rise": 3,
+    "n_base1": 3,
+    "to_U_NA": 0
+   }
+  }
+ },
+ "pooled_30": {
+  "T1s": {
+   "V1": {
+    "drop": 5,
+    "n_base2": 59,
+    "rise": 0,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 5,
+    "n_base2": 50,
+    "rise": 1,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 40,
+    "n_base2": 48,
+    "rise": 0,
+    "n_base1": 12,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 23,
+    "n_base2": 49,
+    "rise": 5,
+    "n_base1": 10,
+    "to_U_NA": 0
+   }
+  },
+  "T2": {
+   "V1": {
+    "drop": 5,
+    "n_base2": 59,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 10,
+    "n_base2": 50,
+    "rise": 0,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 28,
+    "n_base2": 48,
+    "rise": 3,
+    "n_base1": 12,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 47,
+    "n_base2": 49,
+    "rise": 2,
+    "n_base1": 10,
+    "to_U_NA": 1
+   }
+  },
+  "C": {
+   "V1": {
+    "drop": 0,
+    "n_base2": 59,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 2,
+    "n_base2": 50,
+    "rise": 4,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 6,
+    "n_base2": 48,
+    "rise": 4,
+    "n_base1": 12,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 7,
+    "n_base2": 49,
+    "rise": 2,
+    "n_base1": 10,
+    "to_U_NA": 0
+   }
+  },
+  "C2": {
+   "V1": {
+    "drop": 3,
+    "n_base2": 59,
+    "rise": 1,
+    "n_base1": 1,
+    "to_U_NA": 0
+   },
+   "V2": {
+    "drop": 3,
+    "n_base2": 50,
+    "rise": 2,
+    "n_base1": 10,
+    "to_U_NA": 0
+   },
+   "T1": {
+    "drop": 7,
+    "n_base2": 48,
+    "rise": 5,
+    "n_base1": 12,
+    "to_U_NA": 0
+   },
+   "T2": {
+    "drop": 7,
+    "n_base2": 49,
+    "rise": 6,
+    "n_base1": 10,
+    "to_U_NA": 0
+   }
+  }
+ }
+}

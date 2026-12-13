@@ -1,0 +1,62 @@
+{"documents": {
+"mixed3:1ea2546e7b27ba17": {
+"V1": {"score": "1", "reason": "Typecheck pass/fail via tsc is observable, but the cleanup and the referenced files whose failures must disappear are blank, so the exact failure set cannot be identified; 'centered on fixture alignment' is a subjective review check.", "evidence": ["L9: tracked in  to be completed", "L17: from the referenced file or", "L25: fix is centered on fixture and test alignment"]},
+"V2": {"score": "1", "reason": "Command and root are given, but the target files and the baseline of D&D Beyond failures are not identified, so the judgment procedure is under-defined.", "evidence": ["L16: `npx tsc --noEmit` is run from the project root", "L18: from the referenced file or"]},
+"T1": {"score": "1", "reason": "ADDED/MODIFIED/REMOVED requirements and scenarios relate coherently, but the references to the cleanup and the design document are blank or garbled, leaving internal connections incomplete.", "evidence": ["L4: the design document document", "L15: the repository contains the  cleanup changes"]},
+"T2": {"score": "1", "reason": "A design document and a tracked cleanup are alluded to but no identifiable target is given.", "evidence": ["L3: additive to the the design document document", "L9: tracked in  to be completed"]}
+},
+"mixed3:bfb080d5734c2416": {
+"V1": {"score": "2", "reason": "Behavior is concretely observable: result mapping, covered/uncovered lists, coverage_pct formula, empty TestCoverage on malformed plan.", "evidence": ["L42: coverage_pct formula", "L33-34: result = None for unmatched", "L84: empty TestCoverage with coverage_pct = 0"]},
+"V2": {"score": "2", "reason": "Plan format, matching rule (case-insensitive, whitespace-tolerant), profile parser signature and fallback are defined.", "evidence": ["L31: match by test_file + test_name", "L68: header format `## REQ-XXX: Title [RISK]`", "L21: parse_test_results signature"]},
+"T1": {"score": "1", "reason": "In/out of scope lists exist, but several scenarios sit under unrelated requirements (e.g. coverage calculation under 'Parse E2E test results', uncovered requirement under 'Store test coverage', plan format under 'Coverage gap detection'), making requirement-scenario links ambiguous.", "evidence": ["L35-38: parse requirement followed by Coverage calculation scenario", "L63-66: gap detection requirement with Standard plan format scenario"]},
+"T2": {"score": "1", "reason": "Names concrete artifacts (JOURNEY-TEST-PLAN.md, state.extras, profile parse_test_results) but gives no explicit links to a proposal, design, tasks or tests.", "evidence": ["L51: state.extras[\"test_coverage\"]", "L67: tests/e2e/JOURNEY-TEST-PLAN.md"]}
+},
+"mixed3:15a73aa7a5e4a350": {
+"V1": {"score": "2", "reason": "Scenarios specify exact UI/prompt outputs (checkbox presence, exact notes block text, no regression, no extra API calls).", "evidence": ["L13: exact line 'Current campaign context (DM notes):'", "L116: no checkbox rendered", "L102: no additional API calls"]},
+"V2": {"score": "2", "reason": "Concrete inputs (campaign.notes values, empty/whitespace-only cases, opts signature) are given for each check.", "evidence": ["L57: includeNotes: true with notes text", "L120: whitespace-only notes", "L69: opts signature"]},
+"T1": {"score": "1", "reason": "Traceability section maps proposal and design to requirements, but many scenarios are attached to the wrong requirement (e.g. 'Generated prompt cleared' under session-local requirement, buildSystemPrompt scenarios under Stale prompt requirement, checkbox visibility under Performance).", "evidence": ["L35-43: session-local requirement with stale-prompt scenario", "L45-53: stale prompt requirement with buildSystemPrompt scenarios", "L104-110: Performance requirement with visibility scenario"]},
+"T2": {"score": "2", "reason": "Explicit links to proposal elements, design decisions 1/3/4 and named tasks; targets were not inspected.", "evidence": ["L83: Proposal element -> Requirement", "L87: Design Decision 1 -> MODIFIED buildSystemPrompt", "L90: Requirement -> Task: Add checkbox UI"]}
+},
+"mixed3:fabc8f437bdc08d0": {
+"V1": {"score": "2", "reason": "Scenarios give observable outcomes for onSet/alert/onClose calls, payload shapes and visible modifiers.", "evidence": ["L13: onSet called with { roll: 12, ... method: 'manual' }", "L19: alert called, onSet not called", "L45: onClose is called"]},
+"V2": {"score": "2", "reason": "Inputs, spies, environment (jsdom, mocked alert, Math.random range) and the test command are specified; '(or equivalent)' for modifier display is minor looseness.", "evidence": ["L73-77: jsdom with mocked alert, npm run test:unit", "L61: '+3' (or equivalent)"]},
+"T1": {"score": "1", "reason": "Scenarios are displaced from their requirements (e.g. Total mode scenario under the dice-range requirement, Roll mode scenario under Reliability), so requirement-to-scenario links are ambiguous despite the Traceability section.", "evidence": ["L27-35: Dice range requirement with Total mode scenario", "L96-102: Reliability with Roll mode scenario"]},
+"T2": {"score": "2", "reason": "Links to design.md, design decisions 3/4 and Task T3; targets not inspected.", "evidence": ["L3: link to design.md", "L90: Design decision 4", "L92: Requirements -> Task T3"]}
+},
+"mixed3:07a09315912e8cc8": {
+"V1": {"score": "2", "reason": "Release tag, draft release, publish, skip and repair behaviors have clear observable outcomes.", "evidence": ["L24-25: SHALL NOT publish while draft", "L46: skip registry write if version present", "L40: fail before creating publishable release"]},
+"V2": {"score": "2", "reason": "Tag format, workflow names, credentials and validation steps are defined; 'registry-valid' version is delegated to registry rules.", "evidence": ["L12: vscode-v<major>.<minor>.<patch>", "L73: VSCE_PAT and OVSX_PAT", "L93: comment workflow without write-scoped tokens on untrusted code"]},
+"T1": {"score": "2", "reason": "Requirements and scenarios align and consistently reference the same workflows and release flow.", "evidence": ["L6-8: draft release then publish workflow", "L61-64: preconditions mirrored in scenario L66-76"]},
+"T2": {"score": "2", "reason": "Links to docs/deployment-setup.md and docs/deployment.md and named workflows; targets not inspected.", "evidence": ["L118: docs/deployment-setup.md", "L120: docs/deployment.md"]}
+},
+"mixed3:f2ee73ffec3c0b3b": {
+"V1": {"score": "1", "reason": "Absence of slug in forms, payloads and DTOs is checkable, but 'useful timestamps' and 'accurately state' lack criteria.", "evidence": ["L8: useful timestamps", "L19: MUST accurately state whether ... drifting", "L30: MUST NOT include slug"]},
+"V2": {"score": "2", "reason": "Reference snapshot docs/api_mapping.json and named docs/rows define what to compare against.", "evidence": ["L4: docs/api_mapping.json", "L19: GET/PUT /news-outlets/{id} rows"]},
+"T1": {"score": "1", "reason": "Scenarios are placed under mismatched requirements (docs-row scenarios under the form slug requirement; payload/response scenarios under the API mapping requirement).", "evidence": ["L14-23: form requirement with docs scenarios", "L25-34: API mapping requirement with payload/DTO scenarios"]},
+"T2": {"score": "2", "reason": "Identifies docs/api_mapping.json and docs/APIMAPPING.md as targets; not inspected.", "evidence": ["L4: docs/api_mapping.json", "L23: docs/APIMAPPING.md"]}
+},
+"mixed3:fe0a7d530a226a73": {
+"V1": {"score": "2", "reason": "Scenarios give observable outcomes (exception thrown or not, URI returned, helper available).", "evidence": ["L28: ScriptExecutionException thrown", "L33: no exception thrown", "L63: URI is <directory>/validations/"]},
+"V2": {"score": "2", "reason": "Method signature, inputs, expected error handling and URI layouts are defined; cache performance is not thresholded but only the caching flag is checked.", "evidence": ["L23: validateQuery(log, queryModel, scriptRoot)", "L37: expected/unexpected error rule", "L77: wrapped context uses caching"]},
+"T1": {"score": "2", "reason": "Architecture section names components that requirements and scenarios then reference consistently.", "evidence": ["L9-17: QueryEpsilonValidator, calculateQueryValidationScriptURI", "L46: queryUtils helper"]},
+"T2": {"score": "2", "reason": "Concrete paths to Java class and EVL files and JNG-4275; not inspected.", "evidence": ["L9: QueryEpsilonValidator.java path", "L15: query.evl TODO for JNG-4275"]}
+},
+"mixed3:5e470ea7a2e68d14": {
+"V1": {"score": "2", "reason": "Exit classification, return values, stop_reason and API response fields are observable with concrete examples.", "evidence": ["L75: returns False without consuming retry slot", "L76: stop_reason permanent_error:spec_not_found", "L20: response includes permanent_error JSON"]},
+"V2": {"score": "1", "reason": "Classifier inspects 'last N lines' of stderr with N unspecified, which can change classification; codes with exit 127 versus stderr patterns are otherwise defined.", "evidence": ["L29: last N lines of stderr.log", "L66: permanent error definition"]},
+"T1": {"score": "2", "reason": "Catalog, classifier, supervisor behavior, API and test requirements reference each other; observed incident supplies rationale.", "evidence": ["L29-30: catalog used by _classify_exit", "L70: observed 2026-04-12 incident", "L63: tests cover new entries"]},
+"T2": {"score": "2", "reason": "Names concrete files and endpoints: tests/unit/test_supervisor_anomaly.py, lib/set_orch/supervisor/anomaly.py, /sentinel/status; not inspected.", "evidence": ["L4: tests/unit/test_supervisor_anomaly.py", "L29: lib/set_orch/supervisor/anomaly.py"]}
+},
+"mixed3:f87daef421d172d5": {
+"V1": {"score": "2", "reason": "Document-only change with checkable outcomes: file exists, required columns present, seeded rows present with priority, notes on uncertainty, diff limited to docs.", "evidence": ["L11: required columns listed", "L18: seeded row list", "L43: changes limited to documentation"]},
+"V2": {"score": "1", "reason": "Row list and columns are defined, but the matrix location is only 'under docs/' and 'the referenced file' and 'Priority 2' of the roadmap is not identified; criteria for 'concise' evidence and priority values are not defined.", "evidence": ["L4: under docs/", "L22: referenced file; Priority 2", "L25: concise notes or evidence"]},
+"T1": {"score": "2", "reason": "Requirements map to scenarios consistently and rows tie to roadmap items and notes.", "evidence": ["L17-22: seeded from roadmap and scenario", "L31-36: scope boundaries and scenario"]},
+"T2": {"score": "1", "reason": "Refers to a roadmap and 'the referenced file' without an identifiable path or link.", "evidence": ["L18: initial high-value rows identified by the roadmap", "L8: the referenced file exists"]}
+},
+"mixed3:141ed3e7fc64afa7": {
+"V1": {"score": "2", "reason": "Each requirement has GIVEN/WHEN/THEN with observable results (returned EClass, valid Select, pagination limit).", "evidence": ["L52: EReference's target EClass returned", "L83-84: limits to 10 starting at offset 20", "L75: Select returned"]},
+"V2": {"score": "2", "reason": "Model structure, file paths and attribute bounds are specified; generated-code check is high-level but defined by workflow and outputs.", "evidence": ["L61: lowerBound=1 target", "L106-111: MWE2 workflow outputs"]},
+"T1": {"score": "2", "reason": "Architecture class hierarchy underpins requirements which reference the same classes and attributes.", "evidence": ["L9-39: class hierarchy", "L69-70: Join partner lowerBound=1"]},
+"T2": {"score": "2", "reason": "Identifies query.ecore, genmodel, generateModel.mwe2 and src-gen paths; not inspected.", "evidence": ["L9: model/model/query.ecore", "L106: generateModel.mwe2"]}
+}
+}}

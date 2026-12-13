@@ -1,0 +1,348 @@
+{
+ "documents": {
+  "mixed3:c26878ea84ed2723": {
+   "V1": {
+    "score": "2",
+    "reason": "Slug-free payloads, TS types and form UI are observable via scenarios; role is behavioral spec for a DTO/form contract change.",
+    "evidence": [
+     "L8: payload MUST NOT include slug",
+     "L23: form MUST NOT ask for slug"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "The 'referenced file' and 'backend snapshot' are never identified, so the baseline for supported fields and the mapping doc to check is undefined.",
+    "evidence": [
+     "L4: according to the referenced file",
+     "L26: the referenced file SHALL describe"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios map to requirements by position only; no explicit link to rationale or tasks.",
+    "evidence": [
+     "L3-L33: requirements/scenarios only"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "Backend snapshot and mapping file are cited but unnamed, so targets are not identifiable.",
+    "evidence": [
+     "L4: referenced file",
+     "L26: current backend snapshot"
+    ]
+   }
+  },
+  "mixed3:8e466fc0f736f0b1": {
+   "V1": {
+    "score": "2",
+    "reason": "Typecheck outcomes are observable (tsc passes, no widened contracts); some NFR scenarios are subjective but core ones are checkable.",
+    "evidence": [
+     "L89-L92: tsc --noEmit no longer reports failures",
+     "L99-L100: contract not widened"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Command and files are named, but 'validation cost remains limited' and 'easier to attribute' lack criteria, and 'unsafe casts' is undefined.",
+    "evidence": [
+     "L61: validation cost remains limited",
+     "L27-L28: without repeated unsafe casts"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios tie to #138 and design.md, but NFR headings (Performance/Security) do not match their content, weakening navigation.",
+    "evidence": [
+     "L65-L76: Performance/Security headings",
+     "L9: tracked in #138"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links to design.md, issue #138, and named fixture/test/contract files; targets not inspected.",
+    "evidence": [
+     "L3-L4: design.md",
+     "L91-L92: test and fixture paths",
+     "L99: lib/dndBeyondCharacterImport.ts"
+    ]
+   }
+  },
+  "mixed3:27e79d2a9b0d1890": {
+   "V1": {
+    "score": "2",
+    "reason": "Documentation content, workflow gating, draft/publish behavior and skip rules produce observable checks.",
+    "evidence": [
+     "L101-L102: no publish while draft",
+     "L123: skip registry write if version exists"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Tag formats, workflow names, environments, credentials and version derivation are specified.",
+    "evidence": [
+     "L83: vscode-v<major>.<minor>.<patch>",
+     "L43-L50: production env, VSCE_PAT, OVSX_PAT"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Requirements and scenarios explicitly reference each other via workflow names and release flow.",
+    "evidence": [
+     "L83-L85: tag to draft to publish",
+     "L111-L113: workflow validates release assets"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Explicit links to docs/deployment-setup.md and docs/deployment.md; targets not inspected.",
+    "evidence": [
+     "L17: docs/deployment-setup.md",
+     "L19: docs/deployment.md"
+    ]
+   }
+  },
+  "mixed3:26f09f7759dbba3d": {
+   "V1": {
+    "score": "2",
+    "reason": "Each mode has observable onSet/onClose/alert outcomes with concrete payloads.",
+    "evidence": [
+     "L17: onSet payload",
+     "L26: alert called, onSet not called",
+     "L54: onClose not called"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Inputs mostly concrete, but 'valid range' for total, 'e.g. indicator visible' and 'or equivalent' leave judgment conditions open.",
+    "evidence": [
+     "L17: total is within valid range",
+     "L12: e.g., advantage indicator visible",
+     "L68: -1 (or equivalent)"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section links requirements to proposal, design decisions and task T3.",
+    "evidence": [
+     "L85-L88: Traceability mappings"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "References design.md (link), design decisions and Task T3; targets not inspected.",
+    "evidence": [
+     "L3: design.md link",
+     "L88: Task T3"
+    ]
+   }
+  },
+  "mixed3:9a8b8a311a143673": {
+   "V1": {
+    "score": "2",
+    "reason": "Behavior scenarios give concrete observable outcomes (no exception, ScriptExecutionException, URI forms), though several sit under unrelated requirements.",
+    "evidence": [
+     "L28: no exception thrown",
+     "L77: ScriptExecutionException thrown",
+     "L46: jar URI"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Scenarios are misaligned with requirements (e.g. URI scenarios under queryUtils; caching scenario under script URI), and caching/expected-warning verification lacks a defined check.",
+    "evidence": [
+     "L43-L46: URI scenarios under L39 requirement",
+     "L60-L63: cache scenario"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenario-to-requirement placement is shuffled, so internal links between obligations and acceptance conditions are misleading.",
+    "evidence": [
+     "L34-L37",
+     "L60-L63"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names concrete source files, EVL files, and JNG-4275 ticket; targets not inspected.",
+    "evidence": [
+     "L9: QueryEpsilonValidator path",
+     "L15: query.evl TODO JNG-4275"
+    ]
+   }
+  },
+  "mixed3:1c7d5b0e136f4b57": {
+   "V1": {
+    "score": "2",
+    "reason": "Matrix existence, columns, rows, notes and documentation-only diff are observable.",
+    "evidence": [
+     "L43: docs/webui-parity-matrix.md exists",
+     "L36: changes limited to documentation"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "'High-value rows', 'low KOReader value', and 'concise' notes lack judgment criteria, and scenarios are misplaced under other requirements.",
+    "evidence": [
+     "L28: low KOReader value",
+     "L25: concise notes"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios do not sit under the requirements they check (e.g. documentation-only scenario under scope-boundary requirement), obscuring links.",
+    "evidence": [
+     "L27-L29",
+     "L34-L36"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Explicit links to the roadmap path and the matrix doc path; targets not inspected.",
+    "evidence": [
+     "L14: docs/superpowers/specs/2026-05-22-plugin-roadmap.md",
+     "L43: docs/webui-parity-matrix.md"
+    ]
+   }
+  },
+  "mixed3:6c5126ccee97aee7": {
+   "V1": {
+    "score": "1",
+    "reason": "Many scenarios are checkable, but 'valid' for a model is undefined and scenarios are attached to wrong requirements, blurring what each obligation's pass/fail is.",
+    "evidence": [
+     "L52: Select is valid",
+     "L67-L70: pagination under SubSelect requirement"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Validation procedure and expected outputs for builders and codegen ('complete' API) are underspecified.",
+    "evidence": [
+     "L96: all required attributes settable",
+     "L100-L105: generated outputs list"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "Scenarios are shuffled relative to requirements, so connections are implicit and partly misleading.",
+    "evidence": [
+     "L49-L61",
+     "L76-L88"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names ecore, genmodel, MWE2 workflow and src-gen paths; targets not inspected.",
+    "evidence": [
+     "L9: model/model/query.ecore",
+     "L100: generateModel.mwe2"
+    ]
+   }
+  },
+  "mixed3:b4cef470a2e5bd9e": {
+   "V1": {
+    "score": "2",
+    "reason": "Visibility, prompt contents and toggle behavior have concrete observable outcomes and exact strings.",
+    "evidence": [
+     "L12: no checkbox rendered",
+     "L33: prompt does NOT contain string",
+     "L71-L75: output contains exactly"
+    ]
+   },
+   "V2": {
+    "score": "2",
+    "reason": "Inputs, notes values, checkbox label, function signature and expected strings are defined.",
+    "evidence": [
+     "L10: notes is whitespace only",
+     "L66: opts?: { includeNotes?: boolean }"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Traceability section maps proposal elements, design decisions and tasks to requirements.",
+    "evidence": [
+     "L88-L97: Traceability mappings"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Links to proposal, design decisions, tasks and lib/prompts/templates.ts; targets not inspected.",
+    "evidence": [
+     "L66: lib/prompts/templates.ts",
+     "L95-L97: Task links"
+    ]
+   }
+  },
+  "mixed3:3a3ea2f397ab67c0": {
+   "V1": {
+    "score": "2",
+    "reason": "Parsing, matching, storing and coverage outcomes are observable with defined formulas and fallbacks.",
+    "evidence": [
+     "L65: coverage_pct formula",
+     "L48-L50: fallback to binary pass/fail"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Plan format and match rules are concrete, but 'the referenced file' is unnamed, how scenario_slug is derived and 'partially covered' counting are underspecified.",
+    "evidence": [
+     "L21: referenced file",
+     "L24: scenario_slug (derived from text)",
+     "L83: covered and total counts available"
+    ]
+   },
+   "T1": {
+    "score": "1",
+    "reason": "In/out-of-scope lists and requirements relate implicitly; no explicit links between scenarios and scope items, and partial coverage conflicts loosely with L63.",
+    "evidence": [
+     "L3-L15: scope lists",
+     "L63: covered_reqs definition"
+    ]
+   },
+   "T2": {
+    "score": "1",
+    "reason": "References profile parse_test_results, state.extras and the acceptance-tests change, but the plan file reference is unnamed and no companion docs are linked.",
+    "evidence": [
+     "L41: profile parse_test_results",
+     "L59: state.extras[test_coverage]"
+    ]
+   }
+  },
+  "mixed3:2ade27c45b9d6d0b": {
+   "V1": {
+    "score": "2",
+    "reason": "Classification, stop_reason values, API fields and unit tests are observable with concrete examples.",
+    "evidence": [
+     "L14: stop_reason permanent_error:spec_not_found",
+     "L72: permanent_error JSON"
+    ]
+   },
+   "V2": {
+    "score": "1",
+    "reason": "Catalog and inputs are concrete, but 'last N lines' of stderr is unspecified and the 'tail' size affects classification.",
+    "evidence": [
+     "L30: last N lines of stderr.log",
+     "L18: stderr.log tail"
+    ]
+   },
+   "T1": {
+    "score": "2",
+    "reason": "Rationale, observed incident, catalog, API surface and tests are connected by named reason codes.",
+    "evidence": [
+     "L8: observed 2026-04-12 incident",
+     "L81-L85: tests per signal"
+    ]
+   },
+   "T2": {
+    "score": "2",
+    "reason": "Names concrete code paths, endpoint and test file; targets not inspected.",
+    "evidence": [
+     "L30: lib/set_orch/supervisor/anomaly.py",
+     "L67: /api/{project}/sentinel/status",
+     "L81: tests/unit/test_supervisor_anomaly.py"
+    ]
+   }
+  }
+ }
+}
